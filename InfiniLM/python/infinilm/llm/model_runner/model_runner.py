@@ -1,4 +1,5 @@
 import logging
+import os
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any, Generator
@@ -86,6 +87,7 @@ class ModelRunner:
 
         self._init_mars_kernel_bridge()
         self._init_device()
+        self._reserve_mars_aten_workspace()
 
         # Initialize KV cache based on cache type
         if config.cache_type == "static":
@@ -224,13 +226,42 @@ class ModelRunner:
                 os.environ.setdefault("VLLM_TUNED_CONFIG_FOLDER", str(tuned_config_dir))
 
         import torch
+        import vllm._custom_ops
         import vllm_mars.model_executor.layers.fused_moe.fused_moe as mars_fused_moe
 
         if not hasattr(torch.ops.vllm, "hpcc_outplace_fused_experts"):
             raise RuntimeError(
                 "Mars fused MoE bridge requires torch.ops.vllm.hpcc_outplace_fused_experts"
             )
+        if not hasattr(torch.ops._moe_C, "topk_softmax"):
+            raise RuntimeError(
+                "Mars MoeTopkSoftmax requires torch.ops._moe_C.topk_softmax"
+            )
         logger.info("Mars fused MoE bridge: %s", mars_fused_moe.__file__)
+
+    def _reserve_mars_aten_workspace(self):
+        if self.config.device != "mars":
+            return
+
+        import torch
+
+        reserve_bytes = int(
+            os.getenv("INFINILM_MARS_ATEN_RESERVE_BYTES", "0")
+        )
+        if reserve_bytes <= 0:
+            return
+        with torch.no_grad():
+            for device_index in range(torch.cuda.device_count()):
+                # Freeing through the caching allocator retains segmented HBM
+                # for ATen workspaces after InfiniCore allocates parameters.
+                reserve = torch.empty(
+                    reserve_bytes, dtype=torch.uint8, device=device_index
+                )
+                del reserve
+        logger.info(
+            "Reserved and released %d bytes per Mars card for ATen workspaces",
+            reserve_bytes,
+        )
 
     def _init_device(self):
         """Initialize infinicore device and dtype."""

@@ -5,6 +5,7 @@
 #include "../../utils.hpp"
 
 #include <algorithm>
+#include <cstdio>
 #include <stdexcept>
 #include <utility>
 
@@ -198,7 +199,19 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
             block->use_count = 1;
             freeze_for_capture_(block, true);
 
-            INFINICORE_CHECK_ERROR(infini::rt::runtime::Malloc(&block->ptr, block->size));
+            try {
+                infini::rt::runtime::Malloc(&block->ptr, block->size);
+            } catch (...) {
+                size_t allocated_bytes = 0;
+                for (const auto &[_, allocated] : all_blocks_) {
+                    allocated_bytes += allocated->size;
+                }
+                fprintf(stderr,
+                        "[pinnable-allocator] size-class malloc failed: request=%zu allocated=%zu blocks=%zu\n",
+                        size, allocated_bytes, all_blocks_.size());
+                fflush(stderr);
+                throw;
+            }
 
             all_blocks_[block->ptr] = block;
             return reinterpret_cast<std::byte *>(block->ptr);
@@ -227,7 +240,19 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
     block->use_count = 1;
     freeze_for_capture_(block, true);
 
-    INFINICORE_CHECK_ERROR(infini::rt::runtime::Malloc(&block->ptr, block->size));
+    try {
+        infini::rt::runtime::Malloc(&block->ptr, block->size);
+    } catch (...) {
+        size_t allocated_bytes = 0;
+        for (const auto &[_, allocated] : all_blocks_) {
+            allocated_bytes += allocated->size;
+        }
+        fprintf(stderr,
+                "[pinnable-allocator] large malloc failed: request=%zu allocated=%zu blocks=%zu\n",
+                size, allocated_bytes, all_blocks_.size());
+        fflush(stderr);
+        throw;
+    }
 
     large_blocks_.push_back(block);
     all_blocks_[block->ptr] = block;

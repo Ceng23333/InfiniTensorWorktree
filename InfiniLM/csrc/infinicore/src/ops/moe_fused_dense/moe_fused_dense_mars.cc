@@ -10,6 +10,7 @@
 #include <c10/core/DispatchKeySet.h>
 #include <ATen/core/dispatch/Dispatcher.h>
 #include <c10/util/Optional.h>
+#include <cuda_runtime.h>
 
 #include <stdexcept>
 #include <string>
@@ -132,7 +133,23 @@ void run(void *planned_meta) {
     if (stack.empty() || !stack[0].isTensor()) {
         throw std::runtime_error("Mars fused MoE op did not return a tensor");
     }
-    output.copy_(stack[0].toTensor());
+    auto result = stack[0].toTensor();
+    if (result.scalar_type() != output.scalar_type()
+        || result.sizes() != output.sizes()
+        || !result.is_contiguous() || !output.is_contiguous()) {
+        throw std::runtime_error("Mars fused MoE result is not directly copyable");
+    }
+    const size_t nbytes = result.numel() * result.element_size();
+    const cudaError_t copy_status = cudaMemcpy(
+        output.data_ptr(),
+        result.data_ptr(),
+        nbytes,
+        cudaMemcpyDeviceToDevice);
+    if (copy_status != cudaSuccess) {
+        throw std::runtime_error(
+            std::string("Mars fused MoE result copy failed: ")
+            + cudaGetErrorString(copy_status));
+    }
 }
 
 void cleanup(void **planned_meta_ptr) {
