@@ -2,6 +2,7 @@
 
 #include "dispatcher/dispatcher_factory.hpp"
 #include "ep/ep_config.hpp"
+#include "runner/mars_fused_moe_runner.hpp"
 #include "runner/cuda_fused_moe_runner.hpp"
 
 #include "../../global_state/parallel_state.hpp"
@@ -30,11 +31,18 @@ FusedMoE::FusedMoE(std::shared_ptr<infinilm::config::ModelConfig> model_config,
     }
 
     dispatcher_ = make_dispatcher(ep_config, num_experts);
-    runner_ = std::make_shared<CudaFusedMoeRunner>(
-        expert_placement.local_num_experts,
-        hidden_size,
-        intermediate_size_per_partition,
-        model_config->get_or<size_t>("moe_align_block_size", 16));
+    if (device.type() == infinicore::Device::Type::kMars) {
+        runner_ = std::make_shared<MarsFusedMoeRunner>(
+            expert_placement.local_num_experts,
+            hidden_size,
+            intermediate_size_per_partition);
+    } else {
+        runner_ = std::make_shared<CudaFusedMoeRunner>(
+            expert_placement.local_num_experts,
+            hidden_size,
+            intermediate_size_per_partition,
+            model_config->get_or<size_t>("moe_align_block_size", 16));
+    }
     dispatcher_->initialize(device, workspace_);
 }
 

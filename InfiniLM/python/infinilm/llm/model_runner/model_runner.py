@@ -84,6 +84,7 @@ class ModelRunner:
         self.kv_transfer_config = config.kv_transfer_config
         logger.info(f"kv_transfer_config: {self.kv_transfer_config}")
 
+        self._init_mars_kernel_bridge()
         self._init_device()
 
         # Initialize KV cache based on cache type
@@ -194,6 +195,19 @@ class ModelRunner:
     @property
     def eos_token_id(self):
         return self.model_engine.eos_token_id
+
+    def _init_mars_kernel_bridge(self):
+        if self.config.device != "mars":
+            return
+
+        import torch
+        import vllm_mars.model_executor.layers.fused_moe.fused_moe as mars_fused_moe
+
+        if not hasattr(torch.ops.vllm, "hpcc_outplace_fused_experts"):
+            raise RuntimeError(
+                "Mars fused MoE bridge requires torch.ops.vllm.hpcc_outplace_fused_experts"
+            )
+        logger.info("Mars fused MoE bridge: %s", mars_fused_moe.__file__)
 
     def _init_device(self):
         """Initialize infinicore device and dtype."""

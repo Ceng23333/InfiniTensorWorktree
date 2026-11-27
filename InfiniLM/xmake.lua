@@ -120,6 +120,7 @@ end
 
 local QY_SDK_PRESENT = os.getenv("QY_ROOT") or os.getenv("QY_HOME") or os.getenv("QY_PATH")
     or os.isdir("/usr/local/denglin/sdk") or os.isdir("/usr/local/dlgpu/sdk")
+local MARS_ATEN_EXPERIMENT = os.getenv("ENABLE_MARS_ATEN") == "1"
 
 target("infinicore_runtime")
     set_default(false)
@@ -128,7 +129,15 @@ target("infinicore_runtime")
     add_defines("ENABLE_INFINIOPS_API", "USE_INFINIRT_GRAPH")
     -- Denglin QY: CUDA-compatible streams + ATen bridge for `_dl_C` MoE.
     if QY_SDK_PRESENT then
-        add_defines("ENABLE_QY_API", "ENABLE_ATEN")
+        add_defines("ENABLE_QY_API")
+    end
+    if QY_SDK_PRESENT or MARS_ATEN_EXPERIMENT then
+        add_defines("ENABLE_ATEN")
+    end
+    if MARS_ATEN_EXPERIMENT then
+        add_defines("USE_HPCC")
+        add_defines("INT_MIN=(-2147483647 - 1)")
+        add_cxflags("-include infinicore/mars_compat.hpp", {force = true})
     end
     if MARS_SDK_PRESENT and not QY_SDK_PRESENT then
         -- Mars/HPCC: do not enable ENABLE_ATEN (Torch+cu-bridge asserts).
@@ -140,8 +149,16 @@ target("infinicore_runtime")
         -- under -O2 → reverted.
         set_optimize("none")
         add_cxflags("-O0", {force = true})
-        remove_files("csrc/infinicore/src/adaptor/aten_adaptor.cc")
-        remove_files("csrc/infinicore/src/ops/*/*_aten.cc")
+        if not MARS_ATEN_EXPERIMENT then
+            remove_files("csrc/infinicore/src/adaptor/aten_adaptor.cc")
+            remove_files("csrc/infinicore/src/ops/*/*_aten.cc")
+        else
+            remove_files("csrc/infinicore/src/ops/rope/rope_aten.cc")
+            remove_files("csrc/infinicore/src/ops/moe_align/moe_align_aten.cc")
+            remove_files("csrc/infinicore/src/ops/moe_topk_sigmoid/moe_topk_sigmoid_aten.cc")
+            remove_files("csrc/infinicore/src/ops/mul_scalar/mul_scalar_aten.cc")
+            remove_files("csrc/infinicore/src/ops/causal_softmax/causal_softmax_aten.cc")
+        end
     end
 
     if not is_plat("windows") then
@@ -198,6 +215,14 @@ target("infinicore_runtime")
             if os.isdir(HPCC_PATH .. "/include/hcr") then
                 target:add("includedirs", HPCC_PATH .. "/include/hcr", { public = true })
             end
+            if MARS_ATEN_EXPERIMENT and os.isdir(HPCC_PATH .. "/include/hcsparse") then
+                target:add("includedirs", HPCC_PATH .. "/include/hcsparse", { public = true })
+            end
+            if MARS_ATEN_EXPERIMENT then
+                for _, include_dir in ipairs(os.dirs(HPCC_PATH .. "/include/*")) do
+                    target:add("includedirs", include_dir, { public = true })
+                end
+            end
             if os.isdir(HPCC_PATH .. "/include/common") then
                 target:add("includedirs", HPCC_PATH .. "/include/common", { public = true })
             end
@@ -208,7 +233,7 @@ target("infinicore_runtime")
                 target:add("linkdirs", HPCC_PATH .. "/lib", { public = true })
             end
         end
-        if QY_SDK_PRESENT then
+        if QY_SDK_PRESENT or MARS_ATEN_EXPERIMENT then
             local python = os.getenv("PYTHON") or "python3"
             local torch_dir = try {
                 function ()
@@ -314,6 +339,11 @@ target("_infinicore")
     add_includedirs("csrc/infinicore/src")
     add_includedirs("csrc/infinicore/utils")
     add_includedirs(INFINI_ROOT .. "/include")
+    if os.getenv("ENABLE_MARS_ATEN") == "1" then
+        add_defines("USE_HPCC")
+        add_defines("INT_MIN=(-2147483647 - 1)")
+        add_cxflags("-include infinicore/mars_compat.hpp", {force = true})
+    end
 
     add_files("csrc/infinicore/src/pybind11/infinicore.cc")
     add_files("csrc/infinicore/src/pybind11/from_list.cc")
@@ -346,6 +376,11 @@ target("_infinilm")
     add_includedirs("csrc/infinicore/include")
     add_includedirs(INFINI_ROOT .. "/include")
     add_includedirs(INFINI_ROOT .. "/include/infiniccl")
+    if os.getenv("ENABLE_MARS_ATEN") == "1" then
+        add_defines("USE_HPCC")
+        add_defines("INT_MIN=(-2147483647 - 1)")
+        add_cxflags("-include infinicore/mars_compat.hpp", {force = true})
+    end
 
     add_files("csrc/**.cpp|infinicore/**.cpp|models/**.cpp")
     add_files("csrc/**.cc|infinicore/**.cc|models/**.cc")
