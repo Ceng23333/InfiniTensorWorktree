@@ -200,6 +200,29 @@ class ModelRunner:
         if self.config.device != "mars":
             return
 
+        import json
+        import os
+        from importlib.util import find_spec
+        from pathlib import Path
+
+        config_path = Path(self.config.model_path) / "config.json"
+        hidden_size = 4096
+        if config_path.exists():
+            with config_path.open("r", encoding="utf-8") as f:
+                hidden_size = int(json.load(f).get("hidden_size", hidden_size))
+        mars_spec = find_spec("vllm_mars")
+        if mars_spec is not None and mars_spec.origin:
+            tuned_config_dir = (
+                Path(mars_spec.origin).parent
+                / "model_executor"
+                / "layers"
+                / "fused_moe"
+                / "configs"
+                / f"H={hidden_size}"
+            )
+            if tuned_config_dir.exists():
+                os.environ.setdefault("VLLM_TUNED_CONFIG_FOLDER", str(tuned_config_dir))
+
         import torch
         import vllm_mars.model_executor.layers.fused_moe.fused_moe as mars_fused_moe
 
