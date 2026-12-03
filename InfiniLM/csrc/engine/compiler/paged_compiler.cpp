@@ -304,7 +304,15 @@ PagedCompiler::Compiled PagedCompiler::get_compiled(const InfinilmModel::Input &
     graph_input.cu_seqlens.value()->copy_from(input.cu_seqlens.value());
 
     auto &graph_block_tables = graph_input.block_tables.value();
-    set_minus_one_device_async(graph_block_tables);
+    if (graph_block_tables->device().type() == infinicore::Device::Type::kMars) {
+        // MetaX FA2 (flash_fwd_splitkv) touches block_table entries beyond the
+        // sequence (page-table prefetch); a -1 sentinel computes a negative
+        // cache offset and traps (memory violation) on the first replay. Block
+        // 0 is always allocated, so unused columns point at valid memory.
+        set_zeros_device_async(graph_block_tables);
+    } else {
+        set_minus_one_device_async(graph_block_tables);
+    }
     graph_block_tables->narrow({{1, 0, block_per_req}})
         ->copy_from(runtime_block_tables);
     graph_input.slot_mapping.value()->copy_from(input.slot_mapping.value());
