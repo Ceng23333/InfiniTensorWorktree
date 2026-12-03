@@ -43,6 +43,7 @@ void run(void *planned_meta) {
     auto *planned = reinterpret_cast<PlannedMeta *>(planned_meta);
     using namespace ::infinicore::adaptor;
     set_aten_stream_to_infinicore();
+    trace_mars_aten("moe_topk_sigmoid", "begin");
 
     auto gating_dev = to_aten_tensor(planned->gating_output);
     auto weights_dev = to_aten_tensor(planned->topk_weights);
@@ -96,6 +97,7 @@ void run(void *planned_meta) {
         throw std::runtime_error(std::string("QY moe_topk_sigmoid launch: ") +
                                  cudaGetErrorString(err));
     }
+    trace_mars_aten("moe_topk_sigmoid", "end");
 }
 
 void cleanup(void **planned_meta_ptr) {

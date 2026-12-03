@@ -1,6 +1,35 @@
 #include "infinicore/ops/paged_caching.hpp"
 #include "../../utils.hpp"
 
+#include <cstdlib>
+#include <cstring>
+
+namespace infinicore::op {
+
+#if defined(ENABLE_ATEN) && defined(ENABLE_MARS_API)
+namespace paged_caching_impl::mars_aten {
+void run_direct(
+    Tensor k_cache,
+    Tensor v_cache,
+    const Tensor &key,
+    const Tensor &value,
+    const Tensor &slot_mapping);
+}
+
+bool mars_paged_cache_aten_enabled() {
+    // Default to the native InfiniOps path: the ATen index_copy_ path was
+    // observed to drop V-cache writes on X203 (K writes landed, V rows kept
+    // stale values, producing incoherent paged decode). Set
+    // INFINILM_MARS_PAGED_CACHE_BACKEND=aten to opt back into the ATen path.
+    static const bool enabled = [] {
+        const char *backend = std::getenv("INFINILM_MARS_PAGED_CACHE_BACKEND");
+        return backend != nullptr && std::strcmp(backend, "aten") == 0;
+    }();
+    return enabled;
+}
+#endif
+} // namespace infinicore::op
+
 namespace infinicore::op {
 
 INFINICORE_GRAPH_OP_DISPATCHERS_IMPL(PagedCaching);
@@ -11,6 +40,18 @@ PagedCaching::PagedCaching(Tensor k_cache, Tensor v_cache, const Tensor &k, cons
 }
 
 void PagedCaching::execute(Tensor k_cache, Tensor v_cache, const Tensor &k, const Tensor &v, const Tensor &slot_mapping) {
+#if defined(ENABLE_ATEN) && defined(ENABLE_MARS_API)
+    if (k_cache->device().type() == Device::Type::kMars &&
+        mars_paged_cache_aten_enabled()) {
+        paged_caching_impl::mars_aten::run_direct(
+            k_cache,
+            v_cache,
+            k,
+            v,
+            slot_mapping);
+        return;
+    }
+#endif
     INFINICORE_GRAPH_OP_RECORD_OR_RUN(PagedCaching, k_cache, v_cache, k, v, slot_mapping);
 }
 

@@ -206,6 +206,7 @@ void run(void *planned_meta) {
     auto *p = reinterpret_cast<PlannedMeta *>(planned_meta);
     using namespace ::infinicore::adaptor;
     set_aten_stream_to_infinicore();
+    trace_mars_aten("rope", "begin");
 
 
     auto x = to_aten_tensor(p->x);
@@ -312,6 +313,7 @@ void run(void *planned_meta) {
     }
 
     (void)kQyRopeChunkTokens;
+    trace_mars_aten("rope", "end");
 }
 
 void cleanup(void **planned_meta_ptr) {

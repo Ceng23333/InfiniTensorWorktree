@@ -4,6 +4,7 @@
 #include "infinicore/ops.hpp"
 #include "infinicore/ops/mha_kvcache.hpp"
 #include "infinicore/ops/mha_varlen.hpp"
+#include "../../../debug_utils/graph_checkpoint.hpp"
 
 #include <algorithm>
 
@@ -43,8 +44,24 @@ infinicore::Tensor FlashAttentionImpl::forward(const AttentionLayer &layer,
     ASSERT(block_tables.has_value());
     ASSERT(slot_mapping.has_value());
 
+    if (layer_idx_ == 0 &&
+        ::infinilm::global_state::get_tensor_model_parallel_rank() == 0) {
+        ::infinilm::debug::graph_checkpoint("l0_paged_q", query);
+        ::infinilm::debug::graph_checkpoint("l0_paged_k", key);
+        ::infinilm::debug::graph_checkpoint("l0_paged_v", value);
+        ::infinilm::debug::graph_checkpoint("l0_paged_slot_mapping", slot_mapping.value());
+    }
+
     // 1. update paged kv cache
     auto [k_total, v_total] = do_kv_cache_update(layer, key, value, kv_cache, slot_mapping.value());
+
+    if (layer_idx_ == 0 &&
+        ::infinilm::global_state::get_tensor_model_parallel_rank() == 0) {
+        // Dump the cache blocks touched by this batch's slots so the
+        // analysis script can verify paged_caching wrote K/V correctly.
+        ::infinilm::debug::graph_checkpoint("l0_paged_kcache_blk0", k_total->narrow({{0, 0, 1}})->squeeze(0));
+        ::infinilm::debug::graph_checkpoint("l0_paged_vcache_blk0", v_total->narrow({{0, 0, 1}})->squeeze(0));
+    }
 
     size_t seq_len = query->shape()[0];
     bool is_prefill = (seq_len != total_sequence_lengths.value()->shape()[0]);
@@ -99,6 +116,10 @@ infinicore::Tensor FlashAttentionImpl::forward(const AttentionLayer &layer,
             block_tables.value(),           // [seq_len, max_num_blocks_per_seq] int32
             std::nullopt,
             scale_);
+    }
+    if (layer_idx_ == 0 &&
+        ::infinilm::global_state::get_tensor_model_parallel_rank() == 0) {
+        ::infinilm::debug::graph_checkpoint("l0_paged_attn_output", attn_output);
     }
     return attn_output->view({1, seq_len, num_heads_ * head_dim_});
 }

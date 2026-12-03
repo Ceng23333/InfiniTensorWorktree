@@ -82,6 +82,7 @@ void run(void *planned_meta) {
     const auto device = p->topk_weights->device();
     const c10::cuda::CUDAGuard device_guard(device.index());
     adaptor::set_aten_stream_to_infinicore();
+    adaptor::trace_mars_aten("moe_topk_softmax", "begin");
 
     auto topk_weights = adaptor::to_aten_tensor(p->topk_weights);
     auto topk_indices = adaptor::to_aten_tensor(p->topk_indices);
@@ -113,6 +114,7 @@ void run(void *planned_meta) {
     stack.emplace_back(); // is_padding
 
     mars_topk_softmax_op().callBoxed(stack);
+    adaptor::trace_mars_aten("moe_topk_softmax", "end");
 }
 
 void cleanup(void **planned_meta_ptr) {

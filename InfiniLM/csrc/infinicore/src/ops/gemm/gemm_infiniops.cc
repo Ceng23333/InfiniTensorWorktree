@@ -66,5 +66,13 @@ static bool registered = []() {
     return true;
 }();
 
+// Native InfiniOps entry points used by the Mars ATen Gemm wrapper for
+// shapes it does not handle (e.g. batched 3D GEMMs).
+void *plan_native(Tensor c, const Tensor &a, const Tensor &b, float alpha, float beta) {
+    return plan(c, a, b, alpha, beta);
+}
+void run_native(void *planned_meta) { run(planned_meta); }
+void cleanup_native(void **planned_meta_ptr) { cleanup(planned_meta_ptr); }
+
 } // namespace infinicore::op::gemm_impl::infiniops
 #endif

@@ -43,8 +43,11 @@ public:
     }
     bool is_device_graph_capture_safe() const override { return false; }
     void run() const override {
+        static const bool dump_prefill =
+            std::getenv("INFINI_DEBUG_DUMP_PREFILL") != nullptr;
         if (infinicore::context::isGraphRecording()
-            || infinicore::context::getInferencePhase() != infinicore::context::InferencePhase::Decode) return;
+            || (!dump_prefill && infinicore::context::getInferencePhase() !=
+                                     infinicore::context::InferencePhase::Decode)) return;
         if (name_ == "00_embedding") ++checkpoint_step;
         if (checkpoint_step != 1) return;
         if (index_) {
