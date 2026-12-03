@@ -20,6 +20,14 @@ private:
     bool device_graph_capture_safe_;
 };
 
+// Platform collective hook (e.g. torch ProcessGroupHCCL registered by the engine).
+// Receives the communicator handle and an in-place buffer description; returns true
+// when it performed the reduction. While registered, AllReduce is device-graph
+// capture-safe on Mars.
+using AllReduceHook = bool (*)(void *communicator, void *data, const int64_t *sizes, int64_t ndim, int dtype, int device_index);
+void set_mars_allreduce_hook(AllReduceHook hook);
+bool mars_allreduce_hook_present();
+
 Tensor allreduce(const Tensor &input, infinicclRedOp_t op, infinicclComm_t communicator);
 void allreduce_(Tensor output, const Tensor &input, infinicclRedOp_t op, infinicclComm_t communicator);
 
