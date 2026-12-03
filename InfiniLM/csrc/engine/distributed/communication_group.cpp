@@ -1,5 +1,6 @@
 #include "communication_group.hpp"
 #include "tcp_rendezvous.hpp"
+#include "tp_torch_ccl.hpp"
 
 #include <infini/rt.h>
 #include <spdlog/spdlog.h>
@@ -200,6 +201,10 @@ CommunicationGroup::CommunicationGroup(const DistConfig &dist_config,
             "Intra-node TP communicator established: node_rank={}, local_ranks={}",
             dist_config_.pp_stage,
             tp_size);
+        if (device_type_ == infinicore::Device::Type::kMars) {
+            // vLLM-shaped collectives: torch ProcessGroupNCCL(HCCL), graph-aware.
+            registerTorchCcl(communicators_, dist_config_.tp_device_ids, static_cast<int>(tp_size), 0);
+        }
     }
 
     if (dist_config_.pp_size > 1) {
@@ -271,6 +276,7 @@ int CommunicationGroup::get_world_size() const {
 }
 
 CommunicationGroup::~CommunicationGroup() {
+    unregisterTorchCcl();
     destroyCommunicators(device_type_, dist_config_.tp_device_ids, world_communicators_);
     destroyCommunicators(device_type_, dist_config_.tp_device_ids, communicators_);
 }
