@@ -1,5 +1,5 @@
 #include "fused_moe_experts.hpp"
-#include "runner/mars_vllm_triton_moe_runner.hpp"
+#include "../runner/mars_vllm_triton_moe_runner.hpp"
 #include <ATen/ATen.h>
 #include <vector>
 
