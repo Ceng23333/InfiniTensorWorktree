@@ -106,7 +106,13 @@ inline void bind_infer_engine(py::module &m) {
         .def("load_param", &InferEngine::load_param,
              py::arg("name"), py::arg("param"),
              "Load a parameter tensor into all workers (each worker picks its shard)")
-        .def("load_params", &InferEngine::load_params,
+        .def("load_params",
+             [](InferEngine &self, const std::unordered_map<std::string, infinicore::Tensor> &params, bool strict) {
+                 // Blocks on every rank worker (sync mode); release the GIL so Python prefetch /
+                 // request threads keep running while shards are copied to the devices.
+                 py::gil_scoped_release release;
+                 self.load_params(params, strict);
+             },
              py::arg("params"), py::arg("strict") = true,
              "Load a batch of parameter tensors into all workers, syncing once per worker")
         .def("state_dict_keyname", &InferEngine::state_dict_keys)
@@ -121,7 +127,16 @@ inline void bind_infer_engine(py::module &m) {
             }
             return state_dict_tp_all;
         })
-        .def("process_weights_after_loading", &InferEngine::process_weights_after_loading, "Process the weights after loading on all workers (e.g., for quantization)")
+        .def("process_weights_after_loading",
+             [](InferEngine &self) {
+                 // process_weights_after_loading() ends in compile(), which runs model forwards
+                 // (graph warm-up / capture) on the rank workers. The Mars bridges dispatch
+                 // Python-implemented torch ops (hcop) that must take the GIL, so the caller must
+                 // not hold the GIL while blocked in RankWorker::wait() (take_gil deadlock at TP>1).
+                 py::gil_scoped_release release;
+                 self.process_weights_after_loading();
+             },
+             "Process the weights after loading on all workers (e.g., for quantization)")
         .def(
             "forward", [](InferEngine &self, const InferEngine::Input &input) -> InferEngine::Output {
                 // IMPORTANT: Release the GIL before calling forward() to allow other Python threads
@@ -133,7 +148,7 @@ inline void bind_infer_engine(py::module &m) {
             },
             "Run inference on all ranks with arbitrary arguments")
         .def(
-            "reset_cache", [](InferEngine &self, std::shared_ptr<cache::CacheConfig> cfg) { self.reset_cache(cfg ? cfg.get() : nullptr); }, py::arg("cache_config") = py::none())
+            "reset_cache", [](InferEngine &self, std::shared_ptr<cache::CacheConfig> cfg) { py::gil_scoped_release release; self.reset_cache(cfg ? cfg.get() : nullptr); }, py::arg("cache_config") = py::none())
         .def("get_kv_cache", &InferEngine::get_kv_cache, "Get per-rank kv cache list")
         .def("get_cache_config", [](const InferEngine &self) -> std::shared_ptr<cache::CacheConfig> {
             auto cfg = self.get_cache_config();
