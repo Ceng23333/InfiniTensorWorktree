@@ -3,6 +3,7 @@
 #include "dispatcher/dispatcher_factory.hpp"
 #include "ep/ep_config.hpp"
 #include "runner/mars_fused_moe_runner.hpp"
+#include "runner/mars_vllm_triton_moe_runner.hpp"
 #include "runner/cuda_fused_moe_runner.hpp"
 
 #include "../../global_state/parallel_state.hpp"
@@ -32,10 +33,18 @@ FusedMoE::FusedMoE(std::shared_ptr<infinilm::config::ModelConfig> model_config,
 
     dispatcher_ = make_dispatcher(ep_config, num_experts);
     if (device.type() == infinicore::Device::Type::kMars) {
+        if (mars_moe_backend_is_triton()) {
+            // vLLM-path alignment (takeover session): Triton experts via fused_experts_impl.
+            runner_ = std::make_shared<MarsVllmTritonMoeRunner>(
+                expert_placement.local_num_experts,
+                hidden_size,
+                intermediate_size_per_partition);
+        } else {
         runner_ = std::make_shared<MarsFusedMoeRunner>(
             expert_placement.local_num_experts,
             hidden_size,
             intermediate_size_per_partition);
+        }
     } else {
         runner_ = std::make_shared<CudaFusedMoeRunner>(
             expert_placement.local_num_experts,

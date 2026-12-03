@@ -1,4 +1,7 @@
 #include "fused_moe_experts.hpp"
+#include "runner/mars_vllm_triton_moe_runner.hpp"
+#include <ATen/ATen.h>
+#include <vector>
 
 #include "../../../global_state/global_state.hpp"
 #include "../ep/ep_config.hpp"
@@ -6,6 +9,38 @@
 #include <string>
 
 namespace infinilm::layers::moe {
+
+namespace {
+
+// vLLM-path (INFINILM_MARS_MOE_BACKEND=triton): the packed expert weights are
+// allocated in torch-owned HBM and wrapped zero-copy as infinicore parameters
+// (verified: infinicore ops, hcop ops and Triton all read torch storage). The
+// loader still copies into this storage (Parameter::load). Owners are kept for
+// the process lifetime.
+std::vector<at::Tensor> &torch_owned_moe_weights() {
+    static std::vector<at::Tensor> owners;
+    return owners;
+}
+
+at::ScalarType moe_aten_dtype(const infinicore::DataType &dtype) {
+    using infinicore::DataType;
+    if (dtype == DataType::kBFloat16) return at::kBFloat16;
+    if (dtype == DataType::kFloat16) return at::kHalf;
+    if (dtype == DataType::kFloat32) return at::kFloat;
+    throw std::runtime_error("FusedMoeExperts: unsupported dtype for torch-backed MoE weights");
+}
+
+infinicore::nn::Parameter make_torch_backed_parameter(const infinicore::Shape &shape,
+                                                      const infinicore::DataType &dtype,
+                                                      const infinicore::Device &device) {
+    std::vector<int64_t> sizes;
+    for (auto d : shape) sizes.push_back(static_cast<int64_t>(d));
+    at::Tensor owner = at::empty(sizes, at::TensorOptions().dtype(moe_aten_dtype(dtype)).device(at::kCUDA));
+    torch_owned_moe_weights().push_back(owner);
+    return infinicore::nn::Parameter(infinicore::Tensor::from_blob(owner.data_ptr(), shape, dtype, device));
+}
+
+} // namespace
 
 FusedMoeExperts::FusedMoeExperts(std::shared_ptr<infinilm::config::ModelConfig> model_config,
                                  const infinicore::Device &device) {
@@ -32,6 +67,12 @@ FusedMoeExperts::FusedMoeExperts(std::shared_ptr<infinilm::config::ModelConfig> 
     const size_t expert_tp_rank = ep_enabled ? 0 : tp_rank;
     const size_t expert_tp_size = ep_enabled ? 1 : tp_size;
 
+    if (mars_moe_backend_is_triton() && device.type() == infinicore::Device::Type::kMars) {
+        w13_weight_ = make_torch_backed_parameter(
+            {num_local_experts, intermediate_size_per_partition_ * 2, hidden_size_}, dtype, device);
+        w2_weight_ = make_torch_backed_parameter(
+            {num_local_experts, hidden_size_, intermediate_size_per_partition_}, dtype, device);
+    } else {
     w13_weight_ = infinicore::nn::Parameter(
         {num_local_experts, intermediate_size_per_partition_ * 2, hidden_size_},
         dtype,
@@ -40,6 +81,7 @@ FusedMoeExperts::FusedMoeExperts(std::shared_ptr<infinilm::config::ModelConfig> 
         {num_local_experts, hidden_size_, intermediate_size_per_partition_},
         dtype,
         device);
+    }
     this->register_parameter("w13_weight", w13_weight_);
     this->register_parameter("w2_weight", w2_weight_);
 
