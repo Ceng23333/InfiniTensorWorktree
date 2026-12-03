@@ -1,0 +1,119 @@
+
+=== [aprime] ===
+  copied runner/mars_vllm_triton_moe_runner.cpp
+  copied runner/mars_vllm_triton_moe_runner.hpp
+Parameter ctors seen in module.hpp:
+NOTE: no explicit Parameter(const Tensor&) in module.hpp; checking parameter header ...
+    parameter.hpp : Parameter(const Tensor &tensor,
+anchors OK (applying)
+written: /root/zenghua/qwen3-transfer/worktree/InfiniLM/csrc/layers/moe/fused_moe.cpp /root/zenghua/qwen3-transfer/worktree/InfiniLM/csrc/layers/moe/experts/fused_moe_experts.cpp
+backups in /root/zenghua/qwen3-transfer/worktree/gates/artifacts/aprime-backup
+  NOTE: xmake.lua uses a glob / no explicit runner list — check it builds the new runner
+[aprime] ok — worktree dirty entries: 23
+
+=== [gil] ===
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '-'
+ANCHOR/ASSERT FAIL in t2_patch_gil.sh:
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '-'
+
+
+=== [gil] ===
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+IsADirectoryError: [Errno 21] Is a directory: '/root/zenghua/qwen3-transfer/worktree/InfiniLM/csrc'
+ANCHOR/ASSERT FAIL in t2_patch_gil.sh:
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+IsADirectoryError: [Errno 21] Is a directory: '/root/zenghua/qwen3-transfer/worktree/InfiniLM/csrc'
+
+
+=== [gil] ===
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/InfiniLM/csrc/pybind11/engine/engine.hpp'
+ANCHOR/ASSERT FAIL in t2_patch_gil.sh:
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/InfiniLM/csrc/pybind11/engine/engine.hpp'
+
+
+=== [gil] ===
+patched /root/zenghua/qwen3-transfer/worktree/InfiniLM/csrc/pybind11/engine/engine.hpp (13902 -> 14843 bytes)
+[gil] ok — worktree dirty entries: 24
+
+=== [graph] ===
+patched graph.cc
+[graph] ok — worktree dirty entries: 25
+
+=== [alloc] ===
+allocator patched
+[alloc] ok — worktree dirty entries: 26
+
+=== [blocktable] ===
+patched paged_compiler.cpp
+[blocktable] ok — worktree dirty entries: 27
+
+=== [allreduce-capture-safety] ===
+patched allreduce.cc
+[allreduce-capture-safety] ok — worktree dirty entries: 28
+
+=== [allreduce-ccl-stream] ===
+patched allreduce.cc: dedicated CCL stream + events (Mars); debug probe removed
+[allreduce-ccl-stream] ok — worktree dirty entries: 28
+
+=== [gemm-torch-async] ===
+patched gemm.cc
+patched gemm_mars_aten.cc
+[gemm-torch-async] ok — worktree dirty entries: 28
+
+=== [c10d] ===
+  wrote InfiniLM/csrc/engine/distributed/tp_torch_ccl.hpp (988 B)
+  wrote InfiniLM/csrc/engine/distributed/tp_torch_ccl.cpp (4162 B)
+patched allreduce.hpp
+patched allreduce.cc
+patched communication_group.cpp
+[c10d] ok — worktree dirty entries: 32
+
+=== [c10d-2] ===
+define added
+[c10d-2] ok — worktree dirty entries: 32
+
+=== [c10d-3] ===
+kBool removed
+[c10d-3] ok — worktree dirty entries: 32
+
+=== [c10d-4] ===
+FMT_HEADER_ONLY added
+[c10d-4] ok — worktree dirty entries: 32
+
+=== [c10d-direct] ===
+patched hook: capture-time direct HCCL call on the capturing stream
+[c10d-direct] ok — worktree dirty entries: 32
+
+=== [capmode] ===
+patched capture mode env
+[capmode] ok — worktree dirty entries: 32
+
+=== [c10d-optin] ===
+torch hook is now opt-in (INFINILM_TP_AR_BACKEND=torch)
+[c10d-optin] ok — worktree dirty entries: 32
+
+=== [c10d-cleanup] ===
+patched tp_torch_ccl.hpp
+patched tp_torch_ccl.cpp
+patched communication_group.cpp (dtor)
+[c10d-cleanup] ok — worktree dirty entries: 32
+
+=== [ab-instrumentation] ===
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+AssertionError: include anchor
+ANCHOR/ASSERT FAIL in t4_patch_ab.sh:
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+AssertionError: include anchor
+
