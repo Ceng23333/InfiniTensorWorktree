@@ -100,14 +100,28 @@ void PinnableBlockAllocator::cancel_pin_mode() {
 }
 
 void PinnableBlockAllocator::freeze_for_capture_(const std::shared_ptr<Block> &block, bool scratch) {
-    if (pinned_mode_ && pin_owner_ == std::this_thread::get_id()
-        && capture_frozen_block_set_.insert(block.get()).second) {
+    if (pinned_mode_ && pin_owner_ != std::this_thread::get_id()) {
+        return;
+    }
+    if (!pinned_mode_) {
+        return;
+    }
+    if (capture_frozen_block_set_.insert(block.get()).second) {
         // External inputs and blocks retained by another graph keep their
         // contents. Only scratch allocated by this capture may be recycled
         // once its tensor owners release it.
         block->reuse_capture_id = scratch && block->pin_count == 0 ? capture_id_ : 0;
         ++block->pin_count;
         capture_frozen_blocks_.push_back(block);
+        return;
+    }
+    if (!scratch) {
+        // Already frozen as scratch by this capture, but a recorded operator
+        // now references it (TensorImpl::to_blob_ -> retain_for_capture). It
+        // must not be recycled for later scratch allocations in this capture,
+        // otherwise temporaries allocated while the op list is re-run /
+        // captured (e.g. Mars bridge pad cats) overwrite live graph buffers.
+        block->reuse_capture_id = 0;
     }
 }
 
