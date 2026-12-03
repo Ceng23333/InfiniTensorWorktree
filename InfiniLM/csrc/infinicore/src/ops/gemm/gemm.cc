@@ -2,7 +2,90 @@
 
 #include "../../utils.hpp"
 
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <sstream>
+#include <string>
+
 namespace infinicore::op {
+
+#if defined(ENABLE_ATEN) && defined(ENABLE_MARS_API)
+namespace gemm_impl::mars_aten {
+void run_direct(Tensor c, const Tensor &a, const Tensor &b, float alpha, float beta);
+}
+#endif
+
+namespace {
+
+bool gemm_trace_enabled() {
+    static const bool enabled = [] {
+        const char *value = std::getenv("INFINILM_MARS_GEMM_TRACE");
+        return value != nullptr && value[0] != '\0' &&
+               std::strcmp(value, "0") != 0;
+    }();
+    return enabled;
+}
+
+bool mars_gemm_aten_enabled() {
+    static const bool enabled = [] {
+        const char *backend = std::getenv("INFINILM_MARS_GEMM_BACKEND");
+        return backend == nullptr
+            || (std::strcmp(backend, "infiniops") != 0 && std::strcmp(backend, "torch_async") != 0);
+    }();
+    return enabled;
+}
+
+// INFINILM_MARS_GEMM_BACKEND=torch_async: vLLM-aligned GEMM path. at::matmul
+// runs directly on the InfiniCore tensors (zero-copy from_blob views) on the
+// ATen stream aligned with the InfiniCore stream — no staging copies, no
+// stream sync — so launches are asynchronous and capturable in device graphs.
+bool mars_gemm_async_enabled() {
+    static const bool enabled = [] {
+        const char *backend = std::getenv("INFINILM_MARS_GEMM_BACKEND");
+        return backend != nullptr && std::strcmp(backend, "torch_async") == 0;
+    }();
+    return enabled;
+}
+
+std::string shape_string(const Shape &shape) {
+    std::ostringstream out;
+    out << '[';
+    for (size_t i = 0; i < shape.size(); ++i) {
+        if (i != 0) {
+            out << ',';
+        }
+        out << shape[i];
+    }
+    out << ']';
+    return out.str();
+}
+
+void trace_gemm(const char *stage,
+                const Tensor &c,
+                const Tensor &a,
+                const Tensor &b,
+                float alpha,
+                float beta) {
+    if (!gemm_trace_enabled()) {
+        return;
+    }
+    std::fprintf(
+        stderr,
+        "[MARS_GEMM_TRACE] device=%d dtype=%d stage=%s c=%s a=%s b=%s "
+        "alpha=%g beta=%g\n",
+        c->device().index(),
+        static_cast<int>(c->dtype()),
+        stage,
+        shape_string(c->shape()).c_str(),
+        shape_string(a->shape()).c_str(),
+        shape_string(b->shape()).c_str(),
+        alpha,
+        beta);
+    std::fflush(stderr);
+}
+
+} // namespace
 INFINICORE_GRAPH_OP_DISPATCHERS_IMPL(Gemm);
 
 Gemm::Gemm(Tensor c, const Tensor &a, const Tensor &b, float alpha, float beta) {
@@ -11,7 +94,26 @@ Gemm::Gemm(Tensor c, const Tensor &a, const Tensor &b, float alpha, float beta) 
 }
 
 void Gemm::execute(Tensor c, const Tensor &a, const Tensor &b, float alpha, float beta) {
+    trace_gemm("begin", c, a, b, alpha, beta);
+#if defined(ENABLE_ATEN) && defined(ENABLE_MARS_API)
+    if (c->device().type() == Device::Type::kMars &&
+        mars_gemm_async_enabled()) {
+        // Recorded like any other graph op; the Mars runner performs the
+        // asynchronous at::matmul (see gemm_mars_aten.cc::run_async).
+        INFINICORE_GRAPH_OP_RECORD_OR_RUN(Gemm, c, a, b, alpha, beta);
+        trace_gemm("end", c, a, b, alpha, beta);
+        return;
+    }
+    if (c->device().type() == Device::Type::kMars &&
+        mars_gemm_aten_enabled() &&
+        c->ndim() == 2 && a->ndim() == 2 && b->ndim() == 2) {
+        gemm_impl::mars_aten::run_direct(c, a, b, alpha, beta);
+        trace_gemm("end", c, a, b, alpha, beta);
+        return;
+    }
+#endif
     INFINICORE_GRAPH_OP_RECORD_OR_RUN(Gemm, c, a, b, alpha, beta);
+    trace_gemm("end", c, a, b, alpha, beta);
 }
 
 Tensor gemm(const Tensor &a, const Tensor &b, float alpha, float beta) {
