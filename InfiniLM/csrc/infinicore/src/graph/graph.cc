@@ -111,6 +111,23 @@ private:
     bool restored_ = false;
 };
 
+// Capture mode: relaxed (default) lets the capturing thread's own unsafe actions run
+// silently during capture; thread_local makes them invalidate the capture cleanly,
+// global also forbids them from other threads (4 rank threads capture concurrently).
+inline rt_runtime::StreamCaptureMode capture_mode_from_env() {
+    static const rt_runtime::StreamCaptureMode mode = [] {
+        const char *v = std::getenv("INFINI_RT_CAPTURE_MODE");
+        if (v != nullptr && std::string(v) == "thread_local") {
+            return rt_runtime::StreamCaptureMode::kStreamCaptureModeThreadLocal;
+        }
+        if (v != nullptr && std::string(v) == "global") {
+            return rt_runtime::StreamCaptureMode::kStreamCaptureModeGlobal;
+        }
+        return rt_runtime::StreamCaptureMode::kStreamCaptureModeRelaxed;
+    }();
+    return mode;
+}
+
 class StreamCaptureGuard {
 public:
     explicit StreamCaptureGuard(rt_runtime::Stream stream) : stream_(stream) {}
@@ -121,8 +138,7 @@ public:
     ~StreamCaptureGuard() noexcept { abort(); }
 
     rt_runtime::Error begin() {
-        const auto status = rt_runtime::StreamBeginCapture(
-            stream_, rt_runtime::StreamCaptureMode::kStreamCaptureModeRelaxed);
+        const auto status = rt_runtime::StreamBeginCapture(stream_, capture_mode_from_env());
         active_ = status == rt_runtime::kSuccess;
         return status;
     }
@@ -533,6 +549,15 @@ std::shared_ptr<Graph> GraphManager::stop_recording() {
             throw std::runtime_error("cannot stop graph recording: another thread owns the capture");
         }
         graph = std::exchange(graph_, nullptr);
+        // End the recording BEFORE instantiate(): instantiate() re-runs the whole op
+        // list as warm-up, and op runners may call public infinicore ops themselves
+        // (Mars ATen bridges: op::cat pads, at::from_blob staging). With recording_
+        // still set and graph_ already null, those calls route through
+        // ContextImpl::addGraphOperator -> graph_->add_operator on a null graph
+        // (SIGSEGV; seen at TP4 under --enable-graph once the compile-time GIL
+        // deadlock was fixed).
+        recording_ = false;
+        capture_owner_ = {};
     }
 #ifdef USE_INFINIRT_GRAPH
     graph->instantiate();
@@ -542,7 +567,11 @@ std::shared_ptr<Graph> GraphManager::stop_recording() {
 
 void GraphManager::finish_recording() {
     std::lock_guard<std::mutex> lock{mutex_};
-    INFINICORE_ASSERT(recording_ && capture_owner_ == std::this_thread::get_id());
+    // Idempotent: stop_recording() / cancel_recording() already ended the recording.
+    if (!recording_) {
+        return;
+    }
+    INFINICORE_ASSERT(capture_owner_ == std::this_thread::get_id());
     recording_ = false;
     capture_owner_ = {};
 }
