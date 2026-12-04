@@ -131,3 +131,12 @@
 - Next: G2b graph-capture determinism (capture the memcpys + reduce in a device graph; needs side-stream creation to
   work - currently gated by the F11 queue-block issue; retry as needed), then InfiniLM integration behind
   INFINILM_TP_AR_BACKEND=mear, then the int8 235B IG3 chain.
+
+## 2026-12-05 01:25 - takeover-7: standing state RESTORED and smoke-verified after world-8 run
+- Baseline relaunch initially failed: /dev/shm (64 MiB hard pod limit) exhausted by stale hccl segments + shm_snapshot
+  files from dead pids. Cleaned (python /proc scan: unlink segments not held by any live fd) and relaunched via the
+  proven gates/serve_vllm_tp4_locked.sh (LD_PRELOAD shm-redirect shim, /tmp/w4a8-shm).
+- Restore verified 01:25: :8300 candidate ALIVE + :8400 baseline ALIVE; chat smoke both coherent
+  ("The sky appears blue during the day because molecules in the ...").
+- Operational notes for future drains: always relaunch the baseline via serve_vllm_tp4_locked.sh (never bare
+  vllm serve - the shim is mandatory on this pod); clean stale /dev/shm before relaunching after kills.
