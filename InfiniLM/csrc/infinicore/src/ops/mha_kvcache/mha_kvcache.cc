@@ -84,13 +84,13 @@ bool MhaKVCache::supports_device_graph_capture(
           && seqlens_k->shape() == Shape({64})
           && block_table->size(0) == 64
           && block_table->size(1) > 0;
-    // Qwen3-235B TP8 paged decode: dynamic batch, 8 local Q heads, and one
-    // replicated local KV head after GQA sharding. Concurrency is represented
-    // by the leading dimension rather than a fixed benchmark batch size.
+    // Qwen3-235B Mars paged decode: dynamic batch, one replicated local KV head after GQA sharding, and 8 local Q
+    // heads at TP8 (64/8) or 16 at TP4 (64/4). Concurrency is represented by the leading dimension rather than a
+    // fixed benchmark batch size.
     const bool qwen3_mars_tp8_gqa_decode
         = q->size(1) == 1
           && out->shape() == q->shape()
-          && q->size(2) == 8
+          && (q->size(2) == 8 || q->size(2) == 16)
           && q->size(3) == 128
           && k_cache->size(0) > 0
           && k_cache->size(1) == 256
