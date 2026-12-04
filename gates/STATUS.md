@@ -82,3 +82,26 @@
   contexts. Eager MEAR tests proceed on default streams; graph-capture gating needs the queue-block pool to recover
   (driver cleanup or reboot) - treat as an F11 escalation datapoint.
 - Standing state re-verified healthy after all probes (:8300 + :8400 alive, both GPU groups nominal).
+
+## 2026-12-05 00:50 - takeover-7: MEAR implementation stalled by node ATU degradation; escalation needed
+- MEAR v2 implemented and exercised end-to-end (g2_run.py, libg1_p2p_ar.so): staging delivery is CORRECT (each rank's
+  runtime memcpyAsync lands its input into every peer's staging slots - verified by direct staging dumps on GPUs 4 and 5),
+  events wired, reduce kernel runs. But the reduce reads the REMOTE slot as 0: only the local slot contributes
+  (t_out = slot0 instead of slot0+slot1), both with indirect pointer tables and with pointers passed as kernel args.
+- Probe5 isolation: a kernel on dev5 reading ANY dev4 memory (torch-allocated OR wrapper cudaMalloc'd) now returns 0/garbage
+  - while the IDENTICAL probe1 succeeded at 00:20 (read 7.0 correctly). Re-running probe1 now returns wrong values
+  ([20,20] vs [7,7]): **cross-device ATU translations are poisoned at driver level**, not per-process.
+- Trigger: an isolated ctypes test passed a HOST buffer as a device pointer array to the reduce kernel ->
+  "kernel causes atu address translation error (Xnack 0x8) ... the hcruntime api will be disabled" + queue-trap spam.
+  After that fault, ALL subsequent processes see broken cross-device reads (and this is on top of the pre-existing
+  side-stream queue-block timeouts from the earlier segfaults - F11 pattern: driver faults cascade and do not self-heal).
+- Standing state RE-VERIFIED HEALTHY after every probe (:8300 candidate + :8400 baseline alive; ht-smi nominal; the standing
+  servers do not use cross-device kernel P2P, so they are unaffected).
+- Needed to resume G1/G2: **node reboot or MetaX driver reset/cleanup** (queue-block pool + ATU state). This is escalation
+  item 2 in PLAN-resume-levers.md F11 - now with a concrete trigger and repro sequence. Pod-level reboot requires cluster
+  admin (root inside the pod cannot reset the host driver).
+- When GPUs are clean again, G2 eager should complete quickly: staging delivery + events + local reduce all already
+  demonstrated; the only unproven link is a clean-node remote read inside the reduce kernel (probe5 asserts it in <1 min).
+- Rules for future GPU probing on this node (learned the hard way): never pass host pointers to device kernels (XNACK
+  poison); validate pointer arrays are device-resident; prefer valgrind-style assert of pointers on host before launch;
+  cap probe processes and check dmesg/ht-smi after every fault.
