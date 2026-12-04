@@ -71,6 +71,12 @@ bool is_device_pointer(const void *pointer) {
     return error == cudaSuccess && attributes.type == cudaMemoryTypeDevice;
 }
 
+// INFINILM_PAGED_ASYNC=1 (default 1): async KV-cache staging without the per-layer stream drain.
+inline bool paged_async() {
+    static const bool v = [] { const char *e = std::getenv("INFINILM_PAGED_ASYNC"); return e == nullptr || std::string(e) != "0"; }();
+    return v;
+}
+
 at::Tensor to_contiguous_aten_copy(const char *name, const Tensor &tensor) {
     if (trace_enabled()) {
         std::fprintf(
@@ -94,11 +100,28 @@ at::Tensor to_contiguous_aten_copy(const char *name, const Tensor &tensor) {
             .dtype(adaptor::to_at_dtype(tensor->dtype()))
             .device(adaptor::to_at_device(tensor->device()))
             .memory_format(at::MemoryFormat::Contiguous));
-    const cudaError_t error = cudaMemcpy(
-        output.data_ptr(),
-        tensor->data(),
-        tensor->nbytes(),
-        cudaMemcpyDefault);
+    if (infinicore::context::isGraphRecording()) {
+        adaptor::retain_for_graph(output); // replayed async copy + index_copy_ revisit this address
+    }
+    cudaError_t error;
+    if (paged_async()) {
+        // Takeover-3 (replayed on tj-189 2026-12-03): async staging on the ATen stream (aligned with the
+        // InfiniCore stream by set_aten_stream_to_infinicore). The blocking cudaMemcpy executes eagerly during
+        // graph capture (unrecorded) while the index_copy_ IS recorded -> every replay writes capture-time K/V
+        // -> hollow decode graph. Async + aligned = recorded = correct replay.
+        error = cudaMemcpyAsync(
+            output.data_ptr(),
+            tensor->data(),
+            tensor->nbytes(),
+            cudaMemcpyDefault,
+            at::cuda::getCurrentCUDAStream());
+    } else {
+        error = cudaMemcpy(
+            output.data_ptr(),
+            tensor->data(),
+            tensor->nbytes(),
+            cudaMemcpyDefault);
+    }
     if (error != cudaSuccess) {
         throw std::runtime_error(
             std::string("Mars paged-cache copy failed for ") + name + ": " +
@@ -157,6 +180,9 @@ void run_impl(
     const Tensor &slot_mapping) {
     const auto device = k_cache->device();
     const c10::cuda::CUDAGuard device_guard(device.index());
+    if (paged_async()) {
+        adaptor::set_aten_stream_to_infinicore();
+    }
     trace(
         "begin",
         k_cache,
@@ -178,6 +204,9 @@ void run_impl(
     auto value_aten = to_contiguous_aten_copy("value", value);
     auto slots = to_contiguous_aten_copy("slot_mapping", slot_mapping)
                      .to(at::kLong);
+    if (infinicore::context::isGraphRecording()) {
+        adaptor::retain_for_graph(slots);
+    }
 
     const int64_t num_heads = k_cache_aten.size(2);
     const int64_t head_dim = k_cache_aten.size(3);
@@ -192,7 +221,9 @@ void run_impl(
 
     flat_k_cache.index_copy_(0, slots, key_aten);
     flat_v_cache.index_copy_(0, slots, value_aten);
-    at::cuda::getCurrentCUDAStream().synchronize();
+    if (!paged_async()) {
+        at::cuda::getCurrentCUDAStream().synchronize();
+    }
     trace(
         "end",
         k_cache,
