@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """8x concurrent identical-prompt determinism probe. Usage: ident8.py <url> <prompt_file|-> [max_tokens=32]
 Prints distinct-count and the first 60 chars of each distinct text. Exit 0 if 8/8 identical."""
-import json, sys, threading, time, urllib.request
+import json, os, sys, threading, time, urllib.request
 url, pf = sys.argv[1], sys.argv[2]
 mt = int(sys.argv[3]) if len(sys.argv) > 3 else 32
 prompt = "Briefly explain why the sky is blue during the day." if pf == "-" else open(pf).read().strip()
-model = "Qwen3-30B-A3B-Instruct-2507"
+model = os.environ.get("MODEL_NAME", "Qwen3-30B-A3B-Instruct-2507")
 def chat():
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": mt, "temperature": 0}).encode()
     req = urllib.request.Request(url + "/v1/chat/completions", data=body, headers={"Content-Type": "application/json"})

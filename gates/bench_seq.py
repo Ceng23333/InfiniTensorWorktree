@@ -2,12 +2,12 @@
 """Sequential latency bench: N greedy requests one after another (32 out tokens each). Reports out-tok/s and p50 latency.
 Usage: bench_seq.py <url> <n> [prompt_file]   (default prompt file = amplified_prompt.txt, ~600 tokens in)
 Prints one line per request and a final 'SEQ n=<n> tok/s=<x> p50=<s>' summary line."""
-import json, sys, time, urllib.request
+import json, os, sys, time, urllib.request
 
 def main():
     url, n = sys.argv[1], int(sys.argv[2])
     prompt = open(sys.argv[3]).read().strip() if len(sys.argv) > 3 else open("/root/zenghua/qwen3-transfer/worktree/gates/amplified_prompt.txt").read().strip()
-    model = "Qwen3-30B-A3B-Instruct-2507"
+    model = os.environ.get("MODEL_NAME", "Qwen3-30B-A3B-Instruct-2507")  # vLLM validates; InfiniLM ignores
     lats, toks, fails = [], 0, 0
     for i in range(n):
         body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}], "max_tokens": 32, "temperature": 0}).encode()
