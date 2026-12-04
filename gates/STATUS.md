@@ -179,3 +179,14 @@ EOF
   The capture-side protocol is the remaining research item; eager (a) is a small, safe patch.
 - Standing state RESTORED at 02:01:58 (candidate graph mode + torch AR, baseline untouched).
 - Side-stream creation still blocked node-wide (12-min attempt never created the stream); G2b capture test remains staged.
+
+## 2026-12-05 02:30 - takeover-7: MEAR EAGER SERVING WORKS IN-ENGINE - lockstep protocol fixes the race
+- Fix: self-publish into own fixed slot -> FRESH event record per call (double-buffered ev[2], parity by seq) ->
+  CPU lockstep barrier across rank threads (all ranks recorded post-copies) -> wait peers'" parity events -> unrolled
+  fixed-order reduce straight into the input buffer. Stale-record race eliminated by construction; graph-recording calls
+  fall through to infiniccl for now (capture protocol is a separate work item).
+- In-engine verification (30B TP4 eager, GPUs 4-7 :8300, MAXB=32): smoke prompts coherent and REPEATABLE -
+  "2 + 2 = 4" exact; sky-blue answer matches the torch-AR golden text verbatim. MEAR numerics are correct end-to-end.
+- MEAR now: G2 eager bitwise world 2/4/8 + sizes; in-engine serving correct. Remaining: capture-side sequence protocol
+  (G2b, blocked on side-stream creation anyway) + IG3 measurement chain.
+- Standing state restore in progress at commit time.

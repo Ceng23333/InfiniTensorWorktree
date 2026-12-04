@@ -37,8 +37,9 @@ struct MearRank {
     void* base = nullptr;               // staging: world slots of slot_bytes, my device
     size_t slot_bytes = 0;
     std::vector<void*> bases;           // every rank's staging base (device addrs, one process)
-    hcEvent_t ev = nullptr;             // my event (recorded on my stream after my copies)
-    std::vector<hcEvent_t> peer_evs;    // peers' events (wait before reducing)
+    int seq = 0;                        // per-call sequence (parity selects the event half)
+    hcEvent_t ev[2] = {nullptr, nullptr};  // double-buffered: fresh record per call, no stale-record reuse
+    std::vector<hcEvent_t> peer_evs[2];    // [parity][rank]
 };
 
 std::mutex g_mear_mutex;
@@ -46,6 +47,37 @@ std::unordered_map<void*, MearRank*> g_mear;   // keyed by infinicclComm_t
 std::vector<MearRank*> g_mear_all;
 
 int (*g_mear_reduce)(void* out, const void* ptrs, int n, int W, int dtype_code, void* stream) = nullptr;
+
+// CPU lockstep barrier across rank threads (single process). Guarantees every rank has
+// ISSUED its fresh event record for the current call before anyone waits on peers' events -
+// eliminates the stale-record race (slow peer's AR#N-1 event satisfying AR#N waits).
+class LockstepBarrier {
+public:
+    void init(int parties) {
+        std::lock_guard<std::mutex> lock(m_);
+        parties_ = parties;
+        arrived_ = 0;
+        gen_ = 0;
+    }
+    void wait() {
+        std::unique_lock<std::mutex> lock(m_);
+        unsigned long g = gen_;
+        if (++arrived_ == parties_) {
+            arrived_ = 0;
+            ++gen_;
+            cv_.notify_all();
+        } else {
+            cv_.wait(lock, [&] { return gen_ != g; });
+        }
+    }
+private:
+    std::mutex m_;
+    std::condition_variable cv_;
+    int parties_ = 1;
+    int arrived_ = 0;
+    unsigned long gen_ = 0;
+};
+LockstepBarrier g_barrier;
 
 int dtype_code_of(int dtype) {
     switch (static_cast<infinicore::DataType>(dtype)) {
@@ -73,20 +105,23 @@ bool mearAllReduce(void* communicator, void* data, const int64_t* sizes, int64_t
     const size_t bytes = static_cast<size_t>(numel) * elem[code];
     if (bytes == 0 || bytes > st->slot_bytes || (bytes % 16) != 0) return false;   // prefill-sized -> infiniccl
 
+    if (infinicore::context::isGraphRecording()) return false;  // capture protocol: separate work item
+
     hcStream_t stream = reinterpret_cast<hcStream_t>(infinicore::context::getStream());
 
-    // 1) publish my input: slot[my_rank] inside EVERY rank's region (runtime peer D2D works)
-    for (int p = 0; p < st->world; ++p) {
-        void* dst = reinterpret_cast<char*>(st->bases[p]) + static_cast<size_t>(st->rank) * st->slot_bytes;
-        if (hcMemcpyAsync(dst, data, bytes, hcMemcpyDeviceToDevice, stream) != hcSuccess) {
-            throw std::runtime_error("MEAR: peer memcpyAsync failed (rank " + std::to_string(st->rank) + ")");
-        }
+    // 1) self-publish: slot[my_rank] inside MY region (peers read it remotely - runtime D2D works)
+    const int parity = (++st->seq) & 1;
+    void* dst = reinterpret_cast<char*>(st->base) + static_cast<size_t>(st->rank) * st->slot_bytes;
+    if (hcMemcpyAsync(dst, data, bytes, hcMemcpyDeviceToDevice, stream) != hcSuccess) {
+        throw std::runtime_error("MEAR: self-publish memcpyAsync failed (rank " + std::to_string(st->rank) + ")");
     }
-    // 2) publish/wait ordering: my copies land before my event; I wait peers' events
-    if (hcEventRecord(st->ev, stream) != hcSuccess) throw std::runtime_error("MEAR: event record failed");
+    // 2) fresh record of THIS call on my stream, then CPU lockstep: everyone has recorded
+    //    (post-copies) before anyone waits - no stale-record reuse possible.
+    if (hcEventRecord(st->ev[parity], stream) != hcSuccess) throw std::runtime_error("MEAR: event record failed");
+    g_barrier.wait();
     for (int p = 0; p < st->world; ++p) {
         if (p == st->rank) continue;
-        if (hcStreamWaitEvent(stream, st->peer_evs[p]) != hcSuccess) {
+        if (hcStreamWaitEvent(stream, st->peer_evs[parity][p]) != hcSuccess) {
             throw std::runtime_error("MEAR: stream wait event failed");
         }
     }
@@ -139,19 +174,24 @@ void registerMearCcl(const std::vector<infinicclComm_t>& comms,
             if (hcMemset(st->base, 0, static_cast<size_t>(world_size) * slot_bytes) != hcSuccess) {
                 throw std::runtime_error("staging memset");
             }
-            if (hcEventCreateWithFlags(&st->ev, hcEventDisableTiming) != hcSuccess) {
-                throw std::runtime_error("event create");
+            for (int e = 0; e < 2; ++e) {
+                if (hcEventCreateWithFlags(&st->ev[e], hcEventDisableTiming) != hcSuccess) {
+                    throw std::runtime_error("event create");
+                }
             }
             ranks[r] = st;
         }
         for (size_t r = 0; r < comms.size(); ++r) {
             ranks[r]->bases.resize(world_size, nullptr);
-            ranks[r]->peer_evs.resize(world_size, nullptr);
+            ranks[r]->peer_evs[0].resize(world_size, nullptr);
+            ranks[r]->peer_evs[1].resize(world_size, nullptr);
             for (size_t p = 0; p < comms.size(); ++p) {
                 ranks[r]->bases[p] = ranks[p]->base;
-                ranks[r]->peer_evs[p] = ranks[p]->ev;
+                ranks[r]->peer_evs[0][p] = ranks[p]->ev[0];
+                ranks[r]->peer_evs[1][p] = ranks[p]->ev[1];
             }
         }
+        g_barrier.init(static_cast<int>(comms.size()));
         std::lock_guard<std::mutex> lock(g_mear_mutex);
         for (size_t r = 0; r < comms.size(); ++r) {
             g_mear[comms[r]] = ranks[r];
@@ -165,7 +205,7 @@ void registerMearCcl(const std::vector<infinicclComm_t>& comms,
         for (auto* st : ranks) {
             if (st == nullptr) continue;
             if (st->base) hcFree(st->base);
-            if (st->ev) hcEventDestroy(st->ev);
+            for (int e = 0; e < 2; ++e) { if (st->ev[e]) hcEventDestroy(st->ev[e]); }
             delete st;
         }
     }
