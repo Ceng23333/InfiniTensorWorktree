@@ -53,6 +53,10 @@ struct CombineInput {
 struct MoeWeights {
     infinicore::Tensor packed_w13;
     infinicore::Tensor packed_w2;
+    // W8A8 int8 experts (packed_w13/packed_w2 are int8): per-output-channel fp32 scales
+    // packed_w13_scale [E, 2I, 1] and packed_w2_scale [E, H, 1]. Null for bf16 experts.
+    infinicore::Tensor packed_w13_scale;
+    infinicore::Tensor packed_w2_scale;
 
     bool empty() const {
         return !packed_w13 && !packed_w2;
@@ -60,6 +64,10 @@ struct MoeWeights {
 
     bool has_packed_dense_weights() const {
         return packed_w13 && packed_w2;
+    }
+
+    bool is_w8a8_int8() const {
+        return static_cast<bool>(packed_w13_scale) && static_cast<bool>(packed_w2_scale);
     }
 };
 

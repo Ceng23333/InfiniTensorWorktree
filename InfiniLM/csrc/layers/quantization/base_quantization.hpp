@@ -45,6 +45,14 @@ public:
 
     virtual QuantScheme get_quant_scheme() const = 0;
 
+    // compressed-tensors `targets`: whether this scheme applies to the layer whose parameter prefix is
+    // `prefix` (e.g. "model.layers.0.self_attn.q_proj"). Schemes without a target list apply everywhere.
+    virtual bool targets_layer(const std::string &prefix) const { return true; }
+
+    // Whether the fused-MoE experts (FusedMoeExperts) are W8A8 int8 under this scheme: int8 per-output-channel
+    // weights + fp32 [out, 1] scales + dynamic per-token int8 activations.
+    virtual bool moe_experts_w8a8_int8() const { return false; }
+
     // Return the list of parameters this quantization scheme needs
     virtual std::vector<ParamDescriptor> get_param_layout(
         size_t in_features, size_t out_features,

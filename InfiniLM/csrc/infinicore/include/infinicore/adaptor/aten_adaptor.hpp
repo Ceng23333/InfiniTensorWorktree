@@ -62,6 +62,10 @@ inline at::ScalarType to_at_dtype(DataType dtype) {
         return at::kInt;
     case DataType::kInt64:
         return at::kLong;
+    case DataType::kInt8:
+        return at::kChar; // torch.int8 (W8A8 int8 expert weights handed to vllm_mars)
+    case DataType::kUInt8:
+        return at::kByte; // torch.uint8
     default:
         throw std::runtime_error("Unsupported dtype for ATen");
     }

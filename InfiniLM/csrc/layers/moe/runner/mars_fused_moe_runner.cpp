@@ -73,12 +73,23 @@ CombineInput MarsFusedMoeRunner::run(const DispatchOutput &dispatch_output,
     const size_t num_tokens = hidden_states->shape()[0];
     const size_t top_k = topk_ids->shape()[1];
 
+    // W8A8 int8 experts: int8 weights + fp32 [E, N, 1] per-output-channel scales; activations are quantized
+    // per token inside the op. bf16 experts keep the original op and its checks untouched.
+    const bool int8 = weights.is_w8a8_int8();
     check_packed_weight(
-        weights.packed_w13, "w13", device, dtype,
+        weights.packed_w13, "w13", device, int8 ? infinicore::DataType::kInt8 : dtype,
         {num_local_experts_, intermediate_size_per_partition_ * 2, hidden_size_});
     check_packed_weight(
-        weights.packed_w2, "w2", device, dtype,
+        weights.packed_w2, "w2", device, int8 ? infinicore::DataType::kInt8 : dtype,
         {num_local_experts_, hidden_size_, intermediate_size_per_partition_});
+    if (int8) {
+        check_packed_weight(
+            weights.packed_w13_scale, "w13_scale", device, infinicore::DataType::kFloat32,
+            {num_local_experts_, intermediate_size_per_partition_ * 2, 1});
+        check_packed_weight(
+            weights.packed_w2_scale, "w2_scale", device, infinicore::DataType::kFloat32,
+            {num_local_experts_, hidden_size_, 1});
+    }
 
     ensure_tensor(workspace.fused_moe_output,
                   {num_tokens, hidden_size_}, dtype, device);
@@ -90,16 +101,31 @@ CombineInput MarsFusedMoeRunner::run(const DispatchOutput &dispatch_output,
     ensure_tensor(workspace.expert_ids, {1}, infinicore::DataType::kInt32, device);
     ensure_tensor(workspace.num_tokens_post_padded, {1}, infinicore::DataType::kInt32, device);
 
-    infinicore::op::moe_fused_dense_(
-        workspace.fused_moe_output,
-        hidden_states,
-        weights.packed_w13,
-        weights.packed_w2,
-        dispatch_output.topk_output.topk_weights,
-        topk_ids,
-        workspace.sorted_token_ids,
-        workspace.expert_ids,
-        workspace.num_tokens_post_padded);
+    if (int8) {
+        infinicore::op::moe_fused_dense_w8a8_(
+            workspace.fused_moe_output,
+            hidden_states,
+            weights.packed_w13,
+            weights.packed_w2,
+            weights.packed_w13_scale,
+            weights.packed_w2_scale,
+            dispatch_output.topk_output.topk_weights,
+            topk_ids,
+            workspace.sorted_token_ids,
+            workspace.expert_ids,
+            workspace.num_tokens_post_padded);
+    } else {
+        infinicore::op::moe_fused_dense_(
+            workspace.fused_moe_output,
+            hidden_states,
+            weights.packed_w13,
+            weights.packed_w2,
+            dispatch_output.topk_output.topk_weights,
+            topk_ids,
+            workspace.sorted_token_ids,
+            workspace.expert_ids,
+            workspace.num_tokens_post_padded);
+    }
 
     MoeRoutingMetadata routing_metadata;
     routing_metadata.sorted_token_ids = workspace.sorted_token_ids;

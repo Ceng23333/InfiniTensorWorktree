@@ -70,4 +70,58 @@ void moe_fused_dense_(
         sorted_token_ids, expert_ids, num_tokens_post_padded);
 }
 
+INFINICORE_GRAPH_OP_DISPATCHERS_IMPL(MoeFusedDenseW8A8);
+
+MoeFusedDenseW8A8::MoeFusedDenseW8A8(Tensor output,
+                                     const Tensor &hidden_states,
+                                     const Tensor &w13,
+                                     const Tensor &w2,
+                                     const Tensor &w13_scale,
+                                     const Tensor &w2_scale,
+                                     const Tensor &topk_weights,
+                                     const Tensor &topk_ids,
+                                     const Tensor &sorted_token_ids,
+                                     const Tensor &expert_ids,
+                                     const Tensor &num_tokens_post_padded) {
+    INFINICORE_ASSERT_TENSORS_SAME_DEVICE(
+        output, hidden_states, w13, w2, w13_scale, w2_scale, topk_weights, topk_ids,
+        sorted_token_ids, expert_ids, num_tokens_post_padded);
+    INFINICORE_GRAPH_OP_DISPATCH(
+        output->device().type(), output, hidden_states, w13, w2, w13_scale, w2_scale, topk_weights, topk_ids,
+        sorted_token_ids, expert_ids, num_tokens_post_padded);
+}
+
+void MoeFusedDenseW8A8::execute(Tensor output,
+                                const Tensor &hidden_states,
+                                const Tensor &w13,
+                                const Tensor &w2,
+                                const Tensor &w13_scale,
+                                const Tensor &w2_scale,
+                                const Tensor &topk_weights,
+                                const Tensor &topk_ids,
+                                const Tensor &sorted_token_ids,
+                                const Tensor &expert_ids,
+                                const Tensor &num_tokens_post_padded) {
+    INFINICORE_GRAPH_OP_RECORD_OR_RUN(
+        MoeFusedDenseW8A8, output, hidden_states, w13, w2, w13_scale, w2_scale, topk_weights, topk_ids,
+        sorted_token_ids, expert_ids, num_tokens_post_padded);
+}
+
+void moe_fused_dense_w8a8_(
+    Tensor output,
+    const Tensor &hidden_states,
+    const Tensor &w13,
+    const Tensor &w2,
+    const Tensor &w13_scale,
+    const Tensor &w2_scale,
+    const Tensor &topk_weights,
+    const Tensor &topk_ids,
+    const Tensor &sorted_token_ids,
+    const Tensor &expert_ids,
+    const Tensor &num_tokens_post_padded) {
+    MoeFusedDenseW8A8::execute(
+        output, hidden_states, w13, w2, w13_scale, w2_scale, topk_weights, topk_ids,
+        sorted_token_ids, expert_ids, num_tokens_post_padded);
+}
+
 } // namespace infinicore::op

@@ -74,6 +74,8 @@ def _is_internal_moe_packed_weight(key: str) -> bool:
     return (
         key.endswith(".mlp.experts.w13_weight")
         or key.endswith(".mlp.experts.w2_weight")
+        or key.endswith(".mlp.experts.w13_weight_scale")
+        or key.endswith(".mlp.experts.w2_weight_scale")
         or key.endswith(".mlp.experts.w1")
         or key.endswith(".mlp.experts.w2")
     )
@@ -212,7 +214,7 @@ def load_model_state_dict_by_file(
     t1 = time.time()
 
     model_type = model.hf_config.get("model_type", "")
-    preserve_fp32_suffixes = (".e_score_correction_bias",)
+    preserve_fp32_suffixes = (".e_score_correction_bias", ".weight_scale")
     if model_type == "kimi_k3":
         preserve_fp32_suffixes += (".A_log", ".dt_bias")
 
@@ -668,7 +670,7 @@ def _remap_baichuan(state_dict, config=None):
     num_heads = hf_config.get("num_attention_heads", 32)
     per_head_dim = num_heads * (hidden_size // num_heads)
 
-    # 1. Split W_pack → q_proj, k_proj, v_proj
+    # 1. Split W_pack 鈫?q_proj, k_proj, v_proj
     state_dict = split_fused_weight(
         state_dict,
         fused_key="W_pack",
@@ -768,7 +770,7 @@ def _remap_videonsa(state_dict, config=None):
     return state_dict
 
 
-# Model type → remap function mapping
+# Model type 鈫?remap function mapping
 def _remap_qwen3_5(state_dict, config):
     """Apply Qwen3.5-specific load-time weight fixes."""
     state_dict = drop_keys(state_dict, ["mtp."])
