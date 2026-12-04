@@ -1,0 +1,18 @@
+# Baseline lock 鈥?tj-189 vLLM TP4 鈥?2026-12-03 17:12:30
+host: dev-zhangbolun-infiniorch202611261545-plnb-pod-0  driver: 3.6.11  hpcc: /opt/hpcc-3.9.0 /opt/hpcc-sdk-python 
+python: Python 3.10.10
+hcoplib==0.4.15+g369cd71.hpcc3.9.0.31.torch2.10
+numpy==2.2.6
+torch==2.10.0+mars3.9.0.8
+transformers==5.20.2
+triton==3.6.0+mars3.9.0.8
+vllm==0.30.0
+vllm_mars==0.30.0+g4d74c1.d20261026.hpcc3.9.0.100.torch2.10.0
+libhccl: HCCL version 2.30.4
+model: /private/zenghua/Qwen3-30B-A3B-Instruct-2507
+config sha256: a1ee086a68d0cbfc
+weights: 57G shards=16
+flags: vllm serve TP4 --max-model-len 16384 --gpu-memory-utilization 0.90 --no-enable-prefix-caching --dtype bfloat16
+aiperf: 0.13.0  tokenizer: /root/zenghua/tokenizer-qwen3-30b
+gate trace: 1b9af2565519281d (148 reqs)  smoke: 30 reqs
+served: {"object":"list","data":[{"id":"Qwen3-30B-A3B-Instruct-2507","object":"model","created":1796289158,"owned_by":"vllm","root":"/private/zenghua/Qwen3-30B-A3B-Instruct-2507","parent":null,"max_model_len"

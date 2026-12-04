@@ -1,4 +1,4 @@
-"""takeover-4 lever 1a — minimal HCCL-in-graph replay repro, no model. Isolates the capture API from the rank shape.
+"""takeover-4 lever 1a 鈥?minimal HCCL-in-graph replay repro, no model. Isolates the capture API from the rank shape.
 
 Each rank r: x_r = full((N,), r+1, bf16). Graph body = 96 x [allreduce(x) -> y ; y -> x]. Expected x == 1+2+3+4 = 10.0
 (bf16-exact) on every rank after ONE replay; x is a fixed point so k replays must also give 10.0. Inputs are reset with a
@@ -11,7 +11,7 @@ Arms (each isolates ONE variable from the one above it):
   thread_raw_tl   as thread_raw with hcStreamCaptureModeThreadLocal
 
 Design note: a torch ProcessGroupNCCL per THREAD cannot be built from Python on this build (takeover-3: raw ctor hangs,
-helper PG hangs at allreduce) — so the thread arms use plain hccl comms and vary ONLY the capture API. The question they
+helper PG hangs at allreduce) 鈥?so the thread arms use plain hccl comms and vary ONLY the capture API. The question they
 answer is exactly the 1c question: does the capture API (not the rank shape, not the comm) decide replay determinism.
 
 usage: t6_hccl_graph_repro.py ARM [--gpus 4,5,6,7] [--port 29711] [--replays 31] [--iters 3]
@@ -76,7 +76,7 @@ RAW = {}
 _UID, _UID_LOCK = None, threading.Lock()
 def raw_comm(rank):
     """Each rank thread inits ITS OWN comm on ITS OWN device (hcclCommInitRank binds to the caller's current
-    device). Only the unique-id draw is serialised — hcclCommInitRank itself is a barrier across ranks, so it
+    device). Only the unique-id draw is serialised 鈥?hcclCommInitRank itself is a barrier across ranks, so it
     must NOT be called under a lock (rank 0 would hold the lock while waiting for ranks 1..3 to enter)."""
     global _UID
     with _UID_LOCK:
@@ -124,7 +124,7 @@ def run_rank(rank, barrier, comm):
     results = []
     for it in range(a.iters):
         x.copy_(x0); y.zero_(); torch.cuda.synchronize()
-        g, raw_exec = None, None
+        g, raw_exec, cm = None, None, None
         try:
             if is_proc or a.arm == "thread_tg":
                 g = torch.cuda.CUDAGraph()
@@ -137,12 +137,15 @@ def run_rank(rank, barrier, comm):
                     with torch.cuda.graph(g, capture_error_mode="relaxed"):
                         for _ in range(a.ar_per_graph):
                             if is_proc:
-                                dist.all_reduce(x)
+                                y.copy_(x); dist.all_reduce(y)     # OUT-OF-PLACE: 96 in-place sums would compound to 4^96*x0 = inf (bf16)
                             else:
                                 ar_raw(x, y, comm, stream_ptr())
                 torch.cuda.synchronize()
                 log(rank, f"it{it} torch.cuda.graph capture {time.time()-t:.2f}s")
             else:                                  # thread_raw / thread_raw_tl: InfiniRT's raw capture
+                # Capture on a SIDE stream: the legacy default stream rejects capture (hcStreamBeginCapture rc=900).
+                s = torch.cuda.Stream(); s.wait_stream(torch.cuda.current_stream())
+                cm = torch.cuda.stream(s); cm.__enter__(); t = time.time()
                 st = stream_ptr()
                 mode = CAP_RELAXED if a.arm == "thread_raw" else CAP_THREADLOCAL
                 check(h._rt.hcStreamBeginCapture(st, mode), "hcStreamBeginCapture")
@@ -157,7 +160,12 @@ def run_rank(rank, barrier, comm):
                 check(h._rt.hcGraphInstantiate(ctypes.byref(exe), ge.value, None, 0, 0), "hcGraphInstantiate")
                 h._rt.hcGraphDestroy(ge.value)
                 raw_exec = exe.value
+                cm.__exit__(None, None, None); cm = None; torch.cuda.synchronize()
+                log(rank, f"it{it} raw capture {time.time()-t:.2f}s mode={mode}")
         except Exception as e:
+            if cm is not None:
+                try: cm.__exit__(None, None, None)
+                except Exception: pass
             log(rank, f"it{it} CAPTURE FAILED {type(e).__name__}: {str(e)[:140]}")
             results.append("capture_fail"); barrier.wait(); continue
         barrier.wait()
@@ -173,8 +181,8 @@ def run_rank(rank, barrier, comm):
                 torch.cuda.synchronize()
             except Exception as e:
                 ok, bad = False, f"REPLAY FAULT it{it} k{k} {type(e).__name__}: {str(e)[:120]}"; break
-            if not torch.equal(x, expect):
-                ok, bad = False, f"WRONG it{it} k{k} x[:4]={x[:4].tolist()} (expect {EXPECT})"; break
+            if not torch.equal(y, expect) or not torch.equal(x, x0):   # every arm writes the sum into y; x must be untouched
+                ok, bad = False, f"WRONG it{it} k{k} y[:4]={y[:4].tolist()} (expect {EXPECT}) x0ok={torch.equal(x, x0)}"; break
         results.append(f"ok{a.replays}" if ok else "FAIL")
         if not ok:
             log(rank, bad)
@@ -219,7 +227,7 @@ def run_threads():
         t.join(timeout=1500)
     alive = [i for i, t in enumerate(ts) if t.is_alive()]
     if alive:
-        print(f"THREADS STUCK ranks={alive} (device-side hang in a rank) — treating as FAIL", flush=True)
+        print(f"THREADS STUCK ranks={alive} (device-side hang in a rank) 鈥?treating as FAIL", flush=True)
         os._exit(2)
     if errs:
         print(f"THREADS FAIL {errs}", flush=True); sys.exit(1)
@@ -231,3 +239,4 @@ if __name__ == "__main__":
     else:
         run_threads()
     print(f"ARM {a.arm} DONE in {time.time() - t0:.1f}s", flush=True)
+
