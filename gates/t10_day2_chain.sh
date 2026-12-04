@@ -8,6 +8,10 @@ source /root/zenghua/qwen3-transfer/worktree/gates/gate_env.sh
 cd $G
 Q=/private/zenghua/Qwen_Qwen3-235B-A22B-Instruct-2507-int8
 Q30=${Q30:-/private/zenghua/Qwen3-30B-A3B-Instruct-2507-int8}
+# Paged KV is allocated per layer: 94 layers x (256 tokens x 1 KV head x 128 x 2B = 64 KiB, K and V) = 11.75 MiB per block
+# per rank (48 KiB/token). 2048 blocks = 24 GB/rank -> OOM at the first GEMM beside ~30 GB of int8 weights (IG0 16:19).
+# 1024 blocks = 12 GB = 262k tokens (~32 x 8k; the gate window peaks near 12 x 9k).
+NB=${NBLOCKS:-1024}
 A=$G/artifacts/int8-235b-$(date +%Y%m%d-%H%M%S); mkdir -p "$A"; LED=$A/LEDGER.md
 log() { echo "[$(date '+%T')] $*" | tee -a "$LED"; }
 TRAPS='Aborted|core dumped|IllegalAddress|AcceleratorError|memory violation|Memory violation|terminate called'
@@ -20,6 +24,8 @@ log "--- stop standing state ---"
 bash stop_candidate.sh | tail -1 | tee -a "$LED"; bash stop_baseline.sh | tail -1 | tee -a "$LED"
 drain || { log "ABORT: GPUs did not drain"; log "DAY2-DONE (aborted)"; exit 1; }
 
+if [ "${SKIP_30B_CHECK:-0}" = 1 ]; then log "--- W2 check skipped (already passed today: w8a8-real-graph golden, 610 ms) ---"
+else
 log "--- W2 check: 30B int8 REAL weights, graph mode, exclusive GPUs 4-7 (co-resident capture hangs) ---"
 unset HPCC_VISIBLE_DEVICES CUDA_VISIBLE_DEVICES   # the TP4 helpers default to GPUs 4-7
 MODEL=$Q30 EXTRA="" GATE_TIMEOUT=1500 TAG=w8a8-real-graph bash tp4_graph_one.sh 1 2>&1 | tail -1 | tee -a "$LED"
@@ -27,14 +33,15 @@ F=$(ls -t $L/w8a8-real-graph-*.log | head -1); log "30B int8 graph response: $(g
 log "30B int8 graph golden-identical: $(grep -ac 'The sky appears blue during the day because molecules in the Earth' "$F")"
 unset MODEL
 drain || { log "ABORT after 30B checks"; log "DAY2-DONE (aborted)"; exit 1; }
+fi
 
-log "--- W5 IG0: 235B int8 TP8 paged skip-load (all 8 GPUs) ---"
+log "--- W5 IG0: 235B int8 TP8 paged skip-load (all 8 GPUs, num-blocks $NB) ---"
 export HPCC_VISIBLE_DEVICES=$ALL8 CUDA_VISIBLE_DEVICES=$ALL8
 SHORT="Briefly explain why the sky is blue during the day."
 cd "$T/InfiniLM"
 hrun() { local name=$1; local F=$A/$name.log; shift
   local t0=$(date +%s); timeout "${IG0_TMO:-1200}" "$PY" examples/test_infer.py --model "$Q" --device mars --tp 8 --ep 1 --moe-ep-backend disabled \
-    --enable-paged-attn --disable-prefix-caching --batch-size 1 --max-batch-size 1 --max-cache-len 16384 --num-blocks 2048 \
+    --enable-paged-attn --disable-prefix-caching --batch-size 1 --max-batch-size 1 --max-cache-len 16384 --num-blocks "$NB" \
     --max-new-tokens 32 --temperature 0 --dtype bfloat16 --prompt "$SHORT" --skip-load "$@" > "$F" 2>&1; local rc=$?
   log "$name: rc=$rc wall=$(( $(date +%s)-t0 ))s responses=$(grep -ac '===Response===' "$F") traps=$(grep -acE "$TRAPS" "$F") $(grep -aoE 'device_segments=[0-9]+' "$F" | head -1) sel=$(grep -ac 'selected=true' "$F") ib=$(grep -ac 'Packet type error' "$F") kv=$(grep -aoE 'Using Paged KV Cache with num_blocks=[0-9]+' "$F" | head -1)"
   [ "$(grep -acE "$TRAPS" "$F")" = 0 ] && [ $rc = 0 ]; }
@@ -51,14 +58,14 @@ log "--- mode decision: $MODE ---"
 log "--- TP8 server (real weights, $MODE) ---"
 if [ "$MODE" = none ]; then log "IG0 eager failed -> server launch skipped";
 elif [ "$MODE" = graph ]; then
-  INFINILM_MARS_GEMM_BACKEND=torch_async INFINILM_TP_AR_BACKEND=torch CACHELEN=16384 NBLOCKS=2048 MAXNEW=2048 MAXB=32 \
+  INFINILM_MARS_GEMM_BACKEND=torch_async INFINILM_TP_AR_BACKEND=torch CACHELEN=16384 NBLOCKS=$NB MAXNEW=2048 MAXB=32 \
     INFINILM_EXTRA_ARGS="--enable-graph" INFINI_COMPILE_MAX_SEQ=1024 INFINI_FA_INGRAPH=decode MODEL=$Q bash serve_infinilm_tp8.sh | tee -a "$LED"
 else
-  INFINILM_MARS_GEMM_BACKEND=torch_async CACHELEN=16384 NBLOCKS=2048 MAXNEW=2048 MAXB=32 MODEL=$Q bash serve_infinilm_tp8.sh | tee -a "$LED"
+  INFINILM_MARS_GEMM_BACKEND=torch_async CACHELEN=16384 NBLOCKS=$NB MAXNEW=2048 MAXB=32 MODEL=$Q bash serve_infinilm_tp8.sh | tee -a "$LED"
 fi
 ok=0
 if [ "$MODE" != none ]; then SPID=$(cat $L/serve-infinilm-tp8.pid)
-for i in $(seq 1 540); do sleep 10; curl -s -m 5 http://127.0.0.1:8300/v1/models 2>/dev/null | grep -q infinilm && { ok=1; break; }
+for i in $(seq 1 900); do sleep 10; curl -s -m 5 http://127.0.0.1:8300/v1/models 2>/dev/null | grep -q infinilm && { ok=1; break; }
   kill -0 "$SPID" 2>/dev/null || { log "TP8 server DIED during load:"; grep -aiE 'error|Error|Traceback|out of memory|Dtype|mismatch' $L/serve-infinilm-tp8.log | tail -8 | cut -c1-220 | tee -a "$LED"; break; }; done
 fi
 if [ "$ok" != 1 ]; then log "server not ready (mode=$MODE) -> skip measurements"; [ "$MODE" != none ] && bash stop_infinilm_tp8.sh | tail -1; else
