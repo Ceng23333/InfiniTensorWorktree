@@ -1,5 +1,6 @@
 #ifdef ENABLE_ATEN
 #pragma once
+#include <vector>
 #include "../context/context.hpp"
 #include "../tensor.hpp"
 
@@ -101,6 +102,15 @@ c10::musa::MUSAStream get_musa_stream();
 
 /** Align ATen/CUDA current stream with InfiniCore's active stream. */
 void set_aten_stream_to_infinicore();
+
+// ATen temporaries created while a device graph is recording must outlive the graph. Under InfiniRT's raw
+// capture the caching allocator is NOT in capture mode, so a temporary freed when the op returns is recycled
+// and the replayed kernels / recorded copies touch foreign memory (tj-189, 2026-12-03: hollow decode graph).
+// Retain them for the process lifetime: one set per capture session, a few MB at most.
+inline void retain_for_graph(const at::Tensor &t) {
+    static thread_local std::vector<at::Tensor> keep;
+    keep.push_back(t);
+}
 
 } // namespace infinicore::adaptor
 
