@@ -33,3 +33,17 @@
   38bb50a/1aeae2d messages). PP2xTP4 hits the same wall at global-comm init (both AR backends; W4 allowlist patch added).
 - Paths: lever 3 (P2P custom AR at TP8, InfiniCCL init comms proven OK in m2) or MetaX escalation with the repro pair.
 - Standing state restored and healthy after every 235B run (smoke golden both servers).
+
+## 2026-12-05 00:10 - takeover-7 (lead): lever 3 (P2P custom AR) UNBLOCK started - G0 PASS
+- Standing state verified healthy (InfiniLM 30B graph :8300 GPUs 4-7, vLLM 30B :8400 GPUs 0-3, both serving).
+- Blocker recap: world-8 HCCL in thread-per-rank SIGBUS (eager + captured) -> both TP8 graph and PP2xTP4 dead.
+  Unblock = lever 3: MetaX-shipped vllm_custom_all_reduce.cuh as P2P decode AR, no HCCL in the decode graph.
+- Pod toolchain note: facts referenced hpcc-3.7.0/torch2.8; node now runs **hpcc 3.9.0.31 / torch 2.10.0+mars3.9.0.8**;
+  header path is `/opt/hpcc-3.9.0/include/hcflashinfer/comm/vllm_custom_all_reduce.cuh` (512-line CustomAllreduce,
+  1-stage when world<=4 && bytes<512KB - **world 8 needs the 2-stage path**, threshold/scratch sizing must be re-derived).
+- **G0 PASS** (gates/l3_p2p_ar/): `g0_spike.cu` includes the MetaX header and a trivial kernel; built standalone with
+  `HPCC_PATH=/opt/hpcc-3.9.0 cucc -shared -fPIC -I/opt/hpcc-3.9.0/include -I.../cu-bridge/include` (no xmake needed);
+  `g0_run.py` (ctypes + torch stream, GPU 4, beside idle candidate) rc=0, bitwise correct.
+- G1 next: 8-thread micro-test on GPUs 4-7 - IPC handle exchange (hcIpcGetMemHandle/OpenMemHandle, HC_IPC_HANDLE_SIZE=80),
+  hcDeviceEnablePeerAccess, CustomAllreduce init + register_buffer, staging-copy + cross_device_reduce_2stage at 4KB..512KB,
+  eager bitwise vs reference, then graph capture + 1000/1000 replay determinism. Small first-context cost +15s expected (F10/F11).
