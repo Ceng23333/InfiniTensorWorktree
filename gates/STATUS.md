@@ -47,3 +47,38 @@
 - G1 next: 8-thread micro-test on GPUs 4-7 - IPC handle exchange (hcIpcGetMemHandle/OpenMemHandle, HC_IPC_HANDLE_SIZE=80),
   hcDeviceEnablePeerAccess, CustomAllreduce init + register_buffer, staging-copy + cross_device_reduce_2stage at 4KB..512KB,
   eager bitwise vs reference, then graph capture + 1000/1000 replay determinism. Small first-context cost +15s expected (F10/F11).
+
+## 2026-12-05 00:40 - takeover-7: G1 probe results - the vLLM P2P kernel CANNOT work here; a memcpy+event redesign CAN
+- Platform facts (probes g1_p2p_probe/probe2/probe3/probe4, GPUs 4-5, kernels via cucc .so + ctypes):
+  - P1: device kernel **reads** peer-GPU memory: OK (raw foreign pointers, same process, no peer-enable needed).
+  - P2/P3: device kernel **writes** to peer memory: **silently fail** in every style (plain store, volatile, atomicExch, __stcg),
+    rc=0, target unchanged - with or without cudaDeviceEnablePeerAccess (rc=0), raw or IPC-opened mappings.
+  - P3b: **runtime hcMemcpyAsync D2D with cross-device pointers WORKS** (copy engine, no kernel involvement).
+  - P4: cross-device **event record + stream wait works** (dev5 default stream waits dev4 event, then its memcpy lands
+    deterministically after the dev4 write).
+  - Consequence: vllm_custom_all_reduce 1stage/2stage barrier (device volatile flag writes to peer) can never sync here -
+    verified by G1 hang: 8-thread/2-thread tests with zeroed signal buffers (raw + IPC-opened) spin forever in
+    multi_gpu_barrier. CustomAllreduce build/integration itself is fine (G0, registration OK).
+- New lever-3 design (v2, "MEAR" memcpy-event allreduce), all pieces proven: per step, each rank memcpyAsyncs its input
+
+## 2026-12-05 00:40 - takeover-7: G1 probe results - the vLLM P2P kernel CANNOT work here; a memcpy+event redesign CAN
+- Platform facts (probes g1_p2p_probe/probe2/probe3/probe4, GPUs 4-5, kernels via cucc .so + ctypes):
+  - P1: device kernel **reads** peer-GPU memory: OK (raw foreign pointers, same process, no peer-enable needed).
+  - P2/P3: device kernel **writes** to peer memory: **silently fail** in every style (plain store, volatile, atomicExch,
+    __stcg), rc=0, target unchanged - with or without cudaDeviceEnablePeerAccess (rc=0), raw or IPC-opened mappings.
+  - P3b: **runtime hcMemcpyAsync D2D with cross-device pointers WORKS** (copy engine, no kernel involvement).
+  - P4: cross-device **event record + stream wait works** (dev5 default stream waits dev4 event, then its memcpy lands
+    deterministically after the dev4 write).
+  - Consequence: vllm_custom_all_reduce 1stage/2stage barrier (device volatile flag writes to peer) can never sync here -
+    verified by the G1 hang: 2-thread tests with zeroed signal buffers (raw + IPC-opened) spin forever in multi_gpu_barrier.
+    CustomAllreduce build/integration itself is fine (G0, registration OK).
+- New lever-3 design (v2, "MEAR" memcpy-event allreduce), all pieces proven: per step, each rank memcpyAsync's its input
+  into a slot in EVERY peer staging buffer (runtime copies, works), records an event; then waits all peer events and runs a
+  local reduce kernel over its own staging slots (reads work). Fixed slot order = bitwise-deterministic; all stream ops =
+  capture-safe by construction. Cost: W copies/step vs HCCL 2F+W - acceptable for decode-sized messages (4-128 KB).
+- Node caveat (F11 live): **explicit side-stream creation (torch.cuda.Stream / new hcStream) currently times out** in the
+  htkwCreateQueueBlock ioctl retry loop on GPUs 4/5 (7+ retries over 5 min, process stuck; default streams unaffected;
+  standing servers healthy; ht-smi shows no leaked contexts). Likely fallout from the segfaulted G1 attempts leaking driver
+  contexts. Eager MEAR tests proceed on default streams; graph-capture gating needs the queue-block pool to recover
+  (driver cleanup or reboot) - treat as an F11 escalation datapoint.
+- Standing state re-verified healthy after all probes (:8300 + :8400 alive, both GPU groups nominal).
