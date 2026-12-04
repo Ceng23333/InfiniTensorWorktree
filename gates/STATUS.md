@@ -18,3 +18,8 @@
 - Frozen tip 0db0991 = tag v2026.12.03-infinilm-qwen30b-tp4-graph-tj189-0.835 (clean 4-commit rewrite of the tip; backup/pre-freeze-20261204 = 93081f9).
 - Published: github.com/Ceng23333/InfiniTensorWorktree branch adapt/qwen3-30b-mars-tj189-graph-0.835 (+ tags). See FREEZE-0.835.md.
 - 235B next: SURVEY-235B-paths.md (Path 1 PP2xTP4 BF16 first for correctness; Path 2 experts-W8A8 for the full gate).
+
+## 2026-12-04 - 235B int8 checkpoint + vLLM int8 baseline (quant gate PASS)
+- `/private/zenghua/Qwen_Qwen3-235B-A22B-Instruct-2507-int8/` (243 GB, RTN per-channel int8 experts, compressed-tensors W8A8), quantized on the pod in 18 min.
+- vLLM 0.30 TP8 int8: full 148-req Mooncake window @16k 176.9 out-tok/s (= Path-2 denominator); A/B on the 8k window vs BF16: 1.012x, TTFT p50 0.79 s vs 4.83 s; greedy 7/10 identical.
+- See QUANT-235B-REPORT.md and SURVEY-235B-paths.md. Standing state unchanged (30B graph candidate + baseline).
