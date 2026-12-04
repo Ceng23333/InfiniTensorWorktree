@@ -23,3 +23,13 @@
 - `/private/zenghua/Qwen_Qwen3-235B-A22B-Instruct-2507-int8/` (243 GB, RTN per-channel int8 experts, compressed-tensors W8A8), quantized on the pod in 18 min.
 - vLLM 0.30 TP8 int8: full 148-req Mooncake window @16k 176.9 out-tok/s (= Path-2 denominator); A/B on the 8k window vs BF16: 1.012x, TTFT p50 0.79 s vs 4.83 s; greedy 7/10 identical.
 - See QUANT-235B-REPORT.md and SURVEY-235B-paths.md. Standing state unchanged (30B graph candidate + baseline).
+
+## 2026-12-04 22:10 - int8 235B adaptation day 1-3 (takeover-6)
+- W1-W3 done and validated (commits 3099627, 7005a6e, 38bb50a, 1aeae2d + W4): InfiniLM serves the int8 235B correctly.
+- IG1 PASS (vs vLLM int8 ref: sim 0.863, 0 garbage; vs BF16: 0.874), IG2 PASS (3/3 x 8/8 identical, eager TP8).
+- IG3 eager = 14.17 out-tok/s (ratio 0.080 vs 176.9): eager decode ~1 s/step is CPU-launch-bound; graph mode is mandatory.
+- Graph mode at TP8 is BLOCKED by a MetaX/HCCL defect: world-8 HCCL collectives initialized inside a process that already
+  hosts comms SIGBUS (libhccl), eager + captured, fd-limit independent; process-per-rank world 8 PASSES (repro pair in
+  38bb50a/1aeae2d messages). PP2xTP4 hits the same wall at global-comm init (both AR backends; W4 allowlist patch added).
+- Paths: lever 3 (P2P custom AR at TP8, InfiniCCL init comms proven OK in m2) or MetaX escalation with the repro pair.
+- Standing state restored and healthy after every 235B run (smoke golden both servers).
