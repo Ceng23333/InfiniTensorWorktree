@@ -1,0 +1,9 @@
+{
+ "gate_pass": true,
+ "ratio_out_tok": 0.8354103300961461,
+ "ratio_req": 0.8271110023582547,
+ "traps": 0,
+ "alive": 1,
+ "short_identical_rc": 0,
+ "amplified_identical_rc": 2
+}

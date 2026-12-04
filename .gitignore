@@ -4,3 +4,6 @@ InfiniLM/.xmake/
 __pycache__/
 *.pyc
 gates/logs/
+bundles/
+gates/bundles/
+gates/artifacts/
