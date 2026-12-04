@@ -140,3 +140,21 @@
   ("The sky appears blue during the day because molecules in the ...").
 - Operational notes for future drains: always relaunch the baseline via serve_vllm_tp4_locked.sh (never bare
   vllm serve - the shim is mandatory on this pod); clean stale /dev/shm before relaunching after kills.
+
+## 2026-12-05 01:35 - takeover-7: G2b gated on side-stream creation; capture test and integration plan staged
+- Default-stream graph capture: REJECTED by the runtime (hcStreamBeginCapture on legacy stream rc=900, all three
+  modes) - matches CUDA semantics; a real side stream is required for capture.
+- Side-stream creation currently times out node-wide (htkwCreateQueueBlock ioctl retries every ~10 s; GPUs 0-7,
+  fresh processes, 12-min attempt still retrying). Candidate server and freshly-restarted baseline hold their
+  streams; the pool appears driver-level exhausted - recovery requires driver reset/reboot (F11 escalation), or it
+  may free after the servers restart at a quieter moment. Re-probe cheaply each round.
+- STAGED AND READY: gates/l3_p2p_ar/g2b_capture.py - captures MEAR (per-peer memcpys + reduce, fixed kernel args)
+  in torch CUDAGraphs per rank thread, replays 100x with fresh inputs, bitwise verification. Run immediately when
+  side streams work.
+- Integration plan (concrete, next code step): INFINILM_TP_AR_BACKEND=mear in registerTorchCcl
+  (csrc/engine/distributed/tp_torch_ccl.cpp:149): per-rank staging slots allocated at CommunicationGroup ctor,
+  raw-pointer registry (thread-per-rank, one process), set_mars_allreduce_hook with mearAllReduce -
+  memcpyAsync into every peer slot + unrolled reduce kernel (bf16/f16/f32 variants), threshold-gated (fall through
+  to infiniccl for prefill-sized messages); fixed args => capture-safe by construction (matches G2b semantics).
+  Eager bonus: no CCL stream/event pair, no torch PG (avoids the world-8 HCCL SIGBUS entirely).
+EOF
