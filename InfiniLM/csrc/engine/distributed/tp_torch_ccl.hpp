@@ -25,4 +25,11 @@ void registerTorchCcl(const std::vector<infinicclComm_t> &comms,
 // then throws on a shut-down driver).
 void unregisterTorchCcl();
 
+// MEAR backend (lever 3 v2): memcpy-event allreduce that avoids HCCL entirely -
+// required at world 8 on Mars X203 (world-8 HCCL SIGBUSes in thread-per-rank shape).
+// Enable with INFINILM_TP_AR_BACKEND=mear; larger-than-slot messages stay on infiniccl.
+void registerMearCcl(const std::vector<infinicclComm_t> &comms,
+                     const std::vector<int> &device_ids,
+                     int world_size);
+
 } // namespace infinilm::engine::distributed

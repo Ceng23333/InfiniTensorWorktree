@@ -158,3 +158,24 @@
   to infiniccl for prefill-sized messages); fixed args => capture-safe by construction (matches G2b semantics).
   Eager bonus: no CCL stream/event pair, no torch PG (avoids the world-8 HCCL SIGBUS entirely).
 EOF
+
+## 2026-12-05 02:02 - takeover-7: MEAR integrated into the engine (first boot), but sync protocol is racy - fix designed
+- DONE: INFINILM_TP_AR_BACKEND=mear wired (csrc/engine/distributed/mars_mear.cpp + tp_torch_ccl.cpp branch +
+  tp_torch_ccl.hpp decl; kernels in gates/l3_p2p_ar/libmear_kernels.so via cucc, dlopened). Builds clean
+  (rebuild_infinilm.sh), boots: "TP all-reduce routed through MEAR (memcpy-event, world=4, slot=4096 KiB)".
+- IN-ENGINE RESULT: coherent-pipeline but NON-DETERMINISTIC GARBAGE text (smoke prompts) -> sync protocol race, not a
+  numerics/kernel problem (standalone G2 bitwise-passed). Diagnosis: the publish/wait protocol uses re-recorded events -
+  a slow peer's event from AR#N-1 satisfies my wait at AR#N before its fresh copies land (stale-record race). The event
+  mechanism itself works in isolation (probe4); per-call re-recording without sequence numbering is the flaw.
+- Fix design (next step): sequence-protocol publish/pull:
+  (a) EAGER: each rank copies its input into ITS OWN fixed slot (self-publish, my stream), then cpu-lockstep barrier
+      (single process, thread-per-rank - a mutex+condvar across rank threads is available) after which every rank
+      pulls peers' slots via runtime memcpy (remote src works) and reduces. Deterministic, no events.
+  (b) CAPTURE (graph): cpu barrier is CPU-side and executes only at capture - replay re-executes only GPU ops, so the
+      captured graph must embed GPU-side ordering. Options: (i) sequence counter per slot with alternating flag
+      halves, flags written via hcMemcpyAsync (copy engine writes work where kernel peer-writes fail), each pull-copy
+      conditioned on a wait-event recorded after the peer's flag-copy for that sequence; (ii) gather-to-one scheme:
+      rank0 pulls all slots then scatters - fewer crossings; (iii) MetaX escalation for peer-flag writes.
+  The capture-side protocol is the remaining research item; eager (a) is a small, safe patch.
+- Standing state RESTORED at 02:01:58 (candidate graph mode + torch AR, baseline untouched).
+- Side-stream creation still blocked node-wide (12-min attempt never created the stream); G2b capture test remains staged.

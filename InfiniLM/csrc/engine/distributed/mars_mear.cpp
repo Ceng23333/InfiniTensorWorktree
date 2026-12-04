@@ -1,0 +1,173 @@
+// MEAR TP all-reduce backend (lever 3 v2) - memcpy-event allreduce for Mars X203.
+//
+// Why: world-8 HCCL in this process's thread-per-rank shape SIGBUSes in libhccl (eager AND
+// captured, fd-limit independent; repro pair committed 38bb50a/1aeae2d) - torch PG and
+// PP2xTP4 are both unusable at world 8. MEAR takes HCCL out of the AR entirely:
+//   per call, on the current stream: hcMemcpyAsync my input into slot[my_rank] of every
+//   peer's preallocated staging region (runtime peer copies work where kernel peer-writes
+//   silently fail), cross-device event sync, then an unrolled fixed-order reduce kernel
+//   straight into the input buffer (bitwise-deterministic; fixed args => capture-safe).
+// See gates/STATUS.md 2026-12-05 entries for the platform-facts probes.
+//
+// Enable: INFINILM_TP_AR_BACKEND=mear   (slot size: INFINILM_MEAR_SLOT_BYTES, default 4 MiB;
+// messages larger than a slot fall through to libinfiniccl). Kernels lib:
+// INFINILM_MEAR_LIB (default next to this build: gates/l3_p2p_ar/libmear_kernels.so).
+#include "infinicore/ops/distributed/allreduce.hpp"
+
+#include <dlfcn.h>
+#include <hc_runtime_api.h>
+
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <mutex>
+#include <spdlog/spdlog.h>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+namespace {
+
+constexpr int kMaxWorld = 8;
+
+struct MearRank {
+    int world = 0;
+    int rank = 0;
+    int device = 0;
+    void* base = nullptr;               // staging: world slots of slot_bytes, my device
+    size_t slot_bytes = 0;
+    std::vector<void*> bases;           // every rank's staging base (device addrs, one process)
+    hcEvent_t ev = nullptr;             // my event (recorded on my stream after my copies)
+    std::vector<hcEvent_t> peer_evs;    // peers' events (wait before reducing)
+};
+
+std::mutex g_mear_mutex;
+std::unordered_map<void*, MearRank*> g_mear;   // keyed by infinicclComm_t
+std::vector<MearRank*> g_mear_all;
+
+int (*g_mear_reduce)(void* out, const void* ptrs, int n, int W, int dtype_code, void* stream) = nullptr;
+
+int dtype_code_of(int dtype) {
+    switch (static_cast<infinicore::DataType>(dtype)) {
+    case infinicore::DataType::kFloat32: return 0;
+    case infinicore::DataType::kFloat16: return 1;
+    case infinicore::DataType::kBFloat16: return 2;
+    default: return -1;
+    }
+}
+
+bool mearAllReduce(void* communicator, void* data, const int64_t* sizes, int64_t ndim, int dtype, int device_index) {
+    (void)device_index;
+    MearRank* st = nullptr;
+    {
+        std::lock_guard<std::mutex> lock(g_mear_mutex);
+        auto it = g_mear.find(communicator);
+        if (it == g_mear.end()) return false;
+        st = it->second;
+    }
+    int code = dtype_code_of(dtype);
+    if (code < 0) return false;   // unsupported dtype -> infiniccl fallback
+    int64_t numel = 1;
+    for (int64_t i = 0; i < ndim; ++i) numel *= sizes[i];
+    static const size_t elem[] = {4, 2, 2};
+    const size_t bytes = static_cast<size_t>(numel) * elem[code];
+    if (bytes == 0 || bytes > st->slot_bytes || (bytes % 16) != 0) return false;   // prefill-sized -> infiniccl
+
+    hcStream_t stream = reinterpret_cast<hcStream_t>(infinicore::context::getStream());
+
+    // 1) publish my input: slot[my_rank] inside EVERY rank's region (runtime peer D2D works)
+    for (int p = 0; p < st->world; ++p) {
+        void* dst = reinterpret_cast<char*>(st->bases[p]) + static_cast<size_t>(st->rank) * st->slot_bytes;
+        if (hcMemcpyAsync(dst, data, bytes, hcMemcpyDeviceToDevice, stream) != hcSuccess) {
+            throw std::runtime_error("MEAR: peer memcpyAsync failed (rank " + std::to_string(st->rank) + ")");
+        }
+    }
+    // 2) publish/wait ordering: my copies land before my event; I wait peers' events
+    if (hcEventRecord(st->ev, stream) != hcSuccess) throw std::runtime_error("MEAR: event record failed");
+    for (int p = 0; p < st->world; ++p) {
+        if (p == st->rank) continue;
+        if (hcStreamWaitEvent(stream, st->peer_evs[p]) != hcSuccess) {
+            throw std::runtime_error("MEAR: stream wait event failed");
+        }
+    }
+    // 3) unrolled fixed-order reduce straight into the input buffer (no copy-back)
+    const void* ptrs[kMaxWorld];
+    for (int r = 0; r < st->world; ++r) {
+        ptrs[r] = reinterpret_cast<char*>(st->bases[r]) + static_cast<size_t>(r) * st->slot_bytes;
+    }
+    if (g_mear_reduce(data, ptrs, static_cast<int>(numel), st->world, code, stream) != 0) {
+        throw std::runtime_error("MEAR: reduce kernel failed");
+    }
+    return true;
+}
+
+}  // namespace
+
+namespace infinilm::engine::distributed {
+
+void registerMearCcl(const std::vector<infinicclComm_t>& comms,
+                     const std::vector<int>& device_ids,
+                     int world_size) {
+    if (world_size < 1 || world_size > kMaxWorld) return;
+    size_t slot_bytes = 4ull << 20;
+    if (const char* sb = std::getenv("INFINILM_MEAR_SLOT_BYTES")) slot_bytes = std::strtoull(sb, nullptr, 10);
+    const char* lib = std::getenv("INFINILM_MEAR_LIB");
+    if (lib == nullptr) lib = "/root/zenghua/qwen3-transfer/worktree/gates/l3_p2p_ar/libmear_kernels.so";
+    void* h = dlopen(lib, RTLD_NOW | RTLD_LOCAL);
+    if (h == nullptr) {
+        spdlog::warn("MEAR: cannot dlopen {} ({}); staying on infiniccl", lib, dlerror());
+        return;
+    }
+    g_mear_reduce = reinterpret_cast<int (*)(void*, const void*, int, int, int, void*)>(dlsym(h, "mear_reduce"));
+    if (g_mear_reduce == nullptr) {
+        spdlog::warn("MEAR: mear_reduce symbol missing; staying on infiniccl");
+        return;
+    }
+    std::vector<MearRank*> ranks(comms.size(), nullptr);
+    try {
+        // allocate staging + events per rank device
+        for (size_t r = 0; r < comms.size(); ++r) {
+            auto* st = new MearRank();
+            st->world = world_size;
+            st->rank = static_cast<int>(r);
+            st->device = device_ids[r];
+            st->slot_bytes = slot_bytes;
+            if (hcSetDevice(device_ids[r]) != hcSuccess) throw std::runtime_error("hcSetDevice");
+            if (hcMalloc(&st->base, static_cast<size_t>(world_size) * slot_bytes) != hcSuccess) {
+                throw std::runtime_error("staging hcMalloc");
+            }
+            if (hcMemset(st->base, 0, static_cast<size_t>(world_size) * slot_bytes) != hcSuccess) {
+                throw std::runtime_error("staging memset");
+            }
+            if (hcEventCreateWithFlags(&st->ev, hcEventDisableTiming) != hcSuccess) {
+                throw std::runtime_error("event create");
+            }
+            ranks[r] = st;
+        }
+        for (size_t r = 0; r < comms.size(); ++r) {
+            ranks[r]->bases.resize(world_size, nullptr);
+            ranks[r]->peer_evs.resize(world_size, nullptr);
+            for (size_t p = 0; p < comms.size(); ++p) {
+                ranks[r]->bases[p] = ranks[p]->base;
+                ranks[r]->peer_evs[p] = ranks[p]->ev;
+            }
+        }
+        std::lock_guard<std::mutex> lock(g_mear_mutex);
+        for (size_t r = 0; r < comms.size(); ++r) {
+            g_mear[comms[r]] = ranks[r];
+            g_mear_all.push_back(ranks[r]);
+        }
+        infinicore::op::distributed::set_mars_allreduce_hook(&mearAllReduce);
+        spdlog::info("TP all-reduce routed through MEAR (memcpy-event, world={}, slot={} KiB): no HCCL, capture-safe",
+                     world_size, slot_bytes >> 10);
+    } catch (const std::exception& e) {
+        spdlog::warn("MEAR init failed ({}); staying on infiniccl", e.what());
+        for (auto* st : ranks) {
+            if (st == nullptr) continue;
+            if (st->base) hcFree(st->base);
+            if (st->ev) hcEventDestroy(st->ev);
+            delete st;
+        }
+    }
+}
+} // namespace infinilm::engine::distributed

@@ -156,6 +156,10 @@ void registerTorchCcl(const std::vector<infinicclComm_t> &comms,
     // collective than libinfiniccl in eager mode (TP4 b1: 15.4 s vs 11.3 s), so
     // eager serving keeps libinfiniccl (dedicated CCL stream).
     const char *backend = std::getenv("INFINILM_TP_AR_BACKEND");
+    if (backend != nullptr && std::strcmp(backend, "mear") == 0) {
+        registerMearCcl(comms, device_ids, world_size);
+        return;
+    }
     if (backend == nullptr || std::strcmp(backend, "torch") != 0) {
         spdlog::info("TP all-reduce: libinfiniccl (set INFINILM_TP_AR_BACKEND=torch for graph capture)");
         return;
