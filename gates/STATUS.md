@@ -121,3 +121,13 @@
 - ATU poison from earlier faults self-healed by 00:49 (probes clean again on GPUs 4-7).
 - Next: world-8 (needs GPUs 0-3 drained: stop baseline, run, restart per standing-state protocol), then graph-capture
   determinism (G2b), then InfiniLM integration.
+
+## 2026-12-05 01:12 - takeover-7: G2 WORLD-8 EAGER PASS - the 8-rank in-process collective works
+- MEAR at world=8 (GPUs 0-7, GPUs 0-3 drained per protocol): 10/10 iters size=4096f32 bitwise-correct.
+- Size sweep world=8: 64/512/4096/16384/65536 f32 (256B..256KB) all PASS - covers decode buckets b1..b32 sizes.
+- HCCL world-8 thread-per-rank SIGBUS (the IG3 blocker) is therefore BYPASSED for eager; the whole int8 235B path
+  (TP8 + graph) no longer depends on the MetaX HCCL defect or on PP2xTP4.
+- vLLM baseline relaunched (pid 493225) after the sweep - standing-state restore in progress.
+- Next: G2b graph-capture determinism (capture the memcpys + reduce in a device graph; needs side-stream creation to
+  work - currently gated by the F11 queue-block issue; retry as needed), then InfiniLM integration behind
+  INFINILM_TP_AR_BACKEND=mear, then the int8 235B IG3 chain.
