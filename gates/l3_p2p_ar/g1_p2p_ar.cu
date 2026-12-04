@@ -1,6 +1,8 @@
 // G1: minimal C wrapper around MetaX vllm_custom_all_reduce.cuh (lever 3).
 #include <hcflashinfer/comm/vllm_custom_all_reduce.cuh>
 #include <cstdint>
+#include <stdio.h>
+#include <stdlib.h>
 
 using namespace vllm;
 
@@ -87,19 +89,32 @@ extern "C" {
 __global__ void g2_reduce_slots(const float* s0, const float* s1, const float* s2, const float* s3,
                                 const float* s4, const float* s5, const float* s6, const float* s7,
                                 float* out, int n, int W) {
-  const float* slots[8] = {s0, s1, s2, s3, s4, s5, s6, s7};
+  // PLATFORM RULE (G1 findings): remote pointers must be used DIRECTLY - loading them from a
+  // local pointer array breaks the ATU translation (reads return 0). Fully unrolled below.
   for (int i = blockIdx.x * blockDim.x + threadIdx.x; i < n; i += gridDim.x * blockDim.x) {
-    float acc = 0.0f;
-    for (int r = 0; r < W; r++) acc += slots[r][i];  // fixed ascending order: bitwise-deterministic
-    out[i] = acc;
+    float acc = s0[i] + s1[i];
+    if (W > 2) acc += s2[i];
+    if (W > 3) acc += s3[i];
+    if (W > 4) acc += s4[i];
+    if (W > 5) acc += s5[i];
+    if (W > 6) acc += s6[i];
+    if (W > 7) acc += s7[i];
+    out[i] = acc;  // fixed ascending order: bitwise-deterministic
   }
 }
 
 int g2_reduce(void* slots_dev_array, void* out, int n, int W, void* stream) {
   // slots_dev_array is an int64[8] host array of device pointers (unused slots = 0).
-  unsigned long long ps[8] = {0, 0, 0, 0, 0, 0, 0, 0};
-  for (int i = 0; i < W && i < 8; i++) ps[i] = ((unsigned long long*)slots_dev_array)[i];
-  g2_reduce_slots<<<4, 256, 0, (cudaStream_t)stream>>>(
+  unsigned long long ps[8];
+  ps[0] = ((unsigned long long*)slots_dev_array)[0];
+  // PLATFORM RULE: unused slots must still receive a VALID pointer - the compiler speculates
+  // the guarded loads, and a null arg faults with XNACK/ATU.
+  for (int i = 1; i < 8; i++) {
+    unsigned long long v = (i < W) ? ((unsigned long long*)slots_dev_array)[i] : ps[0];
+    ps[i] = v;
+  }
+  if (getenv("G2_ARG_DEBUG")) { fprintf(stderr, "g2_reduce args:"); for (int q = 0; q < 3; q++) fprintf(stderr, " s%d=%llx", q, (unsigned long long)ps[q]); fprintf(stderr, " out=%p n=%d W=%d; ", out, n, W); }
+  g2_reduce_slots<<<1, 64, 0, (cudaStream_t)stream>>>(
       (const float*)ps[0], (const float*)ps[1], (const float*)ps[2], (const float*)ps[3],
       (const float*)ps[4], (const float*)ps[5], (const float*)ps[6], (const float*)ps[7],
       (float*)out, n, W);
@@ -126,10 +141,4 @@ int g1_memcpy_peer(void* dst, void* src, size_t bytes, void* stream) {
   return (int)cudaMemcpyAsync(dst, src, bytes, cudaMemcpyDeviceToDevice, (cudaStream_t)stream);
 }
 
-int g2_reduce(void* slots_dev_array, void* out, int n, int W, void* stream) {
-  g2_reduce_slots<<<4, 256, 0, (cudaStream_t)stream>>>((const float* const*)slots_dev_array,
-                                                       (float*)out, n, W);
-  int rc = (int)cudaGetLastError();
-  return rc | (int)cudaDeviceSynchronize();
-}
 }  // extern "C"

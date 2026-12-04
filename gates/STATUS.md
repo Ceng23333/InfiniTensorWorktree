@@ -105,3 +105,19 @@
 - Rules for future GPU probing on this node (learned the hard way): never pass host pointers to device kernels (XNACK
   poison); validate pointer arrays are device-resident; prefer valgrind-style assert of pointers on host before launch;
   cap probe processes and check dmesg/ht-smi after every fault.
+
+## 2026-12-05 01:00 - takeover-7: G2 EAGER PASS (world 2 + world 4) - MEAR works
+- Root causes found in sequence: (1) stale duplicate g2_reduce definition shadowed the fixed one; (2) reduce source
+  pointers must aim at slot p INSIDE region p (slots[p] + p*size*4) - the base-pointer bug produced plausible-looking
+  half-sums; (3) kernel args fine all along (verified with wrapper-side arg printf).
+- Results: G2-EAGER-PASS world=2 gpus=6,7 20/20 iters size=4096f32 bitwise; world=4 gpus=4,5,6,7 20/20 (beside the
+  idle candidate, tiny footprint).
+- Platform rules bank (all empirical, this node hpcc 3.9.0.31):
+  - kernel writes to peer memory: silently dropped (all styles). Runtime hcMemcpyAsync peer D2D: works.
+  - remote reads: work as DIRECT kernel args or unrolled use; NOT via local pointer arrays (ATU breaks).
+  - null kernel args: fault even behind never-taken guards (compiler speculates) - always pass a valid pointer.
+  - cross-device event record/wait: rc=0 and ordering works, but pointer-arg delivery after waits on the default
+    stream looked racy in one observation - eager path now uses host-side barriers; events deferred to capture gate.
+- ATU poison from earlier faults self-healed by 00:49 (probes clean again on GPUs 4-7).
+- Next: world-8 (needs GPUs 0-3 drained: stop baseline, run, restart per standing-state protocol), then graph-capture
+  determinism (G2b), then InfiniLM integration.

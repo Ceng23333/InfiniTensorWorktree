@@ -51,7 +51,8 @@ def rank_main(r):
         import numpy as np
         slots_host = np.zeros(8, dtype=np.uint64)
         for p in range(WORLD):
-            slots_host[p] = slots[p]
+            # reduce source pointer must aim at slot p inside region p
+            slots_host[p] = slots[p] + p * SIZE * 4
         slots_dev = slots_host.ctypes.data  # host int64[8]; wrapper copies values into kernel args
         barrier.wait()
         bad = 0
@@ -61,16 +62,29 @@ def rank_main(r):
                 rc = lib.g1_memcpy_peer(dst, vp(t_in.data_ptr()), SIZE * 4, vp(stream))
                 if rc != 0:
                     errors.append(f"r{r} it{it} memcpy->p{p} rc={rc}")
-            rc = lib.g1_ev_record(evs[r], vp(stream))
-            if rc != 0:
-                errors.append(f"r{r} it{it} ev_record rc={rc}")
-            for p in range(WORLD):
-                if p != r:
-                    lib.g1_ev_wait(evs[p], vp(stream))
+            if os.environ.get("G1_USE_EVENTS"):
+                rc = lib.g1_ev_record(evs[r], vp(stream))
+                if rc != 0:
+                    errors.append(f"r{r} it{it} ev_record rc={rc}")
+                for p in range(WORLD):
+                    if p != r:
+                        lib.g1_ev_wait(evs[p], vp(stream))
+            else:
+                barrier.wait()  # host-side ordering (eager gate only)
+                barrier.wait()  # ensure both sides issued their memcpys
+            rc = lib.g2_reduce(slots_dev, vp(t_out.data_ptr()), SIZE, WORLD, vp(stream))
             if rc != 0:
                 errors.append(f"r{r} it{it} reduce rc={rc}")
                 break
             torch.cuda.synchronize(dev)
+            if it == 0 and os.environ.get("G1_P5DEBUG"):
+                p5 = ctypes.CDLL("/root/zenghua/qwen3-transfer/worktree/gates/l3_p2p_ar/libg1_probe5.so")
+                p5.probe5.restype = ctypes.c_int
+                p5.probe5.argtypes = [vp, vp, vp, vp]
+                o1 = torch.zeros(1, device="cuda", dtype=torch.float32)
+                rc5 = p5.probe5(vp(t_in.data_ptr()), vp(slots[(r + 1) % WORLD]), vp(o1.data_ptr()), vp(stream))
+                torch.cuda.synchronize(dev)
+                log(f"probe5 rc={rc5} t_in0={t_in[0].item()} peer_slot0={o1.item()} (expect t_in0+peer)")
             if it == 0:
                 stg = torch.empty(WORLD * SIZE, device="cuda", dtype=torch.float32)
                 lib.g1_memcpy_peer(vp(stg.data_ptr()), vp(slots[r]), WORLD * SIZE * 4, vp(stream))
