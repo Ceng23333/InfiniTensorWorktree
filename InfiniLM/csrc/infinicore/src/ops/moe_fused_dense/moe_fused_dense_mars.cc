@@ -1,5 +1,6 @@
 #if defined(ENABLE_ATEN) && defined(ENABLE_MARS_API)
 
+#include "infinicore/context/context.hpp"
 #include "infinicore/adaptor/aten_adaptor.hpp"
 #include "infinicore/graph/graph.hpp"
 #include "infinicore/ops/moe_fused_dense.hpp"
@@ -142,11 +143,20 @@ void run(void *planned_meta) {
         throw std::runtime_error("Mars fused MoE result is not directly copyable");
     }
     const size_t nbytes = result.numel() * result.element_size();
-    const cudaError_t copy_status = cudaMemcpy(
+    // Under stream capture a blocking cudaMemcpy executes eagerly (unrecorded) and `result` (ATen pool) is recycled
+    // when run() returns: at replay the recorded kernels write into foreign memory and the layer output is never
+    // refreshed (hollow decode graph on hpcc 3.9 / torch 2.10). Record an async copy on the aligned stream and
+    // retain `result` for the graph's lifetime. In eager mode the same async copy is stream-ordered (the next
+    // InfiniCore op is enqueued on this stream) and the caching allocator frees `result` stream-aware.
+    if (infinicore::context::isGraphRecording()) {
+        adaptor::retain_for_graph(result);
+    }
+    const cudaError_t copy_status = cudaMemcpyAsync(
         output.data_ptr(),
         result.data_ptr(),
         nbytes,
-        cudaMemcpyDeviceToDevice);
+        cudaMemcpyDeviceToDevice,
+        at::cuda::getCurrentCUDAStream());
     if (copy_status != cudaSuccess) {
         throw std::runtime_error(
             std::string("Mars fused MoE result copy failed: ")
