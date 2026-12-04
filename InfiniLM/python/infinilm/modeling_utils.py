@@ -202,6 +202,49 @@ def get_model_state_dict(
     return model_param_infini
 
 
+def _fast_load_enabled():
+    # INFINILM_FAST_LOAD=1: read each shard with read() into one bytearray (no mmap page faults on first touch) and
+    # stage the host tensors in pinned memory (from_torch(pin_memory=True)). On tj-189 the pageable host->device path
+    # is serialized across ranks (~1.7 GB/s): TP8 spent ~27 s per 1.9 GiB shard (~53 min per 235B launch).
+    return os.environ.get("INFINILM_FAST_LOAD", "0") == "1"
+
+
+def _read_safetensors_shard(file_path, torch_dtype, preserve_fp32_suffixes):
+    """safetensors shard -> (dict of torch views into one bytearray, that bytearray). Same dtype rule as load_state_dict()."""
+    import struct
+
+    size = os.path.getsize(file_path)
+    buf = bytearray(size)
+    view = memoryview(buf)
+    got = 0
+    with open(file_path, "rb", buffering=0) as f:  # raw reads may be short: fill until complete
+        while got < size:
+            n = f.readinto(view[got:])
+            if not n:
+                break
+            got += n
+    if got != size:
+        raise OSError(f"short read on {file_path}: {got} of {size} bytes")
+    del view
+    (header_len,) = struct.unpack_from("<Q", buf, 0)
+    header = json.loads(bytes(buf[8 : 8 + header_len]))
+    base = 8 + header_len
+    out = {}
+    for name, meta in header.items():
+        if name == "__metadata__":
+            continue
+        tdtype = str_to_torch_dtype[meta["dtype"]]
+        start, end = meta["data_offsets"]
+        tensor = torch.frombuffer(
+            buf, dtype=tdtype, count=(end - start) // tdtype.itemsize, offset=base + start
+        ).view(tuple(meta["shape"]))
+        tensor._shard_buf = buf  # keep the shard buffer alive as long as any of its views lives
+        if tensor.is_floating_point() and tensor.dtype != torch_dtype and not name.endswith(preserve_fp32_suffixes):
+            tensor = tensor.to(torch_dtype)
+        out[name] = tensor
+    return out, buf
+
+
 def load_model_state_dict_by_file(
     model: infinicore.nn.Module,
     model_path: str,
@@ -254,7 +297,11 @@ def load_model_state_dict_by_file(
             # --------------------------------------------------------- #
             #          Load weights from *.safetensors file
             # --------------------------------------------------------- #
-            model_param = load_state_dict(
+            _t0 = time.perf_counter()
+            if _fast_load_enabled():
+                model_param, shard_buf = _read_safetensors_shard(file_path, torch_dtype, preserve_fp32_suffixes)
+            else:
+                model_param = load_state_dict(
                 file_path,
                 device=torch_device,
                 dtype=torch_dtype,
@@ -289,8 +336,25 @@ def load_model_state_dict_by_file(
             # --------------------------------------------------------- #
             model_param_infini = {}
             for key in model_param.keys():
-                model_param_infini[key] = infinicore.from_torch(model_param[key])
+                model_param_infini[key] = infinicore.from_torch(model_param[key], pin_memory=_fast_load_enabled())
+            if _fast_load_enabled() and len(already_loaded_keys) == len(model_param):
+                first = next(iter(model_param_infini.values()))
+                print(
+                    f" [fast-load] shard read with read(); host staging pinned={first.is_pinned()} "
+                    f"current_device={infinicore.get_device()}",
+                    flush=True,
+                )
+            _t1 = time.perf_counter()
             model.load_state_dict(model_param_infini, strict=False)
+            _t2 = time.perf_counter()
+            infinicore.sync_device()
+            _t3 = time.perf_counter()
+            if os.environ.get("INFINILM_LOAD_TIMING") == "1":
+                print(
+                    f" [load-timing] {os.path.basename(file_path)}: read+from_torch {_t1 - _t0:.2f}s"
+                    f"  load_state_dict {_t2 - _t1:.2f}s  sync {_t3 - _t2:.2f}s",
+                    flush=True,
+                )
             infinicore.sync_device()
             del model_param_infini
             del model_param

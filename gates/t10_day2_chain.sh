@@ -80,6 +80,10 @@ if [ "$ok" != 1 ]; then log "server not ready (mode=$MODE) -> skip measurements"
   log "--- IG2: determinism (3x ident8 short, 1x amplified) ---"
   IG2=0; for r in 1 2 3; do $PY ident8.py http://127.0.0.1:8300 - 32 | tee -a "$LED" && IG2=$((IG2+1)); done
   $PY ident8.py http://127.0.0.1:8300 $G/amplified_prompt.txt 32 | tee -a "$LED"; log "IG2 ident8 short identical runs: $IG2/3"
+  log "--- IG2b: single-position glitch repro (Day-2 eager echoed '3x + 7 = combustible' for prompt 4): 3x sequential greedy ---"
+  for r in 1 2 3; do
+    curl -s -m 300 http://127.0.0.1:8300/v1/chat/completions -H 'Content-Type: application/json' -d '{"model":"x","messages":[{"role":"user","content":"Solve: if 3x + 7 = 22, what is x?"}],"max_tokens":24,"temperature":0}' | $PY -c 'import sys,json; print("  p4:", repr((json.load(sys.stdin)["choices"][0]["message"]["content"] or "")[:110]))' 2>&1 | tee -a "$LED"
+  done
   log "--- IG3: Mooncake gate (148 reqs @16k) ---"
   MODEL_NAME=Qwen3-235B-A22B-Instruct-2507 TOKENIZER_LOCAL=/root/zenghua/tokenizer-qwen3-235b bash mooncake_gate.sh infinilm-235b-int8-$MODE http://127.0.0.1:8300 2>&1 | tee -a "$LED" | tail -8 | cut -c1-400
   log "IG3 traps after gate: $(grep -acE "$TRAPS" $L/serve-infinilm-tp8.log)"

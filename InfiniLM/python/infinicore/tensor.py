@@ -168,7 +168,7 @@ def from_blob(data_ptr, size, *, dtype, device):
     )
 
 
-def from_torch(torch_tensor, *, device=None):
+def from_torch(torch_tensor, *, device=None, pin_memory=False):
     import torch
 
     from infinicore.context import get_device, sync_stream
@@ -220,7 +220,10 @@ def from_torch(torch_tensor, *, device=None):
         ),
         owner=owner,
     )
-    result = empty(list(owner.shape), dtype=dtype, device=target)
+    # pin_memory=True allocates the host copy as pinned memory when a device runtime is current on this thread
+    # (a device runtime must be current: with the CPU runtime the allocation silently stays pageable). Weight loading
+    # then copies host->device from pinned memory, which is not serialized through the pageable staging path.
+    result = empty(list(owner.shape), dtype=dtype, device=target, pin_memory=pin_memory)
 
     if owner.device.type == "cuda" or target.type == "qy":
         torch.cuda.synchronize(owner.device)
