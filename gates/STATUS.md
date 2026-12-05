@@ -241,3 +241,15 @@ EOF
   exception swallowed by the RPC layer). Next: rerun with VLLM_LOGGING_LEVEL=DEBUG / check worker stderr, consider
   gpu-memory-utilization reduction or MAXLEN reduction to shrink shm need.
 - Standing: candidate (graph+MEAR) UP on :8300; baseline DOWN.
+
+## 2026-12-05 09:50 - takeover-7: baseline worker native-crash isolated to Mars worker after warmup (shim NOT the cause)
+- Reproduced WITHOUT LD_PRELOAD (only sitecustomize disk_usage fake): identical death - workers finish torch.compile
+  + initial profiling/warmup run (1.3 s), then the worker process dies NATIVELY (no python traceback, no OOM, no
+  dmesg/core available in the pod) right after warmup -> engine RPC "cancelled". So the crash is in the Mars
+  vllm_mars worker extension during/after the first profiling pass on this NEW pod.
+- The old pod ran this identical baseline fine for days => pod-recreation-related difference. Candidates: different
+  GPU/driver bind order, missing pod-local state the old pod had, ht-device queue init in the worker, or the
+  vllm_mars extension needing an env the old login shell had. Next: reproduce the native crash in isolation
+  (TP1 worker / enforce-eager / direct profile script), or diff pod env vs old-pod records (NODE-FACTS, gate_env).
+- Standing: candidate graph+MEAR UP :8300 (3/3 deterministic). Baseline DOWN (this crash). Shim staged:
+  /private/zenghua/staging/shim-20261205/ (+ sitecustomize disk_usage fake is REQUIRED regardless, since /dev/shm=64M).
