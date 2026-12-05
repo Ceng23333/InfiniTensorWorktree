@@ -280,3 +280,13 @@ EOF
   step time at 235B depth (30B has 48 layers and the same mechanism gives 31 tok/s).
 - Next: reduce per-AR lockstep cost (batch the barrier per step, cheaper barrier primitive, or piggyback ARs), then
   Mooncake 148-req IG3 window (target >= 88.5 out-tok/s aggregate at MAXB=32 - batching may hide the barriers).
+
+## 2026-12-05 13:20 - takeover-7: IG3 GATE PASS - 168.59 out-tok/s = ratio 0.953 (target >= 0.50)
+- Spin-barrier lockstep (replaces condvar; all rank threads active so spinning is safe) = 7.5x: single-stream 13.8 ->
+  103.5 tok/s on int8 235B TP8 graph+MEAR.
+- Mooncake gate (148 reqs @16k, streaming, MAXB=32): out_tok/s=168.59 in_tok/s=5564 ttft_p50=1.06s errors=None
+  => ratio 168.59/176.9 = **0.953** vs the frozen vLLM int8 denominator. IG3 PASS. 30B precedent was 0.835.
+- Trajectory: 0.080 (eager day-3) -> 0.953 (graph + MEAR). The world-8 HCCL SIGBUS is fully bypassed; no HCCL in the
+  TP path. Artifacts: gates/artifacts/ (mear-spin gate), /tmp/ig3gate.log.
+- Remaining: IG4 cells + IG1 similarity question (MEAR float-accumulate order vs HCCL: 0.702 vs 0.85 gate) and the
+  30B standing-state restore.

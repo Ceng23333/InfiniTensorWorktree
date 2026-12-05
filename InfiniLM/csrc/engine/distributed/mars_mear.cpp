@@ -20,7 +20,9 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <atomic>
 #include <mutex>
+#include <thread>
 #include <spdlog/spdlog.h>
 #include <string>
 #include <unordered_map>
@@ -51,31 +53,31 @@ int (*g_mear_reduce)(void* out, const void* ptrs, int n, int W, int dtype_code, 
 // CPU lockstep barrier across rank threads (single process). Guarantees every rank has
 // ISSUED its fresh event record for the current call before anyone waits on peers' events -
 // eliminates the stale-record race (slow peer's AR#N-1 event satisfying AR#N waits).
+// Spin barrier: all 8 rank threads are actively working (no sleeping waiters), so spinning
+// is correct and ~100x cheaper than a condvar round-trip - critical at 235B depth (~188 ARs
+// per decode step).
 class LockstepBarrier {
 public:
     void init(int parties) {
-        std::lock_guard<std::mutex> lock(m_);
         parties_ = parties;
-        arrived_ = 0;
-        gen_ = 0;
+        arrived_.store(0, std::memory_order_relaxed);
+        gen_.store(0, std::memory_order_relaxed);
     }
     void wait() {
-        std::unique_lock<std::mutex> lock(m_);
-        unsigned long g = gen_;
-        if (++arrived_ == parties_) {
-            arrived_ = 0;
-            ++gen_;
-            cv_.notify_all();
+        unsigned long g = gen_.load(std::memory_order_acquire);
+        if (arrived_.fetch_add(1, std::memory_order_acq_rel) + 1 == parties_) {
+            arrived_.store(0, std::memory_order_relaxed);
+            gen_.store(g + 1, std::memory_order_release);
         } else {
-            cv_.wait(lock, [&] { return gen_ != g; });
+            while (gen_.load(std::memory_order_acquire) == g) {
+                std::this_thread::yield();
+            }
         }
     }
 private:
-    std::mutex m_;
-    std::condition_variable cv_;
+    std::atomic<int> arrived_{0};
+    std::atomic<unsigned long> gen_{0};
     int parties_ = 1;
-    int arrived_ = 0;
-    unsigned long gen_ = 0;
 };
 LockstepBarrier g_barrier;
 
