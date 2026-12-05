@@ -319,3 +319,9 @@ EOF
   vLLM decode throughput higher on this placement (old-pod frozen denominator was 176.9 - consistent).
 - Both gates: aiperf rc=0, 148/148. Artifacts: gates/artifacts/mooncake-gate-2026*/.
 - Sequencing: servers run ALONE (coexistence limitation on this placement stands).
+
+## 2026-12-05 23:45 (takeover-7, published-tree sync): slot-barrier revert + NUMA-pin helper synced from pod worktree
+- mars_mear.cpp restored to the deterministic shared-counter spin state AND retains the env-gated NUMA-pin helper
+  (INFINILM_MEAR_NUMA_NODES; default off - E2 falsified per-GPU-node pinning at -31%).
+- Slot-barrier variant (decentralized seq slots): measured +2.5/+4.2% at c=1/32 but nondeterministic (3 runs,
+  3 outputs) -> reverted. Shared-counter spin re-verified 3/3 golden on int8 235B TP8 graph+MEAR.

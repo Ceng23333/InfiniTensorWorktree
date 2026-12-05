@@ -15,6 +15,7 @@
 #include "infinicore/ops/distributed/allreduce.hpp"
 
 #include <dlfcn.h>
+#include <sched.h>
 #include <hc_runtime_api.h>
 
 #include <cstdint>
@@ -90,6 +91,45 @@ int dtype_code_of(int dtype) {
     }
 }
 
+// NUMA pin: bind the rank thread to the cpulist of its GPU's NUMA node (INFINILM_MEAR_NUMA_NODES,
+// comma list of node ids per rank; default: no pinning). Copy-engine dispatch is NUMA-sensitive.
+static void pin_rank_thread_once(int rank, int device_index) {
+    static std::unordered_map<int, bool> pinned;
+    if (pinned.count(rank)) return;
+    pinned[rank] = true;
+    const char* mapenv = std::getenv("INFINILM_MEAR_NUMA_NODES");
+    if (mapenv == nullptr) return;
+    std::string nodes(mapenv);
+    int node = -1, idx = 0, start = 0;
+    for (size_t i = 0; i <= nodes.size(); ++i) {
+        if (i == nodes.size() || nodes[i] == 44) {
+            if (idx == rank) { node = std::atoi(nodes.substr(start, i - start).c_str()); break; }
+            idx++; start = i + 1;
+        }
+    }
+    if (node < 0) return;
+    std::string list_path = "/sys/devices/system/node/node" + std::to_string(node) + "/cpulist";
+    FILE* f = fopen(list_path.c_str(), "r");
+    if (f == nullptr) return;
+    char buf[256]; memset(buf, 0, sizeof(buf));
+    size_t n = fread(buf, 1, sizeof(buf) - 1, f); fclose(f);
+    (void)n;
+    cpu_set_t set; CPU_ZERO(&set);
+    // parse "a-b,c,d-e"
+    int a = -1, b = -1;
+    for (char* tok = buf; ; ++tok) {
+        if (*tok >= 48 && *tok <= 57) { if (a < 0) a = std::atoi(tok); b = std::atoi(tok); }
+        else if (a >= 0) {
+            for (int c = a; c <= b; ++c) CPU_SET(c, &set);
+            a = -1;
+        }
+        if (*tok == 0) break;
+    }
+    if (sched_setaffinity(0, sizeof(set), &set) == 0) {
+        spdlog::info("MEAR: rank {} pinned to NUMA node {} cpulist {}", rank, node, buf);
+    }
+}
+
 bool mearAllReduce(void* communicator, void* data, const int64_t* sizes, int64_t ndim, int dtype, int device_index) {
     (void)device_index;
     MearRank* st = nullptr;
@@ -99,6 +139,7 @@ bool mearAllReduce(void* communicator, void* data, const int64_t* sizes, int64_t
         if (it == g_mear.end()) return false;
         st = it->second;
     }
+    pin_rank_thread_once(st->rank, st->device);
     int code = dtype_code_of(dtype);
     if (code < 0) return false;   // unsupported dtype -> infiniccl fallback
     int64_t numel = 1;
