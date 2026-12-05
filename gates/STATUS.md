@@ -190,3 +190,20 @@ EOF
 - MEAR now: G2 eager bitwise world 2/4/8 + sizes; in-engine serving correct. Remaining: capture-side sequence protocol
   (G2b, blocked on side-stream creation anyway) + IG3 measurement chain.
 - Standing state restore in progress at commit time.
+
+## 2026-12-05 08:20 - takeover-7 on the RECREATED pod: side streams WORK; graph-replay remote-access limitation found
+- Pod recreated (fresh driver state): side-stream creation OK, queue-block issue GONE. All context/limits in the old
+  pod were process/driver-state, confirming the F11 diagnosis.
+- Restored from /private/zenghua/staging/ bundles: worktree @ e251def (incl. InfiniLM submodule with MEAR),
+  build/prefix from the transfer tarball, libmear_kernels.so; rebuild_infinilm.sh RC=0 on the fresh pod.
+- G2b capture experiments (g2b_capture.py + probes):
+  * mear_reduce inside torch CUDAGraph: capture rc=0, but replayed graph reads of REMOTE pointers return 0.
+  * copy-engine memcpyAsync node with REMOTE src inside the graph: ALSO dropped on replay.
+  * control: LOCAL-only graph (local memcpy + all-local reduce) replays CORRECTLY ([3,3,3,3]).
+  => PLATFORM LAW: a replayed device graph can only touch its own device memory. All cross-GPU traffic must happen
+     OUTSIDE captured graphs (eager collectives between captured segments) - which is exactly the production
+     AR_SPLIT shape (F9: 17 segments, AllReduce never captured, 0.872x host tok/s) and explains why HCCL needs its
+     special graph-aware capture mode.
+- MEAR capture design consequence: per step, capture the local compute segments, run MEAR eagerly between segments
+  (engine segment-split support = same mechanism the production release uses), or embed infiniccl-style collectives
+  if MetaX ever fixes graph-local ATU. The eager MEAR path is fully working today at TP8 sizes.

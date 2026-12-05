@@ -40,5 +40,9 @@ extern "C" int mear_reduce(void* out, const void* ptrs, int n, int W, int dtype_
     case 2: launch<__nv_bfloat16>(p, out, n, W, stream); break;
     default: return -1;
   }
-  return (int)hcGetLastError();
+  cudaStreamCaptureStatus cap;
+  if (hcStreamIsCapturing((hcStream_t)stream, &cap) == hcSuccess && cap != hcStreamCaptureStatusNone) {
+    return (int)hcGetLastError();  // no device sync while capturing (illegal during capture)
+  }
+  return (int)hcGetLastError() | (int)hcDeviceSynchronize();
 }
