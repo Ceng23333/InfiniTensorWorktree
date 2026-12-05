@@ -207,3 +207,11 @@ EOF
 - MEAR capture design consequence: per step, capture the local compute segments, run MEAR eagerly between segments
   (engine segment-split support = same mechanism the production release uses), or embed infiniccl-style collectives
   if MetaX ever fixes graph-local ATU. The eager MEAR path is fully working today at TP8 sizes.
+
+## 2026-12-05 08:35 - takeover-7: fresh-pod validation complete
+- Eager MEAR 30B TP4 serving verified on the recreated pod (golden-matching, MAXB=32). Quick datapoint: 51 tokens in
+  9.5s single-stream (~5.5 tok/s incl. TTFT) - matches the old eager numbers, confirming F8 (transport is not the
+  eager bottleneck; graph replay remains the lever that matters).
+- Next: MEAR capture path = eager collectives between captured segments (AR_SPLIT shape); then int8 235B IG3 chain.
+- Baseline note: vLLM shm shim (/tmp/libshmredir.so, /tmp/qwen-vllm-shm-py) was pod-local and LOST - must be
+  recreated (or shim-free launch found) before the IG3 denominator runs.
