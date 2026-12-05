@@ -215,3 +215,12 @@ EOF
 - Next: MEAR capture path = eager collectives between captured segments (AR_SPLIT shape); then int8 235B IG3 chain.
 - Baseline note: vLLM shm shim (/tmp/libshmredir.so, /tmp/qwen-vllm-shm-py) was pod-local and LOST - must be
   recreated (or shim-free launch found) before the IG3 denominator runs.
+
+## 2026-12-05 08:47 - takeover-7: GRAPH MODE + MEAR WORKS - 5.8x over eager on the 30B
+- Mechanism: set_mars_allreduce_hook_capture_safe(false) for the MEAR hook (allreduce.cc) - on Mars the AllReduce op
+  then becomes a HOST segment, executed eagerly by the hook between the captured compute segments (the engines
+  existing segment model = the F9 AR_SPLIT production shape). Torch hook stays capture_safe=true.
+- Verified in-engine (30B TP4 graph mode, GPUs 4-7 :8300, MAXB=32, INFINILM_TP_AR_BACKEND=mear): coherent golden
+  output; 51 completion tokens in 1.64 s vs 9.5 s eager = ~5.8x. First working capture-era path that avoids HCCL
+  entirely and is world-8-capable.
+- This is the path for the int8 235B TP8 IG3 run. Next: determinism soak + aiperf 30B, then the 235B chain.
