@@ -26,6 +26,10 @@ private:
 // capture-safe on Mars.
 using AllReduceHook = bool (*)(void *communicator, void *data, const int64_t *sizes, int64_t ndim, int dtype, int device_index);
 void set_mars_allreduce_hook(AllReduceHook hook);
+// Whether the registered hook is safe to embed in a replayed device graph. MEAR sets false:
+// replayed graphs drop all remote accesses on this platform, so its collectives must run as
+// eager host segments between captured compute segments (AR_SPLIT shape).
+void set_mars_allreduce_hook_capture_safe(bool safe);
 bool mars_allreduce_hook_present();
 
 Tensor allreduce(const Tensor &input, infinicclRedOp_t op, infinicclComm_t communicator);

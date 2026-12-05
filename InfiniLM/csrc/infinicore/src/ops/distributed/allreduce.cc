@@ -14,7 +14,11 @@ namespace infinicore::op::distributed {
 
 namespace {
 AllReduceHook g_mars_allreduce_hook = nullptr;
+bool g_mars_allreduce_hook_capture_safe = true;  // torch/HCCL hook is graph-aware; MEAR sets false
 }
+
+void set_mars_allreduce_hook_capture_safe(bool safe) { g_mars_allreduce_hook_capture_safe = safe; }
+
 
 void set_mars_allreduce_hook(AllReduceHook hook) {
     g_mars_allreduce_hook = hook;
@@ -109,7 +113,7 @@ struct PlannedMeta {
 AllReduce::AllReduce(Tensor output, const Tensor &input, infinicclRedOp_t op, infinicclComm_t communicator)
     : device_graph_capture_safe_(output->device().type() != Device::Type::kAscend
                                  && (output->device().type() != Device::Type::kMars
-                                     || mars_allreduce_hook_present())) {
+                                     || (mars_allreduce_hook_present() && g_mars_allreduce_hook_capture_safe))) {
     INFINICORE_ASSERT(output->dtype() == input->dtype());
     INFINICORE_ASSERT_TENSORS_SAME_DEVICE(output, input);
     INFINICORE_ASSERT(output->is_contiguous() && input->is_contiguous());

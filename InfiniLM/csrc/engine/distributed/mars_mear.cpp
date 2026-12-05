@@ -105,8 +105,6 @@ bool mearAllReduce(void* communicator, void* data, const int64_t* sizes, int64_t
     const size_t bytes = static_cast<size_t>(numel) * elem[code];
     if (bytes == 0 || bytes > st->slot_bytes || (bytes % 16) != 0) return false;   // prefill-sized -> infiniccl
 
-    if (infinicore::context::isGraphRecording()) return false;  // capture protocol: separate work item
-
     hcStream_t stream = reinterpret_cast<hcStream_t>(infinicore::context::getStream());
 
     // 1) self-publish: slot[my_rank] inside MY region (peers read it remotely - runtime D2D works)
@@ -198,6 +196,7 @@ void registerMearCcl(const std::vector<infinicclComm_t>& comms,
             g_mear_all.push_back(ranks[r]);
         }
         infinicore::op::distributed::set_mars_allreduce_hook(&mearAllReduce);
+        infinicore::op::distributed::set_mars_allreduce_hook_capture_safe(false);
         spdlog::info("TP all-reduce routed through MEAR (memcpy-event, world={}, slot={} KiB): no HCCL, capture-safe",
                      world_size, slot_bytes >> 10);
     } catch (const std::exception& e) {
