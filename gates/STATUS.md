@@ -229,3 +229,15 @@ EOF
 - TODO: recreate the vLLM shm shim (libshmredir.so + sitecustomize) - lost with pod /tmp, not on Lustre. Needed for
   the baseline denominator (IG3). Approach: LD_PRELOAD interposing shm_open -> /tmp/... plus sitecustomize skipping
   vLLM /dev/shm free-space check; or find a vLLM env/transport alternative (investigate shm_broadcast.py check).
+
+## 2026-12-05 09:20 - takeover-7: shim recreated (partial), baseline still failing at memory profiling
+- Recreated on fresh pod: /tmp/libshmredir.so (open/open64/openat interposer for /dev/shm/* -> /tmp/w4a8-shm;
+  note: shm_open itself is NOT interposable on glibc 2.39 - internal calls bypass PLT), /tmp/qwen-vllm-shm-py/
+  sitecustomize.py (fakes shutil.disk_usage(/dev/shm) as /tmp). Shim + sources staged: /private/zenghua/staging/shim-20261205/.
+- Also patched vLLM shm_broadcast.py free-space check to warn-and-continue (site-packages, pod-local).
+- Baseline launch now gets PAST the shm check and loads all 16 shards, then dies at determine_available_memory:
+  worker RPC "cancelled" (shm_broadcast dequeue) ~90 s after load. Root cause not yet isolated (worker-side crash
+  during memory profiling / CUDA graph capture - suspect ENOSPC on real /dev/shm during profiling, or a worker
+  exception swallowed by the RPC layer). Next: rerun with VLLM_LOGGING_LEVEL=DEBUG / check worker stderr, consider
+  gpu-memory-utilization reduction or MAXLEN reduction to shrink shm need.
+- Standing: candidate (graph+MEAR) UP on :8300; baseline DOWN.
