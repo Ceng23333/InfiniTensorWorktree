@@ -262,3 +262,12 @@ EOF
   sitecustomize disk_usage fake - the shm check still needs it).
 - MEAR candidate relaunching after the isolation tests. Next: 235B int8 TP8 chain (IG3 vs the frozen 176.9
   denominator; note the baseline-numerator parity: decide fresh-baseline-measurement policy if graphs stay broken).
+
+## 2026-12-05 10:50 - takeover-7: COEXISTENCE broken on the recreated pod - sequential phases required
+- Candidate alone (graph+MEAR, GPUs 4-7): boots + serves golden. Baseline alone (TP4 enforce-eager, GPUs 0-3): boots
+  + serves. TOGETHER: the SECOND process to start dies natively at/after its warmup (first it killed the candidate at
+  KV init; then it killed the baseline at profiling). Old pod coexisted fine for days.
+- Cause hypothesis: per-process Mars context/queue-block init collides on this physical node (possibly different host
+  or degraded topology vs the old pod). NOT fixed by enforce-eager or launch order.
+- IG3 workaround: sequential phases - the 176.9 denominator is FROZEN from the old pod, so measure the candidate
+  ALONE (stop baseline first), compare against the frozen number. Baseline re-measurement (if needed) runs alone too.
