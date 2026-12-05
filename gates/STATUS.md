@@ -271,3 +271,12 @@ EOF
   or degraded topology vs the old pod). NOT fixed by enforce-eager or launch order.
 - IG3 workaround: sequential phases - the 176.9 denominator is FROZEN from the old pod, so measure the candidate
   ALONE (stop baseline first), compare against the frozen number. Baseline re-measurement (if needed) runs alone too.
+
+## 2026-12-05 11:05 - takeover-7: int8 235B TP8 graph+MEAR SERVES CORRECTLY - 13.8 tok/s single-stream; CPU lockstep is the next bottleneck
+- 235B int8 TP8 (GPUs 0-7, graph mode, INFINILM_TP_AR_BACKEND=mear, slot 4 MiB, FAST_LOAD): READY after ~9 min load,
+  coherent output (counting + full essay paragraphs). First working TP8 graph-era serving path at 235B (HCCL-free).
+- IG3 measurement (single-stream 256-token): 13.8 tok/s vs eager 14.17 - NO graph speedup yet, unlike the 30B (5.8x).
+  Diagnosis: 94 layers x ~2 ARs/step => ~188 CPU lockstep barriers per decode step; barrier+sync cost dominates the
+  step time at 235B depth (30B has 48 layers and the same mechanism gives 31 tok/s).
+- Next: reduce per-AR lockstep cost (batch the barrier per step, cheaper barrier primitive, or piggyback ARs), then
+  Mooncake 148-req IG3 window (target >= 88.5 out-tok/s aggregate at MAXB=32 - batching may hide the barriers).
