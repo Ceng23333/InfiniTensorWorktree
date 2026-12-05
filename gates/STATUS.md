@@ -224,3 +224,8 @@ EOF
   output; 51 completion tokens in 1.64 s vs 9.5 s eager = ~5.8x. First working capture-era path that avoids HCCL
   entirely and is world-8-capable.
 - This is the path for the int8 235B TP8 IG3 run. Next: determinism soak + aiperf 30B, then the 235B chain.
+
+## 2026-12-05 08:52 - takeover-7: determinism soak PASS (graph+MEAR 3/3 identical golden)
+- TODO: recreate the vLLM shm shim (libshmredir.so + sitecustomize) - lost with pod /tmp, not on Lustre. Needed for
+  the baseline denominator (IG3). Approach: LD_PRELOAD interposing shm_open -> /tmp/... plus sitecustomize skipping
+  vLLM /dev/shm free-space check; or find a vLLM env/transport alternative (investigate shm_broadcast.py check).
