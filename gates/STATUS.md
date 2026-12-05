@@ -253,3 +253,12 @@ EOF
   (TP1 worker / enforce-eager / direct profile script), or diff pod env vs old-pod records (NODE-FACTS, gate_env).
 - Standing: candidate graph+MEAR UP :8300 (3/3 deterministic). Baseline DOWN (this crash). Shim staged:
   /private/zenghua/staging/shim-20261205/ (+ sitecustomize disk_usage fake is REQUIRED regardless, since /dev/shm=64M).
+
+## 2026-12-05 10:02 - takeover-7: baseline FIXED with --enforce-eager; crash isolated to worker graph-capture path
+- Bisect: TP2 eager UP, TP4 enforce-eager UP (serving, smoke coherent). The native worker crash happens only in the
+  compile/CUDA-graph capture path (determine_available_memory embeds graphs) on the recreated pod. Root cause native,
+  not shim, not OOM; fix/workaround = --enforce-eager for the baseline.
+- Baseline relaunch procedure updated: serve_vllm_tp4_locked.sh + add --enforce-eager (documented here; keep the
+  sitecustomize disk_usage fake - the shm check still needs it).
+- MEAR candidate relaunching after the isolation tests. Next: 235B int8 TP8 chain (IG3 vs the frozen 176.9
+  denominator; note the baseline-numerator parity: decide fresh-baseline-measurement policy if graphs stay broken).
