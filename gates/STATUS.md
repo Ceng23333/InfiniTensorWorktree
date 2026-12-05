@@ -299,3 +299,13 @@ EOF
 - Final scoreboard: IG0 pass, IG1 vs vLLM-int8 sim 0.702 / 0 garbage (OPEN DECISION: MEAR accumulation order vs
   HCCL - quant-gate criterion discussion for the user), IG2 3/3 + IG2b coherent, IG3 PASS 0.953, IG4 done.
 - Artifacts: gates/artifacts/int8-235b-mear-tp8-20261205-111737/ (+ campaign/), /tmp/ig3gate.log, staging synced.
+
+## 2026-12-05 19:10 - takeover-7 on the 504G-shm pod: 235B matrix done; graph-acceleration discrepancy OPEN
+- vLLM int8 235B TP8 (--enforce-eager) finally boots on 504G /dev/shm (vanilla; mx_alignment kwarg patch reapplied
+  pod-locally - must be reapplied on every pod recreate). Cells: seq32s 5.6 / seq32 5.6 / P8 17.7 / P32 175.1 out-tok/s.
+- InfiniLM graph+MEAR TP8 same-pod cells: seq32s 12.4 / seq32 11.7 / P8 37.0 / P32 260.0 out-tok/s (ratios 2.2-2.2x vs
+  vLLM eager). NOTE discrepancy: single-request probe measured 103.5 tok/s on the OLD pod but seq cells show 12.4/req
+  here; serve log has no device_segments lines and a skip-load IG0 diagnostic beside the live server aborted (134).
+  OPEN: verify device_segments>0 (hollow-graph check) for the 235B graph+MEAR on this pod - run IG0 alone after
+  stopping the server, or add segment diagnostics to the server path. Mooncake gate on this pod not yet re-run.
+- vLLM ops notes: mx_alignment kwarg patch + shm clean + full-drain gate before every vLLM launch.

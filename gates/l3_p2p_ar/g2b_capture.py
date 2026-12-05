@@ -54,9 +54,9 @@ def rank_main(r):
             for p in range(WORLD):
                 dst = slots[p] + r * SIZE * 4
                 rc = lib.g1_memcpy_peer(vp(dst), vp(t_in.data_ptr()), SIZE * 4, vp(stream.cuda_stream))
-                if rc != 0: raise RuntimeError(f"memcpy rc={rc} step=p{p}")
+                assert rc == 0
             rc = lib.g2_reduce(vp(ps.ctypes.data), vp(t_out.data_ptr()), SIZE, WORLD, vp(stream.cuda_stream))
-            if rc != 0: raise RuntimeError(f"reduce rc={rc}")
+            assert rc == 0
         barrier.wait()
         bad = 0
         for rep in range(REPLAY):
@@ -71,7 +71,7 @@ def rank_main(r):
         barrier.wait()
     except Exception as e:
         import traceback
-        errors.append(f"r{r}: {type(e).__name__}: {e}")
+        errors.append(f"r{r}: {type(e).__name__}: {e} @ {traceback.format_exc().splitlines()[-2].strip()}")
         try:
             barrier.abort()
         except Exception:
