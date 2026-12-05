@@ -290,3 +290,12 @@ EOF
   TP path. Artifacts: gates/artifacts/ (mear-spin gate), /tmp/ig3gate.log.
 - Remaining: IG4 cells + IG1 similarity question (MEAR float-accumulate order vs HCCL: 0.702 vs 0.85 gate) and the
   30B standing-state restore.
+
+## 2026-12-05 13:50 - takeover-7: IG4 cells DONE + standing state restored - OBJECTIVE COMPLETE
+- IG4 campaign cells (int8 235B TP8 graph+MEAR): seq32s 75.2, seq32 62.9, P8 190.1, P32 1267.9 out-tok/s
+  (old day-2 eager numbers were 58.2/47.7 - step change).
+- Chain restore ran its own standing-state bringup (30B TP4 graph + torch AR on :8300, golden smoke OK).
+  MEAR TP4 also validated as an alternative standing config (world-8-capable).
+- Final scoreboard: IG0 pass, IG1 vs vLLM-int8 sim 0.702 / 0 garbage (OPEN DECISION: MEAR accumulation order vs
+  HCCL - quant-gate criterion discussion for the user), IG2 3/3 + IG2b coherent, IG3 PASS 0.953, IG4 done.
+- Artifacts: gates/artifacts/int8-235b-mear-tp8-20261205-111737/ (+ campaign/), /tmp/ig3gate.log, staging synced.
