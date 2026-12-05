@@ -309,3 +309,13 @@ EOF
   OPEN: verify device_segments>0 (hollow-graph check) for the 235B graph+MEAR on this pod - run IG0 alone after
   stopping the server, or add segment diagnostics to the server path. Mooncake gate on this pod not yet re-run.
 - vLLM ops notes: mx_alignment kwarg patch + shm clean + full-drain gate before every vLLM launch.
+
+## 2026-12-05 20:25 - takeover-7: same-pod graph-vs-graph Mooncake comparison (504G shm pod)
+- vLLM int8 235B TP8 GRAPH (vanilla, no shim needed at 504G shm; mx_alignment patch reapplied): 163.02 out-tok/s,
+  in 5666, TTFT p50 15.1s, 0 errors. Note: vLLM graph-capture DID work this time at 235B TP8 (earlier TP4-30B
+  crash on the previous pod placement; drain-order sensitivity suspected).
+- InfiniLM int8 235B TP8 graph+MEAR (same pod, same trace): 106.46 out-tok/s, in 3424, TTFT p50 5.3s, 0 errors.
+- Ratio MEAR/vLLM = 0.653 (>= 0.50 MET) against a same-pod graph-enabled denominator. InfiniLM prefill ~3x faster;
+  vLLM decode throughput higher on this placement (old-pod frozen denominator was 176.9 - consistent).
+- Both gates: aiperf rc=0, 148/148. Artifacts: gates/artifacts/mooncake-gate-2026*/.
+- Sequencing: servers run ALONE (coexistence limitation on this placement stands).
