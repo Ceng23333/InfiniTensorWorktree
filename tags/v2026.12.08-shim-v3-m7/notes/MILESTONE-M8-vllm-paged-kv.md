@@ -45,9 +45,9 @@ static-KV arena and without re-entering the M4-continued vendor blocker.
   ic hc_memory coexistence) all carry over.
 - **Frozen baseline**: tag `v2026.12.08-shim-v3-m7` (verified reproducible).
 
-## 3. Integration options (ranked; A is the primary plan)
+## 3. Integration plan (DECIDED 2026-12-08: Option A)
 
-### Option A (primary) — engine-tethered: vendored vLLM model inside the infinilm engine
+### Option A (SELECTED) — engine-tethered: vendored vLLM model inside the infinilm engine
 Drive `infinilm.infer_engine` with `cache_type="paged"` and replace its model
 construction with the vendored `vllm_qwen3_model.py` (shim-facade-backed).
 The engine's PagedCompiler compiles the model against IL-owned paged blocks;
@@ -62,16 +62,21 @@ the shim tier executes ops; IL executes paged attention kernels.
   `.patch` file in the worktree (IL has no git on pod; record as worktree
   branch like the tag flow).
 
-### Option B (fallback / vendor track) — expose paged ops via infinicore binding
+### Option B (vendor track, NOT on the critical path) — expose paged ops via infinicore binding
 Vendor ticket (same channel as linear_packed/L5): expose
 `paged_attention` + block-table management as ic ops in the infinicore python
-binding. Then the shim runs paged attention directly (no engine). Larger
-vendor dependency; NOT on the critical path. File the ticket during P1 so the
-vendor lead time overlaps.
+binding. Then the shim runs paged attention directly (no engine). File the
+ticket during P1 so the vendor lead time overlaps, but M8 executes on A.
 
-### Option C (stretch) — PP4
-Multi-card paged serving via the existing vendored PP4 plumbing once single
-card is gated.
+### Option C (stretch, DECIDED 2026-12-08: TP not PP) — TP4
+Multi-card stretch is **tensor parallel** (TP4), not pipeline parallel:
+tensor-parallel keeps the paged KV blocks replicated/sharded per the IL
+paged design (IL prod baseline is InfiniLM TP4 — the 82±2 ms/tok 32B band),
+and the vendored shim already carries the vLLM TP component shapes
+(QKVParallelLinear/RowParallelLinear/VocabParallelEmbedding). The prior
+vendored PP4 plumbing is parked. TP4 shares the cards' paged attention via
+IL's distributed layer (`csrc/engine/distributed/communication_group`),
+gated behind G-M8-3 to avoid debugging two axes at once.
 
 ## 4. Deliverables
 
@@ -105,8 +110,10 @@ card is gated.
 - **G-M8-4 (perf)**: 0.6B decode wall <= 12.9 ms/tok +10% (paged overhead
   budget) and 8B <= 28.4 ms/tok +10%; if paged attention regresses beyond
   budget, record and rank the gap (tracer) before optimizing.
-- **G-M8-5 (stretch, PP4)**: 4-card PP4 run of the vendored model on paged KV,
-  parity vs single card.
+- **G-M8-5 (stretch, TP4)**: 4-card TP4 run of the vendored model on paged KV
+  (tensor-parallel sharding via the vendored vLLM TP components + IL's
+  distributed communication group), logits parity vs single card greedy, and
+  per-rank paged block-table consistency. PP4 is explicitly parked.
 
 ## 6. Known risks (carried facts)
 
@@ -137,4 +144,5 @@ Qwen3-8B single card: vendored vLLM qwen3.py + InfiniLM paged KV passes
 G-M8-1/2/3 at full parity (or documented near-tie class) and G-M8-4 within
 budget — i.e. the shim stack serves concurrent requests with paged KV at
 static-path speed, unlocking the serving features the static arena cannot
-express (block sharing, variable lengths, P>1).
+express (block sharing, variable lengths, P>1). Stretch: the same stack at
+TP4 (not PP) with parity vs single card.
