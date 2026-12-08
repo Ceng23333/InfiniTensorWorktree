@@ -736,3 +736,9 @@ A 96.51 decode / B InfiniLM 40.53 incl-prefill / C shim profiled captured 25.82 
 
 ## evalscope 3-leg campaign (N=10, latency-first) — see EVALSCOPE-CAMPAIGN-8B-20261208.md
 Primary latency record (I=128 O=128 P=1): A 96.51 / B 40.53 incl-prefill / C shim profiled captured 25.82 ms/tok (3.74x native HF). GSM8K-10 all-legs acc 0/10 = 128-token budget artifact (fair null). Server ledger: ic context thread-local (single-thread HTTP), per-request decoder rebuild is the serving pattern, evalscope latency-per-record artifact documented.
+
+## LOCK + TAG publish (2026-12-08)
+Tree LOCKED as v2026.12.08-shim-v3-m7: snapshots/shim-v3-m7.manifest.md5 (67 files, all OK) + tarball snapshots/v2026.12.08-shim-v3-m7.tar.gz; published copy md5-verified at InfiniTensorWorktree-qwen3-235b/tags/v2026.12.08-shim-v3-m7/ (67/67 OK at publish). lineage/UNPINNED annotated (not git-backed; content-addressed by manifest). Any further shim-v3 change requires a new tag.
+
+## Tag verification (fresh workspace from v2026.12.08-shim-v3-m7) — see TAGCHECK-20261208.md
+Fresh workspace built solely from the GitHub tag reproduced the I/O campaign: A 96.77 / C 25.76 / B 40.24 ms/tok (frozen 96.51/25.82/40.53; deltas <=0.7%); leg C output identical. Tag is self-sufficient.
