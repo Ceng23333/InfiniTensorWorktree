@@ -6,6 +6,8 @@
 #include <string>
 
 #include "infinicore.hpp"
+#include "context/allocators/memory_allocator.hpp"
+#include "context/internal.hpp"
 
 namespace py = pybind11;
 
@@ -25,6 +27,21 @@ inline void bind(py::module &m) {
     m.def(
         "get_stream", []() { return reinterpret_cast<std::uintptr_t>(getStream()); },
         "Get the current stream as an integer handle");
+
+    // E0 allocator observability (mem-mechanism campaign, 2026-12-05)
+    m.def("retain_external", [](std::uintptr_t ptr, std::size_t size) {
+        infinicore::context::retainExternal(reinterpret_cast<void *>(ptr), size);
+    }, "Register foreign (holder-owned) memory so graph capture can retain it (W11/E5)");
+
+    m.def("memory_stats", []() {
+        auto s = infinicore::MemoryAllocator::stats();
+        return py::dict(
+            py::arg("live_bytes") = s.live_bytes,
+            py::arg("peak_bytes") = s.peak_bytes,
+            py::arg("alloc_count") = s.alloc_count,
+            py::arg("free_count") = s.free_count,
+            py::arg("live_count") = s.live_count);
+    }, "Process-global allocator stats (live/peak bytes, alloc/free counts)");
 
     // Synchronization
     m.def("sync_stream", &syncStream, "Synchronize the current stream");

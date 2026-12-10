@@ -528,6 +528,10 @@ void retainGraphMemory(const std::shared_ptr<Memory> &memory) {
     ContextImpl::singleton().getCurrentRuntime()->retainGraphMemory(memory);
 }
 
+void retainExternal(void *ptr, size_t size) {
+    ContextImpl::singleton().getCurrentRuntime()->retainExternal(ptr, size);
+}
+
 } // namespace context
 
 } // namespace infinicore

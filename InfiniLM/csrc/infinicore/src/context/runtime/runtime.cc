@@ -8,7 +8,9 @@
 #include "../allocators/stream_ordered_allocator.hpp"
 #include "../context_impl.hpp"
 
+#include <algorithm>
 #include <exception>
+#include <vector>
 
 namespace infinicore {
 namespace {
@@ -230,6 +232,10 @@ std::shared_ptr<Memory> Runtime::reinstantiateBlob(std::shared_ptr<Memory> blob)
     return memory;
 }
 
+void Runtime::retainExternal(void *ptr, size_t size) {
+    device_memory_allocator_->registerExternal(ptr, size);
+}
+
 void Runtime::retainGraphMemory(const std::shared_ptr<Memory> &memory) {
     if (memory->device() != device_) {
         throw std::runtime_error(
@@ -284,13 +290,31 @@ void Runtime::setDeviceMemory(void *ptr, int value, size_t count) {
         return;
     }
 
+    // Mars rejects memset APIs; route through the synchronized copy fallback.
+    if (device_.type() == Device::Type::kMars) {
+        setDeviceMemoryAsync(ptr, value, count, this->stream());
+        return;
+    }
+
     const auto current_stream = stream();
     INFINICORE_CHECK_ERROR(infini::rt::runtime::MemsetAsync(ptr, value, count, current_stream));
     INFINICORE_CHECK_ERROR(infini::rt::runtime::StreamSynchronize(current_stream));
 }
 
 void Runtime::setDeviceMemoryAsync(void *ptr, int value, size_t count, infini::rt::runtime::Stream stream) {
-    if (device_.type() != Device::Type::kCpu) {
+    if (device_.type() == Device::Type::kMars) {
+        // Match InfiniLM's proven large-cache set_zeros H2D path on Mars.
+        std::vector<unsigned char> zeros(
+            count, static_cast<unsigned char>(static_cast<unsigned int>(value)));
+        const auto current_stream = stream == nullptr ? this->stream() : stream;
+        INFINICORE_CHECK_ERROR(infini::rt::runtime::MemcpyAsync(
+            ptr,
+            zeros.data(),
+            count,
+            infini::rt::runtime::kMemcpyHostToDevice,
+            current_stream));
+        INFINICORE_CHECK_ERROR(infini::rt::runtime::StreamSynchronize(current_stream));
+    } else if (device_.type() != Device::Type::kCpu) {
         if (stream == nullptr) {
             stream = this->stream();
         }

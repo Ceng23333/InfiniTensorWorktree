@@ -48,6 +48,9 @@ public:
 
     std::byte *allocate(size_t size) override;
     void deallocate(std::byte *ptr) override;
+    // W11/E5: register foreign (holder-owned) memory so graph capture can retain it.
+    // The block is never pool-freed; the foreign holder releases the memory.
+    void registerExternal(void *ptr, size_t size);
 
     // Manage one graph-capture pin transaction.
     void begin_pin_mode();

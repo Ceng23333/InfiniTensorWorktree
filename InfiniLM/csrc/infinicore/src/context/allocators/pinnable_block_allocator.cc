@@ -111,6 +111,19 @@ void PinnableBlockAllocator::freeze_for_capture_(const std::shared_ptr<Block> &b
     }
 }
 
+void PinnableBlockAllocator::registerExternal(void *ptr, size_t size) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (all_blocks_.find(ptr) != all_blocks_.end()) {
+        return; // already registered
+    }
+    auto block = std::make_shared<Block>();
+    block->ptr = ptr;
+    block->size = size;
+    block->in_use = true;
+    block->use_count = 1;
+    all_blocks_[ptr] = block;
+}
+
 void PinnableBlockAllocator::retain_for_capture(void *ptr) {
     std::lock_guard<std::mutex> lock(mutex_);
     if (!pinned_mode_ || pin_owner_ != std::this_thread::get_id()) {
@@ -172,9 +185,8 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
     if (size == 0) {
         return nullptr;
     }
-    std::lock_guard<std::mutex> lock(mutex_);
-    // Align size to 256 bytes for GPU
     size = align_up(size, 256);
+    std::lock_guard<std::mutex> lock(mutex_);
 
     std::shared_ptr<Block> block;
 
@@ -190,7 +202,8 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
                 block->in_use = true;
                 block->use_count = 1;
                 freeze_for_capture_(block, true);
-                return reinterpret_cast<std::byte *>(block->ptr);
+                track_alloc(block->ptr, size);
+    return reinterpret_cast<std::byte *>(block->ptr);
             }
             // Allocate a new block for this class
             block = std::make_shared<Block>();
@@ -214,7 +227,8 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
             }
 
             all_blocks_[block->ptr] = block;
-            return reinterpret_cast<std::byte *>(block->ptr);
+            track_alloc(block->ptr, size);
+    return reinterpret_cast<std::byte *>(block->ptr);
         }
     }
 
@@ -230,7 +244,8 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
         block->in_use = true;
         block->use_count = 1;
         freeze_for_capture_(block, true);
-        return reinterpret_cast<std::byte *>(block->ptr);
+        track_alloc(block->ptr, size);
+    return reinterpret_cast<std::byte *>(block->ptr);
     }
 
     // Allocate new large block
@@ -257,6 +272,7 @@ std::byte *PinnableBlockAllocator::allocate(size_t size) {
     large_blocks_.push_back(block);
     all_blocks_[block->ptr] = block;
 
+    track_alloc(block->ptr, size);
     return reinterpret_cast<std::byte *>(block->ptr);
 }
 
@@ -277,6 +293,7 @@ void PinnableBlockAllocator::deallocate(std::byte *ptr) {
     if (!block->in_use || block->use_count == 0) {
         throw std::runtime_error("Double free detected in PinnableBlockAllocator");
     }
+    track_free(ptr);
 
     --block->use_count;
     if (block->use_count > 0) {

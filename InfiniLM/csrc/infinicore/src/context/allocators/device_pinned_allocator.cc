@@ -27,6 +27,7 @@ std::byte *DevicePinnedHostAllocator::allocate(size_t size) {
     }
     void *ptr;
     INFINICORE_CHECK_ERROR(infini::rt::runtime::MallocHost(&ptr, size));
+    track_alloc(ptr, size);
     return (std::byte *)ptr;
 }
 
@@ -35,6 +36,7 @@ void DevicePinnedHostAllocator::deallocate(std::byte *ptr) {
         return;
     }
     if (owner_ == context::getDevice()) {
+        track_free(ptr);
         INFINICORE_CHECK_ERROR(infini::rt::runtime::FreeHost(ptr));
         gc();
     } else {

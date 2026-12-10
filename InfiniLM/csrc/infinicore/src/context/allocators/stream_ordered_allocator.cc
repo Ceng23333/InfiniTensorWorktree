@@ -18,6 +18,7 @@ std::byte *StreamOrderedAllocator::allocate(size_t size) {
     } else {
         INFINICORE_CHECK_ERROR(infini::rt::runtime::Malloc(&ptr, size));
     }
+    track_alloc(ptr, size);
     return (std::byte *)ptr;
 }
 
@@ -26,10 +27,12 @@ void StreamOrderedAllocator::deallocate(std::byte *ptr) {
         return;
     }
     if (device_.type() != Device::Type::kCpu) {
+        track_free(ptr);
         INFINICORE_CHECK_ERROR(infini::rt::runtime::FreeAsync(
             ptr,
             context::getStream()));
     } else {
+        track_free(ptr);
         INFINICORE_CHECK_ERROR(infini::rt::runtime::Free(ptr));
     }
 }
