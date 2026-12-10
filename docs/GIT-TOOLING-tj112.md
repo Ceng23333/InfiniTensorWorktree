@@ -25,10 +25,7 @@ are owned by uid 2004, root runs the pods.
   shows `tree`, not `commit`. pin_worktree.sh's submodule checkout path
   therefore DOES NOT APPLY here; release.sh's leaf-SHA pinning must be done
   by committing the in-tree leaf changes instead.
-- DIRTY STATE (53 files, uncommitted): InfiniLM/ + InfiniCore/ csrc changes
-  from the mars adapting work 鈥?commit or snapshot BEFORE running release.sh
-  (its dirty-path guard only whitelists scripts/lineage/MANIFEST etc. and
-  will refuse on dirty InfiniLM paths).
+- LEAF WORK COMMITTED 2026-12-10: mars adapting leaf changes committed as six logical commits (1032567..3aebe4e), frozen by annotated tag v2026.12.10-shim-v3-m9-cpresume (HEAD at freeze). Experiment junk (.bak-*, python-dec1-abtest) archived OUT of repo at ../leaf-archive-20261210/
 
 ## Existing tooling ($Q/scripts/)
 - worktree_env.sh 鈥?sets INFINI_TENSOR_WORKTREE; require_worktree_repos.

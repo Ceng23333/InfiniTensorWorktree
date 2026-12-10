@@ -14,6 +14,12 @@
 #include <c10/cuda/CUDAStream.h>
 #endif
 
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <functional>
+#include <thread>
+
 #if defined(ENABLE_MOORE_API)
 #include <c10/macros/Macros.h>
 #include <c10/musa/MUSAMacros.h>
@@ -21,6 +27,28 @@
 #endif
 
 namespace infinicore::adaptor {
+
+inline void trace_mars_aten(const char *op, const char *stage) {
+    static const bool enabled = [] {
+        const char *value = std::getenv("INFINILM_MARS_ATEN_TRACE");
+        return value != nullptr && std::strcmp(value, "0") != 0;
+    }();
+    if (!enabled) {
+        return;
+    }
+    const auto device = infinicore::context::getDevice();
+    const auto thread_hash = std::hash<std::thread::id>{}(
+        std::this_thread::get_id());
+    std::fprintf(
+        stderr,
+        "[MARS_ATEN_TRACE] device=%d thread=%zu op=%s stage=%s\n",
+        device.index(),
+        thread_hash,
+        op,
+        stage);
+    std::fflush(stderr);
+}
+
 inline at::ScalarType to_at_dtype(DataType dtype) {
     switch (dtype) {
     case DataType::kFloat32:
