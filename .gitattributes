@@ -1,2 +1,8 @@
 *.sh text eol=lf
 *.env text eol=lf
+
+# Snapshot tags are content-addressed: <tag>.manifest.md5 is regenerated from
+# the tarball bytes and must verify against a checkout on any platform.
+# Store and check out these trees byte-for-byte (no eol conversion, no
+# autocrlf). Scoped to tags/ only; scripts/ keeps the eol=lf rule above.
+tags/** -text

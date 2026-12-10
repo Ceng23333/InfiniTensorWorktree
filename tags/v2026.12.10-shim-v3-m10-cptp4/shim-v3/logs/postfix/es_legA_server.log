@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 97/399 [00:00<00:00, 794.59it/s]Loading weights:  44%|████▍     | 177/399 [00:00<00:00, 297.63it/s]Loading weights:  63%|██████▎   | 252/399 [00:00<00:00, 398.60it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 606.05it/s]
+[eval8b-A] native HF ready
+[eval8b-A] ready in 30s, port 8806
+[eval8b-A] gen 128 tok in 12.4s
+[eval8b-A] gen 128 tok in 9.1s
+[eval8b-A] gen 128 tok in 9.9s
+[eval8b-A] gen 128 tok in 9.6s
+[eval8b-A] gen 128 tok in 8.8s
+[eval8b-A] gen 128 tok in 8.8s
+[eval8b-A] gen 128 tok in 8.8s
+[eval8b-A] gen 128 tok in 8.8s
+[eval8b-A] gen 128 tok in 8.8s
+[eval8b-A] gen 128 tok in 9.0s

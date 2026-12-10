@@ -1,0 +1,23 @@
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[eval8b-CP] decoder captured once at startup (partial=False, segments=74)
+[eval8b-CP] model+capture build 32s
+[eval8b-CP] ready in 32s, port 8807
+[eval8b-CP] gen 128 tok in 6.2s (decode 44.95 ms/tok, prefill 5.86 ms/tok)
+[eval8b-CP] gen 128 tok in 3.9s (decode 28.72 ms/tok, prefill 9.47 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.17 ms/tok, prefill 4.83 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.18 ms/tok, prefill 7.24 ms/tok)
+[eval8b-CP] gen 128 tok in 4.2s (decode 30.10 ms/tok, prefill 2.98 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.14 ms/tok, prefill 4.94 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.04 ms/tok, prefill 6.45 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.05 ms/tok, prefill 4.19 ms/tok)
+[eval8b-CP] gen 128 tok in 3.2s (decode 22.12 ms/tok, prefill 3.12 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.21 ms/tok, prefill 4.58 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.02 ms/tok, prefill 4.57 ms/tok)
+[eval8b-CP] gen 128 tok in 3.3s (decode 22.04 ms/tok, prefill 6.68 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.06 ms/tok, prefill 4.25 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.02 ms/tok, prefill 4.71 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.24 ms/tok, prefill 5.25 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.10 ms/tok, prefill 3.32 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.02 ms/tok, prefill 5.07 ms/tok)

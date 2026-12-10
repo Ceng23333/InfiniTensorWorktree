@@ -1,0 +1,14 @@
+(Tracer): 13:28:40 [INFO ] =====Name Enable=====
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 5c4a66928d2cff0bb241710006310522
+hctxAutoStart called! 
+hcToolsExtPid_UsedPort:622873-34683
+Tracer client send Connect Ack: 0, pid: 622873
+(Tracer): 13:28:45 [INFO ] Rpc connection established!
+(Tracer): 13:28:45 [INFO ] Successfully sent file info for pid: 622873
+Interact with tools, pid: 622873
+Tools attached is true 
+(Tracer): 13:28:57 [INFO ] Collected all subprocess info
+Generated Trace File Success [===================================================================] 100.0%
+(Tracer): 13:28:57 [INFO ] PID: 622873     | Output Path: /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/profile/traces/X1-20261210132838/raw/tp4-622873.json
+
+(Tracer): 13:28:57 [INFO ] Tracer ends execution.

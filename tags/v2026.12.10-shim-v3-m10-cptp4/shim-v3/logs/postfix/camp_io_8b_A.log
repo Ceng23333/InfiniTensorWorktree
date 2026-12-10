@@ -1,0 +1,4 @@
+[io-A] WARN: re-tokenized prompt is 126 tokens (want 128); truncating ids for legs A/C
+[io-A] I=128 O=128 P=1 prompt chars=623
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 190/399 [00:00<00:00, 1403.89it/s]Loading weights:  83%|████████▎ | 331/399 [00:00<00:00, 307.58it/s] Loading weights: 100%|██████████| 399/399 [00:01<00:00, 335.45it/s]
+[io-A] done: {"ms_tok_decode": 96.51}

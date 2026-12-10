@@ -1,0 +1,7 @@
+[probeL] torch read-back after fill_(3.0): 3.0000 (expect 3.0)
+[probeL] ic add_(out,buf,buf) mean: 6.0000 (expect 6.0)
+[probeL] ic mul then torch read mean: 3.0000 (expect 3.0)
+[probeL] matmul after torch-writes: [2.0, 0.0, 0.0, 0.0] (expect [2,0,0,0])
+[probeL] matmul after ic-writes : [2.0, 0.0, 0.0, 0.0] (expect [2,0,0,0])
+[probeL] after sync_stream: matmul-after-torch-writes re-check
+[probeL] [2.0, 0.0, 0.0, 0.0] (expect [2,0,0,0])

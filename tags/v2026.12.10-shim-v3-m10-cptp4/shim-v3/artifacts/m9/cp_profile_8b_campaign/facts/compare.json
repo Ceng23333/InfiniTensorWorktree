@@ -1,0 +1,17 @@
+{
+  "metric": "cp_decode_ms_tok",
+  "direction": "lower",
+  "baseline": 41.5519,
+  "baseline_pin": "cp-paged-8b-p1",
+  "final": 38.6842,
+  "delta_pct": -6.9,
+  "gate": {"max_regression_pct": 2, "result": "PASS every iteration"},
+  "goal": {"threshold": 28.98, "met": false},
+  "per_iter": [
+    {"iter": 0, "wall": 41.5519, "label": "pinned baseline (evalscope CP-leg p50)"},
+    {"iter": 1, "wall": 38.6788, "label": "L-roll accept (-10.7%)"},
+    {"iter": 2, "wall": 38.6842, "label": "L-appbatch accept (tie)"}
+  ],
+  "unprofiled": true,
+  "note": "all walls from autohelix_observe (unprofiled evalscope CP-leg); profiled runs used for attribution only"
+}

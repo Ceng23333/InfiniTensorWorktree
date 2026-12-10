@@ -1,0 +1,32 @@
+/private/zenghua/worktrees-famars-20261209/scripts/fa_fix_run.sh: line 51: ./bin/fa_probe: No such file or directory
+fa_fix_varlen: mha_varlen_ offset-0 K/V copy active
+[fa_fix fa #0] q[4,32,128] qstr=4096,128,1, qsum=536711087 k[64,256,8,128] bt[1,1] cu_q=[0,4] maxq=4 maxk=4 k_ptr=0x7facfde00000 q_ptr=0x7fadb0200000 out_ptr=0x7fadb0218000
+[fa_fix] replay tensors dumped to /private/zenghua/worktrees-famars-20261209/artifacts/replay0
+double free or corruption (!prev)
+[replay] tensors loaded
+fa_fix_varlen: mha_varlen_ offset-0 K/V copy active
+[fa_fix fa #0] q[4,32,128] qstr=4096,128,1, qsum=536711087 k[64,256,8,128] bt[1,1] cu_q=[0,4] maxq=4 maxk=4 k_ptr=0x7faad5e00000 q_ptr=0x7fab40200000 out_ptr=0x7fab40218000
+[fa_fix audit #0] T=4 out_vs_hostref=0.000965 OK
+[fa_fix] replay tensors dumped to /private/zenghua/worktrees-famars-20261209/artifacts/replay0
+[replay] mha_varlen_ returned
+[replay] probe_vs_engine_out_maxdiff=0.00000000 probe_nonfinite=0
+[replay] probe_head=[-0.002014,-0.037109,-0.027710,-0.021240] engine_head=[-0.002014,-0.037109,-0.027710,-0.021240]
+double free or corruption (!prev)
+[replay] tensors loaded
+fa_fix_varlen: mha_varlen_ offset-0 K/V copy active
+[fa_fix fa #0] q[4,32,128] qstr=4096,128,1, qsum=536711087 k[64,256,8,128] bt[1,1] cu_q=[0,4] maxq=4 maxk=4 k_ptr=0x7fde5de00000 q_ptr=0x7fdee0400000 out_ptr=0x7fdee0418000
+[fa_fix audit #0] T=4 out_vs_hostref=0.000965 OK
+[fa_fix] replay tensors dumped to /private/zenghua/worktrees-famars-20261209/artifacts/replay0
+[replay] mha_varlen_ returned
+[replay] probe_vs_engine_out_maxdiff=0.00000000 probe_nonfinite=0
+[replay] probe_head=[-0.002014,-0.037109,-0.027710,-0.021240] engine_head=[-0.002014,-0.037109,-0.027710,-0.021240]
+double free or corruption (!prev)
+[replay] tensors loaded
+fa_fix_varlen: mha_varlen_ offset-0 K/V copy active
+[fa_fix fa #0] q[4,32,128] qstr=4096,128,1, qsum=536711087 k[64,256,8,128] bt[1,1] cu_q=[0,4] maxq=4 maxk=4 k_ptr=0x7f95fde00000 q_ptr=0x7f968c400000 out_ptr=0x7f968c418000
+[fa_fix audit #0] T=4 out_vs_hostref=0.000965 OK
+[fa_fix] replay tensors dumped to /private/zenghua/worktrees-famars-20261209/artifacts/replay0
+[replay] mha_varlen_ returned
+[replay] probe_vs_engine_out_maxdiff=0.00000000 probe_nonfinite=0
+[replay] probe_head=[-0.002014,-0.037109,-0.027710,-0.021240] engine_head=[-0.002014,-0.037109,-0.027710,-0.021240]
+double free or corruption (!prev)

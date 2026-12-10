@@ -1,0 +1,60 @@
+{
+ "gate": "G-M1-4",
+ "device": "cuda:0",
+ "duration_s": 4.74,
+ "n_checks": 10,
+ "failed": [],
+ "verdict": "PASS",
+ "checks": [
+  {
+   "check": "register on wrap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "release idempotent",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "foreign_register_region",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "re-registration replaces record",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "strict use-after-release raises",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "strict: view of released region raises",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "holder retained while registered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "region usable while registered",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "allocator balance (2000 cycles)",
+   "pass": true,
+   "detail": "live 0->0, alloc 0->2000, free 0->2000"
+  },
+  {
+   "check": "registry clean after reset",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

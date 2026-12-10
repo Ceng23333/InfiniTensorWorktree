@@ -1,0 +1,58 @@
+(Tracer): 13:30:28 [INFO ] =====Name Enable=====
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 5c4a66928d2cff0bb241710006310522
+hctxAutoStart called! 
+hcToolsExtPid_UsedPort:624292-37125
+Tracer client send Connect Ack: 0, pid: 624292
+(Tracer): 13:30:32 [INFO ] Rpc connection established!
+(Tracer): 13:30:32 [INFO ] Successfully sent file info for pid: 624292
+Interact with tools, pid: 624292
+Tools attached is true 
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+/opt/conda/lib/python3.10/site-packages/torch/cuda/graphs.py:130: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /workspace/framework/hcPytorch/aten/src/ATen/cuda/CUDAGraph.cpp:145.)
+  super().capture_end()
+[m9cap4 r1] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[tp4camp] graphs live per rank (gA/gB/gC): [[36, 36, 1], [0, 0, 0], [0, 0, 0], [0, 0, 0]] | load 25.7s capture 2.0s
+Fatal Python error: Segmentation fault
+
+Thread 0x00007f7868b736c0 (most recent call first):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_model.py", line 232 in forward
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 361 in eager_rank
+  File "/opt/conda/lib/python3.10/threading.py", line 953 in run
+  File "/opt/conda/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/opt/conda/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f784632e6c0 (most recent call first):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_model.py", line 232 in forward
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 361 in eager_rank
+  File "/opt/conda/lib/python3.10/threading.py", line 953 in run
+  File "/opt/conda/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/opt/conda/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f77f02826c0 (most recent call first):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_model.py", line 232 in forward
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 361 in eager_rank
+  File "/opt/conda/lib/python3.10/threading.py", line 953 in run
+  File "/opt/conda/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/opt/conda/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Current thread 0x00007f787538c6c0 (most recent call first):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_model.py", line 232 in forward
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 361 in eager_rank
+  File "/opt/conda/lib/python3.10/threading.py", line 953 in run
+  File "/opt/conda/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/opt/conda/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00007f81b2bf7740 (most recent call first):
+  File "/opt/conda/lib/python3.10/threading.py", line 1116 in _wait_for_tstate_lock
+  File "/opt/conda/lib/python3.10/threading.py", line 1100 in join
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 311 in join_all
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 371 in main
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9tp4_runner.py", line 510 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, torch._C, torch._C._dynamo.autograd_compiler, torch._C._dynamo.eval_frame, torch._C._dynamo.guards, torch._C._dynamo.utils, torch._C._fft, torch._C._linalg, torch._C._nested, torch._C._nn, torch._C._sparse, torch._C._special, yaml._yaml, regex._regex, markupsafe._speedups, PIL._imaging, _brotli, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._mt19937, numpy.random.mtrand, numpy.random._philox, numpy.random._pcg64, numpy.random._sfc64, numpy.random._generator, psutil._psutil_linux (total: 28)
+(Tracer): 13:31:17 [INFO ] Collected all subprocess info
+(Tracer): 13:31:37 [INFO ] PID: 624292     | Output Path: /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/profile/traces/X2-20261210133025/raw/tp4-624292.json
+
+(Tracer): 13:31:37 [INFO ] Tracer ends execution.

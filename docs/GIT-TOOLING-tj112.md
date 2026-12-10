@@ -17,6 +17,20 @@ export HOME=$GIT_HOME   # env_v3 exports GIT_HOME=/private/zenghua/tools/git-hom
 Without HOME=$GIT_HOME you get "dubious ownership" 鈥?the repo and leaves
 are owned by uid 2004, root runs the pods.
 
+> **CORRECTION (2026-12-10, verified on the pod):** the block above is
+> WRONG. `env_v3.sh` exports **no** `GIT_*` variables, so `source env_v3.sh`
+> does not activate git. Use the wrapper, which sets `GIT_EXEC_PATH` /
+> `TEMPLATE_DIR` / `MAN_PATH` itself, and set HOME for the identity +
+> safe.directory config:
+> ```bash
+> export HOME=/private/zenghua/tools/git-home
+> /private/zenghua/tools/git-portable/git <args>
+> ```
+> Full, verified tool/network/worktree orientation now lives in
+> `/private/zenghua/MANIFEST` on Lustre (supersedes this doc where they
+> differ). `env_v3.sh` is still the right env for the campaign's python
+> (`LD_LIBRARY_PATH`, `PYTHONPATH`, `PY`) — just not for git.
+
 ## The repo
 - Path:   $W/InfiniTensorWorktree-qwen3-235b   ($Q)
 - Branch: adapt/qwen3-235b-mars, HEAD 949434c (feat(qwen3_moe): pass 235B Mars skip-load forward)

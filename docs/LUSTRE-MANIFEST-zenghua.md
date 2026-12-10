@@ -1,0 +1,187 @@
+# /private/zenghua MANIFEST — tools, network, worktree rules
+
+For new agent sessions on the tj cluster (first written 2026-12-10).
+This is a human-readable orientation file. It is NOT the release MANIFEST
+(that one is `InfiniTensorWorktree-*/MANIFEST`: ITW_SHA/IC_SHA/IL_SHA).
+Update this file when you add tools, change a rule, or hit a new issue.
+Owner of this tree: uid 2004 (zenghua). Pods run as root: files you create
+will be root-owned unless you chown them.
+
+## 1. NETWORK — the pods have NO internet
+
+- `github.com` is unreachable from the pods (tj-112, tj-yklw, ...). Do not
+  add remotes and expect `git push`/`fetch`/`clone` to work. Do not
+  `pip install` from PyPI; wheels are staged locally (section 2).
+- The Lustre tree `/private/zenghua` IS shared with the local PC over ssh
+  (`ssh tj-112`, `scp`). That is the only transport on and off the cluster.
+- **Publishing rule:** stage/commit/tag on the pod only if you must; the
+  PUSH is done from a connected PC:
+  1. on the pod: build the artifact (tarball + manifest) under Lustre;
+  2. on the PC: `scp` it out, build the tag dir in the local clone of
+     `InfiniTensorWorktree` (`itw-publish`), commit, annotated tag;
+  3. on the PC: `git push origin HEAD --tags`.
+- **Known issue — GitHub TLS/transfer from the local PC is severely degraded
+  (measured 2026-12-10, publish of m10-cptp4):** tiny requests crawl through
+  (`GET github.com` ~20 s for the front page; `git ls-remote` works), but
+  **uploads die after ~64 KB** (`curl 52 Empty reply` / `Recv failure:
+  Connection was reset` / `HTTP 408`), then stall; `raw.githubusercontent.com`
+  did not answer at all. Download ~32 KB/s. Observed with HTTP/2, HTTP/1.1
+  and chunked transfer alike, and with a 10 KB docs-only push — so it is the
+  link, not a git setting. Rules:
+  - **Never conclude "pushed"** without `git ls-remote` showing the new SHA
+    AND the new tag on the remote. A failed push leaves the remote untouched
+    (verified: still at the parent commit) — the local commit + tag are safe;
+    just retry from a working network.
+  - Do not loop retries into a dead link; probe first
+    (`curl -s -o /dev/null -w "%{http_code}" --max-time 25 https://github.com`).
+  - **Keep git payloads small: no tarballs in git.** A snapshot tag carries
+    the extracted tree + `<tag>.manifest.md5` (the content-addressing of
+    record) + LOCK + RESULT. The `<tag>.tar.gz` is a redundant gz copy of the
+    same tree: keep it on Lustre under `cptp4-tagstage/<tag>/` and record its
+    sha256 in LOCK/RESULT. Nested tarballs of older tags (`shim-v3/snapshots/
+    *.tar.gz`) are likewise excluded from new tags — they are already
+    published as tags m7/m9. Largest single blob in the m10-cptp4 push is now
+    164 KB (was 20 MB).
+- **Do NOT delete `shim-v3/snapshots/*.tar.gz` on the cluster** even though
+  they are not in git: the m7 tarball holds the only frozen copy of its
+  `RESULT.md`, and the m9 tarball holds 255 files no longer at those paths.
+- **Line endings / byte-exact tags (rule added 2026-12-10):** `tags/**` is
+  `-text` in `.gitattributes` so a content-addressed snapshot verifies
+  against its manifest on every platform. Before freezing a tag, normalize
+  CRLF scripts **at the source** on the pod (`sed -i 's/\r$//'`), regenerate
+  the manifest from the tarball bytes, and prove the index is byte-exact
+  (`git cat-file blob :path` md5 vs manifest, every entry). On the PC clone
+  (`core.autocrlf=true`) never run `git read-tree <other-commit>` in the real
+  checkout — use a temp worktree/branch for experiments; if you do, recover
+  with `git reset -q HEAD` and `git checkout -- <paths>`.
+- **Known issue — Lustre client is unreliable for in-place `md5sum -c`**
+  (F from the m9-cpresume publish). Always regenerate manifests FROM the
+  tarball bytes (`tar -x` into a scratch dir, `md5sum` there) and verify by
+  tarball extraction on the destination machine, not against the live tree.
+- **Known issue — the Windows OpenSSH client strips inner quotes** from
+  inline `ssh host "..."` commands, and PowerShell parses `$(...)` locally
+  in double-quoted strings. The robust pattern from a Windows PC:
+  write a script file locally, `scp` it, run `sed -i 's/\r$//' f && bash f`
+  — or pipe it: `Get-Content -Raw f.sh | ssh host bash -s` (append
+  `exit 0` because the pipe adds a trailing CR).
+
+## 2. EXISTING TOOLS (under /private/zenghua/tools)
+
+| path | what | how to use |
+|---|---|---|
+| `tools/git-portable/git` | portable git 2.43.0 (Ubuntu noble pkgs, `dpkg-deb -x`; no root install) | **use the wrapper `tools/git-portable/git <args>`** — it exports `GIT_EXEC_PATH`/`TEMPLATE_DIR`/`MAN_PATH` itself. Binary: `tools/git-portable/usr/bin/git`. Needs glibc >= 2.39 (Ubuntu 24.04 pods: tj-66, tj-219, tj-112); on older-glibc pods it fails with a loader error — do not force. Rebuild: fetch `git_2.43.0-1ubuntu7.5_amd64.deb` + `git-man_*_all.deb` from an Ubuntu pool mirror, `dpkg-deb -x <deb> tools/git-portable`. |
+| `tools/git-home/.gitconfig` | git identity + safe.directory list for the ITW repo and its leaf dirs | `export HOME=/private/zenghua/tools/git-home` before any git command (otherwise "dubious ownership": repo/leaves are uid 2004, pods run as root). Identity: `zenghua-agent <agent@tj-112>`. **To work in a NEW repo, add its path (and leaf sub-dirs) under `[safe] directory` here** — currently only `worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b` (+ InfiniCore, InfiniLM) is listed. |
+| `tools/InfiniProfiler/` | InfiniProfiler sources (schemas, hcTracer capture scripts, runbooks, tests) | `scripts/capture_hctracer.sh`, `scripts/run_autohelix_measure.sh`; docs under `docs/`. |
+| `tools/aiperf-0.13.0/`, `tools/aiperf-0.13.0-cp312/`, `tools/aiperf-0.13.0-wheels/` | AIPerf 0.13.0 + its wheels (cp312 build) | offline install source; do not hit PyPI |
+| `tools/pybind11-2.13.6/` | pybind11 2.13.6 sources | build dependency source |
+| `/opt/hpcc` | HPCC 3.9.0.31 stack (driver 3.6.11), `ht-smi` | GPU tooling: `ht-smi` (8x Mars X203, 64 GB) |
+
+Known issue: `docs/GIT-TOOLING-tj112.md` (in the ITW repo) says
+"activate with `source $W/env_v3.sh`" for git — **that is wrong**:
+`env_v3.sh` exports no `GIT_*` variables. Use the wrapper in the table
+above (or export `GIT_EXEC_PATH=tools/git-portable/usr/libexec/git-core`
+yourself). This MANIFEST supersedes that line.
+
+Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
+`Qwen3-0.6B`, `Qwen3-8B`, `Qwen3-30B-A3B-Instruct-2507` (+`-int8`),
+`Qwen3-32B`, `Qwen_Qwen3-235B-A22B-Instruct-2507` (+`-int8`).
+
+## 3. WORKTREE RULES
+
+### Layout (xstream root `/private/zenghua/worktrees-xstream-20261207` = `$W`)
+- `env_v3.sh` — **the campaign env** (source it first): exports `W`, `QREPO`,
+  `IL`, `HPCC_PATH`, `LD_LIBRARY_PATH` (infinicore/infinilm/build-prefix +
+  hpcc + ompi + conda), `PYTHONPATH` (`shim-v3:` + InfiniLM/python), `PY`,
+  `V=$W/shim-v3`. (`env_xstream.sh` is the OLDER v0 env for
+  `infini-torch-shim`; do not use it for shim-v3 work — finding F-4.)
+- `shim-v3/` — the working tree that is measured and published (infinitorch
+  package, `vendored_vllm/`, `tests/`, `notes/`, `leg-campaign/`, `profile/`,
+  `artifacts/`, `snapshots/`). NOT a git repo; identity = md5 manifests and
+  published tarballs. Raw hcTracer output lands in `shim-v3/tracer_out*`
+  (multi-GB; never ship it).
+- `InfiniTensorWorktree-qwen3-235b/` (= `$QREPO`) — the git repo, branch
+  `adapt/qwen3-235b-mars`. `InfiniCore/` and `InfiniLM/` are **vendored
+  trees tracked in-tree** (`git ls-tree HEAD InfiniCore` shows `tree`, NOT
+  `commit`), even though `.gitmodules` exists. So the submodule flow
+  (`pin_worktree.sh`, `git submodule update`) DOES NOT APPLY; a pin = commit
+  the leaf trees. No remote is configured here (no internet, section 1).
+- Other roots: `infini-torch-shim/` (v0 shim), `build-p0/`,
+  `leaf-archive-20261210/` (experiment junk archived OUT of the repo),
+  `cptp4-tagstage/` (tag tarball staging). Sibling roots on Lustre:
+  `worktrees-famars-20261209/`, `worktrees-iso-20261206/`,
+  `FROZEN-AB-B1B2-20261207/` (has its own `MANIFEST.md` + `.md5`),
+  `staging/` (bundles), `facts/`, `evaldata/`, `projects/`, `runs/`.
+
+### Tag conventions (two live side by side — do not mix them)
+1. **Release pins** (`vYYYY.MM.DD` annotated git tags, `lineage/<tag>.env`,
+   `lineage.json`, `docs/lineage.md`, `scripts/lineage.sh verify`). Fields
+   `TAG/PIN_IC/PIN_IL/STREAM/KIND/PARENT/BASE`. `KIND` is one of `pin`,
+   `snapshot`, `fork`, `republish`. `lineage.json` currently ends at
+   `v2026.11.25-infinilm-showroom-freeze`.
+2. **shim-v3 snapshot tags** (`tags/vYYYY.MM.DD-shim-v3-*/` in the ITW
+   repo): tree copy + `LOCK-<tag>.md` + `RESULT.md` + `<tag>.manifest.md5`
+   (regenerated from the tarball bytes). The `<tag>.tar.gz` (+ `.sha256`)
+   lives on Lustre (`cptp4-tagstage/<tag>/`), NOT in git (see section 1).
+   These are NOT in `lineage.json`. On the pod they are untracked; in the PC
+   clone (`itw-publish`) they ARE committed and carried by an annotated tag.
+   Published so far: `v2026.12.08-shim-v3-m7`, `v2026.12.09-shim-v3-m9`,
+   `v2026.12.10-shim-v3-m9-cpresume` (cp-resume, candidate c51915c9),
+   and `v2026.12.10-shim-v3-m10-cptp4` (cp-tp4, candidate 425aded7; committed
+   locally 2026-12-10, push pending a working network — see 4).
+
+### Rules
+- **Canonical files are byte-frozen.** A published harness/runner
+  (`tests/m9_tp4_captured_runner.py`, `vendored_vllm/m9_tp4_captured.py` at
+  its tag md5, ...) is never edited in place for a campaign. Campaign-owned
+  derivatives get a new name (`tests/m9tp4_runner.py` = canonical harness +
+  instrumentation only) and the baseline tree is md5-verified against the
+  tag copy before iteration 1.
+- **Levers go through apply/revert tooling** (`tests/m9tp4_apply.sh` /
+  `m9tp4_revert.sh`): in-place overwrite that preserves owner/mode, with a
+  per-iteration `.pre` snapshot under `leg-campaign/<suite>/iters/<iter>/`.
+  Never hand-edit a lever file mid-iteration; never multi-lever before
+  re-observe.
+- **Scope is enforced by a hard constraint** (C1: manifest diff of
+  `vendored_vllm/` + `tests/` must be a subset of `scope.editable`), run in
+  yaml order with C2 parity on an INDEPENDENT workload and C3 tooling md5s
+  before any metric gate.
+- **Measurements are taken over ssh** (`autohelix_observe` runs
+  `ssh tj-112 'bash .../tests/m9tp4_observe.sh'`); the baseline lives on the
+  PC (`cp-tp4/baseline.json`, pinned + integrity-hashed). Every observation
+  attaches the baseline path.
+- **GPU etiquette:** cards 4-7 are the TP4 set; observe scripts fail closed
+  on GPU tenants (`ht-smi` process table) and kill stale
+  `tests/m9tp4_runner.py` processes first. Check `ht-smi` before launching;
+  leave no runner behind.
+- **Never edit measure scripts, `scripts/promo/`, or `autohelix/` as a
+  performance lever**; tooling md5 changes are a constraint failure (C3).
+- **Ship/land/retag is a human decision.** A campaign stops at
+  `surpass_stop` and reports; it does not push.
+
+## 4. CURRENT STATE (2026-12-10)
+
+- Latest snapshot tag: **`v2026.12.10-shim-v3-m10-cptp4`** —
+  CP TP=4 leg campaign `cp-tp4-profile-8b`, goal met at iter-2:
+  `cp_tp4_decode_ms_tok` 154.64 -> 65.69 (L-capstream) -> **22.36**
+  (L-capattn), independent re-run observe 22.52. Lever tree md5
+  `vendored_vllm/m9_tp4_captured.py = 425aded77e6087fb03a168381390bd6b`.
+  Evidence: `shim-v3/leg-campaign/cp-tp4/` (STATUS.md, ledger.jsonl,
+  iters/, profile/). Known issues F-TP4-1..6 in the tag's RESULT.md
+  (notably F-TP4-6: one-time 24.68 s first-step warm-up from the lazy
+  attention-graph build).
+  **Publish status (2026-12-10 17:35):** committed in the PC clone as
+  `3197357` on `adapt/qwen3-235b-mars` (parent `edf074e` = remote head) with
+  annotated tag; **NOT yet on GitHub** — the upload link resets (section 1).
+  Push payload is 953 files / 13.4 MB compressed, largest blob 164 KB.
+  To finish from a working network: `cd itw-publish && git push origin
+  adapt/qwen3-235b-mars --tags`, then confirm with
+  `git ls-remote origin refs/heads/adapt/qwen3-235b-mars
+  refs/tags/v2026.12.10-shim-v3-m10-cptp4`.
+- Tooling finding: hcTracer is incompatible with the 4-thread-per-process
+  TP4 harness (F-TP4-2) — `-t api,stream` kills threaded weight load, `-t
+  api` SIGSEGVs at the first concurrent eager step. Use in-process
+  instrumentation (`tests/m9tp4_diag.sh`, `M9TP4_TIMING=1`,
+  `M9TP4_DEVTIME=1`) for attribution on that harness.
+- Session notes at the top level (`SESSIONS-*-<date>.md`,
+  `session-*.md`, `*-summary-*.md`) are historical hand-offs; read the
+  newest by date, trust this MANIFEST for rules.
