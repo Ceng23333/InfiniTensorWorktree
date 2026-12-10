@@ -126,8 +126,8 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
    clone (`itw-publish`) they ARE committed and carried by an annotated tag.
    Published so far: `v2026.12.08-shim-v3-m7`, `v2026.12.09-shim-v3-m9`,
    `v2026.12.10-shim-v3-m9-cpresume` (cp-resume, candidate c51915c9),
-   and `v2026.12.10-shim-v3-m10-cptp4` (cp-tp4, candidate 425aded7; committed
-   locally 2026-12-10, push pending a working network — see 4).
+   and `v2026.12.10-shim-v3-m10-cptp4` (cp-tp4, candidate 425aded7;
+   published to GitHub 2026-12-10, commit `d62a9a7` — see 4).
 
 ### Rules
 - **Canonical files are byte-frozen.** A published harness/runner
@@ -169,14 +169,26 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
   iters/, profile/). Known issues F-TP4-1..6 in the tag's RESULT.md
   (notably F-TP4-6: one-time 24.68 s first-step warm-up from the lazy
   attention-graph build).
-  **Publish status (2026-12-10 17:35):** committed in the PC clone as
-  `3197357` on `adapt/qwen3-235b-mars` (parent `edf074e` = remote head) with
-  annotated tag; **NOT yet on GitHub** — the upload link resets (section 1).
-  Push payload is 953 files / 13.4 MB compressed, largest blob 164 KB.
-  To finish from a working network: `cd itw-publish && git push origin
-  adapt/qwen3-235b-mars --tags`, then confirm with
-  `git ls-remote origin refs/heads/adapt/qwen3-235b-mars
-  refs/tags/v2026.12.10-shim-v3-m10-cptp4`.
+  **Re-run on the frozen tree (2026-12-10, `m10-rerun-20261210-1739`):** 5
+  independent unprofiled observes, all gates PASS (bitwise vs eager, votes
+  match, 73 graphs/rank, md5 guard): 22.16 / 22.68 / 22.74 / 22.75 / 24.12 —
+  **median 22.74, stdev 0.65, goal met 5/5**, reproducing the 22.36 gate
+  value within 1.7%. Result on Lustre:
+  `shim-v3/leg-campaign/cp-tp4/reruns/m10-rerun-20261210-1739/`
+  (`RERUN-RESULT.md`, `rerun_result.json`) and
+  `/private/zenghua/CP-TP4-RERUN-RESULT-20261210.{md,json}`. Rerun tool:
+  `tests/m9tp4_rerun.sh <label> <N>` (md5-guards the tree, never edits it).
+  **PUBLISHED (2026-12-10 17:49):** commit `d62a9a7` on
+  `adapt/qwen3-235b-mars` (parent `edf074e`) + annotated tag
+  `v2026.12.10-shim-v3-m10-cptp4` (tag object `d793be18`, peels to
+  `d62a9a7`) are on GitHub, verified by `ls-remote` right after the push:
+  remote branch `d62a9a7bcf8a79f3e89d0c439cfe54f4badc3667`, remote tag
+  `d793be18ffe30f21969b07d4b6e6ea32a64896eb`. Payload was 953 files /
+  13.4 MB compressed, largest blob 164 KB; the link came up on the 5th
+  probe (4 x `http=000`) and carried it in ~70 s. Publish tool:
+  `cp-tp4/publish.sh` (probe -> push -> verify-by-ls-remote; when checking an
+  ANNOTATED tag, compare the tag OBJECT sha — peel with `^{}` to get the
+  commit; comparing the commit sha against the tag ref is a false negative).
 - Tooling finding: hcTracer is incompatible with the 4-thread-per-process
   TP4 harness (F-TP4-2) — `-t api,stream` kills threaded weight load, `-t
   api` SIGSEGVs at the first concurrent eager step. Use in-process
