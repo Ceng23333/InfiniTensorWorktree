@@ -85,6 +85,7 @@ void run(void *planned_meta) {
     const auto device = p->hidden_states->device();
     const c10::cuda::CUDAGuard device_guard(device.index());
     adaptor::set_aten_stream_to_infinicore();
+    adaptor::trace_mars_aten("moe_fused_dense", "begin");
 
     auto hidden = adaptor::to_aten_tensor(p->hidden_states);
     auto w13 = adaptor::to_aten_tensor(p->w13);
@@ -130,6 +131,7 @@ void run(void *planned_meta) {
     stack.emplace_back(); // w2_bias
 
     mars_fused_experts_op().callBoxed(stack);
+    adaptor::trace_mars_aten("moe_fused_dense", "end");
     if (stack.empty() || !stack[0].isTensor()) {
         throw std::runtime_error("Mars fused MoE op did not return a tensor");
     }

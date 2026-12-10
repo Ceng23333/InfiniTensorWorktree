@@ -84,6 +84,21 @@ bool MhaKVCache::supports_device_graph_capture(
           && seqlens_k->shape() == Shape({64})
           && block_table->size(0) == 64
           && block_table->size(1) > 0;
+    // Qwen3-235B TP8 paged decode: dynamic batch, 8 local Q heads, and one
+    // replicated local KV head after GQA sharding. Concurrency is represented
+    // by the leading dimension rather than a fixed benchmark batch size.
+    const bool qwen3_mars_tp8_gqa_decode
+        = q->size(1) == 1
+          && out->shape() == q->shape()
+          && q->size(2) == 8
+          && q->size(3) == 128
+          && k_cache->size(0) > 0
+          && k_cache->size(1) == 256
+          && k_cache->size(2) == 1
+          && k_cache->size(3) == 128
+          && seqlens_k->shape() == Shape({q->size(0)})
+          && block_table->size(0) == q->size(0)
+          && block_table->size(1) > 0;
     // MiniCPM5-2B TP1 decode: fused QKV Q view, paged KV [NUM_BLOCKS,256,2,128].
     const bool minicpm5_2b_shape = q->shape() == Shape({1, 1, 16, 128})
                                 && out->shape() == Shape({1, 1, 16, 128})
@@ -134,6 +149,7 @@ bool MhaKVCache::supports_device_graph_capture(
                                         || (p11_shape && p11_layout)
                                         || (p14_shape && p14_layout)
                                         || (qwen3_8b_tp4_p64_shape && p13_layout)
+                                        || (qwen3_mars_tp8_gqa_decode && p13_layout)
                                         || (minicpm5_2b_shape && minicpm5_2b_layout)
                                         || (minicpm5_16a3_shape && minicpm5_16a3_layout);
     const auto dtype = q->dtype();
@@ -143,7 +159,12 @@ bool MhaKVCache::supports_device_graph_capture(
         = device.type() == Device::Type::kMars
           && qwen3_8b_tp4_p64_shape
           && p13_layout;
+    const bool mars_qwen3_tp8_gqa_decode
+        = device.type() == Device::Type::kMars
+          && qwen3_mars_tp8_gqa_decode
+          && p13_layout;
     const bool ok = (supported_device || mars_qwen3_8b_decode)
+                 || mars_qwen3_tp8_gqa_decode
                  && same_device(q)
                  && same_device(k_cache)
                  && same_device(v_cache)

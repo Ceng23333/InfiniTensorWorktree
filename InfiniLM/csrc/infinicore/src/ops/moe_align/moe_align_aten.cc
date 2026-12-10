@@ -169,6 +169,7 @@ void run(void *planned_meta) {
     auto *p = reinterpret_cast<PlannedMeta *>(planned_meta);
     using namespace ::infinicore::adaptor;
     set_aten_stream_to_infinicore();
+    trace_mars_aten("moe_align", "begin");
 
 
     at::Tensor expert_map_aten;
@@ -187,6 +188,7 @@ void run(void *planned_meta) {
         static_cast<int64_t>(p->num_experts),
         static_cast<int64_t>(p->block_size),
         p->pad_sorted_token_ids);
+    trace_mars_aten("moe_align", "end");
 }
 
 void cleanup(void **planned_meta_ptr) {

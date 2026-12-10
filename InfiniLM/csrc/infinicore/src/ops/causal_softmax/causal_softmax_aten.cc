@@ -27,6 +27,7 @@ void run(void *planned_meta) {
     auto *p = reinterpret_cast<PlannedMeta *>(planned_meta);
     using namespace ::infinicore::adaptor;
     set_aten_stream_to_infinicore();
+    trace_mars_aten("causal_softmax", "begin");
 
     auto input = to_aten_tensor(p->input);
     auto output = to_aten_tensor(p->output);
@@ -57,6 +58,7 @@ void run(void *planned_meta) {
 
     auto probs = at::softmax(scores, /*dim=*/-1);
     output.copy_(probs);
+    trace_mars_aten("causal_softmax", "end");
 }
 
 void cleanup(void **planned_meta_ptr) {
