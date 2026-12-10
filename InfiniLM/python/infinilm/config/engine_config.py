@@ -70,6 +70,7 @@ class EngineConfig:
     use_legacy_moe: bool = False
     kv_transfer_config: Optional[KVTransferConfig] = None
     enable_prefix_caching: bool = True
+    model_backend: str = "native"  # "native" (C++ InferEngine) or "shim" (M4-S1 ShimInferEngine)
 
     def __post_init__(self) -> None:
         self.attn_backend = resolve_attention_backend(
@@ -88,6 +89,8 @@ class EngineConfig:
 
         if self.weight_load_mode not in {"async", "sync"}:
             raise ValueError("weight_load_mode must be either 'async' or 'sync'")
+        if self.model_backend not in {"native", "shim"}:
+            raise ValueError("model_backend must be either 'native' or 'shim'")
 
         if (
             self.kv_transfer_config is not None

@@ -86,17 +86,32 @@ class ModelRunner:
         logger.info(f"kv_transfer_config: {self.kv_transfer_config}")
 
         self._init_mars_kernel_bridge()
-        self._init_device()
-        self._reserve_mars_aten_workspace()
+        if config.model_backend == "shim":
+            # M4-S1: keep infinicore runtime objects OUT of the shim process.
+            # The facade executes on real-torch(mars); initializing infinicore
+            # (device objects, pybind cache configs) in the same process
+            # perturbs kernel numerics (E0-class shared-runtime coupling;
+            # probes 2026-12-06: identical op streams, corrupted values).
+            self.device = None
+            if self.config.dtype not in {"float32", "float16", "bfloat16"}:
+                raise ValueError(f"Unsupported dtype: '{self.config.dtype}'")
+            self.dtype = self.config.dtype
+        else:
+            self._init_device()
 
         # Initialize KV cache based on cache type
         if config.cache_type == "static":
-            cache_config = StaticKVCacheConfig(
-                max_batch_size=1, max_cache_len=config.max_cache_len
+            cache_config = (
+                None
+                if config.model_backend == "shim"
+                else StaticKVCacheConfig(
+                    max_batch_size=1, max_cache_len=config.max_cache_len
+                )
             )
-            logger.info(
-                f"Using Static KV Cache with max_cache_len={config.max_cache_len}"
-            )
+            if cache_config is not None:
+                logger.info(
+                    f"Using Static KV Cache with max_cache_len={config.max_cache_len}"
+                )
         elif config.cache_type == "paged":
             cache_config = PagedKVCacheConfig(
                 num_blocks=config.num_blocks,
@@ -110,26 +125,40 @@ class ModelRunner:
         # InferEngine creates the per-node TP communicator first. For PP it then
         # uses the short-lived C++ TCP rendezvous to bootstrap one global
         # InfiniCCL communicator spanning every (PP stage, TP rank) pair.
-        self.model_engine = InferEngine(
-            model_path=config.model_path,
-            device=self.device,
-            distributed_config=DistConfig(
-                config.tensor_parallel_size,
-                moe_ep_backend=config.moe_ep_backend,
-                moe_ep_size=config.moe_ep_size,
-                pp_size=config.pipeline_parallel_size,
-                pp_stage=config.pipeline_parallel_stage,
-                master_addr=config.master_addr,
-                master_port=config.master_port,
-            ),
-            cache_config=cache_config,
-            enable_graph_compiling=config.enable_graph,
-            attention_backend=config.attn_backend,
-            use_mla=config.use_mla,
-            weight_load_mode=config.weight_load_mode,
-            use_legacy_moe=config.use_legacy_moe,
-            pre_transpose=config.pre_transpose,
-        )
+        if config.model_backend == "shim":
+            # M4-S1 (W13): the shim-executed HF model slots into the InferEngine
+            # position (duck-typed; C++ path below stays the default/fallback).
+            import sys as _sys
+
+            _shim_root = os.environ.get(
+                "INFINITORCH_SHIM_ROOT", "/private/zenghua/projects/infini-torch-shim"
+            )
+            if _shim_root not in _sys.path:
+                _sys.path.insert(0, _shim_root)
+            from shim_engine import ShimInferEngine
+
+            self.model_engine = ShimInferEngine(config, cache_config)
+        else:
+            self.model_engine = InferEngine(
+                model_path=config.model_path,
+                device=self.device,
+                distributed_config=DistConfig(
+                    config.tensor_parallel_size,
+                    moe_ep_backend=config.moe_ep_backend,
+                    moe_ep_size=config.moe_ep_size,
+                    pp_size=config.pipeline_parallel_size,
+                    pp_stage=config.pipeline_parallel_stage,
+                    master_addr=config.master_addr,
+                    master_port=config.master_port,
+                ),
+                cache_config=cache_config,
+                enable_graph_compiling=config.enable_graph,
+                attention_backend=config.attn_backend,
+                use_mla=config.use_mla,
+                weight_load_mode=config.weight_load_mode,
+                use_legacy_moe=config.use_legacy_moe,
+                pre_transpose=config.pre_transpose,
+            )
 
         if self.model_engine.model_type == "minicpm_eagle":
             raise RuntimeError(
@@ -138,8 +167,9 @@ class ModelRunner:
                 "this checkpoint through --draft-model for Eagle speculative decoding."
             )
 
-        # Load model weights
-        if not self.config.skip_load:
+        # Load model weights (the shim backend loads its own weights via the
+        # infinitorch parallel loader inside ShimInferEngine)
+        if not self.config.skip_load and self.config.model_backend != "shim":
             load_model_state_dict_by_file(
                 self.model_engine, config.model_path, dtype=self.model_engine.dtype
             )

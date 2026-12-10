@@ -571,6 +571,7 @@ class LLM:
         skip_load: bool = False,
         use_legacy_moe: bool = False,
         enable_prefix_caching: bool = True,
+        model_backend: str = "native",
     ):
         """Initialize LLM.
 
@@ -623,6 +624,7 @@ class LLM:
             skip_load=skip_load,
             use_legacy_moe=use_legacy_moe,
             enable_prefix_caching=enable_prefix_caching,
+            model_backend=model_backend,
         )
         self.engine = LLMEngine(config)
         self.config = config

@@ -96,3 +96,39 @@ def random_sample(logits, random_val, topp, topk, temperature, *, out=None):
         return Tensor(_infinicore.random_sample(*arguments))
     _infinicore.random_sample_(_unwrap(out), *arguments)
     return out
+
+
+def mul(input, other, *, out=None):
+    if out is None:
+        return Tensor(_infinicore.mul(_unwrap(input), _unwrap(other)))
+    _infinicore.mul_(_unwrap(out), _unwrap(input), _unwrap(other))
+    return out
+
+
+def mul_scalar(input, alpha, *, out=None):
+    if out is None:
+        return Tensor(_infinicore.mul_scalar(_unwrap(input), alpha))
+    _infinicore.mul_scalar_(_unwrap(out), _unwrap(input), alpha)
+    return out
+
+
+def rotary_embedding(positions, query, key, cos_sin_cache, head_size, is_neox,
+                     rope_dim_offset=0, inverse=False):
+    """In-place RoPE on `query` (and optional `key`) from a fused cos_sin cache.
+
+    `is_neox=True` selects the GPT-NeoX half-rotation style (Qwen3-family);
+    `is_neox=False` selects the GPT-J interleaved style. Returns `query` when
+    `key` is None, else the (query, key) pair.
+    """
+    raw_key = None if key is None else _unwrap(key)
+    _infinicore.rotary_embedding_(
+        _unwrap(positions),
+        _unwrap(query),
+        raw_key,
+        _unwrap(cos_sin_cache),
+        head_size,
+        is_neox,
+        rope_dim_offset,
+        inverse,
+    )
+    return query if key is None else (query, key)

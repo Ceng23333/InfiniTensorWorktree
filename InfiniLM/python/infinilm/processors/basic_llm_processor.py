@@ -136,6 +136,27 @@ class BasicLLMProcessor(InfinilmProcessor):
             total_kv_len = req.get_total_length()
             input_offsets = [0, 1]
 
+        import os
+
+        if os.environ.get("INFINILM_SHIM_BACKEND") == "1":
+            # M4-S1: shim backend consumes plain Python inputs — ZERO
+            # infinicore allocations in the step path (the facade executes on
+            # real-torch(mars); keeping the infinicore runtime out of the loop
+            # is a standing rule of the shim integration, probes 2026-12-06).
+            return {
+                "input_ids": input_ids,
+                "position_ids": position_ids,
+                "past_kv_lengths": [past_kv_len],
+                "total_kv_lengths": [total_kv_len],
+                "input_offsets": input_offsets,
+                "cu_seqlens": [0, total_kv_len],
+                "block_tables": None,
+                "slot_mapping": None,
+                "temperature": temperature,
+                "top_k": top_k,
+                "top_p": top_p,
+            }
+
         return {
             "input_ids": infinicore.from_list(input_ids, dtype=infinicore.int64),
             "position_ids": infinicore.from_list(position_ids, dtype=infinicore.int64),

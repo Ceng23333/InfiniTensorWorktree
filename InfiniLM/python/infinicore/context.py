@@ -26,6 +26,21 @@ def sync_device():
     _infinicore.sync_device()
 
 
+def memory_stats():
+    """E0 allocator observability (mem-mechanism campaign, 2026-12-05).
+
+    Process-global stats over every MemoryAllocator: live/peak bytes,
+    alloc/free call counts, live pointer count.
+    """
+    return _infinicore.memory_stats()
+
+
+
+def retain_external(ptr, size):
+    """W11/E5: register foreign (holder-owned) memory so graph capture can retain it."""
+    _infinicore.retain_external(ptr, size)
+
+
 def is_graph_recording():
     return _infinicore.is_graph_recording()
 
