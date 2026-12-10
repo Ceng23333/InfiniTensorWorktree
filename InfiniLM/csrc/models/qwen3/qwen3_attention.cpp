@@ -1,4 +1,6 @@
 #include "qwen3_attention.hpp"
+#include <unistd.h>
+#include "../../debug_utils/graph_checkpoint.hpp"
 #include "../../global_state/global_state.hpp"
 #include "../../layers/attention/attention.hpp"
 #include "../../utils.hpp"
@@ -68,10 +70,29 @@ infinicore::Tensor Qwen3Attention::forward_static_(const infinicore::Tensor &pos
     size_t seq_len = shape[1];
 
     // 1. Project Q, K, V
+    infinicore::context::syncDevice();  // ABTEST: async-hazard diagnosis
+    if (layer_idx_ == 0) {
+        // ABTEST: pid-suffixed dumps so concurrent rank workers do not clobber
+        const std::string abtag = "d" + std::to_string(infinicore::context::getDevice().index());
+        debug::graph_checkpoint("ab_input_" + abtag, hidden_states_mutable);
+        debug::graph_checkpoint("ab_fused_w_" + abtag, qkv_proj_->get_param("weight"));
+    }
     auto [q, k, v] = qkv_proj_->forward_split(hidden_states_mutable);
+    if (layer_idx_ == 0) {
+        const std::string abtag = "d" + std::to_string(infinicore::context::getDevice().index());
+        debug::graph_checkpoint("ab_q_" + abtag, q);
+        debug::graph_checkpoint("ab_q_contig_" + abtag, q->contiguous());
+        debug::graph_checkpoint("ab_k_" + abtag, k);
+        debug::graph_checkpoint("ab_v_" + abtag, v);
+        debug::graph_checkpoint("ab_input_" + abtag, hidden_states_mutable);
+    }
 
     q = q_norm_->forward(q->view({batch_size * seq_len, num_attention_heads_, head_dim_}));
     k = k_norm_->forward(k->view({batch_size * seq_len, num_key_value_heads_, head_dim_}));
+    if (layer_idx_ == 0) {
+        debug::graph_checkpoint("l0_attn_q_norm", q);
+        debug::graph_checkpoint("l0_attn_k_norm", k);
+    }
 
     // 2. Reshape for multi-head attention
     auto q_reshaped = q->view({batch_size, seq_len, num_attention_heads_, head_dim_});
@@ -96,9 +117,16 @@ infinicore::Tensor Qwen3Attention::forward_static_(const infinicore::Tensor &pos
     // 4. Apply RoPE to QK
     rotary_emb_->forward(q_reshaped, pos_ids_for_rope, true);
     rotary_emb_->forward(k_reshaped, pos_ids_for_rope, true);
+    if (layer_idx_ == 0) {
+        debug::graph_checkpoint("l0_attn_q_rope", q_reshaped);
+        debug::graph_checkpoint("l0_attn_k_rope", k_reshaped);
+    }
 
     // 6. Attn Backend calculate
     auto attn_output = attn_->forward(q_reshaped, k_reshaped, v_reshaped);
+    if (layer_idx_ == 0) {
+        debug::graph_checkpoint("l0_attn_output", attn_output);
+    }
 
     // 7. Project output
     auto output = o_proj_->forward(attn_output);

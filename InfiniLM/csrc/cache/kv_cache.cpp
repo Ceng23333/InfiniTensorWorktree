@@ -134,7 +134,10 @@ infinicore::Tensor create_layer_kv_cache(
     infinicore::Shape kv_shape = {
         2, num_blocks_per_layer, block_size, num_rank_k_heads, k_dim};
 
-    infinicore::Tensor kv_cache = infinicore::Tensor::zeros(
+    // Mars does not support bulk memset/H2D initialization of this cache.
+    // Paged caching writes every slot before attention reads it, and reads are
+    // bounded by sequence lengths, so allocation-only is safe.
+    infinicore::Tensor kv_cache = infinicore::Tensor::empty(
         kv_shape,
         dtype,
         rank_info.device);
