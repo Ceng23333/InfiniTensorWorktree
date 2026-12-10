@@ -1,0 +1,92 @@
+{
+ "gate": "G-M2 gate-b [eager/bf16]",
+ "verdict": "PASS",
+ "greedy_match": true,
+ "missing_captures": [],
+ "worst_module": "model.norm",
+ "worst_rel": 0.009433962264150943,
+ "rel_limit": 0.1,
+ "logits_argmax_eq": 1.0,
+ "prefill_ms": 64.67342376708984,
+ "gen_s": 1.4704177379608154,
+ "modules": [
+  {
+   "module": "model.embed_tokens",
+   "maxd": 0.0,
+   "rel": 0.0,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.input_layernorm",
+   "maxd": 0.0,
+   "rel": 0.0,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.self_attn.q_proj",
+   "maxd": 0.0,
+   "rel": 0.0,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.self_attn.q_norm",
+   "maxd": 0.0,
+   "rel": 0.0,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.self_attn",
+   "maxd": 0.0009765625,
+   "rel": 0.002688172043010753,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.mlp.gate_proj",
+   "maxd": 0.0078125,
+   "rel": 0.006535947712418301,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.mlp",
+   "maxd": 0.00070953369140625,
+   "rel": 0.007940573770491803,
+   "argmax_eq": 0.8571428571428571
+  },
+  {
+   "module": "model.layers.0.post_attention_layernorm",
+   "maxd": 0.0234375,
+   "rel": 0.007211538461538462,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0",
+   "maxd": 0.001953125,
+   "rel": 0.005405405405405406,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.1",
+   "maxd": 0.00390625,
+   "rel": 0.008403361344537815,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.norm",
+   "maxd": 0.03125,
+   "rel": 0.009433962264150943,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "lm_head",
+   "maxd": 0.0078125,
+   "rel": 0.007246376811594203,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "logits",
+   "maxd": 0.0078125,
+   "rel": 0.007246376811594203,
+   "argmax_eq": 1.0
+  }
+ ]
+}

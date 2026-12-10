@@ -1,0 +1,72 @@
+{
+ "gate": "G-M3-2",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "check": "arena construction: 2L allocs, 0 frees, exact bytes",
+   "pass": true,
+   "census": {
+    "tag": "arena_construction",
+    "ic": {
+     "live_bytes": 32768,
+     "peak_bytes": 32768,
+     "alloc_count": 4,
+     "free_count": 0
+    },
+    "registry": {
+     "live": 4,
+     "registered": 4,
+     "released": 0
+    }
+   }
+  },
+  {
+   "check": "KV append x2x20: ic alloc_count == 0",
+   "pass": true,
+   "census": {
+    "tag": "kv_append",
+    "ic": {
+     "live_bytes": 0,
+     "peak_bytes": 0,
+     "alloc_count": 0,
+     "free_count": 0
+    },
+    "registry": {
+     "live": 0,
+     "registered": 0,
+     "released": 0
+    }
+   }
+  },
+  {
+   "check": "decode x20: live_bytes delta 0, constant scratch",
+   "pass": true,
+   "scratch_allocs_per_step": 10,
+   "live_bytes_deltas": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "dynamic contrast (torch-side per-step growth)",
+   "pass": true,
+   "census": {
+    "tag": "dynamic_decode",
+    "ic": {
+     "live_bytes": 0,
+     "peak_bytes": 0,
+     "alloc_count": 200,
+     "free_count": 200
+    },
+    "registry": {
+     "live": 0,
+     "registered": 2200,
+     "released": 0
+    }
+   }
+  }
+ ]
+}
