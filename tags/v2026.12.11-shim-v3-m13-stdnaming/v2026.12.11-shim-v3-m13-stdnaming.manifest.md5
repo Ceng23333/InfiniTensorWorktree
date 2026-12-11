@@ -507,8 +507,8 @@ adeaf7538e5b75838de38559c0258101  ./shim-v3/leg-campaign/m11.1/M11.1-FAIR-MATRIX
 aad3eda2eefdffbd02dd57dfc8a4f56b  ./shim-v3/leg-campaign/m11.1/m11_1_textcmp.py
 d5fcfd7850243d685f6d6366b58da318  ./shim-v3/leg-campaign/m12/M12-NI-SUMMARY-20261211.md
 321130139e351d0dc21038bd0f4dc0cf  ./shim-v3/leg-campaign/m12/MILESTONE-M12-NI-THROW-20261211.md
-4825682c24ee2a022c13ccc476126e45  ./shim-v3/leg-campaign/m13/M13-STANDARD-NAMING-RESULT.md
-4745dec9b981aedb17f2e01a525d7405  ./shim-v3/leg-campaign/m13/MILESTONE-M13-STANDARD-NAMING-20261211.md
+923a1a84ea52ee28a3973cc9a738cb22  ./shim-v3/leg-campaign/m13/M13-STANDARD-NAMING-RESULT.md
+c2c897a5d2255db23af59155915f8cf1  ./shim-v3/leg-campaign/m13/MILESTONE-M13-STANDARD-NAMING-20261211.md
 71a322fb4c7ced144edd50605af3ffbe  ./shim-v3/logs/camp32.log
 2be76a5dd78f6952a74060bfcf58442f  ./shim-v3/logs/chain_m6_dp64.log
 7e69ab65ebe60a7c53853a49bc5f4e4a  ./shim-v3/logs/dprime64_wrapper.log
@@ -1149,7 +1149,7 @@ a4f8bf19214c40880b6fb8ff5aaebe9c  ./shim-v3/tests/run_m11_gate_repair_20261210.s
 5757167dce629d2da121bac3ed850c6f  ./shim-v3/tests/run_m11_graphfix_tp4_20261210.sh
 d7ee355d097587a9ab936e5c81efc2f0  ./shim-v3/tests/run_m11_ladder_tune_20261210.sh
 e70f6edac88d46f0d8e14bcf9ca06513  ./shim-v3/tests/run_m12_moe_ni_gate_20261211.sh
-42c7131239205403fc0b1dcbbb20a216  ./shim-v3/tests/run_m13_gate_20261211.sh
+675f92232196fade5c7529d71b6e9fd2  ./shim-v3/tests/run_m13_gate_20261211.sh
 317c50ea49e530f705ccbe32a46a4004  ./shim-v3/tests/run_matrix_full_20261210.sh
 9326fe8be9e8f7a18ae22add9f8d5fb8  ./shim-v3/tests/run_matrix_phase2_20261210.sh
 0b665c082e75ae4c85bcf2ff0d30bbbd  ./shim-v3/tests/run_p_parallel.sh

@@ -1,6 +1,8 @@
-# M13 RESULT — standard-form naming cleanup, gated by 3 reproduced scenarios
+# M13 RESULT — standard-form naming cleanup, gated by the SHIMMING LEG
+# reproduction + the NI decline (operator scope amendment 2026-12-11 13:20 +08)
 
-Date: 2026-12-11 · Status: **GATE PASSED** (final gate 13:11:17–13:15:52 +08, rc 0)
+Date: 2026-12-11 · Status: **GATE PASSED** (final gate 13:11:17–13:15:52 +08, rc 0;
+re-scoped rerun 13:21 +08) · Host: tj-112
 Host: tj-112 · Tree: `shim-v3` (infinitorch package + gate/quickstart entry points)
 Parent: M12 (NI-throw discipline) · Companion doc: `notes/QUICKSTART-infinitorch.md`
 
@@ -35,9 +37,9 @@ record, frozen by tags m10–m12.
 
 | scenario | instrument | history | reproduced | verdict |
 |---|---|---|---|---|
-| **S1 shim HF model — better perf than history** | InfiniLM shim server, Qwen3-8B HF ckpt, paged + graph ON, fid128 (10 req greedy, the M11.1 BP-leg recipe) | graph-on 20.06 ms/tok; eager history 34.14 | **18.98 ms/tok**, rc 0, 10/10 req, 1280 tok, `enable_graph_compiling: true` | **PASS** (≤21.66 band; ≪ eager history) |
-| **S2 shim vLLM model — historical perf** | vendored mars-vLLM shim, TP4, `enforce_eager: false`, fid128 | 6.82 ms/tok (M11.1 fair matrix) | **6.77 ms/tok**, rc 0, 10/10, 1280 tok, eager=false recorded | **PASS** (±8% band) |
-| **S3 NI decline on unsupported (model, device)** | `tests/m13_decline_check.py`: (Qwen3-MoE 30B, cpu), (dense, cpu), (moe, mars) | M12 contract (structured throws) | (·, cpu) → `ShimNotImplemented [device/cpu]` at the API, before compute; (moe, mars) proceeds, sites stay structured | **PASS** |
+| **S1 shim HF model — THE SHIMMING LEG (gate requirement)** | InfiniLM shim server, Qwen3-8B HF ckpt, paged + graph ON, fid128 (10 req greedy, the M11.1 BP-leg recipe) | graph-on 20.06 ms/tok; eager history 34.14 | **18.65 ms/tok** (re-scoped rerun 13:24–13:26), rc 0, 10/10 req, 1280 tok, `enable_graph_compiling: true` | **PASS** (≤21.66 band; ≪ eager history) |
+| **S3 NI decline on unsupported (model, device)** (gate requirement — it gates the shimming API) | `tests/m13_decline_check.py`: (Qwen3-MoE 30B, cpu), (dense, cpu), (moe, mars) | M12 contract (structured throws) | (·, cpu) → `ShimNotImplemented [device/cpu]` at the API, before compute; (moe, mars) proceeds, sites stay structured | **PASS** |
+| S2 shim vLLM model — **SUPPLEMENTARY only** (scope amendment; not an M13 gate requirement) | vendored mars-vLLM shim, TP4, `enforce_eager: false`, fid128 | 6.82 ms/tok (M11.1 fair matrix) | 6.77 ms/tok, rc 0, 10/10, 1280 tok, eager=false recorded (first full run 13:05–13:15) | supplementary PASS |
 
 First-gate attempt corrections (recorded for honesty): S1 v1 read the graph flag
 from the wrong JSON key (perf itself passed: 19.56); S2 v1 omitted

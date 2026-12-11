@@ -90,54 +90,46 @@ else
   TREE=$(collect_tree $SPID); kill -9 $SPID 2>/dev/null; for c in $TREE; do kill -9 $c 2>/dev/null; done
 fi
 
-# ================= S2 — shim vLLM model, historical perf =================
-echo "=== S2 vLLM shim fid128 graph-on (vendored mars vLLM) $(date +%H:%M:%S) ==="
-LAT=$MDIR/s2_vl_fid128.latency.json
-SLOG=$LDIR/s2_server.log
-VLARGS='{"tensor_parallel_size": 4, "dtype": "bfloat16", "enforce_eager": false, "gpu_memory_utilization": 0.85, "max_model_len": 8192}'
+# ================= S2 — vLLM leg (SUPPLEMENTARY, not an M13 gate requirement) =================
+# Operator amendment 2026-12-11: M13's reproduction requirement is the SHIMMING
+# LEG only (S1) + the NI decline (S3). The vLLM-model shim leg runs only when
+# M13_RUN_S2=1 is set; its result is recorded as supplementary evidence.
+# CORRECTED instrument (2026-12-11): infinitorch shimming the vLLM MODEL FILE —
+# vendored_vllm/vllm_qwen3_model_v3.py (the vLLM qwen3.py with
+# `import infinitorch as torch`) driven by tests/m8_vllm_paged.py stage gm84
+# (0.6B, I=128 O=128, paged KV). History: 203.03 ms/tok (M8 gm84; preserved at
+# artifacts/m8_vllm_paged_gm84.history.json). NOT the vanilla vLLM server.
+if [ "${M13_RUN_S2:-0}" = "1" ]; then
+echo "=== S2 infinitorch-shim vLLM model.py gm84 (vendored vllm_qwen3_model_v3) [supplementary] $(date +%H:%M:%S) ==="
 cd $S
-env CUDA_VISIBLE_DEVICES=0,1,2,3 EVAL_VLLM_ARGS="$VLARGS" EVAL_VLLM_LATENCY_OUT=$LAT nohup $PY tests/eval_8b_server_vllm.py 8812 > "$SLOG" 2>&1 &
-SPID=$!
-READY=0; for i in $(seq 1 240); do grep -q "ready in" "$SLOG" 2>/dev/null && { READY=1; break; }; kill -0 $SPID 2>/dev/null || break; sleep 5; done
+[ -f artifacts/m8_vllm_paged_gm84.json ] && [ ! -f artifacts/m8_vllm_paged_gm84.history.json ] && \
+  cp artifacts/m8_vllm_paged_gm84.json artifacts/m8_vllm_paged_gm84.history.json
 S2V=1
-if [ "$READY" = "1" ]; then
-  curl -s http://127.0.0.1:8812/health >/dev/null
-  $PY -m evalscope.cli.cli eval \
-    --model qwen3-8b-matrixVL-tp4 --api-url http://127.0.0.1:8812/v1 --api-key EMPTY \
-    --datasets general_qa \
-    --dataset-args "{\"general_qa\": {\"local_path\": \"$D0\", \"prompt_template\": \"$TPL\", \"metric_list\": [\"BLEU\", \"Rouge\"]}}" \
-    --generation-config "{\"max_tokens\": 128, \"temperature\": 0}" \
-    --limit 10 --eval-batch-size 1 --timeout 1200 \
-    --work-dir "$W/workdir/m13_vlgraph_TP4_fid128" > "$LDIR/s2_eval.log" 2>&1
-  RC=$?
-  collect_tree () { local KIDS; KIDS=$(pgrep -P "$1" 2>/dev/null) || return 0; local k; for k in $KIDS; do echo "$k"; collect_tree "$k"; done; }
-  TREE=$(collect_tree $SPID); kill $SPID 2>/dev/null; sleep 5; kill -9 $SPID 2>/dev/null; for c in $TREE; do kill -9 $c 2>/dev/null; done
-  pkill -9 -f 'VLLM::' 2>/dev/null
-  $PY - "$LAT" "$RC" <<'PYEOF' && S2V=0
+$PY tests/m8_vllm_paged.py gm84 --model /private/zenghua/Qwen3-0.6B 2>&1 | tail -4 | tee "$LDIR/s2.log"
+$PY - artifacts/m8_vllm_paged_gm84.json <<'PYEOF' && S2V=0
 import json, sys
-d = json.load(open(sys.argv[1])); rc = int(sys.argv[2])
-hist = 6.82  # M11.1 fair matrix v2, VL-TP4 graph-on fid128 decode p50
-p50 = d.get("decode_ms_per_tok_p50")
-ok = bool(p50 and rc == 0 and d.get("request_count") == 10
-          and d.get("total_gen_tokens") == 1280 and abs(p50 - hist) / hist <= 0.08
-          and (d.get("vllm_args") or {}).get("enforce_eager") is False)
-d["m13_gate"] = {"ok": ok, "history_ms_tok": hist, "band": [round(hist*0.92, 2), round(hist*1.08, 2)],
-                 "verdict": "PASS — reproduces the historical vLLM-shim perf" if ok else "FAIL"}
+d = json.load(open(sys.argv[1]))
+hist = 203.03  # M8 gm84 historical datum (same instrument, same model, same I/O)
+p50 = d.get("ms_tok_decode")
+ok = bool(p50 and d.get("e0_clean") and p50 <= hist * 1.10)
+d["m13_gate"] = {"ok": ok, "history_ms_tok": hist, "band_max": round(hist * 1.10, 2),
+                 "verdict": ("PASS — infinitorch-shim vLLM model.py perf reproduces history"
+                             if ok else "FAIL")}
 json.dump(d, open(sys.argv[1], "w"), indent=1)
-print(f"S2: decode_p50={p50} rc={rc} band={hist}*±8% -> {'PASS' if ok else 'FAIL'}")
+print(f"S2: gm84 decode={p50} ms/tok band<={round(hist*1.10,2)} -> {'PASS' if ok else 'FAIL'}")
 sys.exit(0 if ok else 1)
 PYEOF
 else
-  echo "S2 server NOT READY"; tail -25 "$SLOG"
-  collect_tree () { local KIDS; KIDS=$(pgrep -P "$1" 2>/dev/null) || return 0; local k; for k in $KIDS; do echo "$k"; collect_tree "$k"; done; }
-  TREE=$(collect_tree $SPID); kill -9 $SPID 2>/dev/null; for c in $TREE; do kill -9 $c 2>/dev/null; done
+  echo "=== S2 SKIPPED (supplementary leg; set M13_RUN_S2=1 to include) ==="
+  S2V=""
+  echo '{"leg":"vllm-model-shim","supplementary":true,"skipped":true,"reason":"M13 scope amendment: reproduction requirement is the shimming leg (S1) + NI decline (S3)"}' > "$MDIR/s2_skipped.json"
 fi
 
-echo "=== verdicts: S1=$S1V S2=$S2V S3=$S3"
-if [ "$S1V" = "0" ] && [ "$S2V" = "0" ] && [ "$S3" = "0" ]; then
-  echo '{"scenario_s1_hf_shim": "PASS", "scenario_s2_vllm_shim": "PASS", "scenario_s3_ni_decline": "PASS", "verdict": "PASS"}' > "$MDIR/gate_result.json"
+echo "=== verdicts: S1=$S1V S3=$S3 (S2 supplementary: ${S2V:-skipped})"
+if [ "$S1V" = "0" ] && [ "$S3" = "0" ]; then
+  echo "{\"scenario_s1_shimming_leg\": \"PASS\", \"scenario_s3_ni_decline\": \"PASS\", \"scenario_s2_vllm_model_shim\": \"supplementary(${S2V:-skipped})\", \"scope\": \"M13 amendment: reproduction requirement is the shimming leg\", \"verdict\": \"PASS\"}" > "$MDIR/gate_result.json"
   echo "M13_STD_NAMING_GATE_DONE rc=0 $(date +%T)"; exit 0
 else
-  echo "{\"scenario_s1_hf_shim\": \"$([ $S1V = 0 ] && echo PASS || echo FAIL)\", \"scenario_s2_vllm_shim\": \"$([ $S2V = 0 ] && echo PASS || echo FAIL)\", \"scenario_s3_ni_decline\": \"$([ $S3 = 0 ] && echo PASS || echo FAIL)\", \"verdict\": \"FAIL\"}" > "$MDIR/gate_result.json"
+  echo "{\"scenario_s1_shimming_leg\": \"$([ $S1V = 0 ] && echo PASS || echo FAIL)\", \"scenario_s3_ni_decline\": \"$([ $S3 = 0 ] && echo PASS || echo FAIL)\", \"scenario_s2_vllm_model_shim\": \"supplementary(${S2V:-skipped})\", \"verdict\": \"FAIL\"}" > "$MDIR/gate_result.json"
   echo "M13_STD_NAMING_GATE_FAILED rc=1"; exit 1
 fi

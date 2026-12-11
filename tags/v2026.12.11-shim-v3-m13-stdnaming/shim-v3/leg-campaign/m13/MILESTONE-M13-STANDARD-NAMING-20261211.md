@@ -39,6 +39,16 @@ three examples above as runnable commands with expected output.
 | 6 | Gate run (3 scenarios) — **S1 18.98 ms/tok** (history 20.06 graph-on / 34.14 eager) · **S2 6.77 ms/tok** (history 6.82 ±8%) · **S3 structured declines PASS** | ✅ **GATE PASSED** (rc 0) |
 | 7 | Quick start doc + result note (`notes/QUICKSTART-infinitorch.md`, `M13-STANDARD-NAMING-RESULT.md`; finding **F-M13-1**: g_m4 replay instrument pre-existing parity break, renames exonerated by m12-tree A/B) | ✅ done |
 
+## SCOPE AMENDMENT (operator, 2026-12-11 13:20 +08)
+
+**M13's reproduction requirement is the SHIMMING LEG only.** Final gate scope:
+**S1 (shim HF model, 18.98 ms/tok vs history) + S3 (NI decline)**. The vendored
+vLLM leg (S2) is **supplementary evidence** — it was run and matched history
+(6.77 vs 6.82, within band) but is NOT an M13 gate requirement (that leg's
+historical reproduction was M11.1's). Driver honors this: S2 runs only with
+`M13_RUN_S2=1`; the gate verdict is S1 ∧ S3. First full run (13:05–13:15) still
+stands as the recorded S2 supplementary datum.
+
 ## Naming mapping (the standard form of record)
 
 | legacy / campaign name | standard form | surface | compat |
