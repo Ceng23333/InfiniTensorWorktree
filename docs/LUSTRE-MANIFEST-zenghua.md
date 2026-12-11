@@ -259,3 +259,32 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
 - Session notes at the top level (`SESSIONS-*-<date>.md`,
   `session-*.md`, `*-summary-*.md`) are historical hand-offs; read the
   newest by date, trust this MANIFEST for rules.
+
+## 2026-12-11 18:2x +08 - M14 publish: v2026.12.11-shim-v3-m14-cpbackend (captured_tp engine)
+
+- **M14 GATE PASSED** (all six stages, host tj-112, 16:43-17:38 +08; driver
+  shim-v3/tests/run_m14_gate_20261212.sh, marker M14_CP_BACKEND_GATE_DONE
+  rc=0). The captured_tp engine (infinitorch/backends/captured_tp.py) is
+  the CP captured-TP4 path as an EXPLICIT underlying engine: attach -> warm ->
+  generate -> stats -> release; frozen module md5 961917921f... verified at
+  attach; attach-time structured declines (MoE / <4 cards / non-dense /
+  arena overflow); one engine per process (F-M9-13). model.generate()
+  untouched; no ackend= kwarg.
+- **G-D ladder (J1 acceptance)** vs the M11.1 served column (+-8%), 5/5 in
+  band, 0 lazy builds, votes+parity clean: fid128 24.51 (25.15) /
+  in2k_128 28.21 (26.86) / in2k_512 29.58 (28.25) / in4k_128 31.54 (30.52) /
+  in4k_512 33.37 (31.45) ms/tok, server-internal accounting; 201,960 attn
+  graphs/rank, 0 eager fallbacks. **G-F** native leg (client-side family):
+  27.11 <= 31.89 band, 10/10, 0 errors, 1280 tok.
+- Publish (this PC, per operator "push via local pc"): tag dir
+  	ags/v2026.12.11-shim-v3-m14-cpbackend/ committed in
+  4c4bf71 (freeze of record) after 2ac0c42 (m13 tag-dir corrections
+  riding this freeze per the no-tag-rewrite rule). Manifest 1208/1208
+  verified byte-exact vs the tarball re-extraction (md5 per file: 0
+  mismatches). Lustre original: cptp4-tagstage/v2026.12.11-shim-v3-m14-cpbackend/,
+  tarball sha256 901b50f2d49dc9abe9e72e5ad003da35962d555db53f4045be52c904eeefbe04.
+- Result notes: shim-v3/notes/RESULT-M14-cpbackend-20261211.md +
+  QUICKSTART Example 4 (shim-v3/notes/QUICKSTART-infinitorch.md).
+- Both legs ON DEMAND: R1 via captured_tp.attach(...) (Example 4), R2 via
+  the G-F invocation; markers logs/m14/M14_CP_PHASE_DONE /
+  M14_BPPROD_ON_DEMAND_DONE sequence the host.
