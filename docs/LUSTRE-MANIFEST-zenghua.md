@@ -332,3 +332,13 @@ Publishing-clone working tree tarballs also deleted (untracked since
   on-demand leg), Example 5 = captured_tp engine; heading corruption of the
   first Example 4 append fixed.
 - Doc-only; rides the next freeze per the no-tag-rewrite rule.
+
+### 2026-12-11 19:5x +08 - ARCH doc: infinitorch shim vs InfiniLM native (+ captured_tp third column)
+
+New: shim-v3/notes/ARCH-shim-vs-native-20261211.md - Mermaid-architected
+comparison of the two stacks (entry point, op dispatch/NI discipline, KV
+memory, graphs, TP, deployment shape), decode-step sequence diagram, memory
+architecture, the captured_tp engine as the shim's own TP4 backend, and a
+which-stack-when table tied to the quickstart perf matrix (3+1 legs).
+Quickstart gained a cross-ref under the perf matrix. Doc-only; rides the
+next freeze.
