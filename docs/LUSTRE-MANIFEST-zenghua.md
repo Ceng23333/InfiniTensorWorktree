@@ -342,3 +342,15 @@ architecture, the captured_tp engine as the shim's own TP4 backend, and a
 which-stack-when table tied to the quickstart perf matrix (3+1 legs).
 Quickstart gained a cross-ref under the perf matrix. Doc-only; rides the
 next freeze.
+
+### 2026-12-11 21:0x +08 - QUICKSTART Example 6: shimming a FOREIGN model.py (editing recipe)
+
+New Example 6 in shim-v3/notes/QUICKSTART-infinitorch.md: the two ways a
+foreign model file meets the shim - 6a HF modeling file bound WITHOUT edits
+(from_modeling_file: AST inventory -> template bind, fails loudly on
+drift); 6b foreign engine model.py (vLLM-style) vendored with the import
+flip (import infinitorch as torch) + facade wiring + recorded bridge hops,
+M8 discipline (structure frozen, only shape-only hops bridged, sanctioned
+ops only, parity before perf, NI ledger enumerates YOUR file's missing
+surface). Sections reordered: Perf matrix, Examples 1-6, config reference.
+Doc-only; rides the next freeze.
