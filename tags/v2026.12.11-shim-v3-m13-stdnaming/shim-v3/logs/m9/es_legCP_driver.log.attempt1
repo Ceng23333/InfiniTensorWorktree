@@ -1,0 +1,4 @@
+=== leg CP: shim captured PAGED decoder via greedy server 11:08:11 ===
+server pid=451429
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "CP"} <- health

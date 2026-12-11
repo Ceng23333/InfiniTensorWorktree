@@ -1,0 +1,19 @@
+[watch] waiting for /private/zenghua/Qwen3-0.6B ...
+[watch] poll 1: cfg=1 weights=1 size=1517510512
+[watch] poll 2: cfg=1 weights=1 size=1517510512
+[watch] poll 3: cfg=1 weights=1 size=1517510512
+[watch] SYNC READY
+[watch] num_hidden_layers=28
+s64_selftest EXIT=0
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0
+s64_replay EXIT=0
+[2026-12-08 14:08:37.493] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+s64_gate_a EXIT=0
+[gate-a] parity: argmax-eq=1.0000 KL=1.155e-03 greedy common prefix 29/24
+[gate-a] verdict: PASS
+=== 0.6B CHAIN DONE ===
+--- artifacts/postfix/s64_gate_a.json
+"verdict": "PASS"
+--- artifacts/postfix/s64_replay.json
+"verdict": "PASS"

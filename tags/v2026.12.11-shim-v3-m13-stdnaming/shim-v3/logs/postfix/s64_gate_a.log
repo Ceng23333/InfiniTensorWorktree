@@ -1,0 +1,9 @@
+[gate-a] entry file: /opt/conda/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py
+[gate-a] plan bound: sha256=ca9535e36ea4e689... layers=28
+[gate-a] file ops: ['arange', 'contiguous', 'reshape', 'transpose', 'view']
+[gate-a] weights: 311 tensors (2s)
+[gate-a] TEXT: 'The capital of France is Paris. The capital of France is also the capital of the Republic of France. The capital of France is also the capital'
+[gate-a] avg pos 160.2 ms (incl prefill)
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7012.38it/s]
+[gate-a] parity: argmax-eq=1.0000 KL=1.155e-03 greedy common prefix 29/24
+[gate-a] verdict: PASS

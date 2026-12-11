@@ -1,0 +1,19 @@
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 5c4a66928d2cff0bb241710006310522
+[tp4camp] loading HF reference on card 4 ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6329.53it/s]
+[tp4camp] HF ref tokens: [12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722]
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+/opt/conda/lib/python3.10/site-packages/torch/cuda/graphs.py:130: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /workspace/framework/hcPytorch/aten/src/ATen/cuda/CUDAGraph.cpp:145.)
+  super().capture_end()
+[m9cap4 r1] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[tp4camp] graphs live per rank (gA/gB/gC): [[36, 36, 1], [0, 0, 0], [0, 0, 0], [0, 0, 0]] | load 23.1s capture 1.0s
+[tp4camp] TP4-eager tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315, 17689, 374, 24081, 13, 576, 6722, 315, 9856, 374, 19846, 13, 576, 6722, 315, 279, 25662, 374, 37741, 13, 576] (251.7 ms/tok)
+[tp4camp] TP4-captured tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315, 17689, 374, 24081, 13, 576, 6722, 315, 9856, 374, 19846, 13, 576, 6722, 315, 279, 25662, 374, 37741, 13, 576]
+[tp4camp] ms/tok captured: 152.9 (eager 251.7)
+[tp4camp] step ms p50 per rank: [149.05728213489056, 148.99022690951824, 149.2174193263054, 149.03840981423855]
+[tp4camp] captured-vs-eager first divergence: None | vs HF: 5 | min margin: 0.125
+[tp4camp] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210130935.json
+TP4 CAPTURED RESULT: PASS

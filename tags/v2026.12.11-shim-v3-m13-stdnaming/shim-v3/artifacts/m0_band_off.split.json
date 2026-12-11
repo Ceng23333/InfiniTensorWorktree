@@ -1,0 +1,24 @@
+{
+  "driver": "postprocess_split.py",
+  "mode": "off",
+  "enable_graph": false,
+  "init_s": 463.9,
+  "capture_s": 1.153,
+  "cases": {
+    "qs": {
+      "warmup_s": 1.153,
+      "prefill_1tok_s": 0.073,
+      "decode_ms_per_token": 72.4,
+      "ms_per_token_incl_prefill": 72.4,
+      "text": " Paris. What is the capital of Germany? The capital of Germany is Berlin. Berlin is the largest city in Germany and serves as the political, cultural, and"
+    },
+    "long": {
+      "warmup_s": 0.312,
+      "prefill_1tok_s": 0.077,
+      "decode_ms_per_token": 69.1,
+      "ms_per_token_incl_prefill": 69.3,
+      "text": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps"
+    }
+  },
+  "runner_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m0_band_off.json"
+}

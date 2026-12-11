@@ -1,0 +1,17 @@
+== preflight
+preflight clean 13:11:17
+=== S3 NI decline check 13:11:17 ===
+[S3] d1_moe_cpu: ok  {'surface': 'device', 'op': 'cpu', 'reason': "device 'cpu' has no implemented shim surface (no ic kernels; vendor ops would fail on mixed devices)"}
+[S3] d2_dense_cpu: ok  {'surface': 'device', 'op': 'cpu'}
+[S3] d3_moe_cuda: ok  {'surface': 'moe.router', 'op': 'softmax_topk_route'}
+[S3] d4_structured_type: ok  {}
+M13 DECLINE VERDICT: PASS
+=== S1 HF-shim served fid128 graph-on (InfiniLM shim, Qwen3-8B) 13:11:51 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+S1: decode_p50=18.9762 rc=0 graph_recorded=True band<=21.66 (history eager 34.14) -> PASS
+=== S2 vLLM shim fid128 graph-on (vendored mars vLLM) 13:13:39 ===
+tests/run_m13_gate_20261211.sh: line 101: 793382 Killed                  env "${BPARGS[@]}" EVAL_INFINILM_PAGED_LATENCY_OUT=$LAT nohup $PY tests/eval_8b_server_infinilm_paged.py 8810 > "$SLOG1" 2>&1
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+S2: decode_p50=6.7705 rc=0 band=6.82*±8% -> PASS
+=== verdicts: S1=0 S2=0 S3=0
+M13_STD_NAMING_GATE_DONE rc=0 13:15:52

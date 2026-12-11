@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1080" viewBox="0 0 1560 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1560" height="1080" fill="#FFFFFF"/>
+
+  <!-- ======================= title ======================= -->
+  <text x="780" y="38" text-anchor="middle" font-size="20" font-weight="bold" fill="#202124">InfiniLM native path (BP)  vs  shim-v3 worktree captured path (CP, iter-4b L-wholelayer-torchonly)</text>
+  <text x="780" y="60" text-anchor="middle" font-size="12.5" fill="#5F6368">same HTTP surface · same weights · same GPU — different owner of the dense-math dispatch · Qwen3-8B, T=1 greedy decode, tj-112, 2026-12-10</text>
+
+  <!-- ======================= evalscope ======================= -->
+  <rect x="560" y="76" width="440" height="44" rx="8" fill="#DCE9FC" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="780" y="95" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#174EA6">evalscope driver</text>
+  <text x="780" y="111" text-anchor="middle" font-size="11" fill="#174EA6">general_qa greedy · P concurrent requests</text>
+
+  <polyline points="780,120 780,140 380,140 380,192" fill="none" stroke="#5F6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <polyline points="780,120 780,140 1180,140 1180,192" fill="none" stroke="#5F6368" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- ======================= LEFT PANEL: native ======================= -->
+  <rect x="30" y="150" width="700" height="650" rx="10" fill="#FFFFFF" stroke="#B9C2CC" stroke-width="1.4"/>
+  <rect x="30" y="150" width="700" height="34" rx="10" fill="#E1F0E5"/>
+  <text x="380" y="172" text-anchor="middle" font-size="15" font-weight="bold" fill="#0D652D">ORIGINAL — InfiniLM native paged path (BP leg, :8812)</text>
+
+  <rect x="60" y="196" width="640" height="44" rx="7" fill="#DCE9FC" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="380" y="213" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#174EA6">eval_8b_server_infinilm_paged.py</text>
+  <text x="380" y="230" text-anchor="middle" font-size="11" fill="#174EA6">thin OpenAI HTTP wrapper · one lock · input ic.from_torch(int64) · output token ids</text>
+  <line x1="380" y1="240" x2="380" y2="258" stroke="#5F6368" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="60" y="258" width="640" height="375" rx="8" fill="#F3FAF4" stroke="#188038" stroke-width="1.6"/>
+  <text x="380" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#0D652D">infinilm.InferEngine — native paged engine (C++ tp_call, engine owns the loop)</text>
+
+  <rect x="84" y="292" width="592" height="44" rx="6" fill="#FFFFFF" stroke="#188038" stroke-width="1.2"/>
+  <text x="380" y="310" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">engine.generate(input_ids, GenerationConfig(max_new_tokens, top_k=1))</text>
+  <text x="380" y="326" text-anchor="middle" font-size="11" fill="#3C4043">ONE call = prefill (iter 0) + decode loop (iters 1..n) · EOS / stop handled inside engine</text>
+
+  <rect x="84" y="348" width="592" height="56" rx="6" fill="#FFFFFF" stroke="#188038" stroke-width="1.2"/>
+  <text x="380" y="366" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">model loop × 36 layers — infinicore ops</text>
+  <text x="380" y="382" text-anchor="middle" font-size="11" fill="#3C4043">C.matmul_ · RMSNorm · RoPE · attention — eager per-op dispatch</text>
+  <text x="380" y="397" text-anchor="middle" font-size="10.5" fill="#5F6368">enable_graph_compiling=False · attention_backend=default</text>
+
+  <rect x="84" y="416" width="592" height="44" rx="6" fill="#FFFFFF" stroke="#188038" stroke-width="1.2"/>
+  <text x="380" y="434" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">native paged KV cache (engine-owned)</text>
+  <text x="380" y="450" text-anchor="middle" font-size="11" fill="#3C4043">PagedKVCacheConfig(num_blocks=64, block_size=256, max_batch_size=1)</text>
+
+  <rect x="84" y="472" width="592" height="44" rx="6" fill="#FFFFFF" stroke="#188038" stroke-width="1.2"/>
+  <text x="380" y="490" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">backend knobs (env)</text>
+  <text x="380" y="506" text-anchor="middle" font-size="11" fill="#3C4043">INFINILM_MARS_GEMM_BACKEND=infiniops · INFINILM_MARS_PAGED_CACHE_BACKEND=native</text>
+
+  <rect x="84" y="528" width="592" height="50" rx="6" fill="#E1F0E5" stroke="#188038" stroke-width="1.2"/>
+  <text x="380" y="547" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">dispatch → hc runtime</text>
+  <text x="380" y="563" text-anchor="middle" font-size="11" fill="#0D652D">per-op launches on hc streams · engine-managed syncs · ALL math = InfiniCore / InfiniOps kernels</text>
+
+  <rect x="60" y="650" width="640" height="46" rx="7" fill="#DCE9FC" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="380" y="669" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#174EA6">measured (fid128, P1): decode 28.71 ms/tok · prefill 0.66 ms/tok</text>
+  <text x="380" y="687" text-anchor="middle" font-size="11" fill="#174EA6">P-flat: 28.67 (P4) · 29.45 (P8) · BP-prod parity gate = 28.2404</text>
+
+  <rect x="60" y="704" width="640" height="46" rx="7" fill="#FFFFFF" stroke="#B9C2CC" stroke-width="1.2"/>
+  <text x="380" y="723" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#3C4043">host role: marshal ic tensors only — no model code outside the engine</text>
+  <text x="380" y="741" text-anchor="middle" font-size="11" fill="#5F6368">any prompt shape · batched engine path available (P-scaling flat to P8)</text>
+
+  <!-- ======================= RIGHT PANEL: shim ======================= -->
+  <rect x="830" y="150" width="700" height="650" rx="10" fill="#FFFFFF" stroke="#B9C2CC" stroke-width="1.4"/>
+  <rect x="830" y="150" width="700" height="34" rx="10" fill="#FDF3D7"/>
+  <text x="1180" y="172" text-anchor="middle" font-size="15" font-weight="bold" fill="#B06000">LATEST WORKTREE — shim captured path (CP leg, :8807)</text>
+
+  <rect x="860" y="196" width="640" height="44" rx="7" fill="#DCE9FC" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="1180" y="213" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#174EA6">eval_8b_server_paged.py  (+ vendored_vllm shim on sys.path)</text>
+  <text x="1180" y="230" text-anchor="middle" font-size="11" fill="#174EA6">m8.build_all(pool_source=shim) → M8PagedKV svc · CapturedPagedDecoder.capture() ONCE (74 graphs)</text>
+  <line x1="1180" y1="240" x2="1180" y2="258" stroke="#5F6368" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="860" y="258" width="640" height="375" rx="8" fill="#FDFAF0" stroke="#E37400" stroke-width="1.6"/>
+  <text x="1180" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#B06000">CapturedPagedDecoder.step(req, tok) — torch-only whole-layer graphs (iter-4b)</text>
+
+  <rect x="884" y="292" width="592" height="40" rx="6" fill="#FDF3D7" stroke="#E37400" stroke-width="1.2"/>
+  <text x="1180" y="309" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8C4600">eager host step-start</text>
+  <text x="1180" y="325" text-anchor="middle" font-size="11" fill="#8C4600">embed → h_t · cos/sin/sin_neg staged into fixed buffers · svc.begin_request (ic)</text>
+
+  <text x="1180" y="352" text-anchor="middle" font-size="11" font-style="italic" fill="#5F6368">for li in 0..35 — L3 execution order, never reordered:</text>
+
+  <rect x="884" y="362" width="186" height="64" rx="6" fill="#FDF3D7" stroke="#E37400" stroke-width="1.4"/>
+  <text x="977" y="379" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8C4600">pre_li — REPLAY</text>
+  <text x="977" y="394" text-anchor="middle" font-size="10.5" fill="#8C4600">TORCH CUDA GRAPH</text>
+  <text x="977" y="407" text-anchor="middle" font-size="10.5" fill="#8C4600">ln1 → qkv matmul(wT) → RoPE</text>
+  <text x="977" y="420" text-anchor="middle" font-size="10.5" fill="#8C4600">1 hcGraphLaunch</text>
+
+  <rect x="1080" y="362" width="196" height="64" rx="6" fill="#EAF4EC" stroke="#188038" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="1178" y="379" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">EAGER (ic, uncaptured)</text>
+  <text x="1178" y="394" text-anchor="middle" font-size="10.5" fill="#0D652D">KV append → roll</text>
+  <text x="1178" y="407" text-anchor="middle" font-size="10.5" fill="#0D652D">paged attention (fp32 softmax)</text>
+  <text x="1178" y="420" text-anchor="middle" font-size="10.5" fill="#0D652D">L4b rule: never in-graph</text>
+
+  <rect x="1286" y="362" width="190" height="64" rx="6" fill="#FDF3D7" stroke="#E37400" stroke-width="1.4"/>
+  <text x="1381" y="379" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#8C4600">post_li — REPLAY</text>
+  <text x="1381" y="394" text-anchor="middle" font-size="10.5" fill="#8C4600">TORCH CUDA GRAPH</text>
+  <text x="1381" y="407" text-anchor="middle" font-size="10.5" fill="#8C4600">o → ln2 → gate/up → silu·up → down</text>
+  <text x="1381" y="420" text-anchor="middle" font-size="10.5" fill="#8C4600">+ residual adds · 1 hcGraphLaunch</text>
+
+  <rect x="884" y="438" width="592" height="30" rx="6" fill="#FDF3D7" stroke="#E37400" stroke-width="1.2"/>
+  <text x="1180" y="457" text-anchor="middle" font-size="11" fill="#8C4600">tail graphs: lnf (final RMSNorm) · lmh (logits = lnf @ lm_head.T) — 74 replays total per step</text>
+
+  <rect x="884" y="476" width="592" height="40" rx="6" fill="#DCE9FC" stroke="#1A73E8" stroke-width="1.2"/>
+  <text x="1180" y="493" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#174EA6">ONE _ctx.sync_stream() + ONE torch.cuda.synchronize() per step (F-M8-P1-8)</text>
+  <text x="1180" y="509" text-anchor="middle" font-size="10.5" fill="#174EA6">was sync-per-segment (~150–200/step) → now ~5.3/step · hcGraphLaunch ~290 → ~42.6/step</text>
+
+  <rect x="884" y="524" width="592" height="56" rx="6" fill="#FFFBF2" stroke="#E37400" stroke-width="1.3" stroke-dasharray="6,3"/>
+  <text x="1180" y="542" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#B06000">foreign-memory bridge — why bitwise replay holds</text>
+  <text x="1180" y="558" text-anchor="middle" font-size="10.5" fill="#B06000">torch buffer ⇄ ic: from_torch + _ctx.retain_external — fixed address, retained ONCE pre-capture</text>
+  <text x="1180" y="572" text-anchor="middle" font-size="10.5" fill="#B06000">wT copies (weight.t().contiguous()) built OUTSIDE graphs · torch-only closures replay bitwise (probe2a)</text>
+
+  <rect x="860" y="650" width="640" height="46" rx="7" fill="#EAF4EC" stroke="#188038" stroke-width="1.3"/>
+  <text x="1180" y="669" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0D652D">prefill = m8.greedy_step — fully EAGER (graphs are T=1 exact-shape, decode-only)</text>
+  <text x="1180" y="687" text-anchor="middle" font-size="11" fill="#0D652D">cost 5.47 ms/tok vs BP 0.66 (≈8×) — amplified on long prompts (4k prompt ≈ 22 s/request)</text>
+
+  <rect x="860" y="704" width="640" height="46" rx="7" fill="#DCE9FC" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="1180" y="723" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#174EA6">measured (fid128, P1): decode 22.12 ms/tok (−23% vs BP) · Gate A ≤28.24 PASSED</text>
+  <text x="1180" y="741" text-anchor="middle" font-size="11" fill="#174EA6">no batched decode: CPB interleave P4 = 101.4 ms/tok/req · Gate B ≤13.29 NOT reached — ship = human call</text>
+
+  <!-- ======================= GPU ======================= -->
+  <line x1="380" y1="750" x2="380" y2="818" stroke="#5F6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="1180" y1="750" x2="1180" y2="818" stroke="#5F6368" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="180" y="820" width="1200" height="48" rx="8" fill="#E8EAED" stroke="#5F6368" stroke-width="1.6"/>
+  <text x="780" y="840" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#202124">MACA GPU (mars:0) — same device · same weights · bitwise-equal streams (gm82 PASS)</text>
+  <text x="780" y="858" text-anchor="middle" font-size="11" fill="#3C4043">BP: every kernel via InfiniCore / InfiniOps · CP: dense math via vendor torch (ATen→MACA), KV + paged attention via InfiniCore</text>
+
+  <!-- ======================= comparison strip ======================= -->
+  <rect x="30" y="888" width="430" height="92" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="245" y="907" text-anchor="middle" font-size="12" font-weight="bold" fill="#202124">native — strengths / costs</text>
+  <text x="245" y="925" text-anchor="middle" font-size="10.8" fill="#3C4043">any shape · any N · batched engine · fast eager prefill (0.66 ms/tok)</text>
+  <text x="245" y="941" text-anchor="middle" font-size="10.8" fill="#3C4043">cost: per-op dispatch overhead → decode 28.7 ms/tok</text>
+  <text x="245" y="963" text-anchor="middle" font-size="10.8" fill="#5F6368">the reference both campaign gates are defined against</text>
+
+  <rect x="490" y="888" width="580" height="92" rx="8" fill="#F0F5FD" stroke="#1A73E8" stroke-width="1.4"/>
+  <text x="780" y="907" text-anchor="middle" font-size="12" font-weight="bold" fill="#174EA6">WHAT MOVED in iter-4b (shim vs native)</text>
+  <text x="780" y="924" text-anchor="middle" font-size="10.8" fill="#174EA6">dense-math dispatch: InfiniCore ops → 74 vendor-torch CUDA graphs (bitwise-identical matmuls on same wT)</text>
+  <text x="780" y="940" text-anchor="middle" font-size="10.8" fill="#174EA6">syncs: engine per-segment → 1 ic barrier + 1 torch sync per step · KV/paged attention + memory stay ic</text>
+  <text x="780" y="956" text-anchor="middle" font-size="10.8" fill="#174EA6">shape generality: engine any-N → shim exact-shape T=1 decode (prefill stays eager)</text>
+  <text x="780" y="972" text-anchor="middle" font-size="10.8" fill="#174EA6">engine NOT bypassed: hosting, KV, paged attention, streams, foreign-handle lifecycle all retained</text>
+
+  <rect x="1100" y="888" width="430" height="92" rx="8" fill="#F8F9FA" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="1315" y="907" text-anchor="middle" font-size="12" font-weight="bold" fill="#202124">shim iter-4b — strengths / costs</text>
+  <text x="1315" y="925" text-anchor="middle" font-size="10.8" fill="#3C4043">fastest T=1 decode 22.1 ms/tok · bitwise vs native (gm82)</text>
+  <text x="1315" y="941" text-anchor="middle" font-size="10.8" fill="#3C4043">cost: exact-shape only · eager prefill ≈8× · no batched decode</text>
+  <text x="1315" y="963" text-anchor="middle" font-size="10.8" fill="#5F6368">(CPB interleave P4 = 3.5× worse than BP per token)</text>
+
+  <!-- ======================= legend ======================= -->
+  <g font-size="11" fill="#3C4043">
+    <rect x="30"  y="1004" width="18" height="18" fill="#DCE9FC" stroke="#1A73E8"/><text x="56"  y="1018">host python</text>
+    <rect x="180" y="1004" width="18" height="18" fill="#E1F0E5" stroke="#188038"/><text x="206" y="1018">InfiniCore / ic</text>
+    <rect x="330" y="1004" width="18" height="18" fill="#EAF4EC" stroke="#188038" stroke-dasharray="5,3"/><text x="356" y="1018">ic eager (uncaptured)</text>
+    <rect x="530" y="1004" width="18" height="18" fill="#FDF3D7" stroke="#E37400"/><text x="556" y="1018">vendor torch (captured graphs)</text>
+    <rect x="800" y="1004" width="18" height="18" fill="#E8EAED" stroke="#5F6368"/><text x="826" y="1018">hardware</text>
+  </g>
+
+  <text x="30" y="1056" font-size="10.5" fill="#80868B">sources: eval_8b_server_infinilm_paged.py · eval_8b_server_paged.py · vendored_vllm/m9_captured_paged.py (tree c51915c9) · matrix_full_20261210 (fid128 rows) · CP-RESUME-RESULT.md — host tj-112, 2026-12-10</text>
+</svg>

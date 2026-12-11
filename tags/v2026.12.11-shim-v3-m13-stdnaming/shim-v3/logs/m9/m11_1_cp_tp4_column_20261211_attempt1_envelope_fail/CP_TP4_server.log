@@ -1,0 +1,86 @@
+[eval8b-CPTP4] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 961917921f7603809944df17ae1c716c
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[eval8b-CPTP4] loaded 4 ranks in 28.1s, base graphs in 2.1s; base graphs live [[36, 36, 1], [36, 36, 1], [36, 36, 1], [36, 36, 1]]
+[m9cap4 r1] L-lockstepspan: building span s 0..70[m9cap4 r2] L-lockstepspan: building span s 0..70[m9cap4 r0] L-lockstepspan: building span s 0..70[m9cap4 r3] L-lockstepspan: building span s 0..70
+
+
+
+[m9cap4 r2] L-lockstepspan: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[eval8b-CPTP4] parity short_canonical: bitwise_vs_eager_tokens=True votes_match=True steps=31
+[eval8b-CPTP4] ready in 64s, port 8813
+[eval8b-CPTP4] stats JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_1_cp_tp4_column_20261211/CP_TP4_server.stats.json (cell=startup reqs=1)
+[eval8b-CPTP4] gen 16 tok (P=4) in 0.6s | decode 23.95 ms/tok (loop) step p50 22.70 | prefill 0.2s | votes True
+[m9cap4 r3] L-lockstepspan: building span s 71..136[m9cap4 r2] L-lockstepspan: building span s 71..136[m9cap4 r0] L-lockstepspan: building span s 71..136[m9cap4 r1] L-lockstepspan: building span s 71..136
+
+
+
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 137..202[m9cap4 r0] L-lockstepspan: building span s 137..202[m9cap4 r1] L-lockstepspan: building span s 137..202[m9cap4 r3] L-lockstepspan: building span s 137..202
+
+
+
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 137..202, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 137..202, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 137..202, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 137..202, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 203..268[m9cap4 r0] L-lockstepspan: building span s 203..268[m9cap4 r3] L-lockstepspan: building span s 203..268[m9cap4 r2] L-lockstepspan: building span s 203..268
+
+
+
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 203..268, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 203..268, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 203..268, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 203..268, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 269..334[m9cap4 r0] L-lockstepspan: building span s 269..334[m9cap4 r2] L-lockstepspan: building span s 269..334
+
+[m9cap4 r1] L-lockstepspan: building span s 269..334
+
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 269..334, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 269..334, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 269..334, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 269..334, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 335..400[m9cap4 r3] L-lockstepspan: building span s 335..400[m9cap4 r0] L-lockstepspan: building span s 335..400[m9cap4 r2] L-lockstepspan: building span s 335..400
+
+
+
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 335..400, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 335..400, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 335..400, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 335..400, pool=fresh/span, val_every=16)
+[eval8b-CPTP4] warm -> positions<384: 5 spans, 90.5s, attn graphs/rank [14436, 14436, 14436, 14436], fallbacks [0, 0, 0, 0], used MiB [7341, 7341, 7343, 7341]
+[eval8b-CPTP4] parity short_canonical: bitwise_vs_eager_tokens=True votes_match=True steps=31
+[eval8b-CPTP4] parity long_at_344: bitwise_vs_eager_tokens=True votes_match=True steps=31
+[eval8b-CPTP4] stats JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_1_cp_tp4_column_20261211/CP_TP4_server.stats.json (cell=startup reqs=1)
+[eval8b-CPTP4] === cell fid128 ===
+[eval8b-CPTP4] stats JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_1_cp_tp4_column_20261211/CP_TP4_server.stats.json (cell=fid128 reqs=1)
+[eval8b-CPTP4] gen 128 tok (P=65) in 3.4s | decode 23.69 ms/tok (loop) step p50 22.83 | prefill 0.4s | votes True
+[m9cap4 r3] L-lockstepspan: building span s 401..466[m9cap4 r0] L-lockstepspan: building span s 401..466[m9cap4 r1] L-lockstepspan: building span s 401..466[m9cap4 r2] L-lockstepspan: building span s 401..466
+
+
+
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 401..466, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 401..466, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 401..466, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 401..466, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 467..532[m9cap4 r2] L-lockstepspan: building span s 467..532[m9cap4 r0] L-lockstepspan: building span s 467..532
+
+[m9cap4 r1] L-lockstepspan: building span s 467..532
+
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 467..532, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 467..532, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 467..532, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 467..532, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 533..598[m9cap4 r0] L-lockstepspan: building span s 533..598[m9cap4 r3] L-lockstepspan: building span s 533..598
+
+[m9cap4 r2] L-lockstepspan: building span s 533..598
+
+[eval8b-CPTP4] stats JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_1_cp_tp4_column_20261211/CP_TP4_server.stats.json (cell=fid128 reqs=1)

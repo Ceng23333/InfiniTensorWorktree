@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/619 [00:00<?, ?it/s]Loading weights: 100%|██████████| 619/619 [00:00<00:00, 6240.08it/s]
+[transformers] [1mQwen3ForCausalLM LOAD REPORT[0m from: /private/zenghua/Qwen3-32B
+Key                                                                           | Status     |  | 
+------------------------------------------------------------------------------+------------+--+-
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[m5a-parity] HF reference done: logits (1, 21, 151936), greedy [785, 6722, 315, 9625, 374, 264, 3283, 429]...
+[m5a-parity] facade loaded (619 tensors)
+[m5a-parity] argmax-eq=1.0000 | mean KL=1.588e-03 (bound 0.0025) | max|d|=5.156e-01 | greedy common prefix 0/16 (MATCH=False)
+[m5a-parity] verdict: PASS

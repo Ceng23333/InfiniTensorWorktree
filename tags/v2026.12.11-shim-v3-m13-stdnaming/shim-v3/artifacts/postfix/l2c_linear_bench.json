@@ -1,0 +1,148 @@
+{
+ "model": "/private/zenghua/Qwen3-0.6B",
+ "dtype": "bfloat16",
+ "M": 1,
+ "reps": 300,
+ "rows": [
+  {
+   "name": "q",
+   "K": 1024,
+   "N": 2048,
+   "KN_matmul_shim": {
+    "rel_err": 0.00315,
+    "ms_min": 0.0201,
+    "ms_mean": 0.0206,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00315,
+    "ms_min": 0.0343,
+    "ms_mean": 0.0345,
+    "supported": true
+   }
+  },
+  {
+   "name": "k",
+   "K": 1024,
+   "N": 1024,
+   "KN_matmul_shim": {
+    "rel_err": 0.00222,
+    "ms_min": 0.0198,
+    "ms_mean": 0.0199,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00222,
+    "ms_min": 0.0347,
+    "ms_mean": 0.0347,
+    "supported": true
+   }
+  },
+  {
+   "name": "v",
+   "K": 1024,
+   "N": 1024,
+   "KN_matmul_shim": {
+    "rel_err": 0.00168,
+    "ms_min": 0.0197,
+    "ms_mean": 0.0199,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00168,
+    "ms_min": 0.0346,
+    "ms_mean": 0.0346,
+    "supported": true
+   }
+  },
+  {
+   "name": "o",
+   "K": 2048,
+   "N": 1024,
+   "KN_matmul_shim": {
+    "rel_err": 0.00253,
+    "ms_min": 0.0193,
+    "ms_mean": 0.0196,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00253,
+    "ms_min": 0.0345,
+    "ms_mean": 0.0345,
+    "supported": true
+   }
+  },
+  {
+   "name": "gate",
+   "K": 1024,
+   "N": 3072,
+   "KN_matmul_shim": {
+    "rel_err": 0.00205,
+    "ms_min": 0.02,
+    "ms_mean": 0.0201,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00205,
+    "ms_min": 0.0346,
+    "ms_mean": 0.0347,
+    "supported": true
+   }
+  },
+  {
+   "name": "up",
+   "K": 1024,
+   "N": 3072,
+   "KN_matmul_shim": {
+    "rel_err": 0.00242,
+    "ms_min": 0.0199,
+    "ms_mean": 0.02,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00242,
+    "ms_min": 0.0348,
+    "ms_mean": 0.0403,
+    "supported": true
+   }
+  },
+  {
+   "name": "down",
+   "K": 3072,
+   "N": 1024,
+   "KN_matmul_shim": {
+    "rel_err": 0.00271,
+    "ms_min": 0.028,
+    "ms_mean": 0.0283,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00271,
+    "ms_min": 0.0347,
+    "ms_mean": 0.035,
+    "supported": true
+   }
+  },
+  {
+   "name": "lm_head",
+   "K": 1024,
+   "N": 151936,
+   "KN_matmul_shim": {
+    "rel_err": 0.00228,
+    "ms_min": 0.1947,
+    "ms_mean": 0.1948,
+    "supported": true
+   },
+   "NK_linear_hf": {
+    "rel_err": 0.00228,
+    "ms_min": 0.1952,
+    "ms_mean": 0.1953,
+    "supported": true
+   }
+  }
+ ],
+ "total_ms_min_KN_matmul": 0.3415,
+ "total_ms_min_NK_linear": 0.4374,
+ "all_correct": true,
+ "verdict": "KEEP-MATMUL-KN"
+}

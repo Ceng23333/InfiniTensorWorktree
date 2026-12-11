@@ -1,0 +1,24 @@
+{
+ "verdict": "PASS",
+ "checks": {
+  "d1_moe_cpu": {
+   "ok": true,
+   "surface": "device",
+   "op": "cpu",
+   "reason": "device 'cpu' has no implemented shim surface (no ic kernels; vendor ops would fail on mixed devices)"
+  },
+  "d2_dense_cpu": {
+   "ok": true,
+   "surface": "device",
+   "op": "cpu"
+  },
+  "d3_moe_cuda": {
+   "ok": true,
+   "surface": "moe.router",
+   "op": "softmax_topk_route"
+  },
+  "d4_structured_type": {
+   "ok": true
+  }
+ }
+}

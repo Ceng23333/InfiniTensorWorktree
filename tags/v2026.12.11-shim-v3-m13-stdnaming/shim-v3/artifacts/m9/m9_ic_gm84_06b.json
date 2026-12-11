@@ -1,0 +1,10 @@
+{
+ "stage": "gm84",
+ "model": "/private/zenghua/Qwen3-0.6B",
+ "I": 128,
+ "O": 128,
+ "ms_tok_decode": 203.03,
+ "prefill_s": 0.274,
+ "text": "ighthouse keeper counts the waves and the seagulls circle above the harbor bells ring at noon.  The quick brown fox jumps over the lazy dog near the river bank while the old lighthouse keeper counts t",
+ "e0_clean": true
+}

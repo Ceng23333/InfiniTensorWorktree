@@ -1,0 +1,54 @@
+INFO 12-08 14:22:35 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 14:22:35 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-08 14:22:35 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 14:22:35 [__init__.py:272] Platform plugin mars is activated
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-08 14:22:35 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+ load weights ......
+Found index file: /private/zenghua/Qwen3-32B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/17 [00:00<?, ?it/s]                                                        Processing files:   0%|          | 0/17 [00:00<?, ?it/s]Processing files:   6%|▌         | 1/17 [00:03<00:53,  3.36s/it]                                                                Processing files:   6%|▌         | 1/17 [00:03<00:53,  3.36s/it]Processing files:  12%|█▏        | 2/17 [00:05<00:38,  2.59s/it]                                                                Processing files:  12%|█▏        | 2/17 [00:05<00:38,  2.59s/it]Processing files:  18%|█▊        | 3/17 [00:07<00:32,  2.36s/it]                                                                Processing files:  18%|█▊        | 3/17 [00:07<00:32,  2.36s/it]Processing files:  24%|██▎       | 4/17 [00:09<00:29,  2.26s/it]                                                                Processing files:  24%|██▎       | 4/17 [00:09<00:29,  2.26s/it]Processing files:  29%|██▉       | 5/17 [00:12<00:30,  2.52s/it]                                                                Processing files:  29%|██▉       | 5/17 [00:12<00:30,  2.52s/it][2026-12-08 14:22:59.769] [error] [:] [RankWorker{RankInfo: device=mars:0, tp_size=1, tp_rank=0, pp_size=1, pp_stage=0, world_size=1, world_rank=0 | init_done: true | should_exit: true | has_job: false | job_done: true }] exception during load_parameters_: Error loading parameter 'model.layers.63.self_attn.q_proj.weight'. 
+`infini::rt::runtime::MemcpyAsync(dst, src, size, infini::rt::runtime::kMemcpyHostToDevice, current_stream)` failed with error code 1 from memcpyH2D at csrc/infinicore/src/context/runtime/runtime.cc:254.
+
+Processing files:  29%|██▉       | 5/17 [00:14<00:35,  2.94s/it]
+Processing: model-00004-of-00017.safetensors
+Processing: model-00013-of-00017.safetensors
+Processing: model-00007-of-00017.safetensors
+Processing: model-00011-of-00017.safetensors
+Processing: model-00015-of-00017.safetensors
+Processing: model-00017-of-00017.safetensors
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/camp32_b.py", line 15, in <module>
+    lm = LLM(model_path=MODEL_DIR, device=os.environ.get("INFINILM_DEV", "mars"),
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 629, in __init__
+    self.engine = LLMEngine(config)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 59, in __init__
+    self.model_runner = ModelRunner(config)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/model_runner/model_runner.py", line 173, in __init__
+    load_model_state_dict_by_file(
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/modeling_utils.py", line 291, in load_model_state_dict_by_file
+    model.load_state_dict(model_param_infini, strict=False)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/infer_engine.py", line 837, in load_state_dict
+    super().load_params(
+RuntimeError: RankWorker stopped while loading parameters

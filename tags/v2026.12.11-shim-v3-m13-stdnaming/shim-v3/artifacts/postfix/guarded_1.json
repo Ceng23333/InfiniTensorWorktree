@@ -1,0 +1,25 @@
+{
+ "gate": "G-M4-3",
+ "verdict": "PASS",
+ "eager_ms_tok": 84.6,
+ "replay_ms_tok": 17.6,
+ "speedup_vs_eager": 4.8,
+ "target_ms_tok": 222.0,
+ "replay_parity_with_eager": true,
+ "tokens_eager": [
+  108059,
+  7673,
+  24230
+ ],
+ "tokens_captured": [
+  31914,
+  108059,
+  7673,
+  24230
+ ],
+ "alloc_free_replay": true,
+ "ic_alloc_delta": 0,
+ "capture_s": 0.16,
+ "segments": 32,
+ "duration_s": 45.7
+}

@@ -1,0 +1,33 @@
+{
+ "basis": "option-a: facade-eager single-card (self-consistent D' denominator)",
+ "layers": 56,
+ "dtype": "bf16",
+ "load_s": 246.7,
+ "bands": {
+  "qs": {
+   "prompt_tokens": 5,
+   "prefill_ms": 949.6,
+   "prefill_ms_per_tok": 189.9,
+   "decode_ms_tok_mean": 332.9,
+   "decode_ms_tok_p50": 321.1,
+   "arena_len": 36,
+   "text_head": "\u5df4\u9ece\u5e02\u957f\u662f\u8c01\u061f\u8fd9\u4e2a\u95ee\u9898\u7684\u7b54\u6848\u662f\u4ec0\u4e48\u6837\u7684\u5462\u5583\u5583\u5588"
+  },
+  "long": {
+   "prompt_tokens": 298,
+   "prefill_ms": 313.7,
+   "prefill_ms_per_tok": 1.1,
+   "decode_ms_tok_mean": 330.7,
+   "decode_ms_tok_p50": 321.5,
+   "arena_len": 329,
+   "text_head": "\u4f60\u600e\u4e48\u770b\u5f85\u8fd9\u6bb5\u8bdd\u91cd\u590d\u4e86\u4e00\u904d\u6216\u591a\u51e0\u6b21\u7684\u73b0\u8c61\u5462 withStringency"
+  }
+ },
+ "deterministic": true,
+ "long_ctx_oracle": {
+  "last_logits_argmax_eq": true,
+  "kl": 0.0067161694169044495,
+  "greedy_parity": true
+ },
+ "verdict": "PASS"
+}

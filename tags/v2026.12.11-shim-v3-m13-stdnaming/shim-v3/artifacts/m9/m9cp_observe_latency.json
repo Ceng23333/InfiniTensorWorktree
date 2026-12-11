@@ -1,0 +1,39 @@
+{
+ "arm": "CP-captured-paged",
+ "model": "/private/zenghua/Qwen3-8B",
+ "rebuild_fallback": false,
+ "request_count": 10,
+ "total_gen_tokens": 1280,
+ "decode_ms_per_tok_p50": 21.4807,
+ "decode_ms_per_tok_p90": 43.6065,
+ "decode_ms_per_tok_mean": 25.13519,
+ "prefill_ms_per_tok_mean": 5.35496,
+ "prefill_prompt_tokens_total": 626,
+ "e2e_seconds": [
+  6.0456928461790085,
+  4.704136414453387,
+  3.033197021111846,
+  3.0096214152872562,
+  3.019010154530406,
+  3.066595785319805,
+  3.178202424198389,
+  3.032491186633706,
+  3.0118064153939486,
+  3.0742311999201775
+ ],
+ "e2e_seconds_mean": 3.517498486302793,
+ "errors": 0,
+ "all_decode_ms_per_tok": [
+  43.6065,
+  34.7431,
+  21.4094,
+  21.4385,
+  21.4354,
+  21.4994,
+  22.9423,
+  21.42,
+  21.3766,
+  21.4807
+ ],
+ "dumped_at": "2026-12-10T10:06:41+0800"
+}

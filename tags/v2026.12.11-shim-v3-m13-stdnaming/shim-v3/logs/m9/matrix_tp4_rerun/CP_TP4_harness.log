@@ -1,0 +1,12 @@
+##autohelix[cp_tp4_decode_ms_tok=22.3578]
+diag_harness_cap_ms_tok=796.4108
+diag_eager_step_p50_ms=222.1574
+diag_step_p50_per_rank=22.358,22.241,22.210,22.300
+diag_step_mean_rank0=812.5620
+diag_step_min_rank0=21.8357
+diag_step_max_rank0=24513.5588
+diag_graphs_live=36,36,1/36,36,1/36,36,1/36,36,1
+diag_captured_md5=425aded77e6087fb03a168381390bd6b
+diag_div_vs_hf=5
+diag_json=/private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210195923.json
+READY

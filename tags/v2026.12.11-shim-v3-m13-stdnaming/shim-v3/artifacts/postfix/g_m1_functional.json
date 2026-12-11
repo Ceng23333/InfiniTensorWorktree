@@ -1,0 +1,247 @@
+{
+ "gate": "G-M1-1",
+ "device": "cuda:0",
+ "torch": "2.10.0+mars3.9.0.8",
+ "gemm_backend": "infiniops",
+ "infinitorch": "3.0.0a0.m2",
+ "duration_s": 5.26,
+ "n_cases": 20,
+ "skipped": [
+  "add/fp32/foreign/stridedA",
+  "mul/fp32/foreign/stridedA",
+  "matmul/fp32/foreign/stridedA",
+  "add/fp32/foreign/stridedB",
+  "mul/fp32/foreign/stridedB",
+  "matmul/fp32/foreign/stridedB",
+  "add/fp32/ic-owned/stridedA",
+  "mul/fp32/ic-owned/stridedA",
+  "matmul/fp32/ic-owned/stridedA",
+  "add/fp32/ic-owned/stridedB",
+  "mul/fp32/ic-owned/stridedB",
+  "matmul/fp32/ic-owned/stridedB",
+  "add/bf16/foreign/stridedA",
+  "mul/bf16/foreign/stridedA",
+  "matmul/bf16/foreign/stridedA",
+  "add/bf16/foreign/stridedB",
+  "mul/bf16/foreign/stridedB",
+  "matmul/bf16/foreign/stridedB",
+  "add/bf16/ic-owned/stridedA",
+  "mul/bf16/ic-owned/stridedA",
+  "matmul/bf16/ic-owned/stridedA",
+  "add/bf16/ic-owned/stridedB",
+  "mul/bf16/ic-owned/stridedB",
+  "matmul/bf16/ic-owned/stridedB"
+ ],
+ "failed": [],
+ "verdict": "PASS",
+ "cases": [
+  {
+   "case": "add/fp32/foreign/contig",
+   "maxd": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "case": "mul/fp32/foreign/contig",
+   "maxd": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "case": "matmul/fp32/foreign/contig",
+   "maxd": 0.005227088928222656,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "case": "add/fp32/foreign/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/fp32/foreign/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/fp32/foreign/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/fp32/foreign/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/fp32/foreign/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/fp32/foreign/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/fp32/ic-owned/contig",
+   "maxd": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "case": "mul/fp32/ic-owned/contig",
+   "maxd": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "case": "matmul/fp32/ic-owned/contig",
+   "maxd": 0.0068111419677734375,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "case": "add/fp32/ic-owned/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/fp32/ic-owned/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/fp32/ic-owned/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/fp32/ic-owned/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/fp32/ic-owned/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/fp32/ic-owned/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/bf16/foreign/contig",
+   "maxd": 0.0,
+   "tol": 0.02,
+   "pass": true
+  },
+  {
+   "case": "mul/bf16/foreign/contig",
+   "maxd": 0.0,
+   "tol": 0.02,
+   "pass": true
+  },
+  {
+   "case": "matmul/bf16/foreign/contig",
+   "maxd": 0.0,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "case": "add/bf16/foreign/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/bf16/foreign/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/bf16/foreign/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/bf16/foreign/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/bf16/foreign/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/bf16/foreign/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/bf16/ic-owned/contig",
+   "maxd": 0.0,
+   "tol": 0.02,
+   "pass": true
+  },
+  {
+   "case": "mul/bf16/ic-owned/contig",
+   "maxd": 0.0,
+   "tol": 0.02,
+   "pass": true
+  },
+  {
+   "case": "matmul/bf16/ic-owned/contig",
+   "maxd": 0.0,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "case": "add/bf16/ic-owned/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/bf16/ic-owned/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/bf16/ic-owned/stridedA",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "add/bf16/ic-owned/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "mul/bf16/ic-owned/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/bf16/ic-owned/stridedB",
+   "skip": "non-square strided case covered by dedicated checks"
+  },
+  {
+   "case": "matmul/fp32/foreign/strided-transposed",
+   "maxd": 0.004630088806152344,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "case": "B1-fork control/raw strided GEMM",
+   "backend": "infiniops",
+   "maxd_vs_correct": 0.0059070587158203125,
+   "maxd_vs_stride_drop": 27.792085647583008,
+   "expected": "stride-correct (defect absent on this backend)",
+   "pass": true
+  },
+  {
+   "case": "symmetry/from_torch->to_torch ptr identity",
+   "pass": true
+  },
+  {
+   "case": "symmetry/from_torch->to_torch values",
+   "pass": true
+  },
+  {
+   "case": "symmetry/mutation torch->ic->torch",
+   "pass": true
+  },
+  {
+   "case": "symmetry/mutation via torch view visible on torch tensor",
+   "pass": true
+  },
+  {
+   "case": "symmetry/native add into foreign out",
+   "maxd": 0.0,
+   "tol": 0.0001,
+   "pass": true
+  },
+  {
+   "case": "symmetry/cpu foreign wrap",
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+[watch] waiting for /private/zenghua/Qwen3-0.6B ...
+[watch] poll 1: cfg=1 weights=1 size=1517510512
+[watch] poll 2: cfg=1 weights=1 size=1517510512
+[watch] poll 3: cfg=1 weights=1 size=1517510512
+[watch] SYNC READY
+[watch] num_hidden_layers=28
+s64_selftest EXIT=0
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0
+s64_replay EXIT=1
+    with safe_open(f"{MODEL_DIR}/{shard}", framework="pt", device="cpu") as f:
+FileNotFoundError: No such file or directory: /private/zenghua/Qwen3-0.6B//private/zenghua/Qwen3-0.6B/model.safetensors
+s64_gate_a EXIT=0
+[gate-a] parity: argmax-eq=1.0000 KL=1.155e-03 greedy common prefix 29/24
+[gate-a] verdict: PASS
+=== 0.6B CHAIN DONE ===
+--- artifacts/postfix/s64_gate_a.json
+"verdict": "PASS"

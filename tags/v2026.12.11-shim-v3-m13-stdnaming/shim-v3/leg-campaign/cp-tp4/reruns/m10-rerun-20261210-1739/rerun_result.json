@@ -1,0 +1,27 @@
+{
+ "campaign": "cp-tp4-profile-8b",
+ "kind": "rerun-characterization",
+ "label": "m10-rerun-20261210-1739",
+ "tag": "v2026.12.10-shim-v3-m10-cptp4",
+ "lever_md5": "425aded77e6087fb03a168381390bd6b",
+ "metric": "cp_tp4_decode_ms_tok",
+ "goal": "<= 33.79",
+ "baseline_pinned": 154.6394,
+ "iter1": 65.6867,
+ "iter2_gate": 22.36,
+ "n_ok": 5,
+ "values": [
+  22.1647,
+  22.6763,
+  22.7419,
+  22.7459,
+  24.1165
+ ],
+ "min": 22.1647,
+ "median": 22.7419,
+ "mean": 22.8891,
+ "max": 24.1165,
+ "stdev": 0.651,
+ "goal_met_every_run": true,
+ "spread_pct": 8.81
+}

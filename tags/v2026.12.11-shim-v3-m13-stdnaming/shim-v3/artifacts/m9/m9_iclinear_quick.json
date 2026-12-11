@@ -1,0 +1,927 @@
+{
+ "harness": "m9_iclinear_matrix",
+ "backend": "infiniops",
+ "trials": 10,
+ "rows": [
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016541127115488052,
+     "col_max_median": 0.021955490112304688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016541127115488052,
+     "col_max_median": 0.021955490112304688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016541127115488052,
+     "col_max_median": 0.021955490112304688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016817902214825153,
+     "col_max_median": 0.09978485107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016817902214825153,
+     "col_max_median": 0.09978485107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016817902214825153,
+     "col_max_median": 0.09978485107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016648184973746538,
+     "col_max_median": 0.1923065185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016648184973746538,
+     "col_max_median": 0.1923065185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016648184973746538,
+     "col_max_median": 0.1923065185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029003070085309446,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029003070085309446,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029003070085309446,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002951672358904034,
+     "col_max_median": 0.01636028289794922,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002951672358904034,
+     "col_max_median": 0.01636028289794922,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002951672358904034,
+     "col_max_median": 0.01636028289794922,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029270481900312006,
+     "col_max_median": 0.023895740509033203,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029270481900312006,
+     "col_max_median": 0.023895740509033203,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029270481900312006,
+     "col_max_median": 0.023895740509033203,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016473194118589163,
+     "col_max_median": 0.022274017333984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016473194118589163,
+     "col_max_median": 0.022274017333984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016473194118589163,
+     "col_max_median": 0.022274017333984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016661318950355053,
+     "col_max_median": 0.09549713134765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016661318950355053,
+     "col_max_median": 0.09549713134765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016661318950355053,
+     "col_max_median": 0.09549713134765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016643746057525277,
+     "col_max_median": 0.188507080078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016643746057525277,
+     "col_max_median": 0.188507080078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016643746057525277,
+     "col_max_median": 0.188507080078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029392429860308766,
+     "col_max_median": 0.00615692138671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029392429860308766,
+     "col_max_median": 0.00615692138671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029392429860308766,
+     "col_max_median": 0.00615692138671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002942403079941869,
+     "col_max_median": 0.015886306762695312,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002942403079941869,
+     "col_max_median": 0.015886306762695312,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002942403079941869,
+     "col_max_median": 0.015886306762695312,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029348250245675445,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029348250245675445,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029348250245675445,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016355103580281138,
+     "col_max_median": 0.023578643798828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016355103580281138,
+     "col_max_median": 0.023578643798828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016355103580281138,
+     "col_max_median": 0.023578643798828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001673589227721095,
+     "col_max_median": 0.09970855712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001673589227721095,
+     "col_max_median": 0.09970855712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.001673589227721095,
+     "col_max_median": 0.09970855712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016579930670559406,
+     "col_max_median": 0.1922760009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016579930670559406,
+     "col_max_median": 0.1922760009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016579930670559406,
+     "col_max_median": 0.1922760009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002815270272549242,
+     "col_max_median": 0.00656890869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002815270272549242,
+     "col_max_median": 0.00656890869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002815270272549242,
+     "col_max_median": 0.00656890869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00028940531774424016,
+     "col_max_median": 0.0161895751953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00028940531774424016,
+     "col_max_median": 0.0161895751953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00028940531774424016,
+     "col_max_median": 0.0161895751953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029613071819767356,
+     "col_max_median": 0.024354934692382812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029613071819767356,
+     "col_max_median": 0.024354934692382812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029613071819767356,
+     "col_max_median": 0.024354934692382812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001691735116764903,
+     "col_max_median": 0.03208351135253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001691735116764903,
+     "col_max_median": 0.03208351135253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.001691735116764903,
+     "col_max_median": 0.03208351135253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016658096574246883,
+     "col_max_median": 0.123748779296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016658096574246883,
+     "col_max_median": 0.123748779296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016658096574246883,
+     "col_max_median": 0.123748779296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001655401079915464,
+     "col_max_median": 0.23636627197265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001655401079915464,
+     "col_max_median": 0.23636627197265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.001655401079915464,
+     "col_max_median": 0.23636627197265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00028524466324597597,
+     "col_max_median": 0.00850224494934082,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00028524466324597597,
+     "col_max_median": 0.00850224494934082,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00028524466324597597,
+     "col_max_median": 0.00850224494934082,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002967076434288174,
+     "col_max_median": 0.023181915283203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002967076434288174,
+     "col_max_median": 0.023181915283203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002967076434288174,
+     "col_max_median": 0.023181915283203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029389135306701064,
+     "col_max_median": 0.034152984619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029389135306701064,
+     "col_max_median": 0.034152984619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "TypeError(\"foreign_register_region() missing 1 required positional argument: 'nbytes'\")"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029389135306701064,
+     "col_max_median": 0.034152984619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  }
+ ],
+ "nsweep": [
+  {
+   "rel_err_fro": 0.0016854923451319337,
+   "col_max_median": 0.019962310791015625,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 256
+  },
+  {
+   "rel_err_fro": 0.0017658116994425654,
+   "col_max_median": 0.02370452880859375,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 512
+  },
+  {
+   "rel_err_fro": 0.0017015538178384304,
+   "col_max_median": 0.023418426513671875,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 768
+  },
+  {
+   "rel_err_fro": 0.0016281011048704386,
+   "col_max_median": 0.023517608642578125,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1024
+  },
+  {
+   "rel_err_fro": 0.0017309170216321945,
+   "col_max_median": 0.022726058959960938,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1025
+  },
+  {
+   "rel_err_fro": 0.0016854350687935948,
+   "col_max_median": 0.021635055541992188,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1088
+  }
+ ],
+ "verdict": {
+  "rows_total": 24,
+  "rows_failing": 0,
+  "nsweep_failing": 0,
+  "reproduced_F_M8_P1_4": false
+ }
+}

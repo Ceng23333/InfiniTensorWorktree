@@ -1,0 +1,15 @@
+[2026-12-08 20:36:17.663] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+/opt/conda/lib/python3.10/site-packages/torch/cuda/graphs.py:130: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /workspace/framework/hcPytorch/aten/src/ATen/cuda/CUDAGraph.cpp:145.)
+  super().capture_end()
+[g-m4-2] OK   register + initial state IDLE                  
+[g-m4-2] OK   capture -> READY                               
+[g-m4-2] OK   replay on READY                                
+[g-m4-2] OK   replay on INVALID raises                       
+[g-m4-2] OK   re-capture recovers READY + replays            
+[g-m4-2] OK   capture error surfaces                         
+[g-m4-2] OK   cancel-on-error: recording inactive            
+[g-m4-2] OK   runtime unpoisoned after cancel                
+[g-m4-2] OK   registry bookkeeping                           
+[g-m4-2] OK   invalidate-all                                 
+[g-m4-2] OK   selective re-capture                           
+[g-m4-2] verdict: PASS

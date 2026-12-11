@@ -1,0 +1,48 @@
+{
+ "arm": "BP-infinilm-native-paged",
+ "model": "/private/zenghua/Qwen3-8B",
+ "engine_args": {
+  "tp": 1,
+  "num_blocks": 64,
+  "block_size": 256,
+  "max_batch_size": 1,
+  "enable_graph_compiling": true,
+  "attention_backend": "default",
+  "decode_only_workaround": false
+ },
+ "request_count": 10,
+ "total_gen_tokens": 1280,
+ "decode_ms_per_tok_p50": 19.6695,
+ "decode_ms_per_tok_p90": 19.961,
+ "decode_ms_per_tok_mean": 19.440310000000004,
+ "prefill_ms_per_tok_mean": 0.80184,
+ "prefill_prompt_tokens_total": 626,
+ "e2e_seconds": [
+  2.502,
+  2.455,
+  2.412,
+  2.573,
+  2.566,
+  2.548,
+  2.488,
+  2.456,
+  2.567,
+  2.538
+ ],
+ "e2e_seconds_mean": 2.5105,
+ "timing_note": "host wall-clock (cuda sync via engine): decode ms/tok = (full-generate e2e - max_new_tokens=1 probe e2e) / n_gen_tokens; prefill ms/tok = probe e2e / prompt_tokens. The prefill probe doubles prefill work per request (offline API has no per-step timings; wrapping _infinilm.InferEngine.__call__ does NOT catch the C++ tp_call slot, so host probes are used).",
+ "errors": 0,
+ "all_decode_ms_per_tok": [
+  19.2835,
+  18.9537,
+  18.6548,
+  19.961,
+  19.8924,
+  19.762,
+  19.29,
+  19.0404,
+  19.8958,
+  19.6695
+ ],
+ "dumped_at": "2026-12-11T06:38:53+0800"
+}

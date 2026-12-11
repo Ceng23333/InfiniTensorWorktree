@@ -1,0 +1,72 @@
+[probeD] loaded 8L | prompt 5 tok
+[probeD] prefill next token: 31914
+[probeD] eager step1 token: 108059
+[dbg2] L0 attn_out norm=3.883e+00 k_rope norm=5.065e+01 arena norm=inf
+[dbg2] L0 o_out norm=1.366e+01 h norm=1.396e+01
+[dbg2] L0 mlp_out norm=1.577e+01 h norm=2.462e+01
+[dbg2] L1 attn_out norm=nan k_rope norm=5.418e+01 arena norm=nan
+[dbg2] L1 o_out norm=nan h norm=nan
+[dbg2] L1 mlp_out norm=nan h norm=nan
+[dbg2] L2 attn_out norm=nan k_rope norm=nan arena norm=6.220e+12
+[dbg2] L2 o_out norm=nan h norm=nan
+[dbg2] L2 mlp_out norm=nan h norm=nan
+[dbg2] L3 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L3 o_out norm=nan h norm=nan
+[dbg2] L3 mlp_out norm=nan h norm=nan
+[dbg2] L4 attn_out norm=nan k_rope norm=nan arena norm=7.293e+12
+[dbg2] L4 o_out norm=nan h norm=nan
+[dbg2] L4 mlp_out norm=nan h norm=nan
+[dbg2] L5 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=7.386e+12
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[probeD] decoder step1 token: 0
+
+[probeD] per-layer comparison (norm):
+  L   ln1(eag)  attn(eag)   ln2(eag)   mlp(eag)
+  0     1.0136    12.5881     4.8196    23.8995
+  1     1.7921     8.9123    36.3613    15.9180
+  2     2.2171     8.1038    55.1937    15.2110
+  3     2.8812    10.0069    50.2791    28.7512
+  4     3.5539    10.5068    50.0444    18.9488
+  5     3.8801    10.8071    45.7302    39.0913
+  6     3.9972    12.6121    56.9533    36.5392
+  7     8.9708    10.7140    52.6082    40.2761
+[probeD] decoder dbg2 lines are in the stderr/log; compare attn/mlp columns with [dbg2] o_out/mlp_out norms.
+[09:33:16.717][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a422400
+[09:33:16.718][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41a800
+[09:33:16.718][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a415400
+[09:33:16.718][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a412800
+[09:33:16.719][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a40d400
+[09:33:16.719][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a42a000
+[09:33:16.719][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a40ac00
+[09:33:16.719][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a405800
+[09:33:16.719][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a402c00
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a424e00
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41fa00
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41a600
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41a400
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a415200
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a415000
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a40aa00
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a40a800
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a405600
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a405400
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a424c00
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a425000
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41f800
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a410000
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a400000
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a400400
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a400200
+[09:33:16.720][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a408000
+[09:33:16.721][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41d000
+[09:33:16.721][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a40fe00
+[09:33:16.721][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a40fc00
+[09:33:16.721][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a417c00
+[09:33:16.721][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2a8a41fc00

@@ -1,0 +1,6 @@
+[2026-12-08 20:35:54.754] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-1] ic oracle: capture READY=True | tracking worst|d|=1.034e-01 (rel 6.974e-03) | recording clean=True
+[g-m4-1] ic replay 585.5 us/run | alloc-free over 100 replays: True
+[g-m4-1] torch oracle: capture READY=True | tracking worst|d|=0.000e+00 | replay 46.7 us/run
+[g-m4-1] cancel-on-error: state INVALID=True recording clean=True eager sane=True
+[g-m4-1] verdict: PASS

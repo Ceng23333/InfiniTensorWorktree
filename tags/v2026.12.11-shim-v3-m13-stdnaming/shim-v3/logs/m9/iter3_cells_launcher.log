@@ -1,0 +1,16 @@
+=== iter-3 gen64 (max_new=64, timeout=1500s) 23:02:07 ===
+iter-3 gen64 runner rc=0
+ROW: {"leg": "CP", "tp": 4, "workload": "gen64", "harness": "m9_tp4_captured_runner", "max_new": 64, "prompt_tokens": 5, "decode_p50": 22.43792824447155, "eager_step_p50": 229.34718057513237, "bitwise_vs_eager": true, "votes_match": true, "first_divergence_vs_hf": 5, "captured_md5": "221d2092122a2eae746bd8621f3b835d", "sanity": true, "checks": {"runner_ok": true, "bitwise_vs_eager": true, "votes_match": true, "ntok": true, "steps": true}, "obs_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_tp4_ladder_20261210/CP_TP4_gen64_iter3.json", "note": "iter-3 L-spanpool tree 221d2092 (fresh span pools + sampled validation); FROZEN-TREE CAP: MAXLEN=512 KV positions"}
+=== iter-3 gen256 (max_new=256, timeout=3000s) 23:03:48 ===
+tests/run_iter3_cells_20261210.sh: line 16: 677120 Killed                  timeout $TMO $PY tests/m9tp4_runner.py --model "$MODEL" --max-new "$MN" --json "$OUT" --label "ladder_iter3_${WN}" > "$LOG" 2>&1
+iter-3 gen256 runner rc=137
+ROW: gen256 FAILED rc=137
+[m9cap4 r2] L-spanpool: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-spanpool: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-spanpool: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-spanpool: 2556 attention graphs live, 0 -> eager fallback (s 0..70, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-spanpool: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-spanpool: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-spanpool: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-spanpool: 2376 attention graphs live, 0 -> eager fallback (s 71..136, pool=fresh/span, val_every=16)
+ITER3_CELLS_DONE 23:52:45

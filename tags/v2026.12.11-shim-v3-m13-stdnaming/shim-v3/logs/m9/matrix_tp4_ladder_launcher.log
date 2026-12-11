@@ -1,0 +1,76 @@
+preflight clean 20:20:31
+=== BP in2k_128 (maxtok=128) 20:20:31 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+BP in2k_128 eval exit=0 wall=79s
+tests/run_tp4_ladder_20261210.sh: line 33: 654566 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "BP", "tp": 4, "workload": "in2k_128", "limit": 10, "evalscope_wall_s": 79, "requests": 10, "gen_tokens": 1280, "decode_p50": 42.7107, "decode_p90": 43.4508, "decode_mean": 42.68514, "prefill_ms_tok_mean": 0.04657, "e2e_s": 5.537700000000001}
+=== VL in2k_128 (maxtok=128) 20:23:00 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+VL in2k_128 eval exit=0 wall=72s
+tests/run_tp4_ladder_20261210.sh: line 33: 655071 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "VL", "tp": 4, "workload": "in2k_128", "limit": 10, "evalscope_wall_s": 72, "requests": 10, "gen_tokens": 1280, "decode_p50": 36.297, "decode_p90": 37.7687, "decode_mean": 36.38824000000001, "prefill_ms_tok_mean": 0.03927, "e2e_s": 4.756000000000001}
+=== BP in2k_512 (maxtok=512) 20:26:27 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+BP in2k_512 eval exit=0 wall=246s
+tests/run_tp4_ladder_20261210.sh: line 33: 657565 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "BP", "tp": 4, "workload": "in2k_512", "limit": 10, "evalscope_wall_s": 246, "requests": 10, "gen_tokens": 5120, "decode_p50": 43.3917, "decode_p90": 44.3064, "decode_mean": 43.399770000000004, "prefill_ms_tok_mean": 0.046110000000000005, "e2e_s": 22.2927}
+=== VL in2k_512 (maxtok=512) 20:31:39 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+VL in2k_512 eval exit=0 wall=216s
+tests/run_tp4_ladder_20261210.sh: line 33: 658108 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "VL", "tp": 4, "workload": "in2k_512", "limit": 10, "evalscope_wall_s": 216, "requests": 10, "gen_tokens": 5120, "decode_p50": 37.2916, "decode_p90": 40.9771, "decode_mean": 37.515679999999996, "prefill_ms_tok_mean": 0.03856, "e2e_s": 19.304499999999997}
+=== BP in4k_128 (maxtok=128) 20:36:45 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+BP in4k_128 eval exit=0 wall=89s
+tests/run_tp4_ladder_20261210.sh: line 33: 660649 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "BP", "tp": 4, "workload": "in4k_128", "limit": 10, "evalscope_wall_s": 89, "requests": 10, "gen_tokens": 1280, "decode_p50": 49.6974, "decode_p90": 51.3388, "decode_mean": 49.74502, "prefill_ms_tok_mean": 0.0377, "e2e_s": 6.5035}
+=== VL in4k_128 (maxtok=128) 20:39:19 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+VL in4k_128 eval exit=0 wall=74s
+tests/run_tp4_ladder_20261210.sh: line 33: 661224 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "VL", "tp": 4, "workload": "in4k_128", "limit": 10, "evalscope_wall_s": 74, "requests": 10, "gen_tokens": 1280, "decode_p50": 38.3806, "decode_p90": 41.5056, "decode_mean": 38.58931, "prefill_ms_tok_mean": 0.0333, "e2e_s": 5.1038}
+=== BP in4k_512 (maxtok=512) 20:42:00 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+BP in4k_512 eval exit=0 wall=284s
+tests/run_tp4_ladder_20261210.sh: line 33: 663758 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "BP", "tp": 4, "workload": "in4k_512", "limit": 10, "evalscope_wall_s": 284, "requests": 10, "gen_tokens": 5120, "decode_p50": 50.5011, "decode_p90": 50.8511, "decode_mean": 50.466139999999996, "prefill_ms_tok_mean": 0.03773, "e2e_s": 25.9743}
+=== VL in4k_512 (maxtok=512) 20:47:44 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+VL in4k_512 eval exit=0 wall=217s
+tests/run_tp4_ladder_20261210.sh: line 33: 664271 Killed                  env "$LENV=$LAT" "$@" nohup $PY "tests/$SRV" "$PORT" > "$SLOG" 2>&1
+ROW: {"leg": "VL", "tp": 4, "workload": "in4k_512", "limit": 10, "evalscope_wall_s": 217, "requests": 10, "gen_tokens": 5120, "decode_p50": 37.6448, "decode_p90": 38.4102, "decode_mean": 37.50663, "prefill_ms_tok_mean": 0.03403, "e2e_s": 19.371399999999998}
+=== CP-TP4 harness gen32 (max_new=32) 20:52:46 ===
+CP gen32 runner rc=0
+ROW: {"leg": "CP", "tp": 4, "workload": "gen32", "harness": "m9_tp4_captured_runner", "max_new": 32, "prompt_tokens": 5, "decode_p50": 23.506855592131615, "eager_step_p50": 226.05648264288902, "bitwise_vs_eager": true, "votes_match": true, "first_divergence_vs_hf": 5, "captured_md5": "425aded77e6087fb03a168381390bd6b", "sanity": true, "checks": {"runner_ok": true, "bitwise_vs_eager": true, "votes_match": true, "ntok": true, "steps": true}, "note": "harness p50 per-step decode wall rank0; NOT server-accounted; FROZEN-TREE CAP: MAXLEN=512 KV positions"}
+=== CP-TP4 harness gen64 (max_new=64) 20:54:30 ===
+CP gen64 runner rc=0
+ROW: {"leg": "CP", "tp": 4, "workload": "gen64", "harness": "m9_tp4_captured_runner", "max_new": 64, "prompt_tokens": 5, "decode_p50": 22.41094596683979, "eager_step_p50": 221.3139869272709, "bitwise_vs_eager": true, "votes_match": true, "first_divergence_vs_hf": 5, "captured_md5": "425aded77e6087fb03a168381390bd6b", "sanity": true, "checks": {"runner_ok": true, "bitwise_vs_eager": true, "votes_match": true, "ntok": true, "steps": true}, "note": "harness p50 per-step decode wall rank0; NOT server-accounted; FROZEN-TREE CAP: MAXLEN=512 KV positions"}
+=== CP-TP4 harness gen256 (max_new=256) 20:56:25 ===
+CP gen256 runner rc=124
+ROW: {"leg": "CP", "tp": 4, "workload": "gen256", "max_new": 256, "runner_fail": true, "rc": 124}
+=== CP-TP4 harness in300_gen32 (max_new=32) 21:21:28 ===
+CP in300_gen32 runner rc=124
+ROW: {"leg": "CP", "tp": 4, "workload": "in300_gen32", "max_new": 32, "runner_fail": true, "rc": 124}
+
+TP4_LADDER_DONE rows:
+12 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_tp4_ladder_20261210/matrix_tp4_ladder.jsonl
+{"leg": "BP", "tp": 4, "workload": "in2k_128", "limit": 10, "evalscope_wall_s": 79, "requests": 10, "gen_tokens": 1280, "decode_p50": 42.7107, "decode_p90": 43.4508, "decode_mean": 42.68514, "prefill_ms_tok_mean": 0.04657, "e2e_s": 5.537700000000001}
+{"leg": "VL", "tp": 4, "workload": "in2k_128", "limit": 10, "evalscope_wall_s": 72, "requests": 10, "gen_tokens": 1280, "decode_p50": 36.297, "decode_p90": 37.7687, "decode_mean": 36.38824000000001, "prefill_ms_tok_mean": 0.03927, "e2e_s": 4.756000000000001}
+{"leg": "BP", "tp": 4, "workload": "in2k_512", "limit": 10, "evalscope_wall_s": 246, "requests": 10, "gen_tokens": 5120, "decode_p50": 43.3917, "decode_p90": 44.3064, "decode_mean": 43.399770000000004, "prefill_ms_tok_mean": 0.046110000000000005, "e2e_s": 22.2927}
+{"leg": "VL", "tp": 4, "workload": "in2k_512", "limit": 10, "evalscope_wall_s": 216, "requests": 10, "gen_tokens": 5120, "decode_p50": 37.2916, "decode_p90": 40.9771, "decode_mean": 37.515679999999996, "prefill_ms_tok_mean": 0.03856, "e2e_s": 19.304499999999997}
+{"leg": "BP", "tp": 4, "workload": "in4k_128", "limit": 10, "evalscope_wall_s": 89, "requests": 10, "gen_tokens": 1280, "decode_p50": 49.6974, "decode_p90": 51.3388, "decode_mean": 49.74502, "prefill_ms_tok_mean": 0.0377, "e2e_s": 6.5035}
+{"leg": "VL", "tp": 4, "workload": "in4k_128", "limit": 10, "evalscope_wall_s": 74, "requests": 10, "gen_tokens": 1280, "decode_p50": 38.3806, "decode_p90": 41.5056, "decode_mean": 38.58931, "prefill_ms_tok_mean": 0.0333, "e2e_s": 5.1038}
+{"leg": "BP", "tp": 4, "workload": "in4k_512", "limit": 10, "evalscope_wall_s": 284, "requests": 10, "gen_tokens": 5120, "decode_p50": 50.5011, "decode_p90": 50.8511, "decode_mean": 50.466139999999996, "prefill_ms_tok_mean": 0.03773, "e2e_s": 25.9743}
+{"leg": "VL", "tp": 4, "workload": "in4k_512", "limit": 10, "evalscope_wall_s": 217, "requests": 10, "gen_tokens": 5120, "decode_p50": 37.6448, "decode_p90": 38.4102, "decode_mean": 37.50663, "prefill_ms_tok_mean": 0.03403, "e2e_s": 19.371399999999998}
+{"leg": "CP", "tp": 4, "workload": "gen32", "harness": "m9_tp4_captured_runner", "max_new": 32, "prompt_tokens": 5, "decode_p50": 23.506855592131615, "eager_step_p50": 226.05648264288902, "bitwise_vs_eager": true, "votes_match": true, "first_divergence_vs_hf": 5, "captured_md5": "425aded77e6087fb03a168381390bd6b", "sanity": true, "checks": {"runner_ok": true, "bitwise_vs_eager": true, "votes_match": true, "ntok": true, "steps": true}, "note": "harness p50 per-step decode wall rank0; NOT server-accounted; FROZEN-TREE CAP: MAXLEN=512 KV positions"}
+{"leg": "CP", "tp": 4, "workload": "gen64", "harness": "m9_tp4_captured_runner", "max_new": 64, "prompt_tokens": 5, "decode_p50": 22.41094596683979, "eager_step_p50": 221.3139869272709, "bitwise_vs_eager": true, "votes_match": true, "first_divergence_vs_hf": 5, "captured_md5": "425aded77e6087fb03a168381390bd6b", "sanity": true, "checks": {"runner_ok": true, "bitwise_vs_eager": true, "votes_match": true, "ntok": true, "steps": true}, "note": "harness p50 per-step decode wall rank0; NOT server-accounted; FROZEN-TREE CAP: MAXLEN=512 KV positions"}
+{"leg": "CP", "tp": 4, "workload": "gen256", "max_new": 256, "runner_fail": true, "rc": 124}
+{"leg": "CP", "tp": 4, "workload": "in300_gen32", "max_new": 32, "runner_fail": true, "rc": 124}

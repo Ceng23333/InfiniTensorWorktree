@@ -1,0 +1,25 @@
+{
+  "runner": "shim-inferengine (M4-S1 T2/T3)",
+  "model": "/private/zenghua/Qwen3-32B",
+  "pp": 4,
+  "max_new": 32,
+  "max_cache_len": 1024,
+  "init_s": 67.1,
+  "mem_after": {
+    "mars:0": 19.9,
+    "mars:1": 17.2,
+    "mars:2": 17.7,
+    "mars:3": 20.1
+  },
+  "parity": "1/1",
+  "cases": {
+    "qs": {
+      "engine_s": 19.45,
+      "n_gen": 32,
+      "text": " Paris.  True or False?  Explain your answer. The statement \"The capital of France is Paris\" is **True**.\n\n**Explanation:**  \nParis",
+      "ref": " Paris.  True or False?  Explain your answer. The statement \"The capital of France is Paris\" is **True**.\n\n**Explanation:**  \nParis",
+      "parity": true,
+      "ms_per_tok_incl_engine": 608.0
+    }
+  }
+}
