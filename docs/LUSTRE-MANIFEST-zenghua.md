@@ -194,6 +194,28 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
   api` SIGSEGVs at the first concurrent eager step. Use in-process
   instrumentation (`tests/m9tp4_diag.sh`, `M9TP4_TIMING=1`,
   `M9TP4_DEVTIME=1`) for attribution on that harness.
+- **PUBLISHED (2026-12-11 12:20): freeze `v2026.12.11-shim-v3-m12-servefair-ni`**
+  — commit `6c83ceb` on `adapt/qwen3-235b-mars` (parent `f8ecb90`) + annotated
+  tag (tag object `cc664c28`, peels to `6c83ceb`), verified by `ls-remote`
+  (tag OBJECT sha compared, per the annotated-tag rule above). Payload 1,171
+  files; manifest.md5 1,167/1,167 byte-exact (hash-object vs index, and
+  worktree-vs-manifest). Push needed 2 attempts on the degraded link
+  (HTTP/1.1 + postBuffer 500 MB; attempt 1 died mid-upload with `curl 55`,
+  attempt 2 carried it — same recipe as the m10 publish).
+  Tree state frozen: M11.1 fair matrix (GATE PASSED + independent CP-TP4
+  column reproduction 5/5 sane, deltas −6.0%…+5.2%, inside ±3–8% regime) and
+  M12 NI-throw discipline (GATE PASSED: 5 unique NI sites on the Qwen3-MoE
+  30B shim attempt, AST closure 13/13, dense guard clean; summary
+  `M12-NI-SUMMARY-20261211.md`). PRUNE RULE from this tag on: tracer_out*/,
+  workdir/, leg-campaign/*/profile/traces/, and model-dir blobs/symlinks
+  (m8/qwen3-0.6B-1L weights/tokenizers — only the real config.json carried,
+  as in m10) stay on Lustre; tag tarball sha256 ff242339…433ff0 at
+  `worktrees-xstream-20261207/cptp4-tagstage/<tag>/`.
+- Publish worktree on the PC: `C:\Users\thssz\itw-publish` (branch
+  `adapt-publish` off `origin/adapt/qwen3-235b-mars`) — kept for the next
+  publish; the main clone at `C:\Users\thssz\InfiniTensorWorktree` stays on
+  `main` and must NOT receive tag commits (its vendored-tree checkout and
+  gitattributes predate the tags/** -text rule).
 - Session notes at the top level (`SESSIONS-*-<date>.md`,
   `session-*.md`, `*-summary-*.md`) are historical hand-offs; read the
   newest by date, trust this MANIFEST for rules.
