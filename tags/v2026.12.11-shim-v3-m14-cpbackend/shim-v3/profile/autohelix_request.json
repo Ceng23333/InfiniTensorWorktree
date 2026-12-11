@@ -1,0 +1,125 @@
+{
+ "schema": "autohelix-request (m9cp evalscope CP-leg variant)",
+ "campaign_id": "cp-profile-8b",
+ "metric": {
+  "name": "cp_decode_ms_tok",
+  "value": 21.4807,
+  "semantics": "CP captured-paged server under evalscope, 10 sequential requests, decode p50 (fiducial 41.84 accounting)"
+ },
+ "phases": {
+  "sync_wait": {
+   "ms_per_step": 17.56,
+   "count_per_step": 155.1
+  },
+  "host_launch_submit": {
+   "ms_per_step": 6.98,
+   "count_per_step": 335.2
+  },
+  "gemv_device": {
+   "ms_per_step": 11.36,
+   "count_per_step": 502.4
+  },
+  "d2d_copies_htoa": {
+   "ms_per_step": 3.68,
+   "count_per_step": 405.3
+  },
+  "gather_index_select": {
+   "ms_per_step": 0.02,
+   "count_per_step": 1.7
+  },
+  "elementwise_eager": {
+   "ms_per_step": 5.22,
+   "count_per_step": 1510.1
+  },
+  "graph_dispatch": {
+   "ms_per_step": 5.72,
+   "count_per_step": 289.6
+  },
+  "device_query_storm": {
+   "ms_per_step": 1.35,
+   "count_per_step": 5536.2
+  },
+  "memcpy_api": {
+   "ms_per_step": 2.64,
+   "count_per_step": 228.1
+  }
+ },
+ "attribution_source": {
+  "trace": "tracer_out_cp/20261209171347/raw/m9cp-552808.json",
+  "window_subtrace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_cp/20261209183317/raw/m9cp_window.json",
+  "method": "hcTracer -t api,stream over the evalscope CP-leg workload; window = after LAST hcGraphInstantiate; robust per-name median/trimmed-sum (raw dur ns; pathological outliers dropped per name); canonical InfiniProfiler attribute-trace running separately on the window sub-trace (EXCLUSIVE_UNION_WITH_EXPLICIT_CORRELATION)",
+  "traced_binary": "tests/eval_8b_server_paged.py (CP captured-paged server)",
+  "caveats": [
+   "hcLaunchKernel durations are HOST submit, not device time (M7)",
+   "per-step walls are TRACER-INFLATED (~32%) \u2014 RANKING ONLY, never gating",
+   "one-time init bursts excluded via the window cut",
+   "window holds ~292 complete steps (tracer ring truncated mid-run; counts per step internally consistent)"
+  ]
+ },
+ "top_path": "L-roll",
+ "top_path_status": "ranked",
+ "top_path_mechanism_note": "L-stitch ranks first mechanically, but its evidence block (eager op launches) is shared with L-roll's mechanism, which provably removes the gather+staging sub-block; L-sync's wall is dominated by suspected ic-runtime internal syncs (reachability undetermined). top_path = L-roll for iteration 1.",
+ "levers": [
+  {
+   "lever": "L-roll",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "rolling contiguous KV scratch: kill the per-layer whole-table index_select gather (73/step) + its share of D2D copies + per-layer H2D table staging; identical-bytes rebuild on table change keeps gm81/82 bitwise",
+   "evidence_ms_per_step": 1.31,
+   "attribution": {
+    "gather_ms": 0.02,
+    "d2d_share_ms": 1.29
+   },
+   "scope_reachable": true,
+   "status": "candidate"
+  },
+  {
+   "lever": "L-sync",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "single end-of-step ic sync + targeted pre-read syncs",
+   "evidence_ms_per_step": 17.56,
+   "attribution": {
+    "sync_ms": 17.56,
+    "count_per_step": 155.1,
+    "caveat": "185 syncs/step vs the prescribed 2 \u2014 excess suspected in ic-runtime internals; decompose before spending an iteration"
+   },
+   "scope_reachable": "partial",
+   "status": "candidate"
+  },
+  {
+   "lever": "L-stitch",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "collapse torch<->ic handoffs; pinned staging per segment boundary",
+   "evidence_ms_per_step": 6.98,
+   "attribution": {
+    "host_submit_ms": 6.98,
+    "count_per_step": 335.2
+   },
+   "scope_reachable": true,
+   "status": "candidate"
+  },
+  {
+   "lever": "L-appbatch",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "append write shape: staged buffer + single strided copy per layer",
+   "evidence_ms_per_step": 0.92,
+   "attribution": {
+    "d2d_share_ms": 0.92
+   },
+   "scope_reachable": true,
+   "status": "candidate"
+  }
+ ],
+ "latency_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m9cp_observe_latency.json"
+}

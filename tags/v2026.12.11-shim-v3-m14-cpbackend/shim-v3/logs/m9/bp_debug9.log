@@ -1,0 +1,18 @@
+chat prompt 23 tok; long prompt 418 tok
+==== static reference ====
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:04<00:17,  4.32s/it]                                                               Processing files:  20%|██        | 1/5 [00:04<00:17,  4.32s/it]Processing files:  40%|████      | 2/5 [00:07<00:10,  3.62s/it]                                                               Processing files:  40%|████      | 2/5 [00:07<00:10,  3.62s/it]Processing files:  60%|██████    | 3/5 [00:08<00:04,  2.34s/it]                                                               Processing files:  60%|██████    | 3/5 [00:08<00:04,  2.34s/it]Processing files:  80%|████████  | 4/5 [00:11<00:02,  2.64s/it]                                                               Processing files:  80%|████████  | 4/5 [00:11<00:02,  2.64s/it]Processing files: 100%|██████████| 5/5 [00:13<00:00,  2.52s/it]Processing files: 100%|██████████| 5/5 [00:13<00:00,  2.73s/it]
+Processing: model-00002-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+ load weights over! 13841.760873794556 ms 
+
+[static] chat GEN: [151667, 198, 32313, 11, 1077, 594, 1490, 13, 576, 1196, 374, 10161, 1128, 220, 16, 22, 5519, 220, 17, 21, 374, 13, 2379, 1366]
+[static] chat TXT: "<think>\nOkay, let's see. The user is asking what 17 plus 26 is. They want"
+==== paged decode-only ====
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:03<00:15,  3.88s/it]                                                               Processing files:  20%|██        | 1/5 [00:03<00:15,  3.88s/it]Processing files:  40%|████      | 2/5 [00:06<00:09,  3.33s/it]                                                               Processing files:  40%|████      | 2/5 [00:06<00:09,  3.33s/it]Processing files:  60%|██████    | 3/5 [00:07<00:04,  2.18s/it]                                                               Processing files:  60%|██████    | 3/5 [00:07<00:04,  2.18s/it]Processing files:  80%|████████  | 4/5 [00:10<00:02,  2.49s/it]                                                               Processing files:  80%|████████  | 4/5 [00:10<00:02,  2.49s/it]Processing files: 100%|██████████| 5/5 [00:12<00:00,  2.44s/it]Processing files: 100%|██████████| 5/5 [00:12<00:00,  2.59s/it]

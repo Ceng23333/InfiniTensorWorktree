@@ -1,0 +1,43 @@
+[gate-a] entry file: /opt/conda/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py
+[gate-a] plan bound: sha256=ca9535e36ea4e689... layers=56
+[gate-a] file ops: ['arange', 'contiguous', 'reshape', 'transpose', 'view']
+[gate-a] weights: 619 tensors (145s)
+[gate-a] TEXT: 'The capital of France is巴黎市长是谁؟这个问题的答案是什么样的呢喃喃喈々ażャ吽了一声🔤🔤🔤🔤🔤🔤🔤'
+[gate-a] avg pos 282.0 ms (incl prefill)
+Loading weights:   0%|          | 0/619 [00:00<?, ?it/s]Loading weights: 100%|██████████| 619/619 [00:00<00:00, 6395.71it/s]
+[transformers] [1mQwen3ForCausalLM LOAD REPORT[0m from: /private/zenghua/Qwen3-32B
+Key                                                                           | Status     |  | 
+------------------------------------------------------------------------------+------------+--+-
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/gate_a_entry_v3.py", line 98, in <module>
+    torch_dtype=real_torch.bfloat16).cuda(IDX).eval()
+  File "/opt/conda/lib/python3.10/site-packages/transformers/modeling_utils.py", line 3649, in cuda
+    return super().cuda(*args, **kwargs)
+  File "/opt/conda/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1093, in cuda
+    return self._apply(lambda t: t.cuda(device))
+  File "/opt/conda/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/opt/conda/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/opt/conda/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/opt/conda/lib/python3.10/site-packages/torch/nn/modules/module.py", line 964, in _apply
+    param_applied = fn(param)
+  File "/opt/conda/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1093, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 80.00 MiB. GPU 0 has a total capacity of 63.59 GiB of which 0 bytes is free. Of the allocated memory 62.63 GiB is allocated by PyTorch, and 10.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,6 @@
+exact-equal count and mean common-prefix (BP vs VL, same 10 prompts per cell)
+fid128    | eager-vs-eager: 6/10 equal, 72.6% prefix | graph-vs-graph: 5/10 equal, 54.9% prefix
+in2k_128  | eager-vs-eager: 6/10 equal, 66.9% prefix | graph-vs-graph: 7/10 equal, 75.5% prefix
+in2k_512  | eager-vs-eager: 1/10 equal, 38.1% prefix | graph-vs-graph: 2/10 equal, 46.0% prefix
+in4k_128  | eager-vs-eager: 6/10 equal, 69.5% prefix | graph-vs-graph: 4/10 equal, 58.5% prefix
+in4k_512  | eager-vs-eager: 0/10 equal, 36.7% prefix | graph-vs-graph: 1/10 equal, 28.7% prefix

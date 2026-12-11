@@ -1,0 +1,5 @@
+[probeH] weight dtype=torch.bfloat16 shape=(5120, 8192) type=Linear
+[probeH] before-forward: linear vs linear 0.000e+00 | module vs module 0.000e+00 | linear vs module 0.000e+00
+[probeH] dtypes: linear=torch.bfloat16 module=torch.bfloat16
+[probeH] after-forward: linear vs before 0.000e+00 | module vs before 0.000e+00 | linear vs module 0.000e+00
+[probeH] linear(shim-x) vs linear(torch-x): 0.000e+00

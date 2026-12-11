@@ -1,0 +1,32 @@
+{
+ "gate": "G-M3-3",
+ "verdict": "PASS",
+ "duration_s": 4.5,
+ "checks": [
+  {
+   "check": "2 regions/layer registered, holder set, lookup by ptr",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "strict use-after-release raises on arena view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "reset + re-append overwrites slots bitwise",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "overflow raises RuntimeError",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "views are exact-length (t, not max_len)",
+   "pass": true,
+   "detail": "shape (1, 2, 16, 32)"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "autohelix-baseline-1",
+  "campaign_id": "cp-profile-8b-resume",
+  "created_at": "2026-12-09T16:15:41.799Z",
+  "updated_at": "2026-12-09T16:15:41.799Z",
+  "pinned": true,
+  "pin_label": "cp-paged-8b-8ba7812a-gateA",
+  "tolerance_pct": 5,
+  "values": {
+    "cp_decode_ms_tok": 37.1675
+  },
+  "values_meta": {
+    "op": "create",
+    "ts": "2026-12-09T16:15:41.799Z",
+    "command": "ssh -o BatchMode=yes tj-yklw 'bash /private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9cp_evalscope_observe.sh'",
+    "accepted_drift": false
+  },
+  "goal": {
+    "direction": "lower",
+    "metric": "cp_decode_ms_tok",
+    "threshold": 28.2404
+  },
+  "source": {
+    "command": "ssh -o BatchMode=yes tj-yklw 'bash /private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9cp_evalscope_observe.sh'",
+    "kind": "observe",
+    "timeout_ms": 1800000
+  },
+  "integrity": "23414ee747e8e215ff5ba86d6716a5287af219eabef919bbac2c93df4abed1ae"
+}

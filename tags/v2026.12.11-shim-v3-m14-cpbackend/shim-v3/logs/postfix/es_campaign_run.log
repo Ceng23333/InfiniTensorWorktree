@@ -1,0 +1,7 @@
+=== leg A: native HF via greedy server (modelscope-free) 22:52:05 ===
+leg A exit=0
+=== leg B: InfiniLM via greedy server 22:54:36 ===
+leg B exit=0
+=== leg C: shim profiled captured via greedy server 22:56:16 ===
+leg C exit=0
+EVALSCOPE_CAMPAIGN_DONE

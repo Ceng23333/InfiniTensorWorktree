@@ -1,0 +1,112 @@
+[2026-12-08 10:21:40.931] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-3] loaded 56L (31s) | prompt 5 tok | new 4
+[g-m4-3] eager static: [31914, 108059, 7673, 24230] | 83.0 ms/tok (1.0s)
+[g-m4-3] capture: 0.2s | states READY=32/32
+[dbg2] L0 attn_out norm=nan k_rope norm=5.296e+01 arena norm=nan
+[dbg2] L0 o_out norm=nan h norm=nan
+[dbg2] L0 mlp_out norm=nan h norm=nan
+[dbg2] L1 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L1 o_out norm=nan h norm=nan
+[dbg2] L1 mlp_out norm=nan h norm=nan
+[dbg2] L2 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L2 o_out norm=nan h norm=nan
+[dbg2] L2 mlp_out norm=nan h norm=nan
+[dbg2] L3 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L3 o_out norm=nan h norm=nan
+[dbg2] L3 mlp_out norm=nan h norm=nan
+[dbg2] L4 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L4 o_out norm=nan h norm=nan
+[dbg2] L4 mlp_out norm=nan h norm=nan
+[dbg2] L5 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[g-m4-3] replay step1 token 0 (eager: 108059) | h_norm=nan logits_max=nan logits_nan=151936
+[g-m4-3] attn_out0 norm=nan h norm mid=nan
+[dbg2] L0 attn_out norm=nan k_rope norm=5.482e+01 arena norm=nan
+[dbg2] L0 o_out norm=nan h norm=nan
+[dbg2] L0 mlp_out norm=nan h norm=nan
+[dbg2] L1 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L1 o_out norm=nan h norm=nan
+[dbg2] L1 mlp_out norm=nan h norm=nan
+[dbg2] L2 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L2 o_out norm=nan h norm=nan
+[dbg2] L2 mlp_out norm=nan h norm=nan
+[dbg2] L3 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L3 o_out norm=nan h norm=nan
+[dbg2] L3 mlp_out norm=nan h norm=nan
+[dbg2] L4 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L4 o_out norm=nan h norm=nan
+[dbg2] L4 mlp_out norm=nan h norm=nan
+[dbg2] L5 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=nan k_rope norm=5.482e+01 arena norm=nan
+[dbg2] L0 o_out norm=nan h norm=nan
+[dbg2] L0 mlp_out norm=nan h norm=nan
+[dbg2] L1 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L1 o_out norm=nan h norm=nan
+[dbg2] L1 mlp_out norm=nan h norm=nan
+[dbg2] L2 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L2 o_out norm=nan h norm=nan
+[dbg2] L2 mlp_out norm=nan h norm=nan
+[dbg2] L3 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L3 o_out norm=nan h norm=nan
+[dbg2] L3 mlp_out norm=nan h norm=nan
+[dbg2] L4 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L4 o_out norm=nan h norm=nan
+[dbg2] L4 mlp_out norm=nan h norm=nan
+[dbg2] L5 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[g-m4-3] captured replay: [0, 0, 0] | 20.5 ms/tok
+[g-m4-3] verdict: FAIL | replay 20.5 vs eager 83.0 ms/tok (4.05x) | parity=False alloc_free=True
+[10:21:41.681][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e22400
+[10:21:41.682][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1fc00
+[10:21:41.682][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1a800
+[10:21:41.682][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e17c00
+[10:21:41.682][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e15400
+[10:21:41.682][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e12800
+[10:21:41.682][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e10000
+[10:21:41.683][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e0ac00
+[10:21:41.683][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e08000
+[10:21:41.683][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e02c00
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e00400
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1fa00
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1f800
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1a600
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1a400
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e15200
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e0fe00
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e0fc00
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e0aa00
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e0a800
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e05600
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e00000
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e00200
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e0d400
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e25000
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e1d000
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e15000
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e2a000
+[10:21:41.684][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e05800
+[10:21:41.685][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e24c00
+[10:21:41.685][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e05400
+[10:21:41.685][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fd3c3e24e00

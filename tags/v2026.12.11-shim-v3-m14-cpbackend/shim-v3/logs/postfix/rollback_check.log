@@ -1,0 +1,41 @@
+[2026-12-08 16:26:54.073] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-3] loaded 56L (32s) | prompt 5 tok | new 4
+[g-m4-3] eager static: [31914, 108059, 7673, 24230] | 81.9 ms/tok (1.0s)
+[g-m4-3] capture: 0.1s | states READY=32/32
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/g_m4_replay_decode.py", line 106, in <module>
+    lg = decoder.step(int(nxt))
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/infinitorch/hf/models/qwen3.py", line 575, in step
+    self._qs[li].copy_(self.q2v[li])
+RuntimeError: The size of tensor a (128) must match the size of tensor b (8192) at non-singleton dimension 1
+[16:26:54.701][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148225000
+[16:26:54.702][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821fc00
+[16:26:54.702][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821d000
+[16:26:54.702][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821a800
+[16:26:54.702][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148217c00
+[16:26:54.702][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414820d400
+[16:26:54.702][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148215400
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148205800
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148202c00
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148200400
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148224e00
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148224c00
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821fa00
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821f800
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821a600
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148215200
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148215000
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414820fc00
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414820aa00
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148205400
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148200200
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148200000
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148222400
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414821a400
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148205600
+[16:26:54.703][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148212800
+[16:26:54.704][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414820ac00
+[16:26:54.704][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414820fe00
+[16:26:54.704][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148208000
+[16:26:54.705][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f4148210000
+[16:26:54.705][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f414820a800

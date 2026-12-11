@@ -1,0 +1,89 @@
+{
+ "schema": "leg-prod-probe-1",
+ "leg": "BPprod_r2",
+ "port": 8821,
+ "requests": 10,
+ "errors": 0,
+ "total_tokens": 1280,
+ "expected_tokens": 1280,
+ "decode_ms_per_tok_p50": 27.10520784832596,
+ "rows": [
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 27.875188943438644,
+   "e2e_s": 3.5931538809090853,
+   "ttft_s": 0.05300488509237766,
+   "chars": 411
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 26.929124573788304,
+   "e2e_s": 3.468161143362522,
+   "ttft_s": 0.048162322491407394,
+   "chars": 413
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 27.030439211392967,
+   "e2e_s": 3.483423339203,
+   "ttft_s": 0.05055755935609341,
+   "chars": 391
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 27.272253245936604,
+   "e2e_s": 3.5129014179110527,
+   "ttft_s": 0.049325255677103996,
+   "chars": 345
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 27.155195120868722,
+   "e2e_s": 3.4971107579767704,
+   "ttft_s": 0.04840097762644291,
+   "chars": 372
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 26.868522797865193,
+   "e2e_s": 3.467911446467042,
+   "ttft_s": 0.05560905113816261,
+   "chars": 342
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 26.878909391211714,
+   "e2e_s": 3.460220256820321,
+   "ttft_s": 0.0465987641364336,
+   "chars": 369
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 27.109244339696065,
+   "e2e_s": 3.4930505137890577,
+   "ttft_s": 0.050176482647657394,
+   "chars": 430
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 27.101171356955852,
+   "e2e_s": 3.48892080783844,
+   "ttft_s": 0.047072045505046844,
+   "chars": 299
+  },
+  {
+   "tokens": 128,
+   "decode_ms_per_tok": 28.12168342391337,
+   "e2e_s": 3.6169706750661135,
+   "ttft_s": 0.045516880229115486,
+   "chars": 274
+  }
+ ],
+ "m14_gate": {
+  "ok": true,
+  "anchor_graph_on": 28.99,
+  "band_max": 31.89,
+  "accounting": "client-side streaming (never compared vs G-D server-internal)",
+  "verdict": "PASS"
+ }
+}

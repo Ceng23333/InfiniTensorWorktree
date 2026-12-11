@@ -1,0 +1,36 @@
+[selftest] OK   foreign wrap zero-copy (ptr + mutation)    
+[selftest] OK   strided foreign add vs torch               max|d|=0.00e+00 (tol 0.0001)
+[selftest] OK   ic-owned to_torch ptr identity             Tensor cuda:0
+[selftest] OK   torch->ic mutation visibility              got 7.0
+[selftest] OK   ic->torch mutation visibility              
+[selftest] OK   bf16 foreign mul vs torch                  max|d|=0.00e+00 (tol 0.01)
+[selftest] OK   bf16 dlpack roundtrip                      
+[selftest] OK   fp32 foreign matmul vs torch               max|d|=5.57e-03
+[selftest] OK   fp32 strided-foreign matmul vs torch       max|d|=5.41e-03 (tol 0.01)
+[selftest] OK   native add into foreign out                max|d|=0.00e+00
+[selftest] OK   strict use-after-release raises            
+[selftest] OK   service retains holder while registered    
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0
+[gate-b-v3] built+loaded dtype=torch.float32 attn=eager
+[gate-b-v3] per-module diff vs HF (fp32):
+   model.embed_tokens                               max|d|=0.000e+00 ref-max=6.216e-02 rel=0.000e+00 argmax-eq=1.000
+   model.layers.0.input_layernorm                   max|d|=2.384e-07 ref-max=3.153e+00 rel=7.562e-08 argmax-eq=1.000
+   model.layers.0.self_attn.q_proj                  max|d|=3.893e-04 ref-max=1.112e+00 rel=3.500e-04 argmax-eq=1.000
+   model.layers.0.self_attn.q_norm                  max|d|=1.291e-03 ref-max=3.475e+00 rel=3.714e-04 argmax-eq=1.000
+   model.layers.0.self_attn                         max|d|=1.405e-04 ref-max=3.644e-01 rel=3.855e-04 argmax-eq=1.000
+   model.layers.0.mlp.gate_proj                     max|d|=6.515e-04 ref-max=1.197e+00 rel=5.444e-04 argmax-eq=1.000
+   model.layers.0.mlp                               max|d|=6.966e-05 ref-max=8.964e-02 rel=7.771e-04 argmax-eq=1.000
+   model.layers.0.post_attention_layernorm          max|d|=1.977e-03 ref-max=3.253e+00 rel=6.078e-04 argmax-eq=1.000
+   model.layers.0                                   max|d|=1.464e-04 ref-max=3.623e-01 rel=4.041e-04 argmax-eq=1.000
+   model.layers.1                                   max|d|=2.432e-04 ref-max=4.655e-01 rel=5.225e-04 argmax-eq=1.000
+   model.norm                                       max|d|=1.841e-03 ref-max=3.319e+00 rel=5.548e-04 argmax-eq=1.000
+   lm_head                                          max|d|=8.736e-04 ref-max=1.083e+00 rel=8.070e-04 argmax-eq=1.000
+   logits                                           max|d|=8.736e-04 ref-max=1.083e+00 rel=8.070e-04 argmax-eq=1.000
+[gate-b-v3] worst module: lm_head rel=8.070e-04
+logits [eager/fp32] vs HF: shape=(1, 7, 1024) max|d|=8.736e-04 mean|d|=1.559e-04 max rel=1.663e+00 argmax-eq=1.0000 nan=0
+[gate-b-v3] prefill(7 tokens) 36.1 ms
+[gate-b-v3] shim greedy : [37, 235, 908, 72, 767, 905, 715, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015]
+[gate-b-v3] HF   greedy : [37, 235, 908, 72, 767, 905, 715, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015]
+[gate-b-v3] greedy MATCH=True  16 tokens in 0.35s (22 ms/token)
+[gate-b-v3] verdict: PASS

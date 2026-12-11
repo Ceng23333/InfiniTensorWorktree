@@ -1,0 +1,4 @@
+{"mode": "off", "init_s": 462.3, "capture_s": 1.206, "wall_s": 488.9}
+[bench_v3] qs: decode 68.7 ms/tok (warmup 1.206s, prefill 0.071s)
+[bench_v3] long: decode 68.3 ms/tok (warmup 0.304s, prefill 0.078s)
+[bench_v3] split -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m0_band_off_rerun.split.json

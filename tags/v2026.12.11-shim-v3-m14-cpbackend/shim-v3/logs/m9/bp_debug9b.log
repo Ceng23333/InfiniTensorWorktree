@@ -1,0 +1,19 @@
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:03<00:15,  3.93s/it]                                                               Processing files:  20%|██        | 1/5 [00:03<00:15,  3.93s/it]Processing files:  40%|████      | 2/5 [00:06<00:09,  3.11s/it]                                                               Processing files:  40%|████      | 2/5 [00:06<00:09,  3.11s/it]Processing files:  60%|██████    | 3/5 [00:08<00:05,  2.63s/it]                                                               Processing files:  60%|██████    | 3/5 [00:08<00:05,  2.63s/it]Processing files:  80%|████████  | 4/5 [00:11<00:02,  2.74s/it]                                                               Processing files:  80%|████████  | 4/5 [00:11<00:02,  2.74s/it]Processing files: 100%|██████████| 5/5 [00:12<00:00,  2.05s/it]Processing files: 100%|██████████| 5/5 [00:12<00:00,  2.45s/it]
+Processing: model-00003-of-00005.safetensors
+Processing: model-00002-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+ load weights over! 12418.546676635742 ms 
+
+paged build 17s
+chat 23 tok, long 418 tok
+[decode-only] chat GEN: [151667, 198, 32313, 11, 1077, 594, 1490, 13, 576, 1196, 374, 10161, 1128, 220, 16, 22, 5519, 220, 17, 21, 374, 13, 2379, 1366]
+[decode-only] chat TXT: "<think>\nOkay, let's see. The user is asking what 17 plus 26 is. They want"
+[decode-only] chat STATS: {'prefill_ms_per_tok': 65.74150490696015, 'decode_ms_per_tok': 33.10927360629042, 'e2e': 2.306682361289859, 'n_prompt': 23, 'n_gen': 24}
+[decode-only] chat MATCH_STATIC=True
+[decode-only] long TXT: '<think>\nOkay, the user has sent a message that\'s just the sentence "The quick brown fox jumps over the lazy dog." repeated multiple times, and then they want me to reply with the single word "done.
+[decode-only] long STATS: {'prefill_ms_per_tok': 38.02636070132398, 'decode_ms_per_tok': 35.59693074203096, 'e2e': 20.451433109119534, 'n_prompt': 418, 'n_gen': 128}
+BP_DEBUG9B_DONE

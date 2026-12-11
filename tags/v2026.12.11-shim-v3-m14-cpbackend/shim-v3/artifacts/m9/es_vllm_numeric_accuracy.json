@@ -1,0 +1,88 @@
+{
+ "leg": "evalscope_legVL",
+ "n": 10,
+ "numeric_correct": 0,
+ "accuracy": 0.0,
+ "rows": [
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "15",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " To solve this problem, we need to determine how many cups of feed Wendi needs t"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "2",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": "  (Profit is calculated as selling price minus cost price)\n\nTo determine Josh's "
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "3",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " Let's think. To solve this problem, we need to calculate the total cost of 16 g"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "1",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": "  If a merchant has 100 bolts of blue fiber and 100 bolts of white fiber, how ma"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "2",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " To solve this problem, we need to calculate the total time Carla takes to downl"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "4",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " Let's break down the problem step by step to find out how much Janet makes at t"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "60",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " Let's think:\nOkay, so James is running sprints, right? The problem says he does"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "180",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": "  (Assume that the distance from home to his first destination is 180 miles.)\n\nO"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "1.2",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " To calculate Eliza's earnings for the week, we need to consider both her regula"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "20",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " Let's think first.\nOkay, let me try to figure out this problem step by step. So"
+  }
+ ]
+}

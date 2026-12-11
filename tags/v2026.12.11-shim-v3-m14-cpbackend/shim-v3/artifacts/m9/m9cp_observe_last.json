@@ -1,0 +1,125 @@
+{
+ "schema": "autohelix-request (m9cp local variant)",
+ "campaign_id": "cp-profile-8b",
+ "generated_at": "2026-12-09T23:58:33+0800",
+ "trace_mode": false,
+ "metric": {
+  "name": "cp_decode_ms_tok",
+  "p50": 38.1339,
+  "per_request": [
+   61.5355,
+   38.0616,
+   38.0082,
+   38.0856,
+   38.0314,
+   38.8961,
+   38.2259,
+   38.1339,
+   38.3597,
+   38.0439
+  ],
+  "accounting": "decode wall / dec.step calls, 10 req x 128 steps, ~63-tok prompts"
+ },
+ "phases": {
+  "attn_eager": {
+   "ms_per_tok": 17.743,
+   "calls_per_tok": 36.1125,
+   "note": "eager KV append + gather + scores per layer"
+  },
+  "replay_ic": {
+   "ms_per_tok": 18.6,
+   "calls_per_tok": 144.45,
+   "note": "ic segment replays (proj/o/mlpa/mlpb)"
+  },
+  "replay_torch": {
+   "ms_per_tok": 2.692,
+   "calls_per_tok": 146.45625,
+   "note": "torch graph replays (ln1/pre_attn/ln2/act/lnf/lmh)"
+  },
+  "admission": {
+   "ms_per_tok": 0.01,
+   "calls_per_tok": 2.0234375,
+   "note": "begin_request+commit host block management"
+  },
+  "residual": {
+   "ms_per_tok": 1.376,
+   "note": "step wall minus measured phases: staging+sync+queued drain; HOST/DEVICE/SYNC split only via V-trace attribution"
+  }
+ },
+ "attribution_source": {
+  "trace": "tracer_out_cp/20261209171347/raw/m9cp-552808.json",
+  "window_subtrace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_cp/20261209183317/raw/m9cp_window.json",
+  "method": "hcTracer -t api,stream over the evalscope CP-leg workload; window = after LAST hcGraphInstantiate; robust per-name median/trimmed-sum (raw dur ns; pathological outliers dropped per name); canonical InfiniProfiler attribute-trace running separately on the window sub-trace (EXCLUSIVE_UNION_WITH_EXPLICIT_CORRELATION)",
+  "traced_binary": "tests/eval_8b_server_paged.py (CP captured-paged server)",
+  "caveats": [
+   "hcLaunchKernel durations are HOST submit, not device time (M7)",
+   "per-step walls are TRACER-INFLATED (~32%) \u2014 RANKING ONLY, never gating",
+   "one-time init bursts excluded via the window cut",
+   "window holds ~292 complete steps (tracer ring truncated mid-run; counts per step internally consistent)"
+  ]
+ },
+ "top_path": "L-roll",
+ "top_path_status": "ranked",
+ "levers": [
+  {
+   "lever": "L-roll",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "rolling contiguous KV scratch; append-once row-write, re-gather only on block-table discontinuity",
+   "evidence_ms_per_tok": 17.743,
+   "attribution": "provisional: python phase wall only",
+   "status": "candidate"
+  },
+  {
+   "lever": "L-sync",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "single end-of-step ic sync + targeted pre-read syncs (F-M8-P1-8 stitch carries torch+ic syncs)",
+   "evidence_ms_per_tok": 0.0,
+   "attribution": null,
+   "status": "candidate"
+  },
+  {
+   "lever": "L-stitch",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "collapse torch<->ic handoffs; pre-allocate pinned staging per segment boundary (L4a pattern)",
+   "evidence_ms_per_tok": 1.376,
+   "attribution": "provisional: residual wall",
+   "status": "candidate"
+  },
+  {
+   "lever": "L-appbatch",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "append write shape: one staged buffer + single strided copy per layer (36 tiny copies today)",
+   "evidence_ms_per_tok": 0.0262,
+   "attribution": "isolated microbench (append-only)",
+   "status": "candidate"
+  },
+  {
+   "lever": "L-icattn",
+   "kind": "source",
+   "targets": [
+    "vendored_vllm/m9_captured_paged.py"
+   ],
+   "mechanism": "attention staging via ic-owned buffers into capture (exact-shape only; F-M9-5 forbids padded-N)",
+   "evidence_ms_per_tok": null,
+   "attribution": null,
+   "status": "stretch-gated"
+  }
+ ],
+ "known_failed": {
+  "capture-padded-attention": "F-M9-5 vendor GEMM N-sensitivity",
+  "in-graph-kv-append": "F-L4b in-graph dynamic writes corrupt",
+  "reorder-proj-across-layers": "L3 contract: proj_li follows mlp_{li-1}"
+ }
+}

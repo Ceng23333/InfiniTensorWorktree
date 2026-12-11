@@ -1,0 +1,32 @@
+BP pid=453825
+READY
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "BP"} <- health
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"id": "chatcmpl-1796787011601088520", "object": "chat.completion", "created": 1796787012, "model": "qwen3-8b-legBP-infinilm-paged", "choices": [{"index": 0, "message": {"role": "assistant", "content": "BABLS (\u247d\u247d\u247d\u247d\u247d\u247d\ufffd"}, "text": "BABLS (\u247d\u247d\u247d\u247d\u247d\u247d\ufffd", "finish_reason": "length"}], "usage": {"prompt_tokens": 13, "completion_tokens": 16, "total_tokens": 16}}
+{
+ "arm": "BP-infinilm-native-paged",
+ "model": "/private/zenghua/Qwen3-8B",
+ "engine_args": {
+  "tp": 1,
+  "num_blocks": 64,
+  "block_size": 256,
+  "enable_graph_compiling": false,
+  "attention_backend": "default"
+ },
+ "request_count": 1,
+ "total_gen_tokens": 16,
+ "decode_ms_per_tok_p50": null,
+ "decode_ms_per_tok_p90": null,
+ "decode_ms_per_tok_mean": null,
+ "prefill_ms_per_tok_mean": 0.0,
+ "prefill_prompt_tokens_total": 13,
+ "e2e_seconds": [
+  0.548
+ ],
+ "e2e_seconds_mean": 0.548,
+ "timing_note": "decode/prefill from wrapped _infinilm.InferEngine.__call__ host timers (cuda-synced), prefill=iter0, decode=iters1..n-1",
+ "errors": 0,
+ "all_decode_ms_per_tok": [],
+ "dumped_at": "2026-12-09T11:30:12+0800"
+}SMOKE_BP_DONE

@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6484.37it/s]
+[camp] A done: 73.3 ms/tok
+[camp] C done: 31 tokens
+INFO 12-08 14:19:20 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 14:19:20 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-08 14:19:20 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 14:19:20 [__init__.py:272] Platform plugin mars is activated
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-08 14:19:20 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+ load weights ......
+No index file found. Scanning all safetensors files...
+Processing files:   0%|          | 0/1 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/1 [00:00<?, ?it/s]Processing files: 100%|██████████| 1/1 [00:01<00:00,  1.88s/it]Processing files: 100%|██████████| 1/1 [00:01<00:00,  1.88s/it]
+Processing: model.safetensors
+ load weights over! 2283.9417457580566 ms 
+
+[camp] B done: 32 tokens, 0.8s
+{
+ "A_vs_C_matching_prefix": 31,
+ "A_vs_C_match_count": 31,
+ "of": 31,
+ "A_vs_B_matching_prefix": 0
+}
+{
+ "A_native_torch_hf": 73.3,
+ "C_shim_hf_infinicore": 130.9,
+ "B_native_infinilm": 24.2
+}

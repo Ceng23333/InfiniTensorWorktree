@@ -1,0 +1,18 @@
+{
+ "verdict": "PASS",
+ "band": "+-8%",
+ "cells": {
+  "fid128": true,
+  "in2k_128": true,
+  "in2k_512": true,
+  "in4k_128": true,
+  "in4k_512": true
+ },
+ "anchors_m11_1": {
+  "fid128": 25.15,
+  "in2k_128": 26.86,
+  "in2k_512": 28.25,
+  "in4k_128": 30.52,
+  "in4k_512": 31.45
+ }
+}

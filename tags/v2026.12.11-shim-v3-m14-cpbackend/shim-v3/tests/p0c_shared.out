@@ -1,0 +1,2 @@
+[p0c] ExternalStream(ic) constructed: ok
+[p0c] mode=shared iters=20 ic-fill-ordered(v2)=20 racing(v1)=0
