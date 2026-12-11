@@ -354,3 +354,11 @@ M8 discipline (structure frozen, only shape-only hops bridged, sanctioned
 ops only, parity before perf, NI ledger enumerates YOUR file's missing
 surface). Sections reordered: Perf matrix, Examples 1-6, config reference.
 Doc-only; rides the next freeze.
+
+### 2026-12-11 21:2x +08 - ARCH HTML (self-contained, mermaid inlined)
+
+notes/ARCH-shim-vs-native-20261211.html - standalone HTML render of the
+arch doc (mermaid.min.js 10.9.1 inlined, 3.3 MB, renders offline; verified
+via headless-Edge screenshot: 3 diagrams + 2 HTML tables render). Same
+content as the .md; source of truth stays the .md, the HTML is generated
+(build_arch_html.py + fix_arch_html_tables.py on the publishing PC).
