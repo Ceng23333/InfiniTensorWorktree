@@ -382,3 +382,15 @@ shell. Docs corrected (doc-only):
 - ARCH md/html: campaign naming-trap callout added; which-stack-when row
   and sequence-diagram label fixed. HTML regenerated (mermaid inlined).
 Rides the next freeze per the no-tag-rewrite rule.
+
+### 2026-12-11 21:1x +08 - QUICKSTART editorial pass
+
+Whole-document pass after the day's accretion: header now says six examples;
+the surface table rebuilt to FIVE rows (BP/IL-paged-tests-server with the
+misnomer warning, IL native production entry, VL, captured_tp engine,
+infinitorch model-file instruments) each marked whether infinitorch runs
+inside; two corrupted paths fixed (tab-ests/, n-otes/ from an earlier append);
+doubled separators collapsed; matrix section retitled "the campaign legs
+crossed"; Example 6b no longer restates Example 2's gm84 numbers;
+companion-docs footer added. No content removed; naming made consistent
+("IL paged tests server" everywhere). Doc-only; rides the next freeze.
