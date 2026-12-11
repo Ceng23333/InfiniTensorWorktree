@@ -216,6 +216,30 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
   publish; the main clone at `C:\Users\thssz\InfiniTensorWorktree` stays on
   `main` and must NOT receive tag commits (its vendored-tree checkout and
   gitattributes predate the tags/** -text rule).
+- **M13 PUBLISHED + SCOPE AMENDMENT (2026-12-11 13:30): freeze
+  `v2026.12.11-shim-v3-m13-stdnaming`** — commit `c45425b` on
+  `adapt/qwen3-235b-mars` (parent `76536aa`) + annotated tag (tag object
+  `091ee3a4`, peels to `c45425b`), verified by `ls-remote` (object sha).
+  M13 = standard-form naming cleanup (`INFINITORCH_*` namespace, legacy names
+  as silent aliases) + `ni.require_device()` structured decline, gated by the
+  SHIMMING LEG reproduction: **S1 shim HF model (InfiniLM shim server,
+  Qwen3-8B, graph ON, fid128) decode p50 18.65 ms/tok** vs history 20.06
+  graph-on / 34.14 eager (final re-scoped run 13:24–13:26 +08; earlier runs of
+  the same gate: 19.56, 18.98 — all inside the band) + **S3 NI decline**
+  ((Qwen3MoE 30B, cpu)/(dense, cpu) declined at the API with structured
+  ShimNotImplemented [device/cpu]; (moe, mars) proceeds structured).
+  **Operator scope amendment: the reproduction requirement is the SHIMMING
+  LEG only** — the vendored-vLLM leg (S2) ran supplementary and matched
+  history (6.77 vs 6.82 ±8%) but is not an M13 gate requirement; the driver
+  now runs it only with `M13_RUN_S2=1`. F-M13-1 recorded: g_m4 replay-decode
+  instrument parity break PRE-DATES M13 (A/B on the m12 tag snapshot tree:
+  identical failure) — renames exonerated; bisect CapturedStaticDecoder as
+  follow-up. Amended notes on Lustre:
+  `shim-v3/leg-campaign/m13/` + `/private/zenghua/M13-STANDARD-NAMING-RESULT.md`;
+  refreshed tag stage (tarball sha256
+  f4b7886bfda21aab5ccbd845c41930320dcdf2a241687c26a8e7cf6747ae31e9,
+  manifest.md5 1184/1184) at `cptp4-tagstage/v2026.12.11-shim-v3-m13-stdnaming/`;
+  quick start: `shim-v3/notes/QUICKSTART-infinitorch.md`.
 - Session notes at the top level (`SESSIONS-*-<date>.md`,
   `session-*.md`, `*-summary-*.md`) are historical hand-offs; read the
   newest by date, trust this MANIFEST for rules.
