@@ -362,3 +362,23 @@ arch doc (mermaid.min.js 10.9.1 inlined, 3.3 MB, renders offline; verified
 via headless-Edge screenshot: 3 diagrams + 2 HTML tables render). Same
 content as the .md; source of truth stays the .md, the HTML is generated
 (build_arch_html.py + fix_arch_html_tables.py on the publishing PC).
+
+### 2026-12-11 21:4x +08 - CORRECTION: the "BP"/"shim server" leg is InfiniLM, not infinitorch (docs unlabeled black box opened)
+
+Reading tests/eval_8b_server_infinilm_paged.py shows it imports
+infinilm.infer_engine + infinicore and NEVER infinitorch: it is InfiniLM's
+own InferEngine (paged KV, enable_graph_compiling) in a test-owned OpenAI
+shell. Docs corrected (doc-only):
+- QUICKSTART Example 1 retitled "the InfiniLM paged engine in the TESTS
+  server (campaign BP leg)" with the naming warning, the black box opened
+  (engine construction, endpoints, greedy/lock, probe-subtraction
+  accounting + the probe-doubles-prefill caveat, BP_DECODE_ONLY F-M9-8a
+  mode, teardown note) and the full env-knob table (BP_TP/BP_DEVICE_IDS/
+  BP_ENABLE_GRAPH/EVAL_*).
+- Perf-matrix column relabeled "InfiniLM paged engine (tests server,
+  graph-on)" + a note that NO 8B column in that matrix runs infinitorch;
+  infinitorch 8B = captured_tp column; infinitorch HF/vLLM-model shim =
+  0.6B gm84 instrument.
+- ARCH md/html: campaign naming-trap callout added; which-stack-when row
+  and sequence-diagram label fixed. HTML regenerated (mermaid inlined).
+Rides the next freeze per the no-tag-rewrite rule.
