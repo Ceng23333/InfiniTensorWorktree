@@ -301,3 +301,16 @@ this MANIFEST). Forward removal only: past history still carries the blobs;
 a history rewrite / server-side repack remains a human decision. Future
 freezes: commit the tag dir WITHOUT the tar.gz (keep LOCK/RESULT/manifest/
 gate artifacts), Lustre keeps the tarball.
+
+### 2026-12-11 19:1x +08 - Lustre tarball cleanup (operator request)
+
+Deleted on tj-112 (Lustre, cptp4-tagstage/): all 12 tar.gz files (~127 MB):
+the m10/m12/m13/m14 top-level tag tarballs, the m7/m9 snapshot tarballs
+duplicated in each tag's shim-v3/snapshots/, plus the leftover m12 staging
+extraction dir (x/) and /tmp transfer copies. Kept: every tag's full
+shim-v3 tree, manifest.md5, LOCK/RESULT docs, gate artifacts - tag stage
+now 81 MB total (was 208 MB). NOTE: the recorded tarball sha256 values in
+LOCK docs are no longer re-hashing material; the tag trees + manifests are
+the verification of record (manifest can re-derive the tree md5 set).
+Publishing-clone working tree tarballs also deleted (untracked since
+4ce8552).
