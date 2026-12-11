@@ -314,3 +314,21 @@ LOCK docs are no longer re-hashing material; the tag trees + manifests are
 the verification of record (manifest can re-derive the tree md5 set).
 Publishing-clone working tree tarballs also deleted (untracked since
 4ce8552).
+
+### 2026-12-11 20:3x +08 - M14 addendum: native leg column measured + quickstart perf matrix
+
+- **InfiniLM native column filled** (was fid128-only): production entry over
+  the full 5-cell ladder, cards 0-3, tune4 envs, client-side streaming
+  accounting (tests/run_native_column_20261212.sh, one server start,
+  19:46-20:25 +08 incl. one failed start fixed by exporting HPCC_PATH=/opt/hpcc
+  - required by the vllm_mars kernel bridge; the M11/G-F recipes inherited it
+  from env_v3.sh). Measured: fid128 28.86 (M11 anchor 28.99 reproduced),
+  in2k_128 38.27, in2k_512 38.99, in4k_128 46.05, in4k_512 46.85 ms/tok.
+  Native is slower than the shim graph-on in every cell (+62% fid128 ->
+  in4k_512 context slope). Artifacts: shim-v3/artifacts/m14/native_column_20261212/.
+- **QUICKSTART-infinitorch.md updated**: new section "Perf matrix -
+  infinitorch shim / InfiniLM native / vLLM (campaign cross)" (3+1 legs x
+  5 cells with accounting caveats); Example 4 = native leg (PRIMARY
+  on-demand leg), Example 5 = captured_tp engine; heading corruption of the
+  first Example 4 append fixed.
+- Doc-only; rides the next freeze per the no-tag-rewrite rule.
