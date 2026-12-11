@@ -228,6 +228,22 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
   the same gate: 19.56, 18.98 — all inside the band) + **S3 NI decline**
   ((Qwen3MoE 30B, cpu)/(dense, cpu) declined at the API with structured
   ShimNotImplemented [device/cpu]; (moe, mars) proceeds structured).
+  **CORRECTION (2026-12-11 13:51): Example-2/Scenario-2 instrument** — the
+  vLLM scenario is infinitorch SHIMMING THE vLLM MODEL FILE
+  (`vendored_vllm/vllm_qwen3_model_v3.py`, `import infinitorch as torch`)
+  driven by `tests/m8_vllm_paged.py` stage gm84 (0.6B, I=128 O=128), NOT the
+  vanilla vLLM server. Historical datum 203.03 ms/tok (M8 gm84; preserved at
+  `artifacts/m8_vllm_paged_gm84.history.json`); reproduction measured
+  **163.3 ms/tok** (−19.6%). The vanilla-server run from the first gate attempt
+  (29.04 ms/tok with server defaults; 6.77 with the fair-matrix recipe) is
+  retained only as a mis-scoped-instrument lesson in
+  `leg-campaign/m13/M13-STANDARD-NAMING-RESULT.md`. The amended notes + driver
+  live on Lustre (`shim-v3/notes/QUICKSTART-infinitorch.md`,
+  `shim-v3/tests/run_m13_gate_20261211.sh`); the refreshed stage (tarball sha
+  32fc73ab19cbfdf3c786f84756b868c9c8788bba207ffe89785586418d0baaba, manifest
+  1184/1184) sits at `cptp4-tagstage/v2026.12.11-shim-v3-m13-stdnaming/` —
+  the published tag object still peels to `c45425b` (freeze of record); the
+  correction rides the next freeze per the no-tag-rewrite rule.
   **Operator scope amendment: the reproduction requirement is the SHIMMING
   LEG only** — the vendored-vLLM leg (S2) ran supplementary and matched
   history (6.77 vs 6.82 ±8%) but is not an M13 gate requirement; the driver
