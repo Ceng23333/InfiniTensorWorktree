@@ -1,0 +1,28 @@
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:05<00:20,  5.21s/it]                                                               Processing files:  20%|██        | 1/5 [00:05<00:20,  5.21s/it]Processing files:  40%|████      | 2/5 [00:08<00:13,  4.37s/it]                                                               Processing files:  40%|████      | 2/5 [00:08<00:13,  4.37s/it]Processing files:  60%|██████    | 3/5 [00:13<00:08,  4.26s/it]                                                               Processing files:  60%|██████    | 3/5 [00:13<00:08,  4.26s/it]Processing files:  80%|████████  | 4/5 [00:16<00:04,  4.10s/it]                                                               Processing files:  80%|████████  | 4/5 [00:16<00:04,  4.10s/it]Processing files: 100%|██████████| 5/5 [00:18<00:00,  3.10s/it]Processing files: 100%|██████████| 5/5 [00:18<00:00,  3.66s/it]
+Processing: model-00001-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00002-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+ load weights over! 18478.885412216187 ms 
+
+[static] build 24s
+[static] TEXT: "<think>\nOkay, let's see. The user is asking what 17 plus 26 is. They want"
+[static] RAW: '2, 2+2=4'
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:03<00:14,  3.73s/it]                                                               Processing files:  20%|██        | 1/5 [00:03<00:14,  3.73s/it]Processing files:  40%|████      | 2/5 [00:06<00:09,  3.30s/it]                                                               Processing files:  40%|████      | 2/5 [00:06<00:09,  3.30s/it]Processing files:  60%|██████    | 3/5 [00:10<00:06,  3.50s/it]                                                               Processing files:  60%|██████    | 3/5 [00:10<00:06,  3.50s/it]Processing files:  80%|████████  | 4/5 [00:14<00:03,  3.63s/it]                                                               Processing files:  80%|████████  | 4/5 [00:14<00:03,  3.63s/it]Processing files: 100%|██████████| 5/5 [00:15<00:00,  2.74s/it]Processing files: 100%|██████████| 5/5 [00:15<00:00,  3.09s/it]
+Processing: model-00001-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00002-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+ load weights over! 15624.34697151184 ms 
+
+[paged] build 16s
+[paged] TEXT: '  1\nThe\nThe\nC\nThe\nThe\nThe\nThe\nThe\nThe\nThe\n'
+[paged] RAW: '**\n Howard Howard Howard Howard Howard Howard Howard'
+BP_DEBUG2_DONE
+BP_DEBUG_EXIT=0

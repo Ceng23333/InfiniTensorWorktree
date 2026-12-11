@@ -1,0 +1,11 @@
+{
+ "gate": "G-M1-6 (bonus)",
+ "verdict": "PASS",
+ "duration_s": 5.17,
+ "checks": {
+  "retention accepted": true,
+  "recorded with foreign operands": true,
+  "eager after recording correct": true,
+  "eager maxd": 0.0
+ }
+}

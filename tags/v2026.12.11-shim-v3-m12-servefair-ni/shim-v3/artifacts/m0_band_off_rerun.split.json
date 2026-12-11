@@ -1,0 +1,30 @@
+{
+  "driver": "bench_v3.py",
+  "mode": "off",
+  "backend": "infiniops",
+  "preload": null,
+  "enable_graph": false,
+  "tp": 4,
+  "init_s": 462.3,
+  "capture_s": 1.206,
+  "wall_s": 488.9,
+  "cases": {
+    "qs": {
+      "warmup_s": 1.206,
+      "prefill_1tok_s": 0.071,
+      "decode_ms_per_token": 68.7,
+      "ms_per_token_incl_prefill": 68.8,
+      "text": " Paris. What is the capital of Germany? The capital of Germany is Berlin. Berlin is the largest city in Germany and serves as the political, cultural, and"
+    },
+    "long": {
+      "warmup_s": 0.304,
+      "prefill_1tok_s": 0.078,
+      "decode_ms_per_token": 68.3,
+      "ms_per_token_incl_prefill": 68.6,
+      "text": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps"
+    }
+  },
+  "runner_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m0_band_off_rerun.json",
+  "runner_teardown_rc": 0,
+  "stderr_tail": "Processing files:  88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 15/17 [06:46<00:55, 27.94s/it]\n                                                                 \n\nProcessing files:  88%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 15/17 [06:46<00:55, 27.94s/it]\nProcessing files:  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 16/17 [07:16<00:28, 28.47s/it]\n                                                                 \n\nProcessing files:  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 16/17 [07:16<00:28, 28.47s/it]\nProcessing files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 17/17 [07:30<00:00, 24.22s/it]\nProcessing files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 17/17 [07:30<00:00, 26.52s/it]"
+}

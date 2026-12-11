@@ -1,0 +1,11 @@
+[gate-a] entry file: /opt/conda/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/gate_a_entry_v3.py", line 49, in <module>
+    model, prov = shim.from_modeling_file(modeling_path, MODEL_DIR, num_hidden_layers=LAYERS)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/infinitorch/hf/models/qwen3.py", line 369, in from_modeling_file
+    model = Qwen3ForCausalLM(cfg)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/infinitorch/hf/models/qwen3.py", line 265, in __init__
+    self.lm_head = Linear(config.hidden_size, config.vocab_size, bias=False)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/infinitorch/nn/modules.py", line 145, in __init__
+    self.weight = _torch.empty(in_features, out_features, dtype=PARAM_DTYPE, device=dev)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.45 GiB. GPU 0 has a total capacity of 63.59 GiB of which 0 bytes is free. Of the allocated memory 52.31 GiB is allocated by PyTorch, and 8.84 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,31 @@
+{
+  "schema": "promo-facts-1",
+  "schema_version": "promo-facts-1",
+  "campaign_id": "cp-profile-8b",
+  "generated_at": "2026-12-09T18:53:00+08:00",
+  "campaigns": [
+    {
+      "campaign_id": "cp-profile-8b",
+      "title": "CP-leg profiling + optimization (captured paged decoder, Qwen3-8B, P=1)",
+      "host": "tj-112",
+      "tree": "shim-v3",
+      "spec": "source-edit-spec-2",
+      "baseline_pin": "cp-paged-8b-p1",
+      "baseline_integrity": "4bb60e17a1089580bac4653822e11ba1d1ae3b29696dcd5d1176381bf900ab56",
+      "baseline": {"metric": "cp_decode_ms_tok", "value": 41.5519, "semantics": "evalscope CP-leg decode p50 (10 req x 128 steps, fiducial 41.84 accounting)"},
+      "goal": {"metric": "cp_decode_ms_tok", "direction": "lower", "threshold": 28.98, "rationale": "min(VL-TP1 28.98, BP-TP1 29.07) — reference-leg parity, operator-pinned"},
+      "gate": {"metric": "cp_decode_ms_tok", "max_regression_pct": 2},
+      "constraints": ["gm82 8B stream parity (bitwise vs native HF)", "tree sanity"],
+      "budget_iterations": 8,
+      "iters_run": 2,
+      "iterations": [
+        {"iter": 1, "lever": "L-roll", "lever_kind": "source", "verdict": "accept", "before": 43.3267, "after": 38.6788, "delta_pct": -10.7, "paths_changed": ["vendored_vllm/m9_captured_paged.py"]},
+        {"iter": 2, "lever": "L-appbatch", "lever_kind": "source", "verdict": "accept", "before": 38.6788, "after": 38.6842, "delta_pct": 0.014, "paths_changed": ["vendored_vllm/m9_captured_paged.py"]}
+      ],
+      "final": {"metric": "cp_decode_ms_tok", "value": 38.6842, "total_delta_pct": -6.9},
+      "goal_met": false,
+      "stop_reason": "plateau: remaining python-reachable levers < 2 ms/tok vs 9.7 gap; dominant costs are vendor floors (GEMV kernel 10.9 ms/step; per-segment replay sync tax 17.5 ms/step, F-M9-22)",
+      "ship_policy": "human decides; freeze = new manifest over cumulative decoder diff b62e7718 -> 8ba7812a if kept"
+    }
+  ]
+}

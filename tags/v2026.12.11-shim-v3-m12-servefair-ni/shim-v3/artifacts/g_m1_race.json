@@ -1,0 +1,14 @@
+{
+ "gate": "G-M1-2",
+ "verdict": "PASS",
+ "results": {
+  "plain": {
+   "trials": 20,
+   "raced": 0
+  },
+  "attach": {
+   "trials": 20,
+   "raced": 0
+  }
+ }
+}

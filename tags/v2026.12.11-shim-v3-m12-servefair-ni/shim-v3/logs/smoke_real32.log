@@ -1,0 +1,65 @@
+[smoke-32b] params=32.76B built bf16 (4.9s)
+[smoke-32b] shard 1/17 loaded (3s)
+[smoke-32b] shard 2/17 loaded (6s)
+[smoke-32b] shard 3/17 loaded (9s)
+[smoke-32b] shard 4/17 loaded (11s)
+[smoke-32b] shard 5/17 loaded (14s)
+[smoke-32b] shard 6/17 loaded (17s)
+[smoke-32b] shard 7/17 loaded (19s)
+[smoke-32b] shard 8/17 loaded (21s)
+[smoke-32b] shard 9/17 loaded (24s)
+[smoke-32b] shard 10/17 loaded (27s)
+[smoke-32b] shard 11/17 loaded (29s)
+[smoke-32b] shard 12/17 loaded (32s)
+[smoke-32b] shard 13/17 loaded (34s)
+[smoke-32b] shard 14/17 loaded (37s)
+[smoke-32b] shard 15/17 loaded (40s)
+[smoke-32b] shard 16/17 loaded (42s)
+[smoke-32b] shard 17/17 loaded (44s)
+[21:30:04.469][HCBLASLT][E]invalid params: alpha = 0x7ffdbf5725c4, A = (nil), B = 0x7f69ff040200, k = 5120
+[21:30:04.470][HCBLASLT][E]invalid arguments for hcblaslt_gemmex_template
+[21:30:04.473][HTC][E]xnack(0x8): kernel causes atu address translation error
+[21:30:04.473][HCR][E]ht_trapProcess.cpp       :1445: call get queue logic id fail!(queuePhyId=1,queuephyId=0)
+[21:30:04.473][HCR][E]ht_trapProcess.cpp       :130 : trapping pipeID=1,queueID=0!
+[21:30:04.473][HCR][E]ht_trapProcess.cpp       :131 : trapping virtualDevice=0x5565dc443bd0!
+[21:30:04.476][HCR][E]ht_trapProcess.cpp       :1025: Node ID is 8, Wave ID is 815
+[21:30:04.476][HCR][E]ht_trapProcess.cpp       :1053: debug info: 0x20,0x23,0x00,0x00,0x02,0x00,0x00,0x00,0x30,0x03,0x00,0x00,0x00,0x00,0x00,0x00,
+[21:30:04.476][HCR][E]ht_device.cpp            :10979: trap:precise positioning.
+[21:30:04.476][HCR][E]ht_device.cpp            :10984: trapping: kernelName: _ZN6infini3ops10CopyKernelI15__hpcc_bfloat16Lj256EEEvPT_PKS3_PKmS8_PKlSA_mmbb ,commandIndex: 3382 , trapType: Xnack Error/ATU Fault(0x8)
+[21:30:04.476][HCR][E]ht_trapProcess.cpp       :945 : Xnack(0x8) exception happened in the shader, the hcruntime api will be disabled
+terminate called after throwing an instance of 'c10::AcceleratorError'
+  what():  CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from SetDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f815893064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7f815a220267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x72 (0x7f815a25b2e2 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x46d8097 (0x7f8118430097 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x487b77f (0x7f81185d377f in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: at::_ops::argmax::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<long>, bool) + 0xb3 (0x7f81439b3123 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: <unknown function> + 0x5060cfe (0x7f814641fcfe in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::_ops::argmax::call(at::Tensor const&, std::optional<long>, bool) + 0x1f6 (0x7f8143a35b16 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: <unknown function> + 0x5acaaf (0x7f8153b43aaf in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+frame #9: <unknown function> + 0x1406b7 (0x5565cb6a46b7 in /opt/conda/bin/python)
+frame #10: _PyObject_MakeTpCall + 0x26b (0x5565cb69dcdb in /opt/conda/bin/python)
+frame #11: _PyEval_EvalFrameDefault + 0x5999 (0x5565cb699ec9 in /opt/conda/bin/python)
+frame #12: <unknown function> + 0x14c581 (0x5565cb6b0581 in /opt/conda/bin/python)
+frame #13: _PyEval_EvalFrameDefault + 0x13d0 (0x5565cb695900 in /opt/conda/bin/python)
+frame #14: <unknown function> + 0x1db6a2 (0x5565cb73f6a2 in /opt/conda/bin/python)
+frame #15: PyEval_EvalCode + 0x87 (0x5565cb73f5e7 in /opt/conda/bin/python)
+frame #16: <unknown function> + 0x20e3fc (0x5565cb7723fc in /opt/conda/bin/python)
+frame #17: <unknown function> + 0x2092d4 (0x5565cb76d2d4 in /opt/conda/bin/python)
+frame #18: <unknown function> + 0x9758d (0x5565cb5fb58d in /opt/conda/bin/python)
+frame #19: _PyRun_SimpleFileObject + 0x1b5 (0x5565cb7674f5 in /opt/conda/bin/python)
+frame #20: _PyRun_AnyFileObject + 0x43 (0x5565cb7670a3 in /opt/conda/bin/python)
+frame #21: Py_RunMain + 0x399 (0x5565cb764279 in /opt/conda/bin/python)
+frame #22: Py_BytesMain + 0x39 (0x5565cb731dc9 in /opt/conda/bin/python)
+frame #23: <unknown function> + 0x2a1ca (0x7f815b3981ca in /lib/x86_64-linux-gnu/libc.so.6)
+frame #24: __libc_start_main + 0x8b (0x7f815b39828b in /lib/x86_64-linux-gnu/libc.so.6)
+frame #25: <unknown function> + 0x1cdcc1 (0x5565cb731cc1 in /opt/conda/bin/python)
+
+timeout: the monitored command dumped core

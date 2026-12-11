@@ -1,0 +1,63 @@
+[eval8b-CPTP4] warm -> positions<200: 4 spans, 9.8s, attn graphs/rank [9504, 9504, 9504, 9504], fallbacks [0, 0, 0, 0], used MiB [859, 859, 859, 859]
+PASS warm covers target  (264, 263)
+PASS warm graphs = positions x layers  [9504, 9504, 9504, 9504]
+PASS warm zero fallbacks  [0, 0, 0, 0]
+PASS warm ranks agree
+[eval8b-CPTP4] warm -> positions<200: 0 spans, 0.0s, attn graphs/rank [9504, 9504, 9504, 9504], fallbacks [0, 0, 0, 0], used MiB [859, 859, 859, 859]
+PASS warm idempotent
+PASS parity bitwise  [85, 652, 634, 521]
+PASS parity with EOS stop (short steps)  3
+PASS parity stream is real (non-degenerate tokens)  [85, 652, 634, 151643]
+PASS parity gate FAILS on divergent eager stream
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+[eval8b-CPTP4] gen 32 tok (P=4) in 0.2s | decode 2.54 ms/tok (loop) step p50 1.66 | prefill 0.1s | votes True
+PASS request tokens  (32, 31)
+PASS request votes
+PASS request decode metric  2.5387
+PASS request no lazy build (warmed)
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=2)
+[eval8b-CPTP4] gen 32 tok (P=400) in 7.6s | decode 243.57 ms/tok (loop) step p50 2.74 | prefill 0.0s | votes True
+PASS lazy build flagged  (202, 400)
+PASS lazy boundaries = decode_step contract  [465, 465, 465, 465]
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+[eval8b-CPTP4] gen 32 tok (P=2) in 0.2s | decode 3.73 ms/tok (loop) step p50 2.71 | prefill 0.0s | votes True
+PASS ignore_eos suppresses EOS  (1, 32)
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+[eval8b-CPTP4] gen 7 tok (P=2) in 0.1s | decode 3.98 ms/tok (loop) step p50 3.20 | prefill 0.0s | votes True
+PASS eos honoured when not ignored  7
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+[eval8b-CPTP4] REQUEST FAILED -> failing closed: RuntimeError: rank threads failed: alive=[False, False, False, False] errs=['Traceback (most recent call last):\n  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m11_cp_tp4_server.py", line 156, in wrap\n    fn(r)\n  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m11_cp_tp4_server.py", line 224, in fn\n    barrier.wait(BTO)\n  File "/opt/conda/lib/python3.10/threading.py", line
+PASS fail-closed raises  in 0.2s
+PASS fail-closed recorded  RuntimeError: rank threads failed: alive=[False, False, False, False] errs=['Traceback (mo
+PASS fail-closed fast (barrier aborted)  0.2s
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+[eval8b-CPTP4] REQUEST FAILED -> failing closed: RuntimeError: rank threads failed: alive=[False, False, False, False] errs=['/worktrees-xstream-20261207/shim-v3/tests/m11_cp_tp4_server.py", line 211, in fn\n    lg = m.decode_step(st["token"], s)\n  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m11_cp_tp4_server_mocktest.py", line 106, in decode_step\n    self._build_attn_graphs(min(s + srv.GAT_SPAN, srv.MAXLEN - 1))\n  File "/private/zenghu
+PASS fail-closed on death in span build  in 0.2s
+PASS span-build death recorded  RuntimeError: rank threads failed: alive=[False, False, False, False] errs=['/worktrees-xs
+PASS span-build death fast (no 1h hang)  0.2s
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+PASS arena guard  prompt(8187)+max_new(32) exceeds CP_TP4_MAXLEN=8192 arena
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+[eval8b-CPTP4] gen 8 tok (P=4) in 0.1s | decode 3.40 ms/tok (loop) step p50 2.48 | prefill 0.0s | votes True
+PASS stats doc serialisable  3.4
+PASS ht-smi parser  {0: 6138, 1: 6138, 2: 6138, 3: 6138, 4: 859, 5: 859, 6: 859, 7: 859}
+PASS http health
+[eval8b-CPTP4] warm -> positions<532: 1 spans, 2.4s, attn graphs/rank [19152, 19152, 19152, 19152], fallbacks [0, 0, 0, 0], used MiB [859, 859, 859, 859]
+[eval8b-CPTP4] parity short_canonical: bitwise_vs_eager_tokens=True votes_match=True steps=31
+[eval8b-CPTP4] parity long_at_492: bitwise_vs_eager_tokens=True votes_match=True steps=31
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=startup reqs=1)
+PASS http warm ok + parity  (532, 532)
+[eval8b-CPTP4] === cell mock_cell ===
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=mock_cell reqs=1)
+[eval8b-CPTP4] gen 12 tok (P=5) in 0.1s | decode 3.09 ms/tok (loop) step p50 2.40 | prefill 0.0s | votes True
+PASS http completions  {'prompt_tokens': 5, 'completion_tokens': 12}
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=mock_cell reqs=2)
+[eval8b-CPTP4] gen 4 tok (P=6) in 0.1s | decode 4.17 ms/tok (loop) step p50 3.18 | prefill 0.0s | votes True
+PASS http chat  {'prompt_tokens': 6, 'completion_tokens': 4}
+PASS http stats cell-scoped  ('mock_cell', 2, 16)
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=mock_cell reqs=3)
+PASS http arena guard -> 400  400
+[eval8b-CPTP4] stats JSON -> /tmp/m11_mock_latency.json (cell=mock_cell reqs=3)
+PASS latency json written
+
+MOCKTEST ALL PASS  total 5.7s

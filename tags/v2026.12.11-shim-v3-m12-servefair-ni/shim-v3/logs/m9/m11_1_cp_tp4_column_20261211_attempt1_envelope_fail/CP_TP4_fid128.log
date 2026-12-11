@@ -1,0 +1,207 @@
+2026-12-11 07:27:50 - evalscope - [32mINFO[0m: Args: Task config is provided with CommandLine type.[0m
+2026-12-11 07:27:50 - evalscope - [32mINFO[0m: api_url is provided, setting eval_type to 'openai_api'.[0m
+2026-12-11 07:27:50 - evalscope - [33mWARNING[0m: Deprecated: The `timeout` parameter is deprecated and will be removed in v2.0.0. Use `generation_config.timeout` instead.[0m
+2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Running with native backend[0m
+2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Dump task config to /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/m11_1_CP_TP4_fid128/20261211_072757/configs/task_config.yaml[0m
+2026-12-11 07:27:57 - evalscope - [32mINFO[0m: {
+    "model_id": "qwen3-8b-matrixCP-tp4",
+    "model_args": {},
+    "model_task": "text_generation",
+    "chat_template": null,
+    "datasets": [
+        "general_qa"
+    ],
+    "dataset_args": {
+        "general_qa": {
+            "local_path": "/private/zenghua/evaldata/gsm8k200",
+            "prompt_template": "{question}\nAnswer directly with the final numeric value only (a single number), no explanation.",
+            "metric_list": [
+                "BLEU",
+                "Rouge"
+            ]
+        }
+    },
+    "dataset_dir": "/root/.cache/modelscope/hub/datasets",
+    "dataset_hub": "modelscope",
+    "repeats": 1,
+    "eval_type": "openai_api",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "limit": 10,
+    "eval_batch_size": 1,
+    "use_cache": null,
+    "rerun_review": false,
+    "work_dir": "/private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/m11_1_CP_TP4_fid128/20261211_072757",
+    "no_timestamp": false,
+    "enable_progress_tracker": false,
+    "ignore_errors": false,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://127.0.0.1:8813/v1",
+    "api_key": "**********",
+    "timeout": 900.0,
+    "stream": null,
+    "judge": {
+        "strategy": "auto",
+        "models": [],
+        "contract": {
+            "system_prompt": null,
+            "prompt_template": null,
+            "score_mapping": null,
+            "score_type": "pattern"
+        },
+        "repeats": 1,
+        "position_swap": "auto",
+        "aggregation": "mean",
+        "min_valid_judges": 1
+    },
+    "analysis_report": false,
+    "collect_perf": true,
+    "use_sandbox": false,
+    "sandbox_type": "docker",
+    "sandbox_manager_config": {},
+    "evalscope_version": "1.14.1",
+    "model": "qwen3-8b-matrixCP-tp4",
+    "generation_config": {
+        "timeout": 900.0,
+        "batch_size": 1,
+        "max_tokens": 128,
+        "temperature": 0.0
+    },
+    "sandbox": {
+        "enabled": false,
+        "engine": "docker",
+        "default_config": {},
+        "manager_config": {},
+        "pool_size": null
+    },
+    "agent_config": null
+}[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]                                                           2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Start loading benchmark dataset: general_qa[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Processing records:   0%|          | 0/10 [00:00<?, ?it/s][AProcessing records: 100%|██████████| 10/10 [00:00<00:00, 9151.87it/s]
+                                                           2026-12-11 07:27:57 - evalscope - [33mWARNING[0m: general_qa: 10 samples to evaluate (1 subset, --limit=10 per subset). Remove `--limit` for a formal evaluation.[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]                                                           2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Subsets of general_qa: ['default'][0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Loading model for prediction...[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Creating model qwen3-8b-matrixCP-tp4 with eval_type=openai_api base_url=http://127.0.0.1:8813/v1, config={'timeout': 900.0, 'retries': 5, 'retry_interval': 10, 'batch_size': 1, 'max_tokens': 128, 'temperature': 0.0, 'anthropic_cache_strategy': 'evaluation'}, model_args={}[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-11 07:27:57 - evalscope - [32mINFO[0m: Model loaded successfully.[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A2026-12-11 07:28:01,319 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8813/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                              [A2026-12-11 07:28:01 - evalscope - [31mERROR[0m: Model [qwen3-8b-matrixCP-tp4] returned an invalid response: 1 validation error for ModelUsage
+total_tokens
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type[0m
+Running[eval]:   0%|          | 0/1 [00:04<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:04<?, ?it/s][A                                                           
+                                                              [A2026-12-11 07:28:01 - evalscope - [31mERROR[0m: Processing item in subset='default' failed: 1 validation error for ModelUsage
+total_tokens
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type
+Traceback:
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/utils/function_utils.py", line 256, in run_in_threads_with_progress
+    result = fut.result()
+  File "/opt/conda/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/opt/conda/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/utils/function_utils.py", line 211, in _worker_with_loop_cleanup
+    return worker(item)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 339, in worker
+    return self._process_work_item(item, context.model_prediction_dir)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 383, in _process_work_item
+    task_state = self._predict_sample(item.sample, model_prediction_dir) if item.needs_predict else item.task_state
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 524, in _predict_sample
+    task_state = self.benchmark.run_inference(model=self.model, sample=sample, output_dir=model_prediction_dir)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/api/benchmark/adapters/default_data_adapter.py", line 576, in run_inference
+    result = self._on_inference(model, sample)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/api/benchmark/adapters/default_data_adapter.py", line 463, in _on_inference
+    model_output = model.generate(input=sample.input, tools=sample.tools)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/api/model/model.py", line 202, in generate
+    output = self.api.generate(
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/models/openai_compatible.py", line 177, in generate
+    output = model_output_from_openai(completion, choices)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/models/utils/openai.py", line 689, in model_output_from_openai
+    ModelUsage(
+  File "/opt/conda/lib/python3.10/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelUsage
+total_tokens
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type
+[0m
+Running[eval]:   0%|          | 0/1 [00:04<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:04<?, ?it/s][A
+Evaluating[general_qa]:  10%|█         | 1/10 [00:04<00:37,  4.17s/it][A                                                           
+                                                                      [A2026-12-11 07:28:01 - evalscope - [32mINFO[0m: Evaluating[general_qa]  10%| 1/10 [Elapsed: 00:04 < Remaining: 00:37,  4.17s/it][0m
+Running[eval]:   0%|          | 0/1 [00:04<?, ?benchmark/s]
+Evaluating[general_qa]:  10%|█         | 1/10 [00:04<00:37,  4.17s/it][AEvaluating[general_qa]:  10%|█         | 1/10 [00:04<00:37,  4.17s/it]
+                                                           2026-12-11 07:28:01 - evalscope - [32mINFO[0m: Running[eval]   0%| 0/1 [Elapsed: 00:04 < Remaining: ?, ?benchmark/s][0m
+Running[eval]:   0%|          | 0/1 [00:04<?, ?benchmark/s]Running[eval]:   0%|          | 0/1 [00:04<?, ?benchmark/s]
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/cli/cli.py", line 35, in <module>
+    run_cmd()
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/cli/cli.py", line 31, in run_cmd
+    cmd.execute()
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/cli/start_eval.py", line 28, in execute
+    run_task(self.args)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/run.py", line 37, in run_task
+    return run_single_task(task_cfg)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/run.py", line 52, in run_single_task
+    result = evaluate_model(task_cfg, outputs)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/run.py", line 227, in evaluate_model
+    res_dict = evaluator.eval()
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 216, in eval
+    results_by_subset = self._run_pool(context)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 354, in _run_pool
+    run_in_threads_with_progress(
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/utils/function_utils.py", line 263, in run_in_threads_with_progress
+    on_error(items[item_index], error)  # may re-raise
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 352, in on_error
+    raise exc
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/utils/function_utils.py", line 256, in run_in_threads_with_progress
+    result = fut.result()
+  File "/opt/conda/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/opt/conda/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/utils/function_utils.py", line 211, in _worker_with_loop_cleanup
+    return worker(item)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 339, in worker
+    return self._process_work_item(item, context.model_prediction_dir)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 383, in _process_work_item
+    task_state = self._predict_sample(item.sample, model_prediction_dir) if item.needs_predict else item.task_state
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/evaluator/evaluator.py", line 524, in _predict_sample
+    task_state = self.benchmark.run_inference(model=self.model, sample=sample, output_dir=model_prediction_dir)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/api/benchmark/adapters/default_data_adapter.py", line 576, in run_inference
+    result = self._on_inference(model, sample)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/api/benchmark/adapters/default_data_adapter.py", line 463, in _on_inference
+    model_output = model.generate(input=sample.input, tools=sample.tools)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/api/model/model.py", line 202, in generate
+    output = self.api.generate(
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/models/openai_compatible.py", line 177, in generate
+    output = model_output_from_openai(completion, choices)
+  File "/opt/conda/lib/python3.10/site-packages/evalscope/models/utils/openai.py", line 689, in model_output_from_openai
+    ModelUsage(
+  File "/opt/conda/lib/python3.10/site-packages/pydantic/main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 1 validation error for ModelUsage
+total_tokens
+  Input should be a valid integer [type=int_type, input_value=None, input_type=NoneType]
+    For further information visit https://errors.pydantic.dev/2.14/v/int_type

@@ -1,0 +1,75 @@
+/private/zenghua/worktrees-iso-20261206/dsv4-round27/hybrid-graphfix/infinilm/base_config.py:168: UserWarning: mars device detected: forcing weight_load_mode to 'sync'
+  warnings.warn(
+2026-12-11 00:02:08 - __main__ - INFO - MoE EP backend: disabled  TP=4  DP=1  EP=1
+2026-12-11 00:02:08 - infinilm.compile.env - INFO - bench policy legacy → INFINI_FA_INGRAPH=decode
+2026-12-11 00:02:08 - __main__ - INFO - Starting API Server at 127.0.0.1:8821...
+INFO:     Started server process [681653]
+INFO:     Waiting for application startup.
+2026-12-11 00:02:08 - infinilm.llm.model_runner.model_runner - INFO - kv_transfer_config: None
+INFO 12-11 00:02:08 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-11 00:02:08 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-11 00:02:08 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-11 00:02:08 [__init__.py:272] Platform plugin mars is activated
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-11 00:02:08 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+2026-12-11 00:02:17 - infinilm.llm.model_runner.model_runner - INFO - Mars fused MoE bridge: /opt/conda/lib/python3.10/site-packages/vllm_mars/model_executor/layers/fused_moe/fused_moe.py
+2026-12-11 00:02:17 - infinilm.llm.model_runner.model_runner - INFO - Using Paged KV Cache with num_blocks=512 max_cache_len=4096
+[2026-12-11 00:02:17.731] [info] [:] Intra-node TP communicator established: node_rank=0, local_ranks=4
+[2026-12-11 00:02:17.732] [info] [:] TP all-reduce: libinfiniccl (set INFINILM_TP_AR_BACKEND=torch for graph capture)
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing: model-00001-of-00005.safetensors
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:05<00:21,  5.27s/it]                                                               Processing: model-00004-of-00005.safetensors
+Processing files:  20%|██        | 1/5 [00:05<00:21,  5.27s/it]Processing files:  40%|████      | 2/5 [00:09<00:14,  4.88s/it]                                                               Processing: model-00005-of-00005.safetensors
+Processing files:  40%|████      | 2/5 [00:09<00:14,  4.88s/it]Processing files:  60%|██████    | 3/5 [00:11<00:06,  3.39s/it]                                                               Processing: model-00002-of-00005.safetensors
+Processing files:  60%|██████    | 3/5 [00:11<00:06,  3.39s/it]Processing files:  80%|████████  | 4/5 [00:16<00:04,  4.01s/it]                                                               Processing: model-00003-of-00005.safetensors
+Processing files:  80%|████████  | 4/5 [00:16<00:04,  4.01s/it]Processing files: 100%|██████████| 5/5 [00:21<00:00,  4.21s/it]Processing files: 100%|██████████| 5/5 [00:21<00:00,  4.20s/it]
+ load weights over! 21353.98030281067 ms 
+
+2026-12-11 00:02:39 - infinilm.llm.llm - INFO - Using Paged KV Cache with num_blocks=512
+2026-12-11 00:02:39 - infinilm.llm.llm - INFO - LLMEngine initialized with model at /private/zenghua/Qwen3-8B on device mars, enable_graph=False
+2026-12-11 00:02:39 - infinilm.llm.llm - INFO - AsyncLLMEngine started
+2026-12-11 00:02:39 - __main__ - INFO - Engine initialized with model at /private/zenghua/Qwen3-8B
+2026-12-11 00:02:39 - __main__ - INFO -   enable_graph: False
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8821 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49216 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49218 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49220 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-11 00:03:31 - infinilm.llm.llm - INFO - AsyncLLMEngine stopped
+INFO:     Application shutdown complete.
+INFO:     Finished server process [681653]

@@ -1,0 +1,84 @@
+[2026-12-08 21:17:21.864] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[eval8b-C] captured decoder ready (max_len=2048)
+[eval8b-C] ready in 46s, port 8803
+[eval8b-C] gen 16 tok in 0.6s
+[21:18:38.826][HTC][E]xnack(0x8): kernel causes atu address translation error
+[21:18:38.827][HCR][E]ht_trapProcess.cpp       :1445: call get queue logic id fail!(queuePhyId=2,queuephyId=0)
+[21:18:38.827][HCR][E]ht_trapProcess.cpp       :130 : trapping pipeID=2,queueID=0!
+[21:18:38.827][HCR][E]ht_trapProcess.cpp       :131 : trapping virtualDevice=0x55b8f3b43b20!
+[21:18:38.832][HCR][E]ht_trapProcess.cpp       :1030: Node ID is 8
+[21:18:38.832][HCR][E]ht_trapProcess.cpp       :1053: debug info: 0x42,0x01,0x01,0x00,0x06,0x00,0x00,0x00,0xe0,0x23,0x00,0x00,0x41,0x00,0x00,0x00,
+[21:18:38.832][HCR][E]ht_device.cpp            :10979: trap:precise positioning.
+[21:18:38.832][HCR][E]ht_device.cpp            :10984: trapping: kernelName: _ZN6infini3ops15EmbeddingKernelILNS_2rt6Device4TypeE9E15__hpcc_bfloat16lEEvPT0_PKT1_PKS6_mmPKmPKlmSE_SG_llmmbb ,commandIndex: 3997 , trapType: Xnack Error/ATU Fault(0x8)
+[21:18:38.832][HCR][E]ht_trapProcess.cpp       :945 : Xnack(0x8) exception happened in the shader, the hcruntime api will be disabled
+terminate called after throwing an instance of 'c10::AcceleratorError'
+  what():  CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from SetDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f6d85f3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7f6d86376267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x72 (0x7f6d863b12e2 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x8ff297 (0x7f6d42057297 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x1a4d6df (0x7f6d431a56df in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x1df9a75 (0x7f6d70bb8a75 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x62 (0x7f6d70bba322 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x195 (0x7f6d71949ee5 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x19f9 (0x7f6d70f40d49 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x30cf06b (0x7f6d71e8e06b in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0xf5 (0x7f6d713b4235 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x2dfa043 (0x7f6d71bb9043 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0xf5 (0x7f6d713b4235 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: <unknown function> + 0x50b44e5 (0x7f6d73e734e5 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x50b494e (0x7f6d73e7394e in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x231 (0x7f6d7145fe51 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x10d (0x7f6d70f3162d in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #17: <unknown function> + 0x3211739 (0x7f6d71fd0739 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #18: at::_ops::to_device::call(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x221 (0x7f6d71639f01 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so)
+frame #19: <unknown function> + 0x5b9756 (0x7f6d81550756 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_python.so)
+frame #20: <unknown function> + 0x1406b7 (0x55b8c118a6b7 in /opt/conda/bin/python)
+frame #21: _PyObject_MakeTpCall + 0x26b (0x55b8c1183cdb in /opt/conda/bin/python)
+frame #22: _PyEval_EvalFrameDefault + 0x5999 (0x55b8c117fec9 in /opt/conda/bin/python)
+frame #23: _PyObject_FastCallDictTstate + 0xd1 (0x55b8c1183001 in /opt/conda/bin/python)
+frame #24: _PyObject_Call_Prepend + 0x69 (0x55b8c1194ae9 in /opt/conda/bin/python)
+frame #25: <unknown function> + 0x2177b9 (0x55b8c12617b9 in /opt/conda/bin/python)
+frame #26: _PyObject_MakeTpCall + 0x26b (0x55b8c1183cdb in /opt/conda/bin/python)
+frame #27: _PyEval_EvalFrameDefault + 0x559e (0x55b8c117face in /opt/conda/bin/python)
+frame #28: <unknown function> + 0x14c6e1 (0x55b8c11966e1 in /opt/conda/bin/python)
+frame #29: _PyEval_EvalFrameDefault + 0x2ec3 (0x55b8c117d3f3 in /opt/conda/bin/python)
+frame #30: _PyObject_FastCallDictTstate + 0xd1 (0x55b8c1183001 in /opt/conda/bin/python)
+frame #31: _PyObject_Call_Prepend + 0xe3 (0x55b8c1194b63 in /opt/conda/bin/python)
+frame #32: <unknown function> + 0x2177b9 (0x55b8c12617b9 in /opt/conda/bin/python)
+frame #33: _PyObject_MakeTpCall + 0x26b (0x55b8c1183cdb in /opt/conda/bin/python)
+frame #34: _PyEval_EvalFrameDefault + 0x559e (0x55b8c117face in /opt/conda/bin/python)
+frame #35: <unknown function> + 0x14c581 (0x55b8c1196581 in /opt/conda/bin/python)
+frame #36: _PyEval_EvalFrameDefault + 0x13d0 (0x55b8c117b900 in /opt/conda/bin/python)
+frame #37: _PyFunction_Vectorcall + 0x6f (0x55b8c118ab1f in /opt/conda/bin/python)
+frame #38: _PyEval_EvalFrameDefault + 0x735 (0x55b8c117ac65 in /opt/conda/bin/python)
+frame #39: <unknown function> + 0x14c581 (0x55b8c1196581 in /opt/conda/bin/python)
+frame #40: _PyEval_EvalFrameDefault + 0x332 (0x55b8c117a862 in /opt/conda/bin/python)
+frame #41: _PyFunction_Vectorcall + 0x6f (0x55b8c118ab1f in /opt/conda/bin/python)
+frame #42: _PyEval_EvalFrameDefault + 0x735 (0x55b8c117ac65 in /opt/conda/bin/python)
+frame #43: _PyFunction_Vectorcall + 0x6f (0x55b8c118ab1f in /opt/conda/bin/python)
+frame #44: _PyEval_EvalFrameDefault + 0x735 (0x55b8c117ac65 in /opt/conda/bin/python)
+frame #45: _PyObject_FastCallDictTstate + 0xd1 (0x55b8c1183001 in /opt/conda/bin/python)
+frame #46: <unknown function> + 0x14a0fb (0x55b8c11940fb in /opt/conda/bin/python)
+frame #47: _PyObject_MakeTpCall + 0x2bb (0x55b8c1183d2b in /opt/conda/bin/python)
+frame #48: _PyEval_EvalFrameDefault + 0x559e (0x55b8c117face in /opt/conda/bin/python)
+frame #49: _PyFunction_Vectorcall + 0x6f (0x55b8c118ab1f in /opt/conda/bin/python)
+frame #50: _PyEval_EvalFrameDefault + 0x735 (0x55b8c117ac65 in /opt/conda/bin/python)
+frame #51: <unknown function> + 0x14c6e1 (0x55b8c11966e1 in /opt/conda/bin/python)
+frame #52: _PyEval_EvalFrameDefault + 0x2ec3 (0x55b8c117d3f3 in /opt/conda/bin/python)
+frame #53: _PyFunction_Vectorcall + 0x6f (0x55b8c118ab1f in /opt/conda/bin/python)
+frame #54: _PyEval_EvalFrameDefault + 0x735 (0x55b8c117ac65 in /opt/conda/bin/python)
+frame #55: _PyFunction_Vectorcall + 0x6f (0x55b8c118ab1f in /opt/conda/bin/python)
+frame #56: _PyEval_EvalFrameDefault + 0x735 (0x55b8c117ac65 in /opt/conda/bin/python)
+frame #57: <unknown function> + 0x14c80d (0x55b8c119680d in /opt/conda/bin/python)
+frame #58: <unknown function> + 0x22eea5 (0x55b8c1278ea5 in /opt/conda/bin/python)
+frame #59: <unknown function> + 0x22ee54 (0x55b8c1278e54 in /opt/conda/bin/python)
+frame #60: <unknown function> + 0x9cb84 (0x7f6d89734b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #61: <unknown function> + 0x129ecc (0x7f6d897c1ecc in /lib/x86_64-linux-gnu/libc.so.6)
+

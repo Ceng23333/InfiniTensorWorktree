@@ -1,0 +1,9 @@
+[probeE] prefill T=5 seq_len=5 step token=31914
+[probeE] embedding                    max|d|=0.0000e+00 shape=(1, 5120)
+[probeE] ln1                          max|d|=0.0000e+00 shape=(1, 5120)
+[probeE] q_proj                       max|d|=1.0020e+00 shape=(1, 8192)
+[probeE] q_norm global-vs-perhead     max|d|=0.0000e+00 shape=(1, 64, 128)
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/g_m4_probeE_stages.py", line 117, in <module>
+    inv = (1.0 / (cfg.rope_theta ** (_torch.arange(0, HD, 2, dtype=_torch.int64).float() / HD))).to(IDX and "cuda" or "cuda")
+NameError: name '_torch' is not defined

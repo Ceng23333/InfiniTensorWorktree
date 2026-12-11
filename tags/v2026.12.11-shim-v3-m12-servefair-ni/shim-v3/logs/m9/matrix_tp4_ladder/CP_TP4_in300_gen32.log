@@ -1,0 +1,13 @@
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 425aded77e6087fb03a168381390bd6b
+[tp4camp] loading HF reference on card 4 ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   6%|▌         | 22/399 [00:00<00:01, 213.03it/s]Loading weights:  11%|█         | 44/399 [00:00<00:02, 175.06it/s]Loading weights:  20%|██        | 80/399 [00:00<00:01, 249.08it/s]Loading weights:  47%|████▋     | 186/399 [00:00<00:00, 536.47it/s]Loading weights:  61%|██████    | 243/399 [00:02<00:02, 76.58it/s] Loading weights:  70%|███████   | 280/399 [00:02<00:01, 95.07it/s]Loading weights:  79%|███████▉  | 317/399 [00:02<00:00, 105.53it/s]Loading weights:  87%|████████▋ | 347/399 [00:02<00:00, 118.10it/s]Loading weights:  94%|█████████▎| 374/399 [00:02<00:00, 133.42it/s]Loading weights: 100%|██████████| 399/399 [00:03<00:00, 132.41it/s]
+[tp4camp] HF ref tokens: [11, 8123, 220, 21, 81720, 11, 89946, 220, 19, 3266, 11, 45117, 220, 16, 13, 17, 20, 11192, 817, 17717, 13, 8550, 1965, 220, 17, 21, 25, 1509, 220, 17, 21, 4982]
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[tp4camp] graphs live per rank (gA/gB/gC): [[36, 36, 1], [36, 36, 1], [36, 36, 1], [36, 36, 1]] | load 24.6s capture 1.3s
+[tp4camp] TP4-eager tokens: [11, 8123, 220, 21, 81720, 11, 89946, 220, 19, 3266, 11, 45117, 220, 16, 13, 17, 20, 11192, 817, 17717, 13, 8550, 1965, 220, 17, 21, 25, 1509, 220, 17, 21, 4982] (307.4 ms/tok)
+[m9cap4 r0] L-capattn: 18432 attention graphs live, 0 -> eager fallback (s 0..511)
+[m9cap4 r1] L-capattn: 18432 attention graphs live, 0 -> eager fallback (s 0..511)

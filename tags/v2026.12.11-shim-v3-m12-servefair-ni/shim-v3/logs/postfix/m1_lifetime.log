@@ -1,0 +1,11 @@
+[g-m1-4] OK   register on wrap                             
+[g-m1-4] OK   release idempotent                           
+[g-m1-4] OK   foreign_register_region                      
+[g-m1-4] OK   re-registration replaces record              
+[g-m1-4] OK   strict use-after-release raises              
+[g-m1-4] OK   strict: view of released region raises       
+[g-m1-4] OK   holder retained while registered             
+[g-m1-4] OK   region usable while registered               
+[g-m1-4] OK   allocator balance (2000 cycles)              live 0->0, alloc 0->2000, free 0->2000
+[g-m1-4] OK   registry clean after reset                   
+[g-m1-4] verdict: PASS

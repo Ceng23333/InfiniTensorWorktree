@@ -1,0 +1,3 @@
+[2026-12-08 20:34:28.695] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m1-6] PASS  {'retention accepted': True, 'recorded with foreign operands': True, 'eager after recording correct': True, 'eager maxd': 0.0}
+[20:34:28.980][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ef8f4200000

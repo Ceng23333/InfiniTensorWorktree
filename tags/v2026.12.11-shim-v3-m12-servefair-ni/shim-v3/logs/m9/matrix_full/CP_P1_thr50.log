@@ -1,0 +1,621 @@
+2026-12-10 11:18:20 - evalscope - [32mINFO[0m: Args: Task config is provided with CommandLine type.[0m
+2026-12-10 11:18:20 - evalscope - [32mINFO[0m: api_url is provided, setting eval_type to 'openai_api'.[0m
+2026-12-10 11:18:20 - evalscope - [33mWARNING[0m: Deprecated: The `timeout` parameter is deprecated and will be removed in v2.0.0. Use `generation_config.timeout` instead.[0m
+2026-12-10 11:18:26 - evalscope - [32mINFO[0m: Running with native backend[0m
+2026-12-10 11:18:27 - evalscope - [32mINFO[0m: Dump task config to /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/matrix_CP_P1_thr50/20261210_111826/configs/task_config.yaml[0m
+2026-12-10 11:18:27 - evalscope - [32mINFO[0m: {
+    "model_id": "qwen3-8b-matrixCP-paged",
+    "model_args": {},
+    "model_task": "text_generation",
+    "chat_template": null,
+    "datasets": [
+        "general_qa"
+    ],
+    "dataset_args": {
+        "general_qa": {
+            "local_path": "/private/zenghua/evaldata/gsm8k200",
+            "prompt_template": "{question}\nAnswer directly with the final numeric value only (a single number), no explanation.",
+            "metric_list": [
+                "BLEU",
+                "Rouge"
+            ]
+        }
+    },
+    "dataset_dir": "/root/.cache/modelscope/hub/datasets",
+    "dataset_hub": "modelscope",
+    "repeats": 1,
+    "eval_type": "openai_api",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "limit": 50,
+    "eval_batch_size": 1,
+    "use_cache": null,
+    "rerun_review": false,
+    "work_dir": "/private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/matrix_CP_P1_thr50/20261210_111826",
+    "no_timestamp": false,
+    "enable_progress_tracker": false,
+    "ignore_errors": false,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://127.0.0.1:8807/v1",
+    "api_key": "**********",
+    "timeout": 900.0,
+    "stream": null,
+    "judge": {
+        "strategy": "auto",
+        "models": [],
+        "contract": {
+            "system_prompt": null,
+            "prompt_template": null,
+            "score_mapping": null,
+            "score_type": "pattern"
+        },
+        "repeats": 1,
+        "position_swap": "auto",
+        "aggregation": "mean",
+        "min_valid_judges": 1
+    },
+    "analysis_report": false,
+    "collect_perf": true,
+    "use_sandbox": false,
+    "sandbox_type": "docker",
+    "sandbox_manager_config": {},
+    "evalscope_version": "1.14.1",
+    "model": "qwen3-8b-matrixCP-paged",
+    "generation_config": {
+        "timeout": 900.0,
+        "batch_size": 1,
+        "max_tokens": 128,
+        "temperature": 0.0
+    },
+    "sandbox": {
+        "enabled": false,
+        "engine": "docker",
+        "default_config": {},
+        "manager_config": {},
+        "pool_size": null
+    },
+    "agent_config": null
+}[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]                                                           2026-12-10 11:18:27 - evalscope - [32mINFO[0m: Start loading benchmark dataset: general_qa[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Processing records:   0%|          | 0/50 [00:00<?, ?it/s][AProcessing records: 100%|██████████| 50/50 [00:00<00:00, 32258.91it/s]
+                                                           2026-12-10 11:18:27 - evalscope - [33mWARNING[0m: general_qa: 50 samples to evaluate (1 subset, --limit=50 per subset). Remove `--limit` for a formal evaluation.[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]                                                           2026-12-10 11:18:27 - evalscope - [32mINFO[0m: Subsets of general_qa: ['default'][0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/50 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-10 11:18:27 - evalscope - [32mINFO[0m: Loading model for prediction...[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/50 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-10 11:18:27 - evalscope - [32mINFO[0m: Creating model qwen3-8b-matrixCP-paged with eval_type=openai_api base_url=http://127.0.0.1:8807/v1, config={'timeout': 900.0, 'retries': 5, 'retry_interval': 10, 'batch_size': 1, 'max_tokens': 128, 'temperature': 0.0, 'anthropic_cache_strategy': 'evaluation'}, model_args={}[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/50 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-10 11:18:27 - evalscope - [32mINFO[0m: Model loaded successfully.[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/50 [00:00<?, ?it/s][A2026-12-10 11:18:33,788 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+/opt/conda/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+                                                           
+                                                              [A2026-12-10 11:18:34 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:07<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/50 [00:07<?, ?it/s][A                                                           
+                                                              [A2026-12-10 11:18:34 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:07<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/50 [00:07<?, ?it/s][A
+Evaluating[general_qa]:   2%|▏         | 1/50 [00:07<06:01,  7.38s/it][A2026-12-10 11:18:38,352 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:38 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:11<?, ?benchmark/s]
+Evaluating[general_qa]:   2%|▏         | 1/50 [00:11<06:01,  7.38s/it][A                                                           
+                                                                      [A2026-12-10 11:18:38 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:11<?, ?benchmark/s]
+Evaluating[general_qa]:   2%|▏         | 1/50 [00:11<06:01,  7.38s/it][A
+Evaluating[general_qa]:   4%|▍         | 2/50 [00:11<04:16,  5.35s/it][A2026-12-10 11:18:41,477 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:41 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:14<?, ?benchmark/s]
+Evaluating[general_qa]:   4%|▍         | 2/50 [00:14<04:16,  5.35s/it][A                                                           
+                                                                      [A2026-12-10 11:18:41 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:14<?, ?benchmark/s]
+Evaluating[general_qa]:   4%|▍         | 2/50 [00:14<04:16,  5.35s/it][A
+Evaluating[general_qa]:   6%|▌         | 3/50 [00:14<03:23,  4.34s/it][A2026-12-10 11:18:44,581 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:44 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:17<?, ?benchmark/s]
+Evaluating[general_qa]:   6%|▌         | 3/50 [00:17<03:23,  4.34s/it][A                                                           
+                                                                      [A2026-12-10 11:18:44 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:17<?, ?benchmark/s]
+Evaluating[general_qa]:   6%|▌         | 3/50 [00:17<03:23,  4.34s/it][A
+Evaluating[general_qa]:   8%|▊         | 4/50 [00:17<02:57,  3.85s/it][A2026-12-10 11:18:48,776 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:48 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:21<?, ?benchmark/s]
+Evaluating[general_qa]:   8%|▊         | 4/50 [00:21<02:57,  3.85s/it][A                                                           
+                                                                      [A2026-12-10 11:18:48 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:21<?, ?benchmark/s]
+Evaluating[general_qa]:   8%|▊         | 4/50 [00:21<02:57,  3.85s/it][A
+Evaluating[general_qa]:  10%|█         | 5/50 [00:21<02:58,  3.97s/it][A2026-12-10 11:18:51,897 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:51 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:24<?, ?benchmark/s]
+Evaluating[general_qa]:  10%|█         | 5/50 [00:24<02:58,  3.97s/it][A                                                           
+                                                                      [A2026-12-10 11:18:51 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:24<?, ?benchmark/s]
+Evaluating[general_qa]:  10%|█         | 5/50 [00:24<02:58,  3.97s/it][A
+Evaluating[general_qa]:  12%|█▏        | 6/50 [00:24<02:42,  3.68s/it][A2026-12-10 11:18:55,003 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:55 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:27<?, ?benchmark/s]
+Evaluating[general_qa]:  12%|█▏        | 6/50 [00:27<02:42,  3.68s/it][A                                                           
+                                                                      [A2026-12-10 11:18:55 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:27<?, ?benchmark/s]
+Evaluating[general_qa]:  12%|█▏        | 6/50 [00:27<02:42,  3.68s/it][A
+Evaluating[general_qa]:  14%|█▍        | 7/50 [00:27<02:30,  3.49s/it][A2026-12-10 11:18:58,129 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:18:58 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:31<?, ?benchmark/s]
+Evaluating[general_qa]:  14%|█▍        | 7/50 [00:31<02:30,  3.49s/it][A                                                           
+                                                                      [A2026-12-10 11:18:58 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:31<?, ?benchmark/s]
+Evaluating[general_qa]:  14%|█▍        | 7/50 [00:31<02:30,  3.49s/it][A
+Evaluating[general_qa]:  16%|█▌        | 8/50 [00:31<02:21,  3.38s/it][A2026-12-10 11:19:01,298 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:19:01 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:34<?, ?benchmark/s]
+Evaluating[general_qa]:  16%|█▌        | 8/50 [00:34<02:21,  3.38s/it][A                                                           
+                                                                      [A2026-12-10 11:19:01 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:34<?, ?benchmark/s]
+Evaluating[general_qa]:  16%|█▌        | 8/50 [00:34<02:21,  3.38s/it][A
+Evaluating[general_qa]:  18%|█▊        | 9/50 [00:34<02:15,  3.31s/it][A2026-12-10 11:19:04,429 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-10 11:19:04 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:37<?, ?benchmark/s]
+Evaluating[general_qa]:  18%|█▊        | 9/50 [00:37<02:15,  3.31s/it][A                                                           
+                                                                      [A2026-12-10 11:19:04 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:37<?, ?benchmark/s]
+Evaluating[general_qa]:  18%|█▊        | 9/50 [00:37<02:15,  3.31s/it][A
+Evaluating[general_qa]:  20%|██        | 10/50 [00:37<02:10,  3.26s/it][A2026-12-10 11:19:07,534 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:07 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:40<?, ?benchmark/s]
+Evaluating[general_qa]:  20%|██        | 10/50 [00:40<02:10,  3.26s/it][A                                                           
+                                                                       [A2026-12-10 11:19:07 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:40<?, ?benchmark/s]
+Evaluating[general_qa]:  20%|██        | 10/50 [00:40<02:10,  3.26s/it][A
+Evaluating[general_qa]:  22%|██▏       | 11/50 [00:40<02:05,  3.21s/it][A2026-12-10 11:19:10,800 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:10 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:43<?, ?benchmark/s]
+Evaluating[general_qa]:  22%|██▏       | 11/50 [00:43<02:05,  3.21s/it][A                                                           
+                                                                       [A2026-12-10 11:19:10 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:43<?, ?benchmark/s]
+Evaluating[general_qa]:  22%|██▏       | 11/50 [00:43<02:05,  3.21s/it][A
+Evaluating[general_qa]:  24%|██▍       | 12/50 [00:43<02:02,  3.23s/it][A2026-12-10 11:19:13,919 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:13 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:46<?, ?benchmark/s]
+Evaluating[general_qa]:  24%|██▍       | 12/50 [00:46<02:02,  3.23s/it][A                                                           
+                                                                       [A2026-12-10 11:19:13 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:46<?, ?benchmark/s]
+Evaluating[general_qa]:  24%|██▍       | 12/50 [00:46<02:02,  3.23s/it][A
+Evaluating[general_qa]:  26%|██▌       | 13/50 [00:46<01:58,  3.19s/it][A2026-12-10 11:19:17,022 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:17 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:49<?, ?benchmark/s]
+Evaluating[general_qa]:  26%|██▌       | 13/50 [00:49<01:58,  3.19s/it][A                                                           
+                                                                       [A2026-12-10 11:19:17 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:49<?, ?benchmark/s]
+Evaluating[general_qa]:  26%|██▌       | 13/50 [00:49<01:58,  3.19s/it][A
+Evaluating[general_qa]:  28%|██▊       | 14/50 [00:49<01:53,  3.17s/it][A2026-12-10 11:19:20,152 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:20 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:53<?, ?benchmark/s]
+Evaluating[general_qa]:  28%|██▊       | 14/50 [00:53<01:53,  3.17s/it][A                                                           
+                                                                       [A2026-12-10 11:19:20 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:53<?, ?benchmark/s]
+Evaluating[general_qa]:  28%|██▊       | 14/50 [00:53<01:53,  3.17s/it][A
+Evaluating[general_qa]:  30%|███       | 15/50 [00:53<01:50,  3.16s/it][A2026-12-10 11:19:23,303 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:23 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:56<?, ?benchmark/s]
+Evaluating[general_qa]:  30%|███       | 15/50 [00:56<01:50,  3.16s/it][A                                                           
+                                                                       [A2026-12-10 11:19:23 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:56<?, ?benchmark/s]
+Evaluating[general_qa]:  30%|███       | 15/50 [00:56<01:50,  3.16s/it][A
+Evaluating[general_qa]:  32%|███▏      | 16/50 [00:56<01:47,  3.15s/it][A2026-12-10 11:19:26,401 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8807/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                       [A2026-12-10 11:19:26 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:59<?, ?benchmark/s]
+Evaluating[general_qa]:  32%|███▏      | 16/50 [00:59<01:47,  3.15s/it][A                                                           
+                                                                       [A2026-12-10 11:19:26 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:59<?, ?benchmark/s]
+Evaluating[general_qa]:  32%|███▏      | 16/50 [00:59<01:47,  3.15s/it][A
+Evaluating[general_qa]:  34%|███▍      | 17/50 [00:59<01:43,  3.14s/it][A                                                           
+                                                                       [A2026-12-10 11:19:27 - evalscope - [32mINFO[0m: Evaluating[general_qa]  34%| 17/50 [Elapsed: 01:00 < Remaining: 01:43,  3.14s/it][0m
+Running[eval]:   0%|          | 0/1 [01:00<?, ?benchmark/s]
+Evaluating[general_qa]:  34%|███▍      | 17/50 [01:00<01:43,  3.14s/it][A2026-12-10 11:19:27,779 - openai._base_client - INFO: Retrying request in 0.420072 seconds (retry 1 of 2)
+2026-12-10 11:19:28,201 - openai._base_client - INFO: Retrying request in 0.993747 seconds (retry 2 of 2)
+                                                           
+                                                                       [A2026-12-10 11:19:29 - evalscope - [33mWARNING[0m: Attempt 1 / 5 failed: Connection error.. Retrying...[0m
+Running[eval]:   0%|          | 0/1 [01:02<?, ?benchmark/s]
+Evaluating[general_qa]:  34%|███▍      | 17/50 [01:02<01:43,  3.14s/it][A2026-12-10 11:19:39,210 - openai._base_client - INFO: Retrying request in 0.465621 seconds (retry 1 of 2)
+2026-12-10 11:19:39,678 - openai._base_client - INFO: Retrying request in 0.944197 seconds (retry 2 of 2)
+                                                           
+                                                                       [A2026-12-10 11:19:40 - evalscope - [33mWARNING[0m: Attempt 2 / 5 failed: Connection error.. Retrying...[0m
+Running[eval]:   0%|          | 0/1 [01:13<?, ?benchmark/s]
+Evaluating[general_qa]:  34%|███▍      | 17/50 [01:13<01:43,  3.14s/it][A

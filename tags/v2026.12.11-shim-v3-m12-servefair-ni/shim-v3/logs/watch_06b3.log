@@ -1,0 +1,18 @@
+[watch] waiting for /private/zenghua/Qwen3-0.6B ...
+[watch] poll 1: cfg=1 weights=1 size=1517510512
+[watch] poll 2: cfg=1 weights=1 size=1517510512
+[watch] poll 3: cfg=1 weights=1 size=1517510512
+[watch] SYNC READY
+[watch] num_hidden_layers=28
+s64_selftest EXIT=0
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0
+s64_replay EXIT=1
+    shards = sorted(set(json.load(open(f"{MODEL_DIR}/model.safetensors.index.json"))["weight_map"].values()))
+FileNotFoundError: [Errno 2] No such file or directory: '/private/zenghua/Qwen3-0.6B/model.safetensors.index.json'
+s64_gate_a EXIT=1
+    shards = sorted(set(json.load(open(os.path.join(MODEL_DIR, "model.safetensors.index.json")))["weight_map"].values()))
+FileNotFoundError: [Errno 2] No such file or directory: '/private/zenghua/Qwen3-0.6B/model.safetensors.index.json'
+=== 0.6B CHAIN DONE ===
+--- artifacts/postfix/s64_*.json
+grep: artifacts/postfix/s64_*.json: No such file or directory

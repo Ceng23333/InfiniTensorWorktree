@@ -1,0 +1,11 @@
+[probeF] ref (module linear, torch-owned): shape=(5, 8192) norm=11.1060
+[probeF] shim matmul torch/torch : max|d|=0.0000e+00
+[probeF] raw C.matmul_ ic/ic      : max|d|=0.0000e+00
+[probeF] shim matmul ic-in/torch-out: max|d|=0.0000e+00
+[probeF] raw C.matmul_ ic-in/torch-out: max|d|=0.0000e+00
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/g_m4_probeF_gemm.py", line 98, in <module>
+    _C.matmul_(o6._u, from_torch(ln_t)._u, from_torch(w)._u, 1.0)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/infinitorch/tensor.py", line 474, in from_torch
+    raise TypeError(f"from_torch expects torch.Tensor, got {type(t)}")
+TypeError: from_torch expects torch.Tensor, got <class 'infinitorch.tensor.Tensor'>

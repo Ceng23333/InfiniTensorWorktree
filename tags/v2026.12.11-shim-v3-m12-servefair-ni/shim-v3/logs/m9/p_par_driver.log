@@ -1,0 +1,85 @@
+=== P-parallel leg BP P=4: eval_8b_server_infinilm_paged.py port 8812 16:28:17 ===
+BP server pid=545344
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "BP"} <- health
+evalscope exit=0
+leg BP P=4 evalscope wall=58s
+2026-12-09 16:29:34 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/BP_P4/20261209_162855/reports/report.html[0m
+2026-12-09 16:29:34 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legBP-infinilm-paged on ['general_qa'][0m
+2026-12-09 16:29:34 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/BP_P4/20261209_162855[0m
+tests/run_p_parallel.sh: line 45: 545344 Killed                  env $EXTRA_ENV nohup $PY $W/tests/$SRV $PORT $W > "$SLOG" 2>&1
+-rw-r--r-- 1 root root 1227 Dec  9 16:29 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P4.json
+[eval8b-BP] gen 128 tok in 3.8s (decode 29.06 ms/tok, prefill 0.53 ms/tok)
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P4.json: 10 reqs, 1280 tok, decode p50=28.7057 p90=29.0612 ms/tok
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P4.json: 10 reqs, 1280 tok, decode p50=28.7057 p90=29.0612 ms/tok
+=== P-parallel leg VL P=4: eval_8b_server_vllm.py port 8813 16:29:53 ===
+VL server pid=545820
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "VL"} <- health
+evalscope exit=0
+leg VL P=4 evalscope wall=59s
+2026-12-09 16:31:39 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/VL_P4/20261209_163100/reports/report.html[0m
+2026-12-09 16:31:39 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legVL-vllm on ['general_qa'][0m
+2026-12-09 16:31:39 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/VL_P4/20261209_163100[0m
+server children: 546104 546105 
+tests/run_p_parallel.sh: line 45: 545820 Killed                  env $EXTRA_ENV nohup $PY $W/tests/$SRV $PORT $W > "$SLOG" 2>&1
+-rw-r--r-- 1 root root 1062 Dec  9 16:31 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_vl_parallel_P4.json
+[eval8b-VL] gen 128 tok in 3.8s (decode 28.94 ms/tok, prefill 0.33 ms/tok)
+[eval8b-VL] gen 128 tok in 3.7s (decode 28.40 ms/tok, prefill 0.60 ms/tok)
+[eval8b-VL] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_vl_parallel_P4.json: 10 reqs, 1280 tok, decode p50=28.9362 p90=30.3515 ms/tok
+=== P-parallel leg CPB P=4: eval_8b_server_paged_batched.py port 8814 16:31:58 ===
+CPB server pid=547106
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "CPB", "conc": 4} <- health
+evalscope exit=0
+leg CPB P=4 evalscope wall=86s
+2026-12-09 16:33:50 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/CPB_P4/20261209_163245/reports/report.html[0m
+2026-12-09 16:33:50 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legCP-paged-batched on ['general_qa'][0m
+2026-12-09 16:33:50 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/CPB_P4/20261209_163245[0m
+-rw-r--r-- 1 root root 36797 Dec  9 16:34 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_cp_parallel_P4.json
+[eval8b-CPB] gen 128 tok e2e 11.1s (decode 84.48 ms/tok under load, step device 41.14 ms, admission 0.31s, occ@admit 1)
+[eval8b-CPB] gen 128 tok e2e 11.1s (decode 82.49 ms/tok under load, step device 41.09 ms, admission 0.56s, occ@admit 2)
+[eval8b-CPB] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_cp_parallel_P4.json: 10 reqs, 1280 tok, decode p50=185.2427 p90=215.8619 ms/tok, occ={4: 1024, 2: 256}
+=== P-parallel leg BP P=8: eval_8b_server_infinilm_paged.py port 8812 16:34:10 ===
+BP server pid=547584
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "BP"} <- health
+evalscope exit=0
+leg BP P=8 evalscope wall=58s
+2026-12-09 16:35:23 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/BP_P8/20261209_163444/reports/report.html[0m
+2026-12-09 16:35:23 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legBP-infinilm-paged on ['general_qa'][0m
+2026-12-09 16:35:23 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/BP_P8/20261209_163444[0m
+tests/run_p_parallel.sh: line 45: 547584 Killed                  env $EXTRA_ENV nohup $PY $W/tests/$SRV $PORT $W > "$SLOG" 2>&1
+-rw-r--r-- 1 root root 1227 Dec  9 16:35 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P8.json
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.68 ms/tok, prefill 0.59 ms/tok)
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P8.json: 10 reqs, 1280 tok, decode p50=28.7976 p90=28.9306 ms/tok
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P8.json: 10 reqs, 1280 tok, decode p50=28.7976 p90=28.9306 ms/tok
+=== P-parallel leg VL P=8: eval_8b_server_vllm.py port 8813 16:35:42 ===
+VL server pid=548062
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "VL"} <- health
+evalscope exit=0
+leg VL P=8 evalscope wall=59s
+2026-12-09 16:37:32 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/VL_P8/20261209_163652/reports/report.html[0m
+2026-12-09 16:37:33 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legVL-vllm on ['general_qa'][0m
+2026-12-09 16:37:33 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/VL_P8/20261209_163652[0m
+server children: 548346 548347 
+tests/run_p_parallel.sh: line 45: 548062 Killed                  env $EXTRA_ENV nohup $PY $W/tests/$SRV $PORT $W > "$SLOG" 2>&1
+-rw-r--r-- 1 root root 1060 Dec  9 16:37 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_vl_parallel_P8.json
+[eval8b-VL] gen 128 tok in 3.9s (decode 29.66 ms/tok, prefill 0.67 ms/tok)
+[eval8b-VL] gen 128 tok in 3.9s (decode 29.83 ms/tok, prefill 0.51 ms/tok)
+[eval8b-VL] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_vl_parallel_P8.json: 10 reqs, 1280 tok, decode p50=29.8305 p90=31.9176 ms/tok
+=== P-parallel leg CPB P=8: eval_8b_server_paged_batched.py port 8814 16:37:51 ===
+CPB server pid=549368
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "CPB", "conc": 8} <- health
+evalscope exit=0
+leg CPB P=8 evalscope wall=82s
+2026-12-09 16:39:41 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/CPB_P8/20261209_163838/reports/report.html[0m
+2026-12-09 16:39:41 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legCP-paged-batched on ['general_qa'][0m
+2026-12-09 16:39:41 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/CPB_P8/20261209_163838[0m
+-rw-r--r-- 1 root root 36745 Dec  9 16:39 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_cp_parallel_P8.json
+[eval8b-CPB] gen 128 tok e2e 11.2s (decode 83.18 ms/tok under load, step device 41.49 ms, admission 0.58s, occ@admit 2)
+[eval8b-CPB] gen 128 tok e2e 11.2s (decode 85.21 ms/tok under load, step device 41.43 ms, admission 0.32s, occ@admit 1)
+[eval8b-CPB] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_cp_parallel_P8.json: 10 reqs, 1280 tok, decode p50=378.0639 p90=385.6488 ms/tok, occ={8: 1024, 2: 256}
+P_PARALLEL_LEGS_DONE

@@ -1,0 +1,8 @@
+[g-m4-3] loaded 56L (123s) | prompt 5 tok | new 16
+[g-m4-3] eager static: [106004, 102975, 105518, 128332, 105073, 111230, 102021, 100535, 101036, 120912, 120912, 120916, 124640, 59919, 67481, 119703] | 315.0 ms/tok (5.8s)
+[2026-12-08 17:55:56.930] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-3] capture: 0.5s | states READY=224/224
+[g-m4-3] replay step1 token 102975 (eager: 102975) | h_norm=7.847e+02 logits_max=1.912e+01 logits_nan=0
+[g-m4-3] attn_out0 norm=3.433e+00 h norm mid=7.847e+02
+[g-m4-3] captured replay: [102975, 105518, 128332, 105073, 111230, 102021, 100535, 101036, 120912, 120912, 120916, 124640, 59919, 67481, 111344] | 103.8 ms/tok
+[g-m4-3] verdict: FAIL | replay 103.8 vs eager 315.0 ms/tok (3.03x) | parity=False alloc_free=True

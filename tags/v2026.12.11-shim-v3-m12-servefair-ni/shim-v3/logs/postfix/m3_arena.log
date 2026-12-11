@@ -1,0 +1,6 @@
+[g-m3-3] OK   2 regions/layer registered, holder set, lookup by ptr 
+[g-m3-3] OK   strict use-after-release raises on arena view  
+[g-m3-3] OK   reset + re-append overwrites slots bitwise     
+[g-m3-3] OK   overflow raises RuntimeError                   
+[g-m3-3] OK   views are exact-length (t, not max_len)        shape (1, 2, 16, 32)
+[g-m3-3] verdict: PASS

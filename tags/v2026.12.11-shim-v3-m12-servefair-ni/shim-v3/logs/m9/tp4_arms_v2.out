@@ -1,0 +1,6 @@
+=== leg BP-TP4 v2 15:33:54 ===
+leg BP-TP4 exit=0
+tests/run_tp4_arms_v2.sh: line 31: 518749 Killed                  BP_TP=4 BP_DEVICE_IDS=0,1,2,3 EVAL_INFINILM_PAGED_LATENCY_OUT=$PWD/artifacts/m9/es_infinilm_paged_latency_tp4.json nohup "$PY" tests/eval_8b_server_infinilm_paged.py 8810 > logs/m9/es_legBP_TP4_server.log 2>&1
+=== leg VL-TP4 15:35:56 ===
+leg VL-TP4 exit=0
+TP4_ARMS_V2_DONE

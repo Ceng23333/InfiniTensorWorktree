@@ -1,0 +1,27 @@
+M11 waiting for ladder campaign 00:01:54
+ladder campaign done 00:01:54
+GATE_SUMMARY: {"rows": 16, "served": 8, "g1_ok": true, "cp_cells": 7, "g2_ok": true, "g3_ok": true, "g3_p50": 23.574702441692352, "g4_vl_in2k128": 36.297}
+gates passed 00:01:54
+=== M11 arm M11_BPprodTP4_graphoff (enable_graph=0) 00:01:57 ===
+health ok
+arm M11_BPprodTP4_graphoff probe rc=0
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[M11_BPprodTP4_graphoff_decode_ms_tok=36.9280]
+ROW: {"arm": "M11_BPprodTP4_graphoff", "enable_graph": false, "runner_rc": 0, "decode_ms_tok_p50": 36.928, "sanity_requests": null, "sanity_gen_tokens": null, "sanity_errors": 0, "probe_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_graphfix_tp4_20261210/leg_probe_M11_BPprodTP4_graphoff.json", "note": "InfiniLM native production path, --tp 4, shared-arg A/B; client-side streaming accounting"}
+=== M11 arm M11_BPprodTP4_graphon (enable_graph=1) 00:03:41 ===
+health ok
+arm M11_BPprodTP4_graphon probe rc=0
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[M11_BPprodTP4_graphon_decode_ms_tok=28.9944]
+ROW: {"arm": "M11_BPprodTP4_graphon", "enable_graph": true, "runner_rc": 0, "decode_ms_tok_p50": 28.9944, "sanity_requests": null, "sanity_gen_tokens": null, "sanity_errors": 0, "probe_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_graphfix_tp4_20261210/leg_probe_M11_BPprodTP4_graphon.json", "note": "InfiniLM native production path, --tp 4, shared-arg A/B; client-side streaming accounting"}
+
+M11_ARMS_DONE rows:
+2 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_graphfix_tp4_20261210/results.jsonl
+{"arm": "M11_BPprodTP4_graphoff", "enable_graph": false, "runner_rc": 0, "decode_ms_tok_p50": 36.928, "sanity_requests": null, "sanity_gen_tokens": null, "sanity_errors": 0, "probe_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_graphfix_tp4_20261210/leg_probe_M11_BPprodTP4_graphoff.json", "note": "InfiniLM native production path, --tp 4, shared-arg A/B; client-side streaming accounting"}
+{"arm": "M11_BPprodTP4_graphon", "enable_graph": true, "runner_rc": 0, "decode_ms_tok_p50": 28.9944, "sanity_requests": null, "sanity_gen_tokens": null, "sanity_errors": 0, "probe_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_graphfix_tp4_20261210/leg_probe_M11_BPprodTP4_graphon.json", "note": "InfiniLM native production path, --tp 4, shared-arg A/B; client-side streaming accounting"}

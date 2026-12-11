@@ -1,0 +1,2808 @@
+[2026-12-08 00:48:30.286] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-3] loaded 56L (120s) | prompt 5 tok | new 16
+[g-m4-3] eager static: [106004, 102975, 105518, 128332, 105073, 111230, 102021, 100535, 101036, 120912, 120912, 120916, 124640, 59919, 67481, 119703] | 316.5 ms/tok (5.8s)
+[g-m4-3] capture: 0.7s | states READY=224/224
+[dbg2] L0 attn_out norm=3.352e+00 k_rope norm=4.974e+01 arena norm=4.171e+02
+[dbg2] L0 o_out norm=1.149e+01 h norm=1.166e+01
+[dbg2] L0 mlp_out norm=1.974e+01 h norm=2.677e+01
+[dbg2] L1 attn_out norm=2.940e+00 k_rope norm=5.149e+01 arena norm=1.510e+02
+[dbg2] L1 o_out norm=8.806e+00 h norm=2.900e+01
+[dbg2] L1 mlp_out norm=1.566e+01 h norm=3.746e+01
+[dbg2] L2 attn_out norm=3.693e+00 k_rope norm=5.249e+01 arena norm=1.408e+02
+[dbg2] L2 o_out norm=8.923e+00 h norm=3.918e+01
+[dbg2] L2 mlp_out norm=9.832e+00 h norm=4.225e+01
+[dbg2] L3 attn_out norm=3.026e+00 k_rope norm=5.858e+01 arena norm=1.176e+02
+[dbg2] L3 o_out norm=7.292e+00 h norm=4.427e+01
+[dbg2] L3 mlp_out norm=7.019e+00 h norm=4.644e+01
+[dbg2] L4 attn_out norm=3.896e+00 k_rope norm=5.278e+01 arena norm=1.167e+02
+[dbg2] L4 o_out norm=1.112e+01 h norm=5.067e+01
+[dbg2] L4 mlp_out norm=1.163e+01 h norm=5.434e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.276e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[g-m4-3] replay step1 token 0 (eager: 102975) | h_norm=nan logits_max=nan logits_nan=151936
+[g-m4-3] attn_out0 norm=3.352e+00 h norm mid=nan
+[dbg2] L0 attn_out norm=3.936e+00 k_rope norm=5.136e+01 arena norm=4.201e+02
+[dbg2] L0 o_out norm=1.322e+01 h norm=1.358e+01
+[dbg2] L0 mlp_out norm=1.899e+01 h norm=2.810e+01
+[dbg2] L1 attn_out norm=2.605e+00 k_rope norm=5.224e+01 arena norm=1.596e+02
+[dbg2] L1 o_out norm=7.765e+00 h norm=2.987e+01
+[dbg2] L1 mlp_out norm=1.253e+01 h norm=3.796e+01
+[dbg2] L2 attn_out norm=3.475e+00 k_rope norm=5.144e+01 arena norm=1.503e+02
+[dbg2] L2 o_out norm=8.165e+00 h norm=3.942e+01
+[dbg2] L2 mlp_out norm=5.782e+00 h norm=4.178e+01
+[dbg2] L3 attn_out norm=3.103e+00 k_rope norm=6.128e+01 arena norm=1.314e+02
+[dbg2] L3 o_out norm=7.310e+00 h norm=4.352e+01
+[dbg2] L3 mlp_out norm=7.754e+00 h norm=4.509e+01
+[dbg2] L4 attn_out norm=3.627e+00 k_rope norm=5.299e+01 arena norm=1.281e+02
+[dbg2] L4 o_out norm=9.680e+00 h norm=4.759e+01
+[dbg2] L4 mlp_out norm=1.457e+01 h norm=5.441e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.546e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.929e+00 k_rope norm=5.135e+01 arena norm=4.232e+02
+[dbg2] L0 o_out norm=1.442e+01 h norm=1.476e+01
+[dbg2] L0 mlp_out norm=1.560e+01 h norm=2.646e+01
+[dbg2] L1 attn_out norm=2.565e+00 k_rope norm=5.271e+01 arena norm=1.679e+02
+[dbg2] L1 o_out norm=7.628e+00 h norm=2.847e+01
+[dbg2] L1 mlp_out norm=1.229e+01 h norm=3.722e+01
+[dbg2] L2 attn_out norm=3.327e+00 k_rope norm=4.981e+01 arena norm=1.588e+02
+[dbg2] L2 o_out norm=7.688e+00 h norm=3.873e+01
+[dbg2] L2 mlp_out norm=6.164e+00 h norm=4.258e+01
+[dbg2] L3 attn_out norm=3.073e+00 k_rope norm=6.167e+01 arena norm=1.450e+02
+[dbg2] L3 o_out norm=7.381e+00 h norm=4.407e+01
+[dbg2] L3 mlp_out norm=6.204e+00 h norm=4.624e+01
+[dbg2] L4 attn_out norm=3.328e+00 k_rope norm=5.286e+01 arena norm=1.386e+02
+[dbg2] L4 o_out norm=8.719e+00 h norm=4.837e+01
+[dbg2] L4 mlp_out norm=1.343e+01 h norm=5.522e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.542e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.909e+00 k_rope norm=5.134e+01 arena norm=4.263e+02
+[dbg2] L0 o_out norm=1.441e+01 h norm=1.474e+01
+[dbg2] L0 mlp_out norm=1.558e+01 h norm=2.643e+01
+[dbg2] L1 attn_out norm=2.549e+00 k_rope norm=5.267e+01 arena norm=1.760e+02
+[dbg2] L1 o_out norm=7.547e+00 h norm=2.844e+01
+[dbg2] L1 mlp_out norm=1.296e+01 h norm=3.776e+01
+[dbg2] L2 attn_out norm=3.327e+00 k_rope norm=4.964e+01 arena norm=1.665e+02
+[dbg2] L2 o_out norm=7.764e+00 h norm=3.925e+01
+[dbg2] L2 mlp_out norm=6.007e+00 h norm=4.298e+01
+[dbg2] L3 attn_out norm=3.093e+00 k_rope norm=6.175e+01 arena norm=1.576e+02
+[dbg2] L3 o_out norm=7.374e+00 h norm=4.432e+01
+[dbg2] L3 mlp_out norm=6.180e+00 h norm=4.664e+01
+[dbg2] L4 attn_out norm=3.425e+00 k_rope norm=5.308e+01 arena norm=1.483e+02
+[dbg2] L4 o_out norm=8.693e+00 h norm=4.871e+01
+[dbg2] L4 mlp_out norm=1.298e+01 h norm=5.527e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.572e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.884e+00 k_rope norm=5.133e+01 arena norm=4.294e+02
+[dbg2] L0 o_out norm=1.440e+01 h norm=1.474e+01
+[dbg2] L0 mlp_out norm=1.552e+01 h norm=2.636e+01
+[dbg2] L1 attn_out norm=2.570e+00 k_rope norm=5.270e+01 arena norm=1.837e+02
+[dbg2] L1 o_out norm=7.605e+00 h norm=2.848e+01
+[dbg2] L1 mlp_out norm=1.320e+01 h norm=3.802e+01
+[dbg2] L2 attn_out norm=3.351e+00 k_rope norm=4.975e+01 arena norm=1.737e+02
+[dbg2] L2 o_out norm=7.824e+00 h norm=3.948e+01
+[dbg2] L2 mlp_out norm=6.143e+00 h norm=4.341e+01
+[dbg2] L3 attn_out norm=3.138e+00 k_rope norm=6.213e+01 arena norm=1.692e+02
+[dbg2] L3 o_out norm=7.293e+00 h norm=4.456e+01
+[dbg2] L3 mlp_out norm=6.153e+00 h norm=4.684e+01
+[dbg2] L4 attn_out norm=3.440e+00 k_rope norm=5.306e+01 arena norm=1.575e+02
+[dbg2] L4 o_out norm=8.641e+00 h norm=4.874e+01
+[dbg2] L4 mlp_out norm=1.291e+01 h norm=5.522e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.568e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.883e+00 k_rope norm=5.134e+01 arena norm=4.324e+02
+[dbg2] L0 o_out norm=1.445e+01 h norm=1.479e+01
+[dbg2] L0 mlp_out norm=1.557e+01 h norm=2.646e+01
+[dbg2] L1 attn_out norm=2.643e+00 k_rope norm=5.277e+01 arena norm=1.911e+02
+[dbg2] L1 o_out norm=7.788e+00 h norm=2.872e+01
+[dbg2] L1 mlp_out norm=1.282e+01 h norm=3.805e+01
+[dbg2] L2 attn_out norm=3.358e+00 k_rope norm=4.980e+01 arena norm=1.807e+02
+[dbg2] L2 o_out norm=7.844e+00 h norm=3.951e+01
+[dbg2] L2 mlp_out norm=6.021e+00 h norm=4.326e+01
+[dbg2] L3 attn_out norm=3.134e+00 k_rope norm=6.176e+01 arena norm=1.803e+02
+[dbg2] L3 o_out norm=7.231e+00 h norm=4.435e+01
+[dbg2] L3 mlp_out norm=6.304e+00 h norm=4.664e+01
+[dbg2] L4 attn_out norm=3.404e+00 k_rope norm=5.285e+01 arena norm=1.662e+02
+[dbg2] L4 o_out norm=8.386e+00 h norm=4.854e+01
+[dbg2] L4 mlp_out norm=1.286e+01 h norm=5.515e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.547e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.877e+00 k_rope norm=5.136e+01 arena norm=4.355e+02
+[dbg2] L0 o_out norm=1.447e+01 h norm=1.481e+01
+[dbg2] L0 mlp_out norm=1.566e+01 h norm=2.664e+01
+[dbg2] L1 attn_out norm=2.590e+00 k_rope norm=5.279e+01 arena norm=1.982e+02
+[dbg2] L1 o_out norm=7.619e+00 h norm=2.884e+01
+[dbg2] L1 mlp_out norm=1.258e+01 h norm=3.803e+01
+[dbg2] L2 attn_out norm=3.299e+00 k_rope norm=4.969e+01 arena norm=1.874e+02
+[dbg2] L2 o_out norm=7.723e+00 h norm=3.944e+01
+[dbg2] L2 mlp_out norm=6.287e+00 h norm=4.346e+01
+[dbg2] L3 attn_out norm=3.168e+00 k_rope norm=6.126e+01 arena norm=1.906e+02
+[dbg2] L3 o_out norm=7.311e+00 h norm=4.454e+01
+[dbg2] L3 mlp_out norm=6.470e+00 h norm=4.689e+01
+[dbg2] L4 attn_out norm=3.381e+00 k_rope norm=5.266e+01 arena norm=1.744e+02
+[dbg2] L4 o_out norm=8.186e+00 h norm=4.857e+01
+[dbg2] L4 mlp_out norm=1.294e+01 h norm=5.522e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.537e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.916e+00 k_rope norm=5.133e+01 arena norm=4.385e+02
+[dbg2] L0 o_out norm=1.444e+01 h norm=1.478e+01
+[dbg2] L0 mlp_out norm=1.575e+01 h norm=2.664e+01
+[dbg2] L1 attn_out norm=2.500e+00 k_rope norm=5.275e+01 arena norm=2.052e+02
+[dbg2] L1 o_out norm=7.366e+00 h norm=2.874e+01
+[dbg2] L1 mlp_out norm=1.248e+01 h norm=3.795e+01
+[dbg2] L2 attn_out norm=3.257e+00 k_rope norm=4.964e+01 arena norm=1.939e+02
+[dbg2] L2 o_out norm=7.660e+00 h norm=3.928e+01
+[dbg2] L2 mlp_out norm=6.567e+00 h norm=4.340e+01
+[dbg2] L3 attn_out norm=3.173e+00 k_rope norm=6.074e+01 arena norm=2.002e+02
+[dbg2] L3 o_out norm=7.352e+00 h norm=4.450e+01
+[dbg2] L3 mlp_out norm=6.653e+00 h norm=4.672e+01
+[dbg2] L4 attn_out norm=3.402e+00 k_rope norm=5.245e+01 arena norm=1.822e+02
+[dbg2] L4 o_out norm=8.132e+00 h norm=4.841e+01
+[dbg2] L4 mlp_out norm=1.296e+01 h norm=5.505e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.515e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.943e+00 k_rope norm=5.133e+01 arena norm=4.415e+02
+[dbg2] L0 o_out norm=1.441e+01 h norm=1.475e+01
+[dbg2] L0 mlp_out norm=1.580e+01 h norm=2.661e+01
+[dbg2] L1 attn_out norm=2.483e+00 k_rope norm=5.269e+01 arena norm=2.118e+02
+[dbg2] L1 o_out norm=7.231e+00 h norm=2.857e+01
+[dbg2] L1 mlp_out norm=1.253e+01 h norm=3.771e+01
+[dbg2] L2 attn_out norm=3.235e+00 k_rope norm=4.972e+01 arena norm=2.002e+02
+[dbg2] L2 o_out norm=7.675e+00 h norm=3.904e+01
+[dbg2] L2 mlp_out norm=6.660e+00 h norm=4.308e+01
+[dbg2] L3 attn_out norm=3.154e+00 k_rope norm=6.068e+01 arena norm=2.092e+02
+[dbg2] L3 o_out norm=7.334e+00 h norm=4.431e+01
+[dbg2] L3 mlp_out norm=6.626e+00 h norm=4.647e+01
+[dbg2] L4 attn_out norm=3.417e+00 k_rope norm=5.236e+01 arena norm=1.896e+02
+[dbg2] L4 o_out norm=8.130e+00 h norm=4.798e+01
+[dbg2] L4 mlp_out norm=1.283e+01 h norm=5.453e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.504e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.933e+00 k_rope norm=5.135e+01 arena norm=4.444e+02
+[dbg2] L0 o_out norm=1.437e+01 h norm=1.471e+01
+[dbg2] L0 mlp_out norm=1.578e+01 h norm=2.656e+01
+[dbg2] L1 attn_out norm=2.490e+00 k_rope norm=5.265e+01 arena norm=2.183e+02
+[dbg2] L1 o_out norm=7.152e+00 h norm=2.858e+01
+[dbg2] L1 mlp_out norm=1.267e+01 h norm=3.781e+01
+[dbg2] L2 attn_out norm=3.268e+00 k_rope norm=4.973e+01 arena norm=2.062e+02
+[dbg2] L2 o_out norm=7.736e+00 h norm=3.908e+01
+[dbg2] L2 mlp_out norm=6.594e+00 h norm=4.294e+01
+[dbg2] L3 attn_out norm=3.173e+00 k_rope norm=6.068e+01 arena norm=2.178e+02
+[dbg2] L3 o_out norm=7.422e+00 h norm=4.418e+01
+[dbg2] L3 mlp_out norm=6.597e+00 h norm=4.636e+01
+[dbg2] L4 attn_out norm=3.438e+00 k_rope norm=5.234e+01 arena norm=1.967e+02
+[dbg2] L4 o_out norm=8.160e+00 h norm=4.796e+01
+[dbg2] L4 mlp_out norm=1.292e+01 h norm=5.440e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.505e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.873e+00 k_rope norm=5.136e+01 arena norm=4.474e+02
+[dbg2] L0 o_out norm=1.432e+01 h norm=1.466e+01
+[dbg2] L0 mlp_out norm=1.559e+01 h norm=2.632e+01
+[dbg2] L1 attn_out norm=2.479e+00 k_rope norm=5.262e+01 arena norm=2.245e+02
+[dbg2] L1 o_out norm=7.086e+00 h norm=2.837e+01
+[dbg2] L1 mlp_out norm=1.282e+01 h norm=3.764e+01
+[dbg2] L2 attn_out norm=3.222e+00 k_rope norm=4.975e+01 arena norm=2.122e+02
+[dbg2] L2 o_out norm=7.690e+00 h norm=3.889e+01
+[dbg2] L2 mlp_out norm=6.618e+00 h norm=4.274e+01
+[dbg2] L3 attn_out norm=3.203e+00 k_rope norm=6.076e+01 arena norm=2.261e+02
+[dbg2] L3 o_out norm=7.493e+00 h norm=4.391e+01
+[dbg2] L3 mlp_out norm=6.667e+00 h norm=4.610e+01
+[dbg2] L4 attn_out norm=3.461e+00 k_rope norm=5.232e+01 arena norm=2.036e+02
+[dbg2] L4 o_out norm=8.195e+00 h norm=4.761e+01
+[dbg2] L4 mlp_out norm=1.328e+01 h norm=5.425e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.499e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.823e+00 k_rope norm=5.135e+01 arena norm=4.503e+02
+[dbg2] L0 o_out norm=1.435e+01 h norm=1.469e+01
+[dbg2] L0 mlp_out norm=1.550e+01 h norm=2.633e+01
+[dbg2] L1 attn_out norm=2.497e+00 k_rope norm=5.267e+01 arena norm=2.306e+02
+[dbg2] L1 o_out norm=7.200e+00 h norm=2.851e+01
+[dbg2] L1 mlp_out norm=1.280e+01 h norm=3.780e+01
+[dbg2] L2 attn_out norm=3.219e+00 k_rope norm=4.967e+01 arena norm=2.179e+02
+[dbg2] L2 o_out norm=7.720e+00 h norm=3.905e+01
+[dbg2] L2 mlp_out norm=6.575e+00 h norm=4.289e+01
+[dbg2] L3 attn_out norm=3.179e+00 k_rope norm=6.102e+01 arena norm=2.341e+02
+[dbg2] L3 o_out norm=7.409e+00 h norm=4.401e+01
+[dbg2] L3 mlp_out norm=6.950e+00 h norm=4.620e+01
+[dbg2] L4 attn_out norm=3.462e+00 k_rope norm=5.236e+01 arena norm=2.102e+02
+[dbg2] L4 o_out norm=8.194e+00 h norm=4.771e+01
+[dbg2] L4 mlp_out norm=1.347e+01 h norm=5.456e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.498e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.852e+00 k_rope norm=5.135e+01 arena norm=4.533e+02
+[dbg2] L0 o_out norm=1.444e+01 h norm=1.478e+01
+[dbg2] L0 mlp_out norm=1.571e+01 h norm=2.665e+01
+[dbg2] L1 attn_out norm=2.535e+00 k_rope norm=5.274e+01 arena norm=2.366e+02
+[dbg2] L1 o_out norm=7.322e+00 h norm=2.885e+01
+[dbg2] L1 mlp_out norm=1.275e+01 h norm=3.825e+01
+[dbg2] L2 attn_out norm=3.197e+00 k_rope norm=4.962e+01 arena norm=2.235e+02
+[dbg2] L2 o_out norm=7.709e+00 h norm=3.951e+01
+[dbg2] L2 mlp_out norm=6.583e+00 h norm=4.347e+01
+[dbg2] L3 attn_out norm=3.203e+00 k_rope norm=6.095e+01 arena norm=2.419e+02
+[dbg2] L3 o_out norm=7.452e+00 h norm=4.447e+01
+[dbg2] L3 mlp_out norm=7.120e+00 h norm=4.677e+01
+[dbg2] L4 attn_out norm=3.434e+00 k_rope norm=5.245e+01 arena norm=2.166e+02
+[dbg2] L4 o_out norm=8.142e+00 h norm=4.829e+01
+[dbg2] L4 mlp_out norm=1.330e+01 h norm=5.499e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.508e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.901e+00 k_rope norm=5.137e+01 arena norm=4.562e+02
+[dbg2] L0 o_out norm=1.448e+01 h norm=1.482e+01
+[dbg2] L0 mlp_out norm=1.586e+01 h norm=2.684e+01
+[dbg2] L1 attn_out norm=2.595e+00 k_rope norm=5.267e+01 arena norm=2.424e+02
+[dbg2] L1 o_out norm=7.437e+00 h norm=2.906e+01
+[dbg2] L1 mlp_out norm=1.261e+01 h norm=3.832e+01
+[dbg2] L2 attn_out norm=3.165e+00 k_rope norm=4.973e+01 arena norm=2.289e+02
+[dbg2] L2 o_out norm=7.650e+00 h norm=3.957e+01
+[dbg2] L2 mlp_out norm=6.604e+00 h norm=4.353e+01
+[dbg2] L3 attn_out norm=3.217e+00 k_rope norm=6.084e+01 arena norm=2.495e+02
+[dbg2] L3 o_out norm=7.453e+00 h norm=4.455e+01
+[dbg2] L3 mlp_out norm=7.202e+00 h norm=4.676e+01
+[dbg2] L4 attn_out norm=3.424e+00 k_rope norm=5.241e+01 arena norm=2.229e+02
+[dbg2] L4 o_out norm=8.121e+00 h norm=4.829e+01
+[dbg2] L4 mlp_out norm=1.317e+01 h norm=5.495e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.521e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[dbg2] L0 attn_out norm=3.930e+00 k_rope norm=5.136e+01 arena norm=4.590e+02
+[dbg2] L0 o_out norm=1.448e+01 h norm=1.483e+01
+[dbg2] L0 mlp_out norm=1.584e+01 h norm=2.683e+01
+[dbg2] L1 attn_out norm=2.717e+00 k_rope norm=5.265e+01 arena norm=2.480e+02
+[dbg2] L1 o_out norm=7.728e+00 h norm=2.906e+01
+[dbg2] L1 mlp_out norm=1.253e+01 h norm=3.821e+01
+[dbg2] L2 attn_out norm=3.148e+00 k_rope norm=4.980e+01 arena norm=2.343e+02
+[dbg2] L2 o_out norm=7.617e+00 h norm=3.944e+01
+[dbg2] L2 mlp_out norm=6.505e+00 h norm=4.336e+01
+[dbg2] L3 attn_out norm=3.216e+00 k_rope norm=6.087e+01 arena norm=2.568e+02
+[dbg2] L3 o_out norm=7.451e+00 h norm=4.438e+01
+[dbg2] L3 mlp_out norm=7.263e+00 h norm=4.658e+01
+[dbg2] L4 attn_out norm=3.416e+00 k_rope norm=5.239e+01 arena norm=2.289e+02
+[dbg2] L4 o_out norm=8.116e+00 h norm=4.811e+01
+[dbg2] L4 mlp_out norm=1.295e+01 h norm=5.466e+01
+[dbg2] L5 attn_out norm=nan k_rope norm=5.515e+01 arena norm=nan
+[dbg2] L5 o_out norm=nan h norm=nan
+[dbg2] L5 mlp_out norm=nan h norm=nan
+[dbg2] L6 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L6 o_out norm=nan h norm=nan
+[dbg2] L6 mlp_out norm=nan h norm=nan
+[dbg2] L7 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L7 o_out norm=nan h norm=nan
+[dbg2] L7 mlp_out norm=nan h norm=nan
+[dbg2] L8 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L8 o_out norm=nan h norm=nan
+[dbg2] L8 mlp_out norm=nan h norm=nan
+[dbg2] L9 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L9 o_out norm=nan h norm=nan
+[dbg2] L9 mlp_out norm=nan h norm=nan
+[dbg2] L10 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L10 o_out norm=nan h norm=nan
+[dbg2] L10 mlp_out norm=nan h norm=nan
+[dbg2] L11 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L11 o_out norm=nan h norm=nan
+[dbg2] L11 mlp_out norm=nan h norm=nan
+[dbg2] L12 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L12 o_out norm=nan h norm=nan
+[dbg2] L12 mlp_out norm=nan h norm=nan
+[dbg2] L13 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L13 o_out norm=nan h norm=nan
+[dbg2] L13 mlp_out norm=nan h norm=nan
+[dbg2] L14 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L14 o_out norm=nan h norm=nan
+[dbg2] L14 mlp_out norm=nan h norm=nan
+[dbg2] L15 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L15 o_out norm=nan h norm=nan
+[dbg2] L15 mlp_out norm=nan h norm=nan
+[dbg2] L16 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L16 o_out norm=nan h norm=nan
+[dbg2] L16 mlp_out norm=nan h norm=nan
+[dbg2] L17 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L17 o_out norm=nan h norm=nan
+[dbg2] L17 mlp_out norm=nan h norm=nan
+[dbg2] L18 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L18 o_out norm=nan h norm=nan
+[dbg2] L18 mlp_out norm=nan h norm=nan
+[dbg2] L19 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L19 o_out norm=nan h norm=nan
+[dbg2] L19 mlp_out norm=nan h norm=nan
+[dbg2] L20 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L20 o_out norm=nan h norm=nan
+[dbg2] L20 mlp_out norm=nan h norm=nan
+[dbg2] L21 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L21 o_out norm=nan h norm=nan
+[dbg2] L21 mlp_out norm=nan h norm=nan
+[dbg2] L22 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L22 o_out norm=nan h norm=nan
+[dbg2] L22 mlp_out norm=nan h norm=nan
+[dbg2] L23 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L23 o_out norm=nan h norm=nan
+[dbg2] L23 mlp_out norm=nan h norm=nan
+[dbg2] L24 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L24 o_out norm=nan h norm=nan
+[dbg2] L24 mlp_out norm=nan h norm=nan
+[dbg2] L25 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L25 o_out norm=nan h norm=nan
+[dbg2] L25 mlp_out norm=nan h norm=nan
+[dbg2] L26 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L26 o_out norm=nan h norm=nan
+[dbg2] L26 mlp_out norm=nan h norm=nan
+[dbg2] L27 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L27 o_out norm=nan h norm=nan
+[dbg2] L27 mlp_out norm=nan h norm=nan
+[dbg2] L28 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L28 o_out norm=nan h norm=nan
+[dbg2] L28 mlp_out norm=nan h norm=nan
+[dbg2] L29 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L29 o_out norm=nan h norm=nan
+[dbg2] L29 mlp_out norm=nan h norm=nan
+[dbg2] L30 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L30 o_out norm=nan h norm=nan
+[dbg2] L30 mlp_out norm=nan h norm=nan
+[dbg2] L31 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L31 o_out norm=nan h norm=nan
+[dbg2] L31 mlp_out norm=nan h norm=nan
+[dbg2] L32 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L32 o_out norm=nan h norm=nan
+[dbg2] L32 mlp_out norm=nan h norm=nan
+[dbg2] L33 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L33 o_out norm=nan h norm=nan
+[dbg2] L33 mlp_out norm=nan h norm=nan
+[dbg2] L34 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L34 o_out norm=nan h norm=nan
+[dbg2] L34 mlp_out norm=nan h norm=nan
+[dbg2] L35 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L35 o_out norm=nan h norm=nan
+[dbg2] L35 mlp_out norm=nan h norm=nan
+[dbg2] L36 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L36 o_out norm=nan h norm=nan
+[dbg2] L36 mlp_out norm=nan h norm=nan
+[dbg2] L37 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L37 o_out norm=nan h norm=nan
+[dbg2] L37 mlp_out norm=nan h norm=nan
+[dbg2] L38 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L38 o_out norm=nan h norm=nan
+[dbg2] L38 mlp_out norm=nan h norm=nan
+[dbg2] L39 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L39 o_out norm=nan h norm=nan
+[dbg2] L39 mlp_out norm=nan h norm=nan
+[dbg2] L40 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L40 o_out norm=nan h norm=nan
+[dbg2] L40 mlp_out norm=nan h norm=nan
+[dbg2] L41 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L41 o_out norm=nan h norm=nan
+[dbg2] L41 mlp_out norm=nan h norm=nan
+[dbg2] L42 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L42 o_out norm=nan h norm=nan
+[dbg2] L42 mlp_out norm=nan h norm=nan
+[dbg2] L43 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L43 o_out norm=nan h norm=nan
+[dbg2] L43 mlp_out norm=nan h norm=nan
+[dbg2] L44 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L44 o_out norm=nan h norm=nan
+[dbg2] L44 mlp_out norm=nan h norm=nan
+[dbg2] L45 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L45 o_out norm=nan h norm=nan
+[dbg2] L45 mlp_out norm=nan h norm=nan
+[dbg2] L46 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L46 o_out norm=nan h norm=nan
+[dbg2] L46 mlp_out norm=nan h norm=nan
+[dbg2] L47 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L47 o_out norm=nan h norm=nan
+[dbg2] L47 mlp_out norm=nan h norm=nan
+[dbg2] L48 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L48 o_out norm=nan h norm=nan
+[dbg2] L48 mlp_out norm=nan h norm=nan
+[dbg2] L49 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L49 o_out norm=nan h norm=nan
+[dbg2] L49 mlp_out norm=nan h norm=nan
+[dbg2] L50 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L50 o_out norm=nan h norm=nan
+[dbg2] L50 mlp_out norm=nan h norm=nan
+[dbg2] L51 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L51 o_out norm=nan h norm=nan
+[dbg2] L51 mlp_out norm=nan h norm=nan
+[dbg2] L52 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L52 o_out norm=nan h norm=nan
+[dbg2] L52 mlp_out norm=nan h norm=nan
+[dbg2] L53 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L53 o_out norm=nan h norm=nan
+[dbg2] L53 mlp_out norm=nan h norm=nan
+[dbg2] L54 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L54 o_out norm=nan h norm=nan
+[dbg2] L54 mlp_out norm=nan h norm=nan
+[dbg2] L55 attn_out norm=nan k_rope norm=nan arena norm=nan
+[dbg2] L55 o_out norm=nan h norm=nan
+[dbg2] L55 mlp_out norm=nan h norm=nan
+[g-m4-3] captured replay: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] | 133.2 ms/tok
+[g-m4-3] verdict: FAIL | replay 133.2 vs eager 316.5 ms/tok (2.38x) | parity=False alloc_free=True
+[00:48:33.897][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8a55bc0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f89e17c0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd11400
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd0c000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd09400
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd04000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd01800
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf9800
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f88bf7c0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf7000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8884bc0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcef000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcec800
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce7400
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce2000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcdcc00
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcda000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8762bc0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd7800
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd4c00
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8727fc0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd2400
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f86ee7c0000
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcca400
+[00:48:33.898][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc5000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcbd400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcba800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8605fc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb8000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb5400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcaac00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8556fc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca5800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca3000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca0400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcad800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f84e2bc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc9dc00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc98800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc90800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8434fc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc8e000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd13c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc86000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf1c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc83800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc76400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8311bc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc73c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc95c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc69400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc61400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd1bc00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc5ec00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc59800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc56c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc51800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc4f000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcbfc00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8140bc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc49c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc44800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdccd000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc41c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f80cc7c0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc3f400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc3c800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8092fc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc3a000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc34c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc32000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f801ebc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2cc00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8591bc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc27800
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce9c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7faa7c0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc25000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc7c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc22400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7f6fbc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1fc00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1d000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc17c00
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7efb7c0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f89345c0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc15400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc0d400
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd21000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f81b4fc0000
+[00:48:33.899][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f82d8dc0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f83fadc0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc88800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f851d7c0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc73800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc7e200
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f846e7c0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd06c00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcfec00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc9b000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd11200
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb2800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc79000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc7b800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc12800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc4ec00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f867adc0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc39c00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc24c00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1a800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1a600
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc8dc00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc05600
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc37400
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc10000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd26000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f817b7c0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb7e00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcfc200
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca8400
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7fe3fc0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc05800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc71000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd0bc00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc0fc00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcfc400
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd16600
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcdc800
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcbd000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f879cdc0000
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca2e00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc9da00
+[00:48:33.900][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd16800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd19000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcbd200
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc7800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2f800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc0fe00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc05400
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f834c7c0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc66800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc9d800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc0a800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf1800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f829e1c0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc49800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce4800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f88111c0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f83c0bc0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd20c00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd2200
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc5c000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f89a89c0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc8de00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd0e800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd06800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc4c400
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb2c00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc64000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc00400
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf4400
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd1b800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f85cbdc0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc69200
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc6e600
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc54400
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc6bc00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca8200
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8263fc0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc73a00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc88a00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc93000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd1ba00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb2a00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f86b3bc0000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc7a00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdccf800
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc88c00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcdca00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd2000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf1a00
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce7200
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce7000
+[00:48:33.901][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd06a00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcfc000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f896d3c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcdf400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc5e800
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc6e800
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd11000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc0aa00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcad400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd23800
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f884b3c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc24e00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1a400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8a1c3c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdccce00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1fa00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc2400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc15000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2f600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc39e00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2f400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce1e00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7f363c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc34a00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd7400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f82293c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc78c00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc80c00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2a000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f81073c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc7e400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f87d79c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc44400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf6e00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc49a00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc8b400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc93400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcec400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f83869c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc59600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc83600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca8000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc98600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc2800
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcad600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7e873c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdca2c00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcc2600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcb7c00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcd7600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcccc00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2a400
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcec600
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdce1c00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f81efbc0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8a911c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdcf6c00
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc93200
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f86401c0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc47000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f8058dc0000
+[00:48:33.902][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc63c00
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f84a93c0000
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc3f200
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc54200
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f88f8fc0000
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc00000
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc00200
+[00:48:33.903][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc15200
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc1f800
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc2a200
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc34800
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc3f000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc44600
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc4ee00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc54000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc59400
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc5ea00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc63e00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc69000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc6e400
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc78e00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc7e000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc83400
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc98400
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd01400
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd01600
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd0be00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd16400
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdd20e00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7e139c0000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc02c00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7e4e5c0000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc08000
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f6bcdc0ac00
+[00:48:33.904][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f7ec1fc0000
