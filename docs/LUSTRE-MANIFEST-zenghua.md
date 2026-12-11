@@ -288,3 +288,16 @@ Python: `/opt/conda/bin/python` (3.10). Models under `/private/zenghua/`:
 - Both legs ON DEMAND: R1 via captured_tp.attach(...) (Example 4), R2 via
   the G-F invocation; markers logs/m14/M14_CP_PHASE_DONE /
   M14_BPPROD_ON_DEMAND_DONE sequence the host.
+
+### 2026-12-11 19:0x +08 - repo hygiene: tarballs dropped from git (4ce8552)
+
+The m14 freeze push exposed the pack-weight problem (~200 MB): tag dirs
+carried *.tar.gz blobs (m13 21 MB, m14 34 MB, plus m9/m10/m12 tarballs and
+the m7/m9 snapshot tarballs duplicated in every tag's shim-v3/snapshots/).
+Commit 4ce8552 removes all tracked tar.gz blobs - matching the m10/m12 rule
+as written (tarball NOT in git; Lustre tag stage is the archive of record;
+sha256 of every removed tarball already recorded in the tag LOCK docs and
+this MANIFEST). Forward removal only: past history still carries the blobs;
+a history rewrite / server-side repack remains a human decision. Future
+freezes: commit the tag dir WITHOUT the tar.gz (keep LOCK/RESULT/manifest/
+gate artifacts), Lustre keeps the tarball.
