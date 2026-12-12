@@ -432,3 +432,25 @@ M15_TP4_DONE. Dist semantics note: il_engine completes the infinitorch.dist
 lowering table (noop/vllm_tp/infiniccl/il_engine); InfiniLM DistConfig is
 not directly lowerable for a Python model - the expansion is what makes it
 meaningful. Rides the next freeze.
+
+### 2026-12-12 15:5x +08 - M15 FINAL SHAPE: four-phase shimming ladder + IL engine expansion as Phase 4 (operator phase order)
+
+notes/PLAN-M15-shim-phases-20261212.md (+ draft
+notes/M15-shim-phases-ARCH-draft.html) replace both earlier M15 drafts.
+Operator-specified phase order, each phase adding exactly ONE difficulty,
+gated before the next, every reference leg measured same-day:
+- Phase 1 HF shimming @ TP=1: HF modeling file bound (from_modeling_file),
+  8B one Mars card, minimal OpenAI shell; reference = same-day BP-TP1;
+  NI ledger closed vs AST inventory. Capture/graph POST-M15 (F-M13-1 first).
+- Phase 2 vLLM shimming @ TP=1: v4 registered shim edition (facade removed)
+  in the real vLLM package; boundary recon GO-gated; 0.6B gm84 parity then
+  8B TP1 shim/vanilla ratio (same-day vanilla mandatory).
+- Phase 3 vLLM shimming @ TP=4: infinitorch.dist + vllm_tp lowering; shard
+  plan = M14 _SHARD_PLAN (bitwise-proven); 8B TP4 ladder, shim/vanilla ratio.
+- Phase 4 InfiniLM ENGINE EXPANSION (the culmination, kept per operator):
+  ExternalModelProvider hook (C++) hosts the shim instance - engine keeps
+  scheduler/paged-KV/DistConfig TP/API; il_engine lowering (DistConfig TP4
+  of the shim, parity vs captured_tp bitwise anchor); provider-side graphs;
+  full ladder. Vendor-dependent, sequenced last; D0 sign-off blocks D-work.
+Markers M15_P1/P2/P3/P4_DONE -> M15_SHIMMING_PHASES_DONE. Both earlier M15
+plan files removed (withdrawn/folded). Rides the next freeze.
