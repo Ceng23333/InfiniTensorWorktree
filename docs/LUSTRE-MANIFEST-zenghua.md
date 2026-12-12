@@ -454,3 +454,16 @@ gated before the next, every reference leg measured same-day:
   full ladder. Vendor-dependent, sequenced last; D0 sign-off blocks D-work.
 Markers M15_P1/P2/P3/P4_DONE -> M15_SHIMMING_PHASES_DONE. Both earlier M15
 plan files removed (withdrawn/folded). Rides the next freeze.
+
+### 2026-12-12 15:5x +08 - M15 clarification: the Phase-1 instance is provider-ready by construction (operator question)
+
+PLAN-M15-shim-phases-20261212.md updated: the Phase 1 (HF shim @ TP1)
+instance is THE SAME object Phase 4 hosts via ExternalModelProvider - the
+minimal shell is a temporary host; the instance exposes the provider-facing
+surface (init/step/load_weights, ic-backed params) from day one. Phase 4 =
+hosting swap, not a rewrite. Early-D0 contingency recorded: if InfiniLM
+signs off early, Phase 1 may run directly as a provider instance. Why
+provider-first-for-everything does NOT hold: ExternalModelProvider is
+InfiniLM-specific - Phases 2/3 are vLLM-package legs structurally (vLLM's
+own registry is their hosting mechanism); provider-first would also block
+all measurements behind vendor sign-off. Doc-only; rides the next freeze.
