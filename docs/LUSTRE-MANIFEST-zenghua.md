@@ -394,3 +394,18 @@ doubled separators collapsed; matrix section retitled "the campaign legs
 crossed"; Example 6b no longer restates Example 2's gm84 numbers;
 companion-docs footer added. No content removed; naming made consistent
 ("IL paged tests server" everywhere). Doc-only; rides the next freeze.
+
+### 2026-12-12 15:0x +08 - PLAN-M15 added: shimmed model.py REGISTERED in the vLLM package, Infini stack underlying
+
+notes/PLAN-M15-vllm-registered-shim-20261212.md - the never-measured leg:
+infinitorch-shimmed qwen3 model file resolved through the REAL vLLM model
+registry (mars platform build = Infini stack underlying), ops dispatched to
+ic inside the package's engine. Scope: recon-first (G-0 tensor-boundary
+map: does from_torch zero-copy apply to vllm-mars tensor types - go/no-go
+before effort), v4 package-native shim edition (facade removed), registry
+wiring (registry entry or recorded patch), NI completeness in-package,
+parity vs gm-family, perf fid128 vs SAME-DAY vanilla registered reference
+(no historical anchor exists - first measurement; shim/vanilla ratio is
+the datum), ladder if sane. TP1 only (0.6B first-break, then 8B on one
+card); TP4 deferred to M15b (shim template has no sharding/collective).
+Planning doc only; no gate run yet.
