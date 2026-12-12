@@ -409,3 +409,26 @@ parity vs gm-family, perf fid128 vs SAME-DAY vanilla registered reference
 the datum), ladder if sane. TP1 only (0.6B first-break, then 8B on one
 card); TP4 deferred to M15b (shim template has no sharding/collective).
 Planning doc only; no gate run yet.
+
+### 2026-12-12 15:4x +08 - M15 SUPERSEDED by operator: now the InfiniLM ENGINE EXPANSION hosting the shimming instance
+
+PLAN-M15-vllm-registered-shim-20261212.md is WITHDRAWN before execution
+(removed from Lustre notes/ and local staging; its git-era footprint is
+only the MANIFEST paragraph above). M15 is now
+notes/PLAN-M15-il-shim-engine-20261212.md + draft
+notes/M15-il-shim-engine-ARCH-draft.html: the infinitorch shimming instance
+(Python Qwen3ForCausalLM, ic-backed params) hosted BY the InfiniLM
+production engine via a new ExternalModelProvider hook (C++). Enabling
+insight: InfiniLM model state is ALREADY infinicore tensors - same handle
+space as the shim's zero-copy views - so the boundary collapses to ONE
+C++<->Python crossing per decode step. Engine keeps scheduler/paged-KV/
+DistConfig TP/API; delegates the forward; EXPOSES paged-attention kernels,
+collectives, and device allocation to the provider. Phases: P0 vendor
+design review (blocking) -> P1 TP1 graphs-off 8B fid128 -> P2 DistConfig
+TP4 via infinitorch.dist il_engine lowering (new; cross-checked vs
+captured_tp bitwise anchor) -> P3 provider-side graphs -> P4 full ladder.
+Gates G-A..G-H; artifacts m15/; markers M15_IL_SHIM_ENGINE_DONE /
+M15_TP4_DONE. Dist semantics note: il_engine completes the infinitorch.dist
+lowering table (noop/vllm_tp/infiniccl/il_engine); InfiniLM DistConfig is
+not directly lowerable for a Python model - the expansion is what makes it
+meaningful. Rides the next freeze.
