@@ -467,3 +467,33 @@ provider-first-for-everything does NOT hold: ExternalModelProvider is
 InfiniLM-specific - Phases 2/3 are vLLM-package legs structurally (vLLM's
 own registry is their hosting mechanism); provider-first would also block
 all measurements behind vendor sign-off. Doc-only; rides the next freeze.
+
+### 2026-12-14 02:1x +08 - m15b-ff-m4-aringraph publish (5ecd3d6) - captured TP4 decode serving; GOAL SURPASSED
+
+Freeze v2026.12.14-shim-v3-m15b-ff-m4-aringraph = the M15b facade-fusion
+REARM resolution on the shim TP4 leg (Qwen3-8B, tj-112, cards 0-3):
+captured TP4 decode serving via per-position AR-in-graph piecewise runner
+crossed the campaign stop rule - ledger iter-8 surpass_stop.
+- Wall: 3 tool-routed observes 14.8658/15.0402/14.9043 (median 14.90 ms/tok,
+  ±0.5%) = 0.80x the native paged reference (18.7039, baseline reproduced
+  same day, 1.32% drift) and 0.091x the eager iter-6 band (163.81); lock
+  reproduction post-clean 14.6677. Sanity 10/0err/1280tok + R-H' proofs +
+  coherent votes every run; g2-span parity BITWISE at p=8/96/128 (proto).
+- Root causes fixed en route (each proto-reproduced then serving-verified):
+  FF-M1b proto feed-wiring (layer-0 static + segB residual chain); FF-M2c
+  pool-axis KV scatter (shape[2]=KVH vs shape[1] - the p=256 OOB SIGABRT
+  that blocked capture AND eager arms identically; REFUTES the recorded
+  shim-tier-cannot-be-captured blocker conclusion); ctx table_t retention;
+  sweep block-table off-by-one. FF-M4 AR-in-graph on a dedicated captured PG
+  (design law 4 revised - probes v2-v4); FF-M4b lazy chunk pools (the
+  (512,128) io-point OOM).
+- IO de-risk: block crossings 256/512/768 clean; (514,128) = 14.6195;
+  (514,512) = 126.52 mixed-regime (CAP_MAX coverage knob, not a defect).
+- Stage: Lustre cptp4-tagstage/v2026.12.14-shim-v3-m15b-ff-m4-aringraph/
+  (tarball sha256 4c94d602... NOT in git - redundant with the committed
+  tree, m12 rule; manifest.md5 1505/1505 verified).
+- Caveats: speed + self-consistency gates only - eval/quality pass on
+  correct-KV tokens recommended before promotion. Generic decode graph
+  policy planned next (PLAN-generic-decode-graph-20261214.md, in-tree
+  profile/) to remove the CAP_MAX coverage class before the full
+  io-length ladder.
