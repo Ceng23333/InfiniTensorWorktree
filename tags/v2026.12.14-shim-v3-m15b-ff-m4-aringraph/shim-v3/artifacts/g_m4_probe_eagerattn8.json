@@ -1,0 +1,17 @@
+{
+ "probe": "G-M4-3-eager-attn",
+ "parity": false,
+ "tokens_eager": [
+  108059,
+  7673,
+  24230
+ ],
+ "tokens_captured": [
+  31914,
+  0,
+  0,
+  0
+ ],
+ "logits_nan": 0,
+ "h_norm": 63.25092697143555
+}

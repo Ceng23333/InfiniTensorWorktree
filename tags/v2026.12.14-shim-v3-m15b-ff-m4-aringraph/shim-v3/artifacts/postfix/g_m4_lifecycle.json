@@ -1,0 +1,62 @@
+{
+ "gate": "G-M4-2",
+ "verdict": "PASS",
+ "duration_s": 5.0,
+ "checks": [
+  {
+   "check": "register + initial state IDLE",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "capture -> READY",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "replay on READY",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "replay on INVALID raises",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "re-capture recovers READY + replays",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "capture error surfaces",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "cancel-on-error: recording inactive",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "runtime unpoisoned after cancel",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "registry bookkeeping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "invalidate-all",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "selective re-capture",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

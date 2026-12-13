@@ -1,0 +1,8 @@
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[eval8b-CPB] decoder captured once at startup (partial=False, segments=74)
+[eval8b-CPB] model+capture build 31s (conc=8)
+[eval8b-CPB] ready in 31s, port 8814, conc 8
+[eval8b-CPB] gen 512 tok e2e 21.9s (decode 42.10 ms/tok under load, step device 22.20 ms, admission 0.30s, occ@admit 2)
+[eval8b-CPB] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CPB_P8_gen512.latency.json: 10 reqs, 5028 tok, decode p50=317.9132 p90=319.9998 ms/tok, occ={8: 4056, 7: 35, 1: 108, 2: 830}

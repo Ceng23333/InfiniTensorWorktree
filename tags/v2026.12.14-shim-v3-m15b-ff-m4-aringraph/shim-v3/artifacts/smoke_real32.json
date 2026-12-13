@@ -1,0 +1,31 @@
+{
+ "smoke": "eager REAL Qwen3-32B (pre-M4)",
+ "verdict": "PASS",
+ "config": {
+  "hidden_size": 5120,
+  "num_hidden_layers": 64,
+  "num_attention_heads": 64,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "intermediate_size": 25600,
+  "vocab_size": 151936
+ },
+ "params_B": 28.86,
+ "prompt": "The capital of Germany is",
+ "new_tokens": 24,
+ "gen1_s": 34.45,
+ "gen2_s": 33.26,
+ "per_pos_ms": 1147.0,
+ "gpu_peak_GiB": 55.61,
+ "ic_live_delta": 0,
+ "load_s": 37.2,
+ "checks": {
+  "weights_full_coverage": true,
+  "deterministic": true,
+  "finite": true,
+  "ic_live_delta_zero": true,
+  "gen_len_ok": true
+ },
+ "text": "The capital of Germany is柏林这座城市的历史悠久悠久这个词重复了吗نعم確實出现了两次相同的词语中国政府奖学金是中国外交部奖学金吗不是哦前者是由",
+ "duration_s": 111.9
+}

@@ -1,0 +1,12 @@
+=== leg BP: InfiniLM native PAGED engine 15:05:53 ===
+BP server pid=507229
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "BP"} <- health
+evalscope exit=0
+leg BP exit done
+tests/run_evalscope_arms.sh: line 30: 507229 Killed                  EVAL_INFINILM_PAGED_LATENCY_OUT=$W/artifacts/m9/es_infinilm_paged_latency.json nohup $PY $W/tests/eval_8b_server_infinilm_paged.py 8808 $W > logs/m9/es_legBP_server.log 2>&1
+-rw-r--r-- 1 root root 1217 Dec  9 15:07 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_infinilm_paged_latency.json
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.87 ms/tok, prefill 0.58 ms/tok)
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_infinilm_paged_latency.json: 10 reqs, 1280 tok, decode p50=29.0688 p90=31.1091 ms/tok
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_infinilm_paged_latency.json: 10 reqs, 1280 tok, decode p50=29.0688 p90=31.1091 ms/tok
+EVALSCOPE_LEGS_BP_VL_DONE

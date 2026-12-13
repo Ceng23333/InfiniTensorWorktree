@@ -1,0 +1,13 @@
+[eval8b-C] weights ready (per-request capture pattern, max_len=2048)
+[eval8b-C] ready in 37s, port 8805
+[2026-12-08 22:57:10.921] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[eval8b-C] gen 128 tok in 5.0s
+[eval8b-C] gen 128 tok in 4.2s
+[eval8b-C] gen 128 tok in 4.2s
+[eval8b-C] gen 128 tok in 4.2s
+[eval8b-C] gen 128 tok in 4.4s
+[eval8b-C] gen 128 tok in 4.2s
+[eval8b-C] gen 128 tok in 4.2s
+[eval8b-C] gen 128 tok in 4.2s
+[eval8b-C] gen 128 tok in 4.5s
+[eval8b-C] gen 128 tok in 4.2s

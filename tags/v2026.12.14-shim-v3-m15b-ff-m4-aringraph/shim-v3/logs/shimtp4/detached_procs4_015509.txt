@@ -1,0 +1,17 @@
+== preflight 01:55:09
+preflight clean
+== server up 01:55:15 tp=4 trace=0
+== R-H' genuine-4-rank proofs 01:56:10
+proofs OK: mem(0-3)=[7770, 7770, 7770, 7770] mem(4-7)=[862, 862, 862, 862] ranks=[0, 1, 2, 3]
+== probe 01:56:10
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[shim_tp4_decode_ms_tok=227.7703]
+diag_decode_p90_ms=238.3043
+diag_tp=4
+diag_ranks_live=4
+diag_kernel_bound=0
+diag_arm=fallback
+SHIMTP4_OBSERVE_DONE rc=0 02:01:10

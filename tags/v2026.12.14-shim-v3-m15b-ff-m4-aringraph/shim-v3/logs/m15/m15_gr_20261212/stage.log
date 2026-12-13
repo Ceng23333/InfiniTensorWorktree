@@ -1,0 +1,107 @@
+== preflight 20:03:52
+preflight clean
+== R1' declines 20:03:58
+[G-A/a1_moe_attach] ok  {'surface': 'engine', 'op': 'moe', 'op_ok': True, 'reason': 'MoE not implemented on the captured engine', 'hint': 'captured_tp serves dense Qwen3 only; MoE models are declined at ATTACH (M14 structured decline)'}
+[G-A/a2_one_card] ok  {'surface': 'engine', 'op': 'cards', 'op_ok': True, 'reason': 'captured_tp requires 4 accelerator devices (TP4 sharding across 4 rank threads)', 'hint': 'attach with cards=(a, b, c, d) — the M14 recipe uses cards=(4, 5, 6, 7)'}
+[G-A/a3_cpu] ok  {'surface': 'device', 'op': 'cpu', 'op_ok': True, 'reason': "device 'cpu' has no implemented shim surface (no ic kernels; vendor ops would fail on mixed devices)", 'hint': 'supported devices: mars, cuda (cuda:N is mapped to the accelerator); run the shim on a free accelerator card'}
+[G-A/a4_no_engine_after_decline] ok  {'note': 'engine() must be None after declined attaches'}
+[G-A/g_e_ledger] ok  {'ledger_rows': 3, 'engine_rows': 2, 'deduped': [('device', 'cpu', 1), ('engine', 'cards', 1), ('engine', 'moe', 1)]}
+M14 DECLINES VERDICT: PASS
+== R1' bind 20:04:13
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+G-B: missing=[] unexpected=[] recon_fail=[] -> PASS
+G-C: drift={} -> PASS
+M14 BIND VERDICT: PASS
+== R1' fid128 ladder cell 20:06:50
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+=== G-D cell fid128 (maxtok=128 warm<384 anchor=25.15) 20:09:28 ===
+[m9cap4 r3] L-lockstepspan: building span s 0..65
+[m9cap4 r0] L-lockstepspan: building span s 0..65
+[m9cap4 r2] L-lockstepspan: building span s 0..65
+[m9cap4 r1] L-lockstepspan: building span s 0..65
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 66..131
+[m9cap4 r1] L-lockstepspan: building span s 66..131
+[m9cap4 r0] L-lockstepspan: building span s 66..131
+[m9cap4 r2] L-lockstepspan: building span s 66..131
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 132..197
+[m9cap4 r0] L-lockstepspan: building span s 132..197
+[m9cap4 r2] L-lockstepspan: building span s 132..197
+[m9cap4 r3] L-lockstepspan: building span s 132..197
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 198..263
+[m9cap4 r2] L-lockstepspan: building span s 198..263
+[m9cap4 r3] L-lockstepspan: building span s 198..263
+[m9cap4 r0] L-lockstepspan: building span s 198..263
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 264..329
+[m9cap4 r0] L-lockstepspan: building span s 264..329
+[m9cap4 r1] L-lockstepspan: building span s 264..329
+[m9cap4 r2] L-lockstepspan: building span s 264..329
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 330..395
+[m9cap4 r2] L-lockstepspan: building span s 330..395
+[m9cap4 r0] L-lockstepspan: building span s 330..395
+[m9cap4 r1] L-lockstepspan: building span s 330..395
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+ROW: {"stage": "G-D", "leg": "shimming", "workload": "fid128", "max_tokens": 128, "warm_positions": 396, "requests": 10, "gen_tokens": 1280, "decode_p50": 24.4457, "anchor_m11_1": 25.15, "band_max": 27.16, "in_band": true, "votes_mismatch_requests": 0, "lazy_build_requests": 0, "parity_ok": true, "attn_graphs_per_rank": [14256, 14256, 14256, 14256], "attn_eager_fallbacks_per_rank": [0, 0, 0, 0], "per_request_decode_ms_per_tok": [25.5394, 24.9575, 24.2874, 25.3134, 24.8213, 24.174, 24.4457, 24.2323, 23.6795, 24.2087], "per_request_prompt_tokens": [81, 42, 73, 51, 127, 72, 58, 86, 120, 76], "wall_s": 164.8, "frozen_md5": "961917921f7603809944df17ae1c716c", "sanity": true, "at": "2026-12-12T20:12:13+0800", "ok": true}
+M14 LADDER VERDICT: PASS ({'fid128': True})
+== R2' native server up on THIS runtime 20:12:39
+R2' server NOT READY
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+2026-12-12 20:12:56 - infinilm.llm.model_runner.model_runner - INFO - Mars fused MoE bridge: /opt/conda/lib/python3.10/site-packages/vllm_mars/model_executor/layers/fused_moe/fused_moe.py
+2026-12-12 20:12:56 - infinilm.llm.model_runner.model_runner - INFO - Using Paged KV Cache with num_blocks=512
+ERROR:    Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/site-packages/starlette/routing.py", line 654, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/opt/conda/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/server/inference_server.py", line 229, in lifespan
+    self.engine = AsyncLLMEngine(
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 864, in __init__
+    self.engine = LLMEngine(config)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 59, in __init__
+    self.model_runner = ModelRunner(config)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/model_runner/model_runner.py", line 142, in __init__
+    self.model_engine = InferEngine(
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/infer_engine.py", line 262, in __init__
+    super().__init__(
+TypeError: __init__(): incompatible constructor arguments. The following argument types are supported:
+    1. infinilm.lib._infinilm.InferEngine(config_str: str, distributed_config: infinilm.lib._infinilm.DistConfig, device_type: infini::rt::Device::Type, cache_config: infinilm.lib._infinilm.CacheConfig = None, enable_graph_compiling: bool = False, attention_backend: str = 'default', kv_cache_dtype: 
+
+Invoked with: '{"architectures": ["Qwen3ForCausalLM"], "attention_bias": false, "attention_dropout": 0.0, "bos_token_id": 151643, "eos_token_id": 151645, "head_dim": 128, "hidden_act": "silu", "hidden_size": 4096, "initializer_range": 0.02, "intermediate_size": 12288, "max_position_embeddings": 4096
+
+ERROR:    Application startup failed. Exiting.
+verdict: R1D=0 R1B=0 R1L=0 R2V=1
+M15_GR_FAILED rc=1

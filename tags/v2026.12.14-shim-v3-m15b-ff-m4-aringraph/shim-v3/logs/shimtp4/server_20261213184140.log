@@ -1,0 +1,134 @@
+/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/base_config.py:61: UserWarning: Unrecognized arguments: ['--cache-type', 'paged']. These arguments are not defined in BaseConfig.
+  warnings.warn(
+/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/base_config.py:172: UserWarning: mars device detected: forcing weight_load_mode to 'sync'
+  warnings.warn(
+2026-12-13 18:41:50 - __main__ - INFO - MoE EP backend: disabled  TP=4  DP=1  EP=1
+2026-12-13 18:41:50 - infinilm.compile.env - INFO - bench policy legacy → INFINI_FA_INGRAPH=decode
+2026-12-13 18:41:50 - __main__ - INFO - Starting API Server at 127.0.0.1:8894...
+INFO:     Started server process [1023490]
+INFO:     Waiting for application startup.
+2026-12-13 18:41:50 - infinilm.llm.model_runner.model_runner - INFO - kv_transfer_config: None
+INFO 12-13 18:41:50 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-13 18:41:50 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-13 18:41:50 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-13 18:41:50 [__init__.py:272] Platform plugin mars is activated
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-13 18:41:50 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+2026-12-13 18:42:00 - infinilm.llm.model_runner.model_runner - INFO - Mars fused MoE bridge: /opt/conda/lib/python3.10/site-packages/vllm_mars/model_executor/layers/fused_moe/fused_moe.py
+2026-12-13 18:42:00 - infinilm.llm.model_runner.model_runner - INFO - Using Paged KV Cache with num_blocks=128
+[m15-seam] ic runtime registered via context.set_device for mars:0
+[m15-seam] SHIM_TP_RANK_INIT rank=1 card=mars:1 pool=128x256 kvh=2 weights=399 mode=process pid=1023770
+[m15-seam] TP_CAPTURE rank=1: CAP_ON=True env=1
+[m15-seam] SHIM_TP_RANK_INIT rank=3 card=mars:3 pool=128x256 kvh=2 weights=399 mode=process pid=1023772
+[m15-seam] TP_CAPTURE rank=3: CAP_ON=True env=1
+[m15-seam] SHIM_TP_RANK_INIT rank=0 card=mars:0 pool=128x256 kvh=2 weights=399 mode=process pid=1023769
+[m15-seam] TP_CAPTURE rank=0: CAP_ON=True env=1
+[m15-seam] SHIM_TP_RANK_INIT rank=2 card=mars:2 pool=128x256 kvh=2 weights=399 mode=process pid=1023771
+[m15-seam] TP_CAPTURE rank=2: CAP_ON=True env=1
+[m15-seam] TP_CAPTURE rank=3: G1 replication OK (past=0 x2)
+[m15-seam] TP_CAPTURE rank=2: G1 replication OK (past=0 x2)
+[m15-seam] TP_CAPTURE rank=0: G1 replication OK (past=0 x2)
+[m15-seam] TP_CAPTURE rank=1: G1 replication OK (past=0 x2)
+[m15-seam] TP4 stack up (processes) 82s — loader check OK (84 rank-shards verified vs checkpoint)
+[m15-seam] ShimInferEngine ready: instance=vllm TP=4 model=/private/zenghua/Qwen3-8B
+2026-12-13 18:43:23 - infinilm.llm.llm - INFO - Using Paged KV Cache with num_blocks=128
+2026-12-13 18:43:23 - infinilm.llm.llm - INFO - LLMEngine initialized with model at /private/zenghua/Qwen3-8B on device mars, enable_graph=False
+2026-12-13 18:43:23 - infinilm.llm.llm - INFO - AsyncLLMEngine started
+2026-12-13 18:43:23 - __main__ - INFO - Engine initialized with model at /private/zenghua/Qwen3-8B
+2026-12-13 18:43:23 - __main__ - INFO -   enable_graph: False
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8894 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43948 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43950 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+Process SpawnProcess-3:
+Process SpawnProcess-4:
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 323, in _tp4_worker_main
+    _capture_at(p, bd_dev)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 247, in _capture_at
+    with torch.cuda.stream(cap_ws):
+NameError: name 'torch' is not defined. Did you mean: '_torch'?
+Traceback (most recent call last):
+Process SpawnProcess-2:
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 323, in _tp4_worker_main
+    _capture_at(p, bd_dev)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 247, in _capture_at
+    with torch.cuda.stream(cap_ws):
+NameError: name 'torch' is not defined. Did you mean: '_torch'?
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 323, in _tp4_worker_main
+    _capture_at(p, bd_dev)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 247, in _capture_at
+    with torch.cuda.stream(cap_ws):
+NameError: name 'torch' is not defined. Did you mean: '_torch'?
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 323, in _tp4_worker_main
+    _capture_at(p, bd_dev)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 247, in _capture_at
+    with torch.cuda.stream(cap_ws):
+NameError: name 'torch' is not defined. Did you mean: '_torch'?
+[rank0]:[W1213 18:43:37.935862558 ProcessGroupNCCL.cpp:1559] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+2026-12-13 18:43:38 - infinilm.llm.llm - ERROR - Error in step loop: [Errno 104] Connection reset by peer
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 963, in _step_loop
+    did_work, pending = self.engine.step()
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 189, in step
+    runner_output = self.model_runner.execute_model(scheduler_output)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/model_runner/model_runner.py", line 338, in execute_model
+    sampled_tokens_list = self._model_forward(scheduler_output)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/model_runner/model_runner.py", line 380, in _model_forward
+    sampled_tokens = self.model_engine.forward(**model_input)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 973, in forward
+    kind, payload = conns[r].recv()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 379, in _recv
+    chunk = read(handle, remaining)
+ConnectionResetError: [Errno 104] Connection reset by peer
+2026-12-13 18:45:17 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-5d0c21c6a1a2466791564806c2abc66c
+2026-12-13 18:46:57 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-5d0c21c6a1a2466791564806c2abc66c
+2026-12-13 18:48:37 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-5d0c21c6a1a2466791564806c2abc66c
+2026-12-13 18:50:17 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-5d0c21c6a1a2466791564806c2abc66c
+2026-12-13 18:51:57 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-5d0c21c6a1a2466791564806c2abc66c

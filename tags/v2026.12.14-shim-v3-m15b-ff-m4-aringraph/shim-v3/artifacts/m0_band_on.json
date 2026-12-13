@@ -1,0 +1,53 @@
+{
+ "runner": "infinilm-native (LLM engine)",
+ "model": "/private/zenghua/Qwen3-32B",
+ "dtype": "bfloat16",
+ "placement": "TP4 on mars",
+ "init_build_plus_load_s": 488.8,
+ "max_new": 32,
+ "cache_type": "static",
+ "weight_load_mode": "sync",
+ "enable_graph": false,
+ "cases": {
+  "qs": {
+   "prompt": "The capital of France is",
+   "n_prompt_tokens": 5,
+   "warmup_s": 1.255,
+   "prefill_1tok_s": 0.098,
+   "gen_s": 3.491,
+   "n_gen": 32,
+   "decode_ms_per_token": 109.4,
+   "ms_per_token_incl_prefill": 109.1,
+   "text": " Paris.  True or False?  Explain your answer. The statement \"The capital of France is Paris\" is **True**.\n\n**Explanation:**  \nParis"
+  },
+  "long": {
+   "prompt": "The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. ",
+   "n_prompt_tokens": 298,
+   "warmup_s": 0.435,
+   "prefill_1tok_s": 0.107,
+   "gen_s": 3.315,
+   "n_gen": 32,
+   "decode_ms_per_token": 103.5,
+   "ms_per_token_incl_prefill": 103.6,
+   "text": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps"
+  }
+ },
+ "mem_after_load": {
+  "mars:0": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  },
+  "mars:1": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  },
+  "mars:2": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  },
+  "mars:3": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  }
+ }
+}

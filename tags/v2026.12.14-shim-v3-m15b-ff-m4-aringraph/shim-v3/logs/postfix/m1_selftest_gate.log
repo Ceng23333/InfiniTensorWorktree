@@ -1,0 +1,4 @@
+HF fp32 gen: [37, 235, 908, 72, 767, 905, 715, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015]
+HF bf16 gen: [37, 235, 908, 72, 767, 905, 715, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015, 1015]
+HF fp32 vs bf16 per-module max|d|: {'model.embed_tokens': 0.0001, 'model.layers.0.input_layernorm': 0.0123, 'model.layers.0.self_attn.q_proj': 0.0051, 'model.layers.0.self_attn.q_norm': 0.0145, 'model.layers.0.self_attn': 0.0015, 'model.layers.0.post_attention_layernorm': 0.0246, 'model.layers.0.mlp.gate_proj': 0.0072, 'model.layers.0.mlp': 0.0008, 'model.layers.0': 0.0017, 'model.layers.1': 0.0037, 'model.norm': 0.0321, 'lm_head': 0.0091, 'logits': 0.0091}
+saved --help

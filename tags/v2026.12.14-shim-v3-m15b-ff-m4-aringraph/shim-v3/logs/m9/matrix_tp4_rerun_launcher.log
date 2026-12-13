@@ -1,0 +1,23 @@
+preflight clean 19:54:23
+=== BP-TP4 fid128 19:54:23 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+BP health ok
+BP-TP4 eval exit=0
+tests/run_tp4_matrix_rerun_20261210.sh: line 29: 649916 Killed                  BP_TP=4 BP_DEVICE_IDS=0,1,2,3 EVAL_INFINILM_PAGED_LATENCY_OUT=$MDIR/BP_TP4_fid128.latency.json nohup $PY tests/eval_8b_server_infinilm_paged.py 8810 > logs/m9/matrix_tp4_rerun/BP_TP4_fid128_server.log 2>&1
+ROW: {"leg": "BP", "tp": 4, "workload": "fid128", "limit": 10, "max_tokens": 128, "evalscope_wall_s": 66, "requests": 10, "gen_tokens": 1280, "decode_p50": 34.1445, "decode_p90": 35.1908, "decode_mean": 34.06849, "e2e_s": 4.366999999999999, "sanity_tokens": true}
+=== VL-TP4 fid128 19:56:41 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+VL health ok
+VL-TP4 eval exit=0
+tests/run_tp4_matrix_rerun_20261210.sh: line 29: 650417 Killed                  CUDA_VISIBLE_DEVICES=0,1,2,3 EVAL_VLLM_ARGS='{"tensor_parallel_size": 4, "dtype": "bfloat16", "enforce_eager": true, "gpu_memory_utilization": 0.85, "max_model_len": 4096}' EVAL_VLLM_LATENCY_OUT=$MDIR/VL_TP4_fid128.latency.json nohup $PY tests/eval_8b_server_vllm.py 8811 > logs/m9/matrix_tp4_rerun/VL_TP4_fid128_server.log 2>&1
+ROW: {"leg": "VL", "tp": 4, "workload": "fid128", "limit": 10, "max_tokens": 128, "evalscope_wall_s": 73, "requests": 10, "gen_tokens": 1280, "decode_p50": 39.2741, "decode_p90": 39.7277, "decode_mean": 38.61489, "e2e_s": 4.9917, "sanity_tokens": true}
+=== CP-TP4 captured harness 19:59:21 ===
+CP-TP4 observe rc=0
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+ValueError: could not convert string to float: '22.3578]'
+
+TP4_MATRIX_RERUN_DONE rows:
+2 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_tp4_rerun_20261210/matrix_tp4_rerun.jsonl
+{"leg": "BP", "tp": 4, "workload": "fid128", "limit": 10, "max_tokens": 128, "evalscope_wall_s": 66, "requests": 10, "gen_tokens": 1280, "decode_p50": 34.1445, "decode_p90": 35.1908, "decode_mean": 34.06849, "e2e_s": 4.366999999999999, "sanity_tokens": true}
+{"leg": "VL", "tp": 4, "workload": "fid128", "limit": 10, "max_tokens": 128, "evalscope_wall_s": 73, "requests": 10, "gen_tokens": 1280, "decode_p50": 39.2741, "decode_p90": 39.7277, "decode_mean": 38.61489, "e2e_s": 4.9917, "sanity_tokens": true}

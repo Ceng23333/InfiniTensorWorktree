@@ -1,0 +1,40 @@
+[2026-12-08 11:20:17.352] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-3] loaded 56L (32s) | prompt 5 tok | new 16
+[g-m4-3] eager static: [31914, 108059, 7673, 24230, 39239, 21563, 110082, 105565, 109637, 99370, 104972, 26703, 108373, 103170, 97554, 105698] | 64.4 ms/tok (1.8s)
+[g-m4-3] capture: 0.1s | states READY=32/32
+[g-m4-3] replay step1 token 108059 (eager: 108059) | h_norm=1.126e+02 logits_max=1.356e+01 logits_nan=0
+[g-m4-3] attn_out0 norm=2.968e+00 h norm mid=1.126e+02
+[g-m4-3] captured replay: [108059, 7673, 24230, 39239, 21563, 110082, 105565, 109637, 99370, 104972, 26703, 108373, 103170, 97554, 105698] | 17.2 ms/tok
+[g-m4-3] verdict: PASS | replay 17.2 vs eager 64.4 ms/tok (3.75x) | parity=True alloc_free=True
+[11:20:18.325][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544225000
+[11:20:18.326][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421d000
+[11:20:18.326][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544215400
+[11:20:18.326][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54420d400
+[11:20:18.326][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54420ac00
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544205800
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544202c00
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544224e00
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544224c00
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421a600
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544215200
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544215000
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544205400
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544200200
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544200400
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421a800
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54420a800
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54420aa00
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544205600
+[11:20:18.327][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544222400
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544212800
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544200000
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421a400
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421fa00
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544208000
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544210000
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54420fe00
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54420fc00
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544217c00
+[11:20:18.328][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421fc00
+[11:20:18.333][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff54421f800
+[11:20:18.333][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7ff544227800

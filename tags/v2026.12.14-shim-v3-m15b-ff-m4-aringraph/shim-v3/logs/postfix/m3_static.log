@@ -1,0 +1,7 @@
+[g-m3-1] fp32: dyn==static True | static==HF True
+[g-m3-1] fp32 layer0: K bitwise True | V bitwise True
+[g-m3-1] fp32 layer1: K bitwise True | V bitwise True
+[g-m3-1] bf16: dyn==static True | static==HF True
+[g-m3-1] bf16 layer0: K bitwise True | V bitwise True
+[g-m3-1] bf16 layer1: K bitwise True | V bitwise True
+[g-m3-1] verdict: PASS

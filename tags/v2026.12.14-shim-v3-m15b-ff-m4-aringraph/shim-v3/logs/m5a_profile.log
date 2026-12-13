@@ -1,0 +1,4 @@
+[m5a-prof] loaded (120s)
+[m5a-prof] per-step ms by stage (mean of 8): {'attn_bridge': 94.61, 'qkv_proj': 51.66, 'ln': 38.07, 'gate_up_proj': 37.16, 'qk_norm': 35.06, 'rope': 28.08, 'down_proj': 23.6, 'residual': 21.46, 'o_proj': 19.97, 'silu_mul': 12.88, 'kv_append': 7.8, 'transpose': 2.46, 'lm_head': 2.26, 'argmax': 0.65, 'rotary': 0.47, 'embed': 0.41, 'final_norm': 0.34}
+[m5a-prof] groups: {'ic_gemm': 135.07, 'ic_norm': 73.47, 'bridge_torch': 157.02, 'kv_append': 7.8, 'other': 3.58} | ic live=14718976 allocs=2146
+[m5a-prof] done -> artifacts/m5a_profile.json

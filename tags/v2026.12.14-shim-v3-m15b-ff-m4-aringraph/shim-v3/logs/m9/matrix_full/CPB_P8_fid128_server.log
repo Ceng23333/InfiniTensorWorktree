@@ -1,0 +1,17 @@
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[eval8b-CPB] decoder captured once at startup (partial=False, segments=74)
+[eval8b-CPB] model+capture build 43s (conc=8)
+[eval8b-CPB] ready in 43s, port 8814, conc 8
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 341.46 ms/tok under load, step device 37.67 ms, admission 0.39s, occ@admit 1)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 339.49 ms/tok under load, step device 37.27 ms, admission 0.64s, occ@admit 2)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 336.88 ms/tok under load, step device 58.08 ms, admission 0.98s, occ@admit 3)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 330.42 ms/tok under load, step device 43.05 ms, admission 1.80s, occ@admit 6)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 326.25 ms/tok under load, step device 38.46 ms, admission 2.34s, occ@admit 8)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 332.64 ms/tok under load, step device 36.24 ms, admission 1.52s, occ@admit 5)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 334.75 ms/tok under load, step device 37.51 ms, admission 1.25s, occ@admit 4)
+[eval8b-CPB] gen 128 tok e2e 44.1s (decode 328.23 ms/tok under load, step device 36.93 ms, admission 2.09s, occ@admit 7)
+[eval8b-CPB] gen 128 tok e2e 6.2s (decode 46.17 ms/tok under load, step device 21.84 ms, admission 0.33s, occ@admit 1)
+[eval8b-CPB] gen 128 tok e2e 6.2s (decode 44.02 ms/tok under load, step device 21.77 ms, admission 0.60s, occ@admit 2)
+[eval8b-CPB] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CPB_P8_fid128.latency.json: 10 reqs, 1280 tok, decode p50=332.6408 p90=341.4632 ms/tok, occ={8: 1024, 2: 256}

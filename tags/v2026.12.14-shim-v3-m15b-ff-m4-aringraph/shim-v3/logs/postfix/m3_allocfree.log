@@ -1,0 +1,5 @@
+[g-m3-2] (a) arena construction: {'live_bytes': 32768, 'peak_bytes': 32768, 'alloc_count': 4, 'free_count': 0}  pass=True
+[g-m3-2] (b) append census: {'live_bytes': 0, 'peak_bytes': 0, 'alloc_count': 0, 'free_count': 0}  pass=True
+[g-m3-2] (c) decode: scratch/step=10, live stable=True
+[g-m3-2] (d) dynamic contrast: {'live': 0, 'registered': 2200, 'released': 0}
+[g-m3-2] verdict: PASS

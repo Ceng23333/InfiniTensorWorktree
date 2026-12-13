@@ -1,0 +1,58 @@
+# AutoHelix campaign spec — CP-leg profiling + optimization (source-edit-spec-2)
+# Campaign: cp-profile-8b · baseline pin: cp-paged-8b-p1 · host: tj-112 · tree: shim-v3
+# Executed by the DSH soft-harness controller (autohelix-campaign-operator skill).
+# Command strings are script-file wrapped (F-M9-8d: no inline pkill / no nested
+# quoting through Windows ssh).
+#
+# REVISED 2026-12-09 per operator decisions:
+#   * Observe tool = evalscope driving the CP captured-paged server leg
+#     (tests/m9cp_evalscope_observe.sh) — the fiducial path that produced the
+#     41.84 baseline. The CPB engaged-parallel arm is DROPPED from the campaign.
+#   * Baseline pinned at cp_decode_ms_tok=41.5519 (tolerance 5%), goal <=34.0,
+#     integrity 1961b9e3 (baseline.json in the campaign SUITE_DIR).
+#   * tests/m9cp_evalscope_observe.sh + tests/m9cp_observe.py (in-process
+#     phase probe, kept as diagnostic) are MEASUREMENT INFRASTRUCTURE, not
+#     levers; listed in scope for change-tracking only.
+goal: >
+  Reduce CP (shim captured paged decoder, Qwen3-8B, P=1, evalscope CP-leg
+  accounting) decode ms/tok from the pinned 41.5519 baseline toward <=34.0
+  without breaking any bitwise parity gate. surpass_stop fires mechanically
+  at <=34.0; ship decision stays human (notes update + optional tag).
+spec_version: source-edit-spec-2
+traceability:
+  worktree_manifest: snapshots/shim-v3-m9.manifest.md5   # rollback base (host)
+  require_rejected_commit: true
+memory:
+  failed_levers_path: workdir/cp_campaign/failed_levers.jsonl   # host path
+  require_lever_marker: true
+  known_failed_levers:
+    - lever: capture-padded-attention
+      rejected_ref: "M9-P3 probe9"
+      failure_class: vendor_kernel_nonsensitivity
+      reason: "F-M9-5: padded-N GEMM not bitwise; attention must stay exact-shape"
+    - lever: in-graph-kv-append
+      rejected_ref: "L4b probe bisect"
+      failure_class: vendor_corruption
+      reason: "F-L4b: in-graph dynamic-position writes silently corrupt"
+    - lever: reorder-proj-across-layers
+      rejected_ref: "L3-ROOTCAUSE-20261208"
+      failure_class: execution_order
+      reason: "L3 contract: proj_li must follow mlp_{li-1}; all-layers-upfront hoists corrupt"
+constraints:
+  - "ssh tj-112 bash /tmp/m9cp_constraint_gm82.sh"    # stream parity (corrected grep target)
+  - "ssh tj-112 bash /tmp/m9cp_constraint_tree.sh"    # tree sanity
+metrics:
+  - command: "ssh tj-112 bash /tmp/m9cp_observe_run.sh"
+    values: { cp_decode_ms_tok: lower }
+acceptance:
+  metric_gates:
+    - { metric: cp_decode_ms_tok, max_regression_pct: 2 }
+scope:
+  editable:
+    - vendored_vllm/m9_captured_paged.py
+    - vendored_vllm/vllm_compat_v3.py
+    - tests/m9_captured_paged.py
+    - tests/m9cp_observe.py          # measurement infra — change-tracked only
+    - tests/m9cp_evalscope_observe.sh  # measurement infra — change-tracked only
+agent: { timeout_seconds: 1500 }
+budget: { iterations: 8 }

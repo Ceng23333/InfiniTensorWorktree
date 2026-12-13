@@ -1,0 +1,8 @@
+[m5a-bands] loaded 619 tensors (247s) | layers=56 | torch allocated=53.76 GiB
+[m5a-bands] post-qs allocated=53.82 GiB
+[m5a-bands] qs: prompt 5 tok | prefill 189.9 ms/tok | decode 332.9 ms/tok (p50 321.1)
+[m5a-bands] post-long allocated=53.82 GiB
+[m5a-bands] long: prompt 298 tok | prefill 1.1 ms/tok | decode 330.7 ms/tok (p50 321.5)
+[m5a-bands] determinism (qs, 16 tok x2): True
+[m5a-bands] long-ctx oracle: argmax-eq True | KL 6.716e-03 | greedy parity True ([103172, 107083, 57443, 105444]...)
+[m5a-bands] verdict: PASS

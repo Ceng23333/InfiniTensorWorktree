@@ -1,0 +1,10 @@
+=== camp32_A ===
+camp32_A EXIT=0
+[camp32-A] {"ms_tok": 131.6, "prefill_argmax": 106004}
+=== camp32_B ===
+camp32_B EXIT=1
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/camp32_b.py", line 15, in <module>
+=== camp32_C ===
+camp32_C EXIT=0
+[camp32-C] {"ms_tok_total_incl_prefill": 287.1, "prefill_argmax": 374}
+=== 32B CAMPAIGN DONE ===

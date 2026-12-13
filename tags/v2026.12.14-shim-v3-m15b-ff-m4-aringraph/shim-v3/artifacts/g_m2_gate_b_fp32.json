@@ -1,0 +1,92 @@
+{
+ "gate": "G-M2 gate-b [eager/fp32]",
+ "verdict": "PASS",
+ "greedy_match": true,
+ "missing_captures": [],
+ "worst_module": "lm_head",
+ "worst_rel": 0.0008069736264544632,
+ "rel_limit": 0.1,
+ "logits_argmax_eq": 1.0,
+ "prefill_ms": 36.18311882019043,
+ "gen_s": 0.349719762802124,
+ "modules": [
+  {
+   "module": "model.embed_tokens",
+   "maxd": 0.0,
+   "rel": 0.0,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.input_layernorm",
+   "maxd": 2.384185791015625e-07,
+   "rel": 7.562030771264373e-08,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.self_attn.q_proj",
+   "maxd": 0.00038927793502807617,
+   "rel": 0.0003500349659794526,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.self_attn.q_norm",
+   "maxd": 0.0012906789779663086,
+   "rel": 0.0003714067248389696,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.self_attn",
+   "maxd": 0.0001404881477355957,
+   "rel": 0.00038548786212062484,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.mlp.gate_proj",
+   "maxd": 0.0006514787673950195,
+   "rel": 0.0005443853893934401,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.mlp",
+   "maxd": 6.96573406457901e-05,
+   "rel": 0.000777095439712962,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0.post_attention_layernorm",
+   "maxd": 0.001977205276489258,
+   "rel": 0.0006077679679238051,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.0",
+   "maxd": 0.00014641135931015015,
+   "rel": 0.0004041154254504002,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.layers.1",
+   "maxd": 0.00024320930242538452,
+   "rel": 0.0005224973667848602,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "model.norm",
+   "maxd": 0.001841127872467041,
+   "rel": 0.0005547831724380113,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "lm_head",
+   "maxd": 0.000873565673828125,
+   "rel": 0.0008069736264544632,
+   "argmax_eq": 1.0
+  },
+  {
+   "module": "logits",
+   "maxd": 0.000873565673828125,
+   "rel": 0.0008069736264544632,
+   "argmax_eq": 1.0
+  }
+ ]
+}

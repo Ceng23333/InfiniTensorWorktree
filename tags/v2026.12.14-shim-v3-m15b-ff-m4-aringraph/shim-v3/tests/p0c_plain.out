@@ -1,0 +1,2 @@
+[p0c] mode=plain iters=20 ic-fill-ordered(v2)=20 racing(v1)=0
+[p0c] VERDICT: SAME-STREAM-SERIALIZED

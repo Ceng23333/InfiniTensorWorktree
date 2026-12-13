@@ -1,0 +1,132 @@
+/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/base_config.py:61: UserWarning: Unrecognized arguments: ['--cache-type', 'paged']. These arguments are not defined in BaseConfig.
+  warnings.warn(
+/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/base_config.py:172: UserWarning: mars device detected: forcing weight_load_mode to 'sync'
+  warnings.warn(
+2026-12-13 03:51:44 - __main__ - INFO - MoE EP backend: disabled  TP=4  DP=1  EP=1
+2026-12-13 03:51:44 - infinilm.compile.env - INFO - bench policy legacy → INFINI_FA_INGRAPH=decode
+2026-12-13 03:51:44 - __main__ - INFO - Starting API Server at 127.0.0.1:8894...
+INFO:     Started server process [912095]
+INFO:     Waiting for application startup.
+2026-12-13 03:51:44 - infinilm.llm.model_runner.model_runner - INFO - kv_transfer_config: None
+INFO 12-13 03:51:44 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-13 03:51:44 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-13 03:51:44 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-13 03:51:44 [__init__.py:272] Platform plugin mars is activated
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-13 03:51:44 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+2026-12-13 03:51:53 - infinilm.llm.model_runner.model_runner - INFO - Mars fused MoE bridge: /opt/conda/lib/python3.10/site-packages/vllm_mars/model_executor/layers/fused_moe/fused_moe.py
+2026-12-13 03:51:53 - infinilm.llm.model_runner.model_runner - INFO - Using Paged KV Cache with num_blocks=128
+[m15-seam] ic runtime registered via context.set_device for mars:0
+[m15-seam] SHIM_TP_RANK_INIT rank=0 card=mars:0 pool=128x256 kvh=2 weights=399 mode=process pid=912372
+[m15-seam] SHIM_TP_RANK_INIT rank=1 card=mars:1 pool=128x256 kvh=2 weights=399 mode=process pid=912373
+[m15-seam] SHIM_TP_RANK_INIT rank=2 card=mars:2 pool=128x256 kvh=2 weights=399 mode=process pid=912374
+[m15-seam] SHIM_TP_RANK_INIT rank=3 card=mars:3 pool=128x256 kvh=2 weights=399 mode=process pid=912375
+[m15-seam] TP4 stack up (processes) 39s — loader check OK (84 rank-shards verified vs checkpoint)
+[m15-seam] ShimInferEngine ready: instance=vllm TP=4 model=/private/zenghua/Qwen3-8B
+2026-12-13 03:52:33 - infinilm.llm.llm - INFO - Using Paged KV Cache with num_blocks=128
+2026-12-13 03:52:33 - infinilm.llm.llm - INFO - LLMEngine initialized with model at /private/zenghua/Qwen3-8B on device mars, enable_graph=False
+2026-12-13 03:52:33 - infinilm.llm.llm - INFO - AsyncLLMEngine started
+2026-12-13 03:52:33 - __main__ - INFO - Engine initialized with model at /private/zenghua/Qwen3-8B
+2026-12-13 03:52:33 - __main__ - INFO -   enable_graph: False
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8894 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43422 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43424 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43428 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43436 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43442 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43444 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43446 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43448 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-13 03:56:18 - infinilm.llm.llm - INFO - AsyncLLMEngine stopped
+INFO:     Application shutdown complete.
+INFO:     Finished server process [912095]
+Process SpawnProcess-2:
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 131, in _tp4_worker_main
+    job = conn.recv()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+Process SpawnProcess-1:
+Process SpawnProcess-4:
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 131, in _tp4_worker_main
+    job = conn.recv()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 131, in _tp4_worker_main
+    job = conn.recv()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+Process SpawnProcess-3:
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 131, in _tp4_worker_main
+    job = conn.recv()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError

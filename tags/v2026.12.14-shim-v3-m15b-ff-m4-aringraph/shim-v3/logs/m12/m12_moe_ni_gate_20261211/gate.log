@@ -1,0 +1,26 @@
+[G1] BIND ok  sha256=58387f2cc22a706e  layers=48 experts=128 top_k=8 sparse_step=1
+[G2] KEYS ok  template(expanded)=18867 checkpoint=18867 missing=0 unexpected=0
+[G3] first throw as expected: [moe.router/softmax_topk_route] (Qwen3MoeTopKRouter) router = softmax(x @ W^T) -> top-k expert ids + normalized weights per token; top-k selection/renorm has no shim path detail=E=128 top_k=8
+[G3] COLLECT ok=True  unique NI sites=5  hits=241 sparse_layers=48 dense_layers=0
+   - moe.dispatch/token_expert_scatter_gather [feature] hits=48 cls=Qwen3MoeSparseMoeBlock
+   - moe.dispatch/weighted_combine [feature] hits=48 cls=Qwen3MoeSparseMoeBlock
+   - moe.experts/grouped_gemm_down [kernel] hits=48 cls=Qwen3MoeExperts
+   - moe.experts/grouped_gemm_gate_up [kernel] hits=48 cls=Qwen3MoeExperts
+   - moe.router/softmax_topk_route [feature] hits=49 cls=Qwen3MoeTopKRouter
+[G4] CLOSURE ok  pairs=13 unaccounted=0
+   Qwen3MoeAttention            contiguous   -> bridge:contiguous
+   Qwen3MoeAttention            reshape      -> bridge:reshape
+   Qwen3MoeAttention            transpose    -> bridge:transpose
+   Qwen3MoeAttention            view         -> ic-native:view
+   Qwen3MoeTopKRouter           reshape      -> ni:moe.router/softmax_topk_route
+   Qwen3MoeTopKRouter           softmax      -> ni:moe.router/softmax_topk_route
+   Qwen3MoeSparseMoeBlock       reshape      -> ni:moe.dispatch/token_expert_scatter_gather
+   Qwen3MoeSparseMoeBlock       view         -> ni:moe.dispatch/token_expert_scatter_gather
+   Qwen3MoeRMSNorm              pow          -> ic-native:rms_norm
+   Qwen3MoeRMSNorm              rsqrt        -> ic-native:rms_norm
+   Qwen3MoeRotaryEmbedding      arange       -> bridge:arange
+   Qwen3MoeRotaryEmbedding      cat          -> bridge:cat
+   Qwen3MoeModel                arange       -> bridge:arange
+[G5] DENSE guard: ok  dense strict-mode forward clean (no NI, finite logits)
+
+M12 GATE VERDICT: PASS  unique NI sites=5

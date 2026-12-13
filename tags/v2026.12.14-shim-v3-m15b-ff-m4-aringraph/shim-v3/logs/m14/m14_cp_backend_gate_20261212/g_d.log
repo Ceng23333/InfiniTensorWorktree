@@ -1,0 +1,695 @@
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+=== G-D cell fid128 (maxtok=128 warm<384 anchor=25.15) 16:49:04 ===
+[m9cap4 r3] L-lockstepspan: building span s 0..65
+[m9cap4 r0] L-lockstepspan: building span s 0..65
+[m9cap4 r2] L-lockstepspan: building span s 0..65
+[m9cap4 r1] L-lockstepspan: building span s 0..65
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 0..65, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 66..131
+[m9cap4 r1] L-lockstepspan: building span s 66..131
+[m9cap4 r3] L-lockstepspan: building span s 66..131
+[m9cap4 r2] L-lockstepspan: building span s 66..131
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 66..131, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 132..197
+[m9cap4 r2] L-lockstepspan: building span s 132..197
+[m9cap4 r3] L-lockstepspan: building span s 132..197
+[m9cap4 r1] L-lockstepspan: building span s 132..197
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 132..197, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 198..263
+[m9cap4 r2] L-lockstepspan: building span s 198..263
+[m9cap4 r3] L-lockstepspan: building span s 198..263
+[m9cap4 r1] L-lockstepspan: building span s 198..263
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 198..263, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 264..329
+[m9cap4 r0] L-lockstepspan: building span s 264..329
+[m9cap4 r3] L-lockstepspan: building span s 264..329
+[m9cap4 r1] L-lockstepspan: building span s 264..329
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 264..329, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 330..395
+[m9cap4 r3] L-lockstepspan: building span s 330..395
+[m9cap4 r2] L-lockstepspan: building span s 330..395
+[m9cap4 r1] L-lockstepspan: building span s 330..395
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 330..395, pool=fresh/span, val_every=16)
+ROW: {"stage": "G-D", "leg": "shimming", "workload": "fid128", "max_tokens": 128, "warm_positions": 396, "requests": 10, "gen_tokens": 1280, "decode_p50": 24.511, "anchor_m11_1": 25.15, "band_max": 27.16, "in_band": true, "votes_mismatch_requests": 0, "lazy_build_requests": 0, "parity_ok": true, "attn_graphs_per_rank": [14256, 14256, 14256, 14256], "attn_eager_fallbacks_per_rank": [0, 0, 0, 0], "per_request_decode_ms_per_tok": [24.822, 25.9827, 24.9843, 24.9354, 24.4276, 24.2622, 24.2535, 24.511, 24.1039, 24.1795], "per_request_prompt_tokens": [81, 42, 73, 51, 127, 72, 58, 86, 120, 76], "wall_s": 169.6, "frozen_md5": "961917921f7603809944df17ae1c716c", "sanity": true, "at": "2026-12-11T16:51:54+0800", "ok": true}
+=== G-D cell in2k_128 (maxtok=128 warm<2752 anchor=26.86) 16:51:54 ===
+[m9cap4 r3] L-lockstepspan: building span s 396..461
+[m9cap4 r0] L-lockstepspan: building span s 396..461
+[m9cap4 r2] L-lockstepspan: building span s 396..461
+[m9cap4 r1] L-lockstepspan: building span s 396..461
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 396..461, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 396..461, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 396..461, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 396..461, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 462..527
+[m9cap4 r1] L-lockstepspan: building span s 462..527
+[m9cap4 r3] L-lockstepspan: building span s 462..527
+[m9cap4 r2] L-lockstepspan: building span s 462..527
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 462..527, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 462..527, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 462..527, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 462..527, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 528..593
+[m9cap4 r2] L-lockstepspan: building span s 528..593
+[m9cap4 r1] L-lockstepspan: building span s 528..593
+[m9cap4 r3] L-lockstepspan: building span s 528..593
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 528..593, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 528..593, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 528..593, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 528..593, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 594..659
+[m9cap4 r3] L-lockstepspan: building span s 594..659
+[m9cap4 r0] L-lockstepspan: building span s 594..659
+[m9cap4 r1] L-lockstepspan: building span s 594..659
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 594..659, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 594..659, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 594..659, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 594..659, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 660..725
+[m9cap4 r1] L-lockstepspan: building span s 660..725
+[m9cap4 r0] L-lockstepspan: building span s 660..725
+[m9cap4 r2] L-lockstepspan: building span s 660..725
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 660..725, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 660..725, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 660..725, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 660..725, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 726..791
+[m9cap4 r2] L-lockstepspan: building span s 726..791
+[m9cap4 r3] L-lockstepspan: building span s 726..791
+[m9cap4 r1] L-lockstepspan: building span s 726..791
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 726..791, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 726..791, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 726..791, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 726..791, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 792..857
+[m9cap4 r1] L-lockstepspan: building span s 792..857
+[m9cap4 r0] L-lockstepspan: building span s 792..857
+[m9cap4 r2] L-lockstepspan: building span s 792..857
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 792..857, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 792..857, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 792..857, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 792..857, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 858..923
+[m9cap4 r2] L-lockstepspan: building span s 858..923
+[m9cap4 r1] L-lockstepspan: building span s 858..923
+[m9cap4 r3] L-lockstepspan: building span s 858..923
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 858..923, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 858..923, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 858..923, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 858..923, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 924..989
+[m9cap4 r3] L-lockstepspan: building span s 924..989
+[m9cap4 r2] L-lockstepspan: building span s 924..989
+[m9cap4 r0] L-lockstepspan: building span s 924..989
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 924..989, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 924..989, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 924..989, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 924..989, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 990..1055
+[m9cap4 r1] L-lockstepspan: building span s 990..1055
+[m9cap4 r2] L-lockstepspan: building span s 990..1055
+[m9cap4 r0] L-lockstepspan: building span s 990..1055
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 990..1055, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 990..1055, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 990..1055, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 990..1055, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 1056..1121
+[m9cap4 r2] L-lockstepspan: building span s 1056..1121
+[m9cap4 r3] L-lockstepspan: building span s 1056..1121
+[m9cap4 r1] L-lockstepspan: building span s 1056..1121
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1056..1121, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1056..1121, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1056..1121, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1056..1121, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 1122..1187
+[m9cap4 r1] L-lockstepspan: building span s 1122..1187
+[m9cap4 r2] L-lockstepspan: building span s 1122..1187
+[m9cap4 r0] L-lockstepspan: building span s 1122..1187
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1122..1187, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1122..1187, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1122..1187, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1122..1187, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1188..1253
+[m9cap4 r3] L-lockstepspan: building span s 1188..1253
+[m9cap4 r2] L-lockstepspan: building span s 1188..1253
+[m9cap4 r0] L-lockstepspan: building span s 1188..1253
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1188..1253, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1188..1253, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1188..1253, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1188..1253, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 1254..1319
+[m9cap4 r0] L-lockstepspan: building span s 1254..1319
+[m9cap4 r1] L-lockstepspan: building span s 1254..1319
+[m9cap4 r2] L-lockstepspan: building span s 1254..1319
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1254..1319, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1254..1319, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1254..1319, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1254..1319, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1320..1385
+[m9cap4 r3] L-lockstepspan: building span s 1320..1385
+[m9cap4 r2] L-lockstepspan: building span s 1320..1385
+[m9cap4 r0] L-lockstepspan: building span s 1320..1385
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1320..1385, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1320..1385, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1320..1385, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1320..1385, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1386..1451
+[m9cap4 r0] L-lockstepspan: building span s 1386..1451
+[m9cap4 r3] L-lockstepspan: building span s 1386..1451
+[m9cap4 r2] L-lockstepspan: building span s 1386..1451
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1386..1451, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1386..1451, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1386..1451, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1386..1451, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1452..1517
+[m9cap4 r2] L-lockstepspan: building span s 1452..1517
+[m9cap4 r3] L-lockstepspan: building span s 1452..1517
+[m9cap4 r0] L-lockstepspan: building span s 1452..1517
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1452..1517, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1452..1517, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1452..1517, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1452..1517, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1518..1583
+[m9cap4 r0] L-lockstepspan: building span s 1518..1583
+[m9cap4 r3] L-lockstepspan: building span s 1518..1583
+[m9cap4 r2] L-lockstepspan: building span s 1518..1583
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1518..1583, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1518..1583, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1518..1583, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1518..1583, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1584..1649
+[m9cap4 r2] L-lockstepspan: building span s 1584..1649
+[m9cap4 r0] L-lockstepspan: building span s 1584..1649
+[m9cap4 r3] L-lockstepspan: building span s 1584..1649
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1584..1649, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1584..1649, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1584..1649, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1584..1649, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1650..1715
+[m9cap4 r3] L-lockstepspan: building span s 1650..1715
+[m9cap4 r2] L-lockstepspan: building span s 1650..1715
+[m9cap4 r0] L-lockstepspan: building span s 1650..1715
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1650..1715, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1650..1715, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1650..1715, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1650..1715, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 1716..1781
+[m9cap4 r2] L-lockstepspan: building span s 1716..1781
+[m9cap4 r1] L-lockstepspan: building span s 1716..1781
+[m9cap4 r0] L-lockstepspan: building span s 1716..1781
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1716..1781, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1716..1781, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1716..1781, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1716..1781, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 1782..1847
+[m9cap4 r0] L-lockstepspan: building span s 1782..1847
+[m9cap4 r2] L-lockstepspan: building span s 1782..1847
+[m9cap4 r1] L-lockstepspan: building span s 1782..1847
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1782..1847, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1782..1847, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1782..1847, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1782..1847, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 1848..1913
+[m9cap4 r3] L-lockstepspan: building span s 1848..1913
+[m9cap4 r1] L-lockstepspan: building span s 1848..1913
+[m9cap4 r2] L-lockstepspan: building span s 1848..1913
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1848..1913, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1848..1913, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1848..1913, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1848..1913, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1914..1979
+[m9cap4 r0] L-lockstepspan: building span s 1914..1979
+[m9cap4 r3] L-lockstepspan: building span s 1914..1979
+[m9cap4 r2] L-lockstepspan: building span s 1914..1979
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1914..1979, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1914..1979, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1914..1979, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1914..1979, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 1980..2045
+[m9cap4 r0] L-lockstepspan: building span s 1980..2045
+[m9cap4 r3] L-lockstepspan: building span s 1980..2045
+[m9cap4 r2] L-lockstepspan: building span s 1980..2045
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1980..2045, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1980..2045, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1980..2045, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 1980..2045, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 2046..2111
+[m9cap4 r0] L-lockstepspan: building span s 2046..2111
+[m9cap4 r2] L-lockstepspan: building span s 2046..2111
+[m9cap4 r1] L-lockstepspan: building span s 2046..2111
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2046..2111, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2046..2111, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2046..2111, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2046..2111, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 2112..2177
+[m9cap4 r3] L-lockstepspan: building span s 2112..2177
+[m9cap4 r1] L-lockstepspan: building span s 2112..2177
+[m9cap4 r2] L-lockstepspan: building span s 2112..2177
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2112..2177, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2112..2177, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2112..2177, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2112..2177, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 2178..2243
+[m9cap4 r2] L-lockstepspan: building span s 2178..2243
+[m9cap4 r1] L-lockstepspan: building span s 2178..2243
+[m9cap4 r0] L-lockstepspan: building span s 2178..2243
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2178..2243, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2178..2243, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2178..2243, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2178..2243, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 2244..2309
+[m9cap4 r2] L-lockstepspan: building span s 2244..2309
+[m9cap4 r0] L-lockstepspan: building span s 2244..2309
+[m9cap4 r3] L-lockstepspan: building span s 2244..2309
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2244..2309, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2244..2309, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2244..2309, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2244..2309, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 2310..2375
+[m9cap4 r0] L-lockstepspan: building span s 2310..2375
+[m9cap4 r1] L-lockstepspan: building span s 2310..2375
+[m9cap4 r3] L-lockstepspan: building span s 2310..2375
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2310..2375, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2310..2375, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2310..2375, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2310..2375, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 2376..2441
+[m9cap4 r3] L-lockstepspan: building span s 2376..2441
+[m9cap4 r2] L-lockstepspan: building span s 2376..2441
+[m9cap4 r1] L-lockstepspan: building span s 2376..2441
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2376..2441, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2376..2441, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2376..2441, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2376..2441, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 2442..2507
+[m9cap4 r1] L-lockstepspan: building span s 2442..2507
+[m9cap4 r0] L-lockstepspan: building span s 2442..2507
+[m9cap4 r2] L-lockstepspan: building span s 2442..2507
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2442..2507, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2442..2507, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2442..2507, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2442..2507, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 2508..2573
+[m9cap4 r2] L-lockstepspan: building span s 2508..2573
+[m9cap4 r3] L-lockstepspan: building span s 2508..2573
+[m9cap4 r1] L-lockstepspan: building span s 2508..2573
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2508..2573, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2508..2573, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2508..2573, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2508..2573, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 2574..2639
+[m9cap4 r1] L-lockstepspan: building span s 2574..2639
+[m9cap4 r0] L-lockstepspan: building span s 2574..2639
+[m9cap4 r2] L-lockstepspan: building span s 2574..2639
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2574..2639, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2574..2639, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2574..2639, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2574..2639, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 2640..2705
+[m9cap4 r1] L-lockstepspan: building span s 2640..2705
+[m9cap4 r2] L-lockstepspan: building span s 2640..2705
+[m9cap4 r0] L-lockstepspan: building span s 2640..2705
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2640..2705, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2640..2705, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2640..2705, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2640..2705, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 2706..2771
+[m9cap4 r1] L-lockstepspan: building span s 2706..2771
+[m9cap4 r3] L-lockstepspan: building span s 2706..2771
+[m9cap4 r0] L-lockstepspan: building span s 2706..2771
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2706..2771, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2706..2771, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2706..2771, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2706..2771, pool=fresh/span, val_every=16)
+ROW: {"stage": "G-D", "leg": "shimming", "workload": "in2k_128", "max_tokens": 128, "warm_positions": 2772, "requests": 10, "gen_tokens": 1280, "decode_p50": 28.2063, "anchor_m11_1": 26.86, "band_max": 29.01, "in_band": true, "votes_mismatch_requests": 0, "lazy_build_requests": 0, "parity_ok": true, "attn_graphs_per_rank": [99792, 99792, 99792, 99792], "attn_eager_fallbacks_per_rank": [0, 0, 0, 0], "per_request_decode_ms_per_tok": [29.6764, 29.5394, 27.4102, 28.3724, 28.2063, 27.4102, 28.8079, 26.2984, 26.2189, 26.5504], "per_request_prompt_tokens": [2510, 2474, 2503, 2497, 2592, 2515, 2508, 2540, 2565, 2515], "wall_s": 783.0, "frozen_md5": "961917921f7603809944df17ae1c716c", "sanity": true, "at": "2026-12-11T17:04:57+0800", "ok": true}
+=== G-D cell in2k_512 (maxtok=512 warm<3136 anchor=28.25) 17:04:57 ===
+[m9cap4 r3] L-lockstepspan: building span s 2772..2837
+[m9cap4 r0] L-lockstepspan: building span s 2772..2837
+[m9cap4 r2] L-lockstepspan: building span s 2772..2837
+[m9cap4 r1] L-lockstepspan: building span s 2772..2837
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2772..2837, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2772..2837, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2772..2837, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2772..2837, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 2838..2903
+[m9cap4 r2] L-lockstepspan: building span s 2838..2903
+[m9cap4 r3] L-lockstepspan: building span s 2838..2903
+[m9cap4 r1] L-lockstepspan: building span s 2838..2903
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2838..2903, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2838..2903, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2838..2903, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2838..2903, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 2904..2969
+[m9cap4 r3] L-lockstepspan: building span s 2904..2969
+[m9cap4 r0] L-lockstepspan: building span s 2904..2969
+[m9cap4 r1] L-lockstepspan: building span s 2904..2969
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2904..2969, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2904..2969, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2904..2969, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2904..2969, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 2970..3035
+[m9cap4 r0] L-lockstepspan: building span s 2970..3035
+[m9cap4 r3] L-lockstepspan: building span s 2970..3035
+[m9cap4 r1] L-lockstepspan: building span s 2970..3035
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2970..3035, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2970..3035, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2970..3035, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 2970..3035, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 3036..3101
+[m9cap4 r1] L-lockstepspan: building span s 3036..3101
+[m9cap4 r3] L-lockstepspan: building span s 3036..3101
+[m9cap4 r0] L-lockstepspan: building span s 3036..3101
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3036..3101, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3036..3101, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3036..3101, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3036..3101, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 3102..3167
+[m9cap4 r0] L-lockstepspan: building span s 3102..3167
+[m9cap4 r2] L-lockstepspan: building span s 3102..3167
+[m9cap4 r3] L-lockstepspan: building span s 3102..3167
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3102..3167, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3102..3167, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3102..3167, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3102..3167, pool=fresh/span, val_every=16)
+ROW: {"stage": "G-D", "leg": "shimming", "workload": "in2k_512", "max_tokens": 512, "warm_positions": 3168, "requests": 10, "gen_tokens": 5120, "decode_p50": 29.5841, "anchor_m11_1": 28.25, "band_max": 30.51, "in_band": true, "votes_mismatch_requests": 0, "lazy_build_requests": 0, "parity_ok": true, "attn_graphs_per_rank": [114048, 114048, 114048, 114048], "attn_eager_fallbacks_per_rank": [0, 0, 0, 0], "per_request_decode_ms_per_tok": [28.1448, 30.0425, 29.2315, 28.4294, 29.5841, 28.7607, 31.7029, 29.7953, 32.3626, 27.1076], "per_request_prompt_tokens": [2510, 2474, 2503, 2497, 2592, 2515, 2508, 2540, 2565, 2515], "wall_s": 380.8, "frozen_md5": "961917921f7603809944df17ae1c716c", "sanity": true, "at": "2026-12-11T17:11:18+0800", "ok": true}
+=== G-D cell in4k_128 (maxtok=128 warm<5184 anchor=30.52) 17:11:18 ===
+[m9cap4 r3] L-lockstepspan: building span s 3168..3233
+[m9cap4 r0] L-lockstepspan: building span s 3168..3233
+[m9cap4 r2] L-lockstepspan: building span s 3168..3233
+[m9cap4 r1] L-lockstepspan: building span s 3168..3233
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3168..3233, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3168..3233, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3168..3233, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3168..3233, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 3234..3299
+[m9cap4 r2] L-lockstepspan: building span s 3234..3299
+[m9cap4 r1] L-lockstepspan: building span s 3234..3299
+[m9cap4 r0] L-lockstepspan: building span s 3234..3299
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3234..3299, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3234..3299, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3234..3299, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3234..3299, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 3300..3365
+[m9cap4 r3] L-lockstepspan: building span s 3300..3365
+[m9cap4 r2] L-lockstepspan: building span s 3300..3365
+[m9cap4 r1] L-lockstepspan: building span s 3300..3365
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3300..3365, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3300..3365, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3300..3365, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3300..3365, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 3366..3431
+[m9cap4 r1] L-lockstepspan: building span s 3366..3431
+[m9cap4 r0] L-lockstepspan: building span s 3366..3431
+[m9cap4 r3] L-lockstepspan: building span s 3366..3431
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3366..3431, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3366..3431, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3366..3431, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3366..3431, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 3432..3497
+[m9cap4 r3] L-lockstepspan: building span s 3432..3497
+[m9cap4 r1] L-lockstepspan: building span s 3432..3497
+[m9cap4 r2] L-lockstepspan: building span s 3432..3497
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3432..3497, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3432..3497, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3432..3497, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3432..3497, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 3498..3563
+[m9cap4 r2] L-lockstepspan: building span s 3498..3563
+[m9cap4 r3] L-lockstepspan: building span s 3498..3563
+[m9cap4 r1] L-lockstepspan: building span s 3498..3563
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3498..3563, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3498..3563, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3498..3563, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3498..3563, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 3564..3629
+[m9cap4 r1] L-lockstepspan: building span s 3564..3629
+[m9cap4 r2] L-lockstepspan: building span s 3564..3629
+[m9cap4 r3] L-lockstepspan: building span s 3564..3629
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3564..3629, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3564..3629, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3564..3629, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3564..3629, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 3630..3695
+[m9cap4 r3] L-lockstepspan: building span s 3630..3695
+[m9cap4 r0] L-lockstepspan: building span s 3630..3695
+[m9cap4 r2] L-lockstepspan: building span s 3630..3695
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3630..3695, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3630..3695, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3630..3695, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3630..3695, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 3696..3761
+[m9cap4 r2] L-lockstepspan: building span s 3696..3761
+[m9cap4 r0] L-lockstepspan: building span s 3696..3761
+[m9cap4 r1] L-lockstepspan: building span s 3696..3761
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3696..3761, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3696..3761, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3696..3761, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3696..3761, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 3762..3827
+[m9cap4 r2] L-lockstepspan: building span s 3762..3827
+[m9cap4 r1] L-lockstepspan: building span s 3762..3827
+[m9cap4 r0] L-lockstepspan: building span s 3762..3827
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3762..3827, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3762..3827, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3762..3827, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3762..3827, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 3828..3893
+[m9cap4 r0] L-lockstepspan: building span s 3828..3893
+[m9cap4 r1] L-lockstepspan: building span s 3828..3893
+[m9cap4 r2] L-lockstepspan: building span s 3828..3893
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3828..3893, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3828..3893, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3828..3893, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3828..3893, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 3894..3959
+[m9cap4 r0] L-lockstepspan: building span s 3894..3959
+[m9cap4 r1] L-lockstepspan: building span s 3894..3959
+[m9cap4 r2] L-lockstepspan: building span s 3894..3959
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3894..3959, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3894..3959, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3894..3959, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3894..3959, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 3960..4025
+[m9cap4 r1] L-lockstepspan: building span s 3960..4025
+[m9cap4 r2] L-lockstepspan: building span s 3960..4025
+[m9cap4 r3] L-lockstepspan: building span s 3960..4025
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3960..4025, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3960..4025, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3960..4025, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 3960..4025, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 4026..4091
+[m9cap4 r3] L-lockstepspan: building span s 4026..4091
+[m9cap4 r2] L-lockstepspan: building span s 4026..4091
+[m9cap4 r0] L-lockstepspan: building span s 4026..4091
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4026..4091, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4026..4091, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4026..4091, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4026..4091, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 4092..4157
+[m9cap4 r0] L-lockstepspan: building span s 4092..4157
+[m9cap4 r2] L-lockstepspan: building span s 4092..4157
+[m9cap4 r1] L-lockstepspan: building span s 4092..4157
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4092..4157, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4092..4157, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4092..4157, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4092..4157, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 4158..4223
+[m9cap4 r1] L-lockstepspan: building span s 4158..4223
+[m9cap4 r3] L-lockstepspan: building span s 4158..4223
+[m9cap4 r0] L-lockstepspan: building span s 4158..4223
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4158..4223, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4158..4223, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4158..4223, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4158..4223, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 4224..4289
+[m9cap4 r0] L-lockstepspan: building span s 4224..4289
+[m9cap4 r2] L-lockstepspan: building span s 4224..4289
+[m9cap4 r1] L-lockstepspan: building span s 4224..4289
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4224..4289, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4224..4289, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4224..4289, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4224..4289, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 4290..4355
+[m9cap4 r3] L-lockstepspan: building span s 4290..4355
+[m9cap4 r2] L-lockstepspan: building span s 4290..4355
+[m9cap4 r1] L-lockstepspan: building span s 4290..4355
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4290..4355, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4290..4355, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4290..4355, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4290..4355, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 4356..4421
+[m9cap4 r1] L-lockstepspan: building span s 4356..4421
+[m9cap4 r3] L-lockstepspan: building span s 4356..4421
+[m9cap4 r2] L-lockstepspan: building span s 4356..4421
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4356..4421, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4356..4421, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4356..4421, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4356..4421, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 4422..4487
+[m9cap4 r2] L-lockstepspan: building span s 4422..4487
+[m9cap4 r3] L-lockstepspan: building span s 4422..4487
+[m9cap4 r1] L-lockstepspan: building span s 4422..4487
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4422..4487, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4422..4487, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4422..4487, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4422..4487, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 4488..4553
+[m9cap4 r2] L-lockstepspan: building span s 4488..4553
+[m9cap4 r3] L-lockstepspan: building span s 4488..4553
+[m9cap4 r1] L-lockstepspan: building span s 4488..4553
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4488..4553, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4488..4553, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4488..4553, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4488..4553, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 4554..4619
+[m9cap4 r1] L-lockstepspan: building span s 4554..4619
+[m9cap4 r2] L-lockstepspan: building span s 4554..4619
+[m9cap4 r3] L-lockstepspan: building span s 4554..4619
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4554..4619, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4554..4619, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4554..4619, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4554..4619, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 4620..4685
+[m9cap4 r0] L-lockstepspan: building span s 4620..4685
+[m9cap4 r3] L-lockstepspan: building span s 4620..4685
+[m9cap4 r1] L-lockstepspan: building span s 4620..4685
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4620..4685, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4620..4685, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4620..4685, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4620..4685, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 4686..4751
+[m9cap4 r1] L-lockstepspan: building span s 4686..4751
+[m9cap4 r3] L-lockstepspan: building span s 4686..4751
+[m9cap4 r0] L-lockstepspan: building span s 4686..4751
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4686..4751, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4686..4751, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4686..4751, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4686..4751, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 4752..4817
+[m9cap4 r1] L-lockstepspan: building span s 4752..4817
+[m9cap4 r3] L-lockstepspan: building span s 4752..4817
+[m9cap4 r0] L-lockstepspan: building span s 4752..4817
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4752..4817, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4752..4817, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4752..4817, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4752..4817, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 4818..4883
+[m9cap4 r3] L-lockstepspan: building span s 4818..4883
+[m9cap4 r1] L-lockstepspan: building span s 4818..4883
+[m9cap4 r0] L-lockstepspan: building span s 4818..4883
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4818..4883, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4818..4883, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4818..4883, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4818..4883, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 4884..4949
+[m9cap4 r0] L-lockstepspan: building span s 4884..4949
+[m9cap4 r1] L-lockstepspan: building span s 4884..4949
+[m9cap4 r3] L-lockstepspan: building span s 4884..4949
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4884..4949, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4884..4949, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4884..4949, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4884..4949, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 4950..5015
+[m9cap4 r3] L-lockstepspan: building span s 4950..5015
+[m9cap4 r0] L-lockstepspan: building span s 4950..5015
+[m9cap4 r2] L-lockstepspan: building span s 4950..5015
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4950..5015, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4950..5015, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4950..5015, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 4950..5015, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 5016..5081
+[m9cap4 r2] L-lockstepspan: building span s 5016..5081
+[m9cap4 r0] L-lockstepspan: building span s 5016..5081
+[m9cap4 r1] L-lockstepspan: building span s 5016..5081
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5016..5081, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5016..5081, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5016..5081, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5016..5081, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: building span s 5082..5147
+[m9cap4 r1] L-lockstepspan: building span s 5082..5147
+[m9cap4 r2] L-lockstepspan: building span s 5082..5147
+[m9cap4 r0] L-lockstepspan: building span s 5082..5147
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5082..5147, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5082..5147, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5082..5147, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5082..5147, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 5148..5213
+[m9cap4 r1] L-lockstepspan: building span s 5148..5213
+[m9cap4 r0] L-lockstepspan: building span s 5148..5213
+[m9cap4 r3] L-lockstepspan: building span s 5148..5213
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5148..5213, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5148..5213, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5148..5213, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5148..5213, pool=fresh/span, val_every=16)
+ROW: {"stage": "G-D", "leg": "shimming", "workload": "in4k_128", "max_tokens": 128, "warm_positions": 5214, "requests": 10, "gen_tokens": 1280, "decode_p50": 31.5409, "anchor_m11_1": 30.52, "band_max": 32.96, "in_band": true, "votes_mismatch_requests": 0, "lazy_build_requests": 0, "parity_ok": true, "attn_graphs_per_rank": [187704, 187704, 187704, 187704], "attn_eager_fallbacks_per_rank": [0, 0, 0, 0], "per_request_decode_ms_per_tok": [30.8898, 31.1213, 31.0858, 32.6378, 31.5409, 31.4425, 32.5693, 32.0535, 32.4126, 31.3748], "per_request_prompt_tokens": [4912, 4897, 4945, 4935, 5019, 4945, 4939, 4968, 5005, 4955], "wall_s": 873.7, "frozen_md5": "961917921f7603809944df17ae1c716c", "sanity": true, "at": "2026-12-11T17:25:51+0800", "ok": true}
+=== G-D cell in4k_512 (maxtok=512 warm<5600 anchor=31.45) 17:25:51 ===
+[m9cap4 r3] L-lockstepspan: building span s 5214..5279
+[m9cap4 r0] L-lockstepspan: building span s 5214..5279
+[m9cap4 r2] L-lockstepspan: building span s 5214..5279
+[m9cap4 r1] L-lockstepspan: building span s 5214..5279
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5214..5279, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5214..5279, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5214..5279, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5214..5279, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 5280..5345
+[m9cap4 r2] L-lockstepspan: building span s 5280..5345
+[m9cap4 r3] L-lockstepspan: building span s 5280..5345
+[m9cap4 r0] L-lockstepspan: building span s 5280..5345
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5280..5345, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5280..5345, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5280..5345, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5280..5345, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: building span s 5346..5411
+[m9cap4 r0] L-lockstepspan: building span s 5346..5411
+[m9cap4 r2] L-lockstepspan: building span s 5346..5411
+[m9cap4 r3] L-lockstepspan: building span s 5346..5411
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5346..5411, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5346..5411, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5346..5411, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5346..5411, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 5412..5477
+[m9cap4 r2] L-lockstepspan: building span s 5412..5477
+[m9cap4 r1] L-lockstepspan: building span s 5412..5477
+[m9cap4 r3] L-lockstepspan: building span s 5412..5477
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5412..5477, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5412..5477, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5412..5477, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5412..5477, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: building span s 5478..5543
+[m9cap4 r3] L-lockstepspan: building span s 5478..5543
+[m9cap4 r0] L-lockstepspan: building span s 5478..5543
+[m9cap4 r1] L-lockstepspan: building span s 5478..5543
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5478..5543, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5478..5543, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5478..5543, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5478..5543, pool=fresh/span, val_every=16)
+[m9cap4 r0] L-lockstepspan: building span s 5544..5609
+[m9cap4 r1] L-lockstepspan: building span s 5544..5609
+[m9cap4 r3] L-lockstepspan: building span s 5544..5609
+[m9cap4 r2] L-lockstepspan: building span s 5544..5609
+[m9cap4 r0] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5544..5609, pool=fresh/span, val_every=16)
+[m9cap4 r1] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5544..5609, pool=fresh/span, val_every=16)
+[m9cap4 r3] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5544..5609, pool=fresh/span, val_every=16)
+[m9cap4 r2] L-lockstepspan: 2376 attention graphs live, 0 -> eager fallback (s 5544..5609, pool=fresh/span, val_every=16)
+ROW: {"stage": "G-D", "leg": "shimming", "workload": "in4k_512", "max_tokens": 512, "warm_positions": 5610, "requests": 10, "gen_tokens": 5120, "decode_p50": 33.3699, "anchor_m11_1": 31.45, "band_max": 33.97, "in_band": true, "votes_mismatch_requests": 0, "lazy_build_requests": 0, "parity_ok": true, "attn_graphs_per_rank": [201960, 201960, 201960, 201960], "attn_eager_fallbacks_per_rank": [0, 0, 0, 0], "per_request_decode_ms_per_tok": [31.2256, 31.8423, 32.7548, 31.907, 33.8198, 33.3699, 30.4779, 34.8495, 33.8466, 33.4521], "per_request_prompt_tokens": [4912, 4897, 4945, 4935, 5019, 4945, 4939, 4968, 5005, 4955], "wall_s": 507.4, "frozen_md5": "961917921f7603809944df17ae1c716c", "sanity": true, "at": "2026-12-11T17:34:19+0800", "ok": true}
+M14 LADDER VERDICT: PASS ({'fid128': True, 'in2k_128': True, 'in2k_512': True, 'in4k_128': True, 'in4k_512': True})

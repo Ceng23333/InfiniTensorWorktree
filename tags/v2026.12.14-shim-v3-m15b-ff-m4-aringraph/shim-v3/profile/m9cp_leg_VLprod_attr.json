@@ -1,0 +1,483 @@
+{
+ "schema": "m9cp-leg-attr-1",
+ "leg": "VLprod",
+ "trace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_cp/leg_VLprod_20261209232209/raw/leg_VLprod-571429.json",
+ "events_kept": 1810405,
+ "region": "middle 75% by ts",
+ "top": [
+  {
+   "cat": "",
+   "name": "hcLaunchKernel",
+   "count": 71510,
+   "median_ns": 11140,
+   "sum_trimmed_ms": 930.081525,
+   "outliers": 6
+  },
+  {
+   "cat": "",
+   "name": "hcStreamSynchronize",
+   "count": 8677,
+   "median_ns": 51255,
+   "sum_trimmed_ms": 720.60091,
+   "outliers": 970
+  },
+  {
+   "cat": "",
+   "name": "hcGraphInstantiateWithFlags",
+   "count": 2925,
+   "median_ns": 142235,
+   "sum_trimmed_ms": 593.649129,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcModuleLaunchKernel",
+   "count": 45985,
+   "median_ns": 11321,
+   "sum_trimmed_ms": 387.5825,
+   "outliers": 2
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 2808,
+   "median_ns": 71680,
+   "sum_trimmed_ms": 293.39904,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcGetDevice",
+   "count": 900688,
+   "median_ns": 220,
+   "sum_trimmed_ms": 214.114587,
+   "outliers": 7
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x192x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 648,
+   "median_ns": 198912,
+   "sum_trimmed_ms": 171.107328,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "memcpy HTOA(device,device)",
+   "count": 5745,
+   "median_ns": 25856,
+   "sum_trimmed_ms": 154.995456,
+   "outliers": 2
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x256x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 432,
+   "median_ns": 233984,
+   "sum_trimmed_ms": 127.606272,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 1728,
+   "median_ns": 50944,
+   "sum_trimmed_ms": 125.629696,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x224x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 432,
+   "median_ns": 227584,
+   "sum_trimmed_ms": 123.464704,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_128x80x128_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 1080,
+   "median_ns": 105728,
+   "sum_trimmed_ms": 118.483968,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcMemcpyAsync",
+   "count": 8970,
+   "median_ns": 12704,
+   "sum_trimmed_ms": 112.927962,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcGraphExecDestroy",
+   "count": 1889,
+   "median_ns": 40976,
+   "sum_trimmed_ms": 101.519677,
+   "outliers": 1
+  },
+  {
+   "cat": "",
+   "name": "hcDeviceSynchronize",
+   "count": 2931,
+   "median_ns": 16711,
+   "sum_trimmed_ms": 75.339411,
+   "outliers": 3
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_2",
+   "count": 936,
+   "median_ns": 81920,
+   "sum_trimmed_ms": 75.3024,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 720,
+   "median_ns": 71168,
+   "sum_trimmed_ms": 74.093824,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcStreamGetCaptureInfo",
+   "count": 36594,
+   "median_ns": 1863,
+   "sum_trimmed_ms": 68.832295,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "void vllm::reshape_and_cache_flash_kernel<__hpcc_bfloat16, __hpcc_bfloat16, (vllm::Fp8KVCacheDataType)0>(__hpcc_bfloat16",
+   "count": 4589,
+   "median_ns": 16384,
+   "sum_trimmed_ms": 68.292864,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 864,
+   "median_ns": 51200,
+   "sum_trimmed_ms": 62.942976,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "memcpy HTOA(device,device)",
+   "count": 2056,
+   "median_ns": 22784,
+   "sum_trimmed_ms": 48.006912,
+   "outliers": 1
+  },
+  {
+   "cat": "",
+   "name": "hcPointerGetAttribute",
+   "count": 63049,
+   "median_ns": 642,
+   "sum_trimmed_ms": 47.256081,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "void flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 16, 16, 1, true, true, hctlass::bfloat16_t, 128, Flash_kernel",
+   "count": 3096,
+   "median_ns": 15360,
+   "sum_trimmed_ms": 46.6624,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x160x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 216,
+   "median_ns": 190720,
+   "sum_trimmed_ms": 41.216256,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "void hcblas::DevDstElementwiseAdd<__hpcc_bfloat16, float, float, 0>(__hpcc_bfloat16*, __hpcc_bfloat16 const*, float cons",
+   "count": 1708,
+   "median_ns": 18432,
+   "sum_trimmed_ms": 41.115392,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x256x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_2",
+   "count": 180,
+   "median_ns": 225024,
+   "sum_trimmed_ms": 40.553216,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "void flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 16, 16, 1, true, true, hctlass::bfloat16_t, 128, Flash_kernel",
+   "count": 1152,
+   "median_ns": 35840,
+   "sum_trimmed_ms": 39.61728,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_2",
+   "count": 468,
+   "median_ns": 81920,
+   "sum_trimmed_ms": 37.648896,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "void FusedAddRMSNormKernelOpt<8u, 1u, __hpcc_bfloat16, __hpcc_bfloat16, 512, true, false>(__hpcc_bfloat16*, __hpcc_bfloa",
+   "count": 5505,
+   "median_ns": 5632,
+   "sum_trimmed_ms": 36.177664,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_256x192x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 180,
+   "median_ns": 196864,
+   "sum_trimmed_ms": 35.436544,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "triton_poi_fused_mul_silu_slice_0",
+   "count": 2753,
+   "median_ns": 12032,
+   "sum_trimmed_ms": 35.420416,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcModuleGetFunction",
+   "count": 30245,
+   "median_ns": 1042,
+   "sum_trimmed_ms": 34.464876,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcMalloc",
+   "count": 243,
+   "median_ns": 84698,
+   "sum_trimmed_ms": 34.085524,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<signed char>, at::detail::Array<char*, 1> >(in",
+   "count": 32,
+   "median_ns": 974592,
+   "sum_trimmed_ms": 31.176192,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_256x256x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 75,
+   "median_ns": 419328,
+   "sum_trimmed_ms": 28.905984,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "triton_poi_fused_1",
+   "count": 2753,
+   "median_ns": 9984,
+   "sum_trimmed_ms": 28.310784,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_256x32x128_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 216,
+   "median_ns": 128000,
+   "sum_trimmed_ms": 27.723264,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x32x128_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 216,
+   "median_ns": 127744,
+   "sum_trimmed_ms": 27.582208,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x64x128_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 197,
+   "median_ns": 135168,
+   "sum_trimmed_ms": 26.659072,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "void vllm::reshape_and_cache_flash_kernel<__hpcc_bfloat16, __hpcc_bfloat16, (vllm::Fp8KVCacheDataType)0>(__hpcc_bfloat16",
+   "count": 2027,
+   "median_ns": 15872,
+   "sum_trimmed_ms": 26.052864,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, c10::BFloat16, 8, 3, true, false, 256, 8, 2, false>(c10::BFloat16*, c1",
+   "count": 5182,
+   "median_ns": 4352,
+   "sum_trimmed_ms": 25.18016,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcGetDeviceProperties",
+   "count": 26436,
+   "median_ns": 591,
+   "sum_trimmed_ms": 24.180154,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcGraphDestroy",
+   "count": 2925,
+   "median_ns": 5660,
+   "sum_trimmed_ms": 23.938633,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_160x256x64_4m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_2",
+   "count": 108,
+   "median_ns": 215040,
+   "sum_trimmed_ms": 23.348736,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcPointerGetAttributes",
+   "count": 14280,
+   "median_ns": 1372,
+   "sum_trimmed_ms": 22.753984,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_256x192x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_2",
+   "count": 216,
+   "median_ns": 97536,
+   "sum_trimmed_ms": 20.947456,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 432,
+   "median_ns": 35584,
+   "sum_trimmed_ms": 20.717312,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_256x160x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 108,
+   "median_ns": 190720,
+   "sum_trimmed_ms": 20.64384,
+   "outliers": 0
+  },
+  {
+   "cat": "16",
+   "name": "hcblas__Hck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 432,
+   "median_ns": 35840,
+   "sum_trimmed_ms": 20.480256,
+   "outliers": 0
+  },
+  {
+   "cat": "10",
+   "name": "hcblas__Hck_bf16gemm_tn_256x64x128_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 144,
+   "median_ns": 135168,
+   "sum_trimmed_ms": 19.489792,
+   "outliers": 0
+  }
+ ],
+ "step_candidates": [
+  {
+   "name": "hcLaunchKernel",
+   "count": 71510,
+   "per_tok@1280": 55.87,
+   "per_tok@2560": 27.93
+  },
+  {
+   "name": "hcStreamSynchronize",
+   "count": 8677,
+   "per_tok@1280": 6.78,
+   "per_tok@2560": 3.39
+  },
+  {
+   "name": "hcGraphInstantiateWithFlags",
+   "count": 2925,
+   "per_tok@1280": 2.29,
+   "per_tok@2560": 1.14
+  },
+  {
+   "name": "hcModuleLaunchKernel",
+   "count": 45985,
+   "per_tok@1280": 35.93,
+   "per_tok@2560": 17.96
+  },
+  {
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 2808,
+   "per_tok@1280": 2.19,
+   "per_tok@2560": 1.1
+  },
+  {
+   "name": "hcGetDevice",
+   "count": 900688,
+   "per_tok@1280": 703.66,
+   "per_tok@2560": 351.83
+  },
+  {
+   "name": "hcblas__Hck_bf16gemm_tn_256x192x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 648,
+   "per_tok@1280": 0.51,
+   "per_tok@2560": 0.25
+  },
+  {
+   "name": "memcpy HTOA(device,device)",
+   "count": 5745,
+   "per_tok@1280": 4.49,
+   "per_tok@2560": 2.24
+  },
+  {
+   "name": "hcblas__Hck_bf16gemm_tn_256x256x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 432,
+   "per_tok@1280": 0.34,
+   "per_tok@2560": 0.17
+  },
+  {
+   "name": "hcblas__Hck_bf16gemm_tn_128x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 1728,
+   "per_tok@1280": 1.35,
+   "per_tok@2560": 0.68
+  },
+  {
+   "name": "hcblas__Hck_bf16gemm_tn_256x224x64_2m1n8k_512t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 432,
+   "per_tok@1280": 0.34,
+   "per_tok@2560": 0.17
+  },
+  {
+   "name": "hcblas__Hck_bf16gemm_tn_128x80x128_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 1080,
+   "per_tok@1280": 0.84,
+   "per_tok@2560": 0.42
+  }
+ ]
+}

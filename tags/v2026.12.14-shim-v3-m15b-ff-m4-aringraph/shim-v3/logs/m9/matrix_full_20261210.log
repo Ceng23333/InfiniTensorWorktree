@@ -1,0 +1,119 @@
+=== cell BP P=1 fid128 (limit=10 maxtok=128) start 10:17:54 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=1 fid128 evalscope exit=0 wall=58s
+ROW: {"leg": "BP", "P": 1, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P1_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 588885 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=1 fid128 (limit=10 maxtok=128) start 10:19:38 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=1 fid128 evalscope exit=0 wall=60s
+ROW: {"leg": "VL", "P": 1, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P1_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 589335 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CP P=1 fid128 (limit=10 maxtok=128) start 10:21:48 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell CP P=1 fid128 evalscope exit=0 wall=58s
+ROW: {"leg": "CP", "P": 1, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CP_P1_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 590614 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell BP P=4 fid128 (limit=10 maxtok=128) start 10:23:47 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=4 fid128 evalscope exit=0 wall=58s
+ROW: {"leg": "BP", "P": 4, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P4_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 591139 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=4 fid128 (limit=10 maxtok=128) start 10:25:26 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=4 fid128 evalscope exit=0 wall=59s
+ROW: {"leg": "VL", "P": 4, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P4_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 591655 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CPB P=4 fid128 (limit=10 maxtok=128) start 10:27:31 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell CPB P=4 fid128 evalscope exit=0 wall=57s
+ROW: {"leg": "CPB", "P": 4, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CPB_P4_fid128.latency.json'"}
+=== cell BP P=8 fid128 (limit=10 maxtok=128) start 10:29:25 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=8 fid128 evalscope exit=0 wall=61s
+ROW: {"leg": "BP", "P": 8, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P8_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 593592 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=8 fid128 (limit=10 maxtok=128) start 10:31:07 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=8 fid128 evalscope exit=0 wall=60s
+ROW: {"leg": "VL", "P": 8, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P8_fid128.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 594179 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CPB P=8 fid128 (limit=10 maxtok=128) start 10:33:12 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell CPB P=8 fid128 evalscope exit=0 wall=72s
+ROW: {"leg": "CPB", "P": 8, "workload": "fid128", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CPB_P8_fid128.latency.json'"}
+=== cell BP P=1 gen512 (limit=10 maxtok=512) start 10:35:25 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=1 gen512 evalscope exit=0 wall=174s
+ROW: {"leg": "BP", "P": 1, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P1_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 596030 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=1 gen512 (limit=10 maxtok=512) start 10:38:56 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=1 gen512 evalscope exit=0 wall=167s
+ROW: {"leg": "VL", "P": 1, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P1_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 596586 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CP P=1 gen512 (limit=10 maxtok=512) start 10:42:52 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell CP P=1 gen512 evalscope exit=0 wall=150s
+ROW: {"leg": "CP", "P": 1, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CP_P1_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 597901 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell BP P=4 gen512 (limit=10 maxtok=512) start 10:46:15 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=4 gen512 evalscope exit=0 wall=174s
+ROW: {"leg": "BP", "P": 4, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P4_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 598367 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=4 gen512 (limit=10 maxtok=512) start 10:49:50 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=4 gen512 evalscope exit=0 wall=170s
+ROW: {"leg": "VL", "P": 4, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P4_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 598876 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CPB P=4 gen512 (limit=10 maxtok=512) start 10:53:49 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell CPB P=4 gen512 evalscope exit=0 wall=151s
+ROW: {"leg": "CPB", "P": 4, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CPB_P4_gen512.latency.json'"}
+=== cell BP P=8 gen512 (limit=10 maxtok=512) start 10:57:17 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=8 gen512 evalscope exit=0 wall=173s
+ROW: {"leg": "BP", "P": 8, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P8_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 600667 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=8 gen512 (limit=10 maxtok=512) start 11:00:47 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=8 gen512 evalscope exit=0 wall=169s
+ROW: {"leg": "VL", "P": 8, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P8_gen512.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 601148 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CPB P=8 gen512 (limit=10 maxtok=512) start 11:04:45 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell CPB P=8 gen512 evalscope exit=0 wall=208s
+ROW: {"leg": "CPB", "P": 8, "workload": "gen512", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CPB_P8_gen512.latency.json'"}
+=== cell BP P=1 thr50 (limit=50 maxtok=128) start 11:09:02 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell BP P=1 thr50 evalscope exit=0 wall=208s
+ROW: {"leg": "BP", "P": 1, "workload": "thr50", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/BP_P1_thr50.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 602921 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell VL P=1 thr50 (limit=50 maxtok=128) start 11:13:07 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+cell VL P=1 thr50 evalscope exit=0 wall=208s
+ROW: {"leg": "VL", "P": 1, "workload": "thr50", "parse_error": "[Errno 2] No such file or directory: '/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/VL_P1_thr50.latency.json'"}
+/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/run_matrix_full_20261210.sh: line 33: 603397 Killed                  env $LENV=$LAT $EXTRA nohup $PY "$W/tests/$SRV" $PORT "$W" > "$SLOG" 2>&1
+=== cell CP P=1 thr50 (limit=50 maxtok=128) start 11:17:40 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok

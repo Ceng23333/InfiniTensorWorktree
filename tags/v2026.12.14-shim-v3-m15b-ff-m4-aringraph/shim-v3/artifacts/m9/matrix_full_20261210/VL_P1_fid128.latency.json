@@ -1,0 +1,46 @@
+{
+ "arm": "VL-vllm-offline",
+ "model": "/private/zenghua/Qwen3-8B",
+ "vllm_args": {
+  "tensor_parallel_size": 1,
+  "dtype": "bfloat16",
+  "enforce_eager": true,
+  "gpu_memory_utilization": 0.85,
+  "max_model_len": 4096
+ },
+ "request_count": 10,
+ "total_gen_tokens": 1280,
+ "decode_ms_per_tok_p50": 29.205,
+ "decode_ms_per_tok_p90": 31.7082,
+ "decode_ms_per_tok_mean": 29.61807,
+ "prefill_ms_per_tok_mean": 0.73218,
+ "prefill_prompt_tokens_total": 626,
+ "e2e_seconds": [
+  3.735,
+  3.737,
+  3.732,
+  4.095,
+  3.94,
+  3.876,
+  3.929,
+  3.742,
+  3.772,
+  3.736
+ ],
+ "e2e_seconds_mean": 3.8293999999999997,
+ "timing_note": "decode ms/tok = (full-generate e2e - max_tokens=1 probe e2e) / n_gen_tokens (host wall-clock; vLLM offline API has no per-step timings). Prefill probe doubles prefill work per request. vLLM may batch internally per call (n=1 here).",
+ "errors": 0,
+ "all_decode_ms_per_tok": [
+  28.8424,
+  28.8929,
+  28.8455,
+  31.7082,
+  30.4638,
+  29.9691,
+  30.3836,
+  28.965,
+  29.205,
+  28.9052
+ ],
+ "dumped_at": "2026-12-10T10:21:41+0800"
+}

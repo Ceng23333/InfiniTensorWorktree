@@ -1,0 +1,10 @@
+[gate-a] entry file: /opt/conda/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py
+[gate-a] plan bound: sha256=ca9535e36ea4e689... layers=56
+[gate-a] file ops: ['arange', 'contiguous', 'reshape', 'transpose', 'view']
+[gate-a] weights: 619 tensors (247s)
+[gate-a] TEXT: 'The capital of France is巴黎市长是谁؟这个问题的答案是什么样的呢喃喃喈々ażャ吽了一声🔤🔤🔤🔤🔤🔤🔤'
+[gate-a] avg pos 287.2 ms (incl prefill)
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/gate_a_entry_v3.py", line 96, in <module>
+    hf = AutoModelForCausalLM.from_pretrained(MODEL_DIR, config=hf_cfg,
+NameError: name 'AutoModelForCausalLM' is not defined

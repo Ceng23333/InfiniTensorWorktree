@@ -1,0 +1,26 @@
+[bench_v3] runner failed rc=-6
+
+Processing files:  65%|██████▍   | 11/17 [04:57<02:38, 26.37s/it]
+Processing files:  71%|███████   | 12/17 [05:26<02:15, 27.11s/it]
+                                                                 
+
+Processing files:  71%|███████   | 12/17 [05:26<02:15, 27.11s/it]
+Processing files:  76%|███████▋  | 13/17 [05:54<01:48, 27.22s/it]
+                                                                 
+
+Processing files:  76%|███████▋  | 13/17 [05:54<01:48, 27.22s/it]
+Processing files:  82%|████████▏ | 14/17 [06:21<01:21, 27.26s/it]
+                                                                 
+
+Processing files:  82%|████████▏ | 14/17 [06:21<01:21, 27.26s/it]
+Processing files:  88%|████████▊ | 15/17 [06:35<00:46, 23.21s/it]
+                                                                 
+
+Processing files:  88%|████████▊ | 15/17 [06:35<00:46, 23.21s/it]
+Processing files:  94%|█████████▍| 16/17 [07:03<00:24, 24.63s/it]
+                                                                 
+
+Processing files:  94%|█████████▍| 16/17 [07:03<00:24, 24.63s/it]
+Processing files: 100%|██████████| 17/17 [07:30<00:00, 25.58s/it]
+Processing files: 100%|██████████| 17/17 [07:30<00:00, 26.53s/it]
+double free or corruption (!prev)

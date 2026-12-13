@@ -1,0 +1,11 @@
+[m15] NI ledger opened: /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m15/m15_il_provider_gate_20261213/m15_ni_ledger.jsonl
+[m8] shim-side ic pool bound FIRST: 64x256 x 28 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 28 layers, canonical IL layout)
+[m15] REF build (real v3) 4s (pool_source=shim, blocks=64)
+[m15] REF stream (64 tok): [12095, 13, 576, 6722, 315, 9625, 374, 1083, 279, 6722, 315, 279, 5429, 315, 9625, 13] ...
+[m15] IL build (ruleset flip) 2s, weights 310
+[m15] IL attention cores: ['PagedAttentionIL']
+[m15] IL  stream (64 tok): [12095, 13, 576, 6722, 315, 9625, 374, 1083, 279, 6722, 315, 279, 5429, 315, 9625, 13] ...
+[m15] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m15/m15_il_provider_gate_20261213/g_0_first_break_0p6b.json
+[m15] VERDICT: PASS

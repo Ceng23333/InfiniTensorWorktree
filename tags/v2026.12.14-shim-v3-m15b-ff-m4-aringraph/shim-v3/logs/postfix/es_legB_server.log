@@ -1,0 +1,50 @@
+INFO 12-08 22:54:41 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-08 22:54:41 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-08 22:54:41 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-08 22:54:41 [__init__.py:272] Platform plugin mars is activated
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-08 22:54:41 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:04<00:17,  4.44s/it]                                                               Processing files:  20%|██        | 1/5 [00:04<00:17,  4.44s/it]Processing files:  40%|████      | 2/5 [00:07<00:10,  3.58s/it]                                                               Processing files:  40%|████      | 2/5 [00:07<00:10,  3.58s/it]Processing files:  60%|██████    | 3/5 [00:10<00:07,  3.51s/it]                                                               Processing files:  60%|██████    | 3/5 [00:10<00:07,  3.51s/it]Processing files:  80%|████████  | 4/5 [00:14<00:03,  3.62s/it]                                                               Processing files:  80%|████████  | 4/5 [00:14<00:03,  3.62s/it]Processing files: 100%|██████████| 5/5 [00:15<00:00,  2.66s/it]Processing files: 100%|██████████| 5/5 [00:15<00:00,  3.12s/it]
+Processing: model-00004-of-00005.safetensors
+Processing: model-00002-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+ load weights over! 15918.138027191162 ms 
+
+[eval8b-B] InfiniLM ready
+[eval8b-B] ready in 26s, port 8804
+[eval8b-B] gen 128 tok in 5.0s
+[eval8b-B] gen 128 tok in 4.3s
+[eval8b-B] gen 128 tok in 4.2s
+[eval8b-B] gen 128 tok in 4.4s
+[eval8b-B] gen 128 tok in 4.2s
+[eval8b-B] gen 128 tok in 4.3s
+[eval8b-B] gen 128 tok in 4.3s
+[eval8b-B] gen 128 tok in 4.3s
+[eval8b-B] gen 128 tok in 4.3s
+[eval8b-B] gen 128 tok in 4.3s

@@ -1,0 +1,11 @@
+== preflight 19:56:33
+preflight clean
+== G-B server up (H instance) 19:56:38
+== G-B probe 19:57:18
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[G-B_seam_hf_decode_ms_tok=221.6933]
+== verdict 20:02:14
+M15_GB_DONE rc=0 20:02:14

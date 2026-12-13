@@ -1,0 +1,51 @@
+{
+ "smoke": "eager@scale (pre-M4)",
+ "verdict": "PASS",
+ "config": {
+  "hidden_size": 2048,
+  "intermediate_size": 6144,
+  "num_hidden_layers": 16,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 8,
+  "head_dim": 128,
+  "vocab_size": 32768,
+  "max_position_embeddings": 1024,
+  "rms_norm_eps": 1e-06,
+  "rope_theta": 1000000.0
+ },
+ "params_M": 939.6,
+ "dtype": "bf16",
+ "prompt": 64,
+ "new_tokens": 128,
+ "gen1_s": 16.95,
+ "gen2_s": 13.55,
+ "avg_pos_ms": 70.6,
+ "gpu_peak_GiB": 6.05,
+ "ic_live_delta": 0,
+ "ic_alloc_delta_gen2": 22944,
+ "checks": {
+  "deterministic": true,
+  "finite": true,
+  "ic_live_delta_zero": true,
+  "gen_len_ok": true
+ },
+ "duration_s": 35.2,
+ "tokens_head": [
+  28847,
+  25796,
+  16921,
+  10742,
+  5699,
+  20691,
+  919,
+  13927,
+  1372,
+  27833,
+  23950,
+  2583,
+  28232,
+  20825,
+  29038,
+  31274
+ ]
+}

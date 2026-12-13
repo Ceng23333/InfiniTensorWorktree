@@ -1,0 +1,24 @@
+{
+  "driver": "postprocess_split.py",
+  "mode": "on",
+  "enable_graph": false,
+  "init_s": 488.8,
+  "capture_s": 1.255,
+  "cases": {
+    "qs": {
+      "warmup_s": 1.255,
+      "prefill_1tok_s": 0.098,
+      "decode_ms_per_token": 109.4,
+      "ms_per_token_incl_prefill": 109.1,
+      "text": " Paris.  True or False?  Explain your answer. The statement \"The capital of France is Paris\" is **True**.\n\n**Explanation:**  \nParis"
+    },
+    "long": {
+      "warmup_s": 0.435,
+      "prefill_1tok_s": 0.107,
+      "decode_ms_per_token": 103.5,
+      "ms_per_token_incl_prefill": 103.6,
+      "text": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps"
+    }
+  },
+  "runner_json": "/private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m0_band_on.json"
+}

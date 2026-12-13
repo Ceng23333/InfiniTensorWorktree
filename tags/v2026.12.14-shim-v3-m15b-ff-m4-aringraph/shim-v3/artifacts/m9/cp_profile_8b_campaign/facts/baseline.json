@@ -1,0 +1,24 @@
+{
+  "schema_version": "autohelix-baseline-1",
+  "campaign_id": "cp-profile-8b",
+  "created_at": "2026-12-09T09:08:31.129Z",
+  "updated_at": "2026-12-09T09:15:53.425Z",
+  "pinned": true,
+  "pin_label": "cp-paged-8b-p1",
+  "tolerance_pct": 5,
+  "values": {
+    "cp_decode_ms_tok": 41.5519
+  },
+  "values_meta": null,
+  "goal": {
+    "direction": "lower",
+    "metric": "cp_decode_ms_tok",
+    "threshold": 28.98
+  },
+  "source": {
+    "command": "ssh tj-112 bash /tmp/m9cp_observe_run.sh",
+    "kind": "observe",
+    "timeout_ms": 1200000
+  },
+  "integrity": "4bb60e17a1089580bac4653822e11ba1d1ae3b29696dcd5d1176381bf900ab56"
+}

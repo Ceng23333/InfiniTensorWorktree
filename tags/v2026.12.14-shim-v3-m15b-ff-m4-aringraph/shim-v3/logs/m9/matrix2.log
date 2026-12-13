@@ -1,0 +1,112 @@
+[m9-lin] backend infiniops trials 100
+[m9-lin] q06 K=1024 N=2048 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q06 K=1024 N=2048 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q06 K=1024 N=2048 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q06 K=1024 N=2048 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q06 K=1024 N=2048 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q06 K=1024 N=2048 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k06 K=1024 N=1024 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k06 K=1024 N=1024 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k06 K=1024 N=1024 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k06 K=1024 N=1024 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k06 K=1024 N=1024 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k06 K=1024 N=1024 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v06 K=1024 N=1024 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v06 K=1024 N=1024 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v06 K=1024 N=1024 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v06 K=1024 N=1024 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v06 K=1024 N=1024 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v06 K=1024 N=1024 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o06 K=2048 N=1024 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o06 K=2048 N=1024 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o06 K=2048 N=1024 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o06 K=2048 N=1024 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o06 K=2048 N=1024 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o06 K=2048 N=1024 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate06 K=1024 N=3072 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate06 K=1024 N=3072 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate06 K=1024 N=3072 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate06 K=1024 N=3072 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate06 K=1024 N=3072 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate06 K=1024 N=3072 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up06 K=1024 N=3072 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up06 K=1024 N=3072 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up06 K=1024 N=3072 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up06 K=1024 N=3072 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up06 K=1024 N=3072 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up06 K=1024 N=3072 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down06 K=3072 N=1024 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down06 K=3072 N=1024 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down06 K=3072 N=1024 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down06 K=3072 N=1024 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down06 K=3072 N=1024 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down06 K=3072 N=1024 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm06 K=1024 N=151936 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm06 K=1024 N=151936 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm06 K=1024 N=151936 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm06 K=1024 N=151936 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm06 K=1024 N=151936 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm06 K=1024 N=151936 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q8b K=4096 N=4096 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q8b K=4096 N=4096 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q8b K=4096 N=4096 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q8b K=4096 N=4096 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q8b K=4096 N=4096 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] q8b K=4096 N=4096 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k8b K=4096 N=1024 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k8b K=4096 N=1024 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k8b K=4096 N=1024 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k8b K=4096 N=1024 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k8b K=4096 N=1024 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] k8b K=4096 N=1024 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v8b K=4096 N=1024 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v8b K=4096 N=1024 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v8b K=4096 N=1024 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v8b K=4096 N=1024 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v8b K=4096 N=1024 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] v8b K=4096 N=1024 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o8b K=4096 N=4096 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o8b K=4096 N=4096 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o8b K=4096 N=4096 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o8b K=4096 N=4096 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o8b K=4096 N=4096 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] o8b K=4096 N=4096 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate8b K=4096 N=12288 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate8b K=4096 N=12288 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate8b K=4096 N=12288 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate8b K=4096 N=12288 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate8b K=4096 N=12288 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] gate8b K=4096 N=12288 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up8b K=4096 N=12288 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up8b K=4096 N=12288 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up8b K=4096 N=12288 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up8b K=4096 N=12288 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up8b K=4096 N=12288 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] up8b K=4096 N=12288 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down8b K=12288 N=4096 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down8b K=12288 N=4096 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down8b K=12288 N=4096 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down8b K=12288 N=4096 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down8b K=12288 N=4096 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] down8b K=12288 N=4096 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm8b K=4096 N=151936 T=1 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm8b K=4096 N=151936 T=8 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm8b K=4096 N=151936 T=64 bfloat16: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm8b K=4096 N=151936 T=1 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm8b K=4096 N=151936 T=8 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] lm8b K=4096 N=151936 T=64 float32: {'v0': (0, True), 'v1': (0, True), 'v2': (0, True), 'v3': (0, True), 'v4': (0, True)}
+[m9-lin] N sweep 256 0
+[m9-lin] N sweep 512 0
+[m9-lin] N sweep 768 0
+[m9-lin] N sweep 1024 0
+[m9-lin] N sweep 1025 0
+[m9-lin] N sweep 1088 0
+[m9-lin] N sweep 1280 0
+[m9-lin] N sweep 1536 0
+[m9-lin] N sweep 2048 0
+[m9-lin] N sweep 3072 0
+[m9-lin] N sweep 4096 0
+[m9-lin] N sweep 6144 0
+[m9-lin] N sweep 8192 0
+[m9-lin] VERDICT {"rows_total": 96, "rows_failing": 0, "nsweep_failing": 0, "reproduced_F_M8_P1_4": false} -> artifacts/m9/m9_iclinear_matrix_v2.json
+MATRIX2_EXIT=0

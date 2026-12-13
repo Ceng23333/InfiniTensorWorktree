@@ -1,0 +1,15 @@
+== preflight 22:32:38
+preflight clean
+== server up 22:32:43 arm=fallback trace=0
+== probe 22:33:33
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[shim_decode_ms_tok=182.1914]
+diag_decode_p90_ms=186.5787
+diag_ttft_mean_ms=282.29
+diag_tp=1
+diag_kernel_bound=0
+diag_arm=fallback
+SHIMPROF_OBSERVE_DONE rc=0 22:37:37

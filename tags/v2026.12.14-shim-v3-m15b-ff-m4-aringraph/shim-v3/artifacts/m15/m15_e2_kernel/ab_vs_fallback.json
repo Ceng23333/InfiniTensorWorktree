@@ -1,0 +1,31 @@
+{
+ "verdict": "PASS",
+ "il_kernel": true,
+ "adapter_steps": 128,
+ "ab": {
+  "V_kernel_vs_fallback:v-0": {
+   "equal_prefix": true,
+   "first_fork_step": null,
+   "fallback_len": 64,
+   "kernel_len": 64
+  },
+  "V_kernel_vs_fallback:v-1": {
+   "equal_prefix": false,
+   "first_fork_step": 6,
+   "fallback_len": 64,
+   "kernel_len": 64
+  },
+  "H_regress_check:h-0": {
+   "equal_prefix": true,
+   "first_fork_step": null,
+   "fallback_len": 64,
+   "kernel_len": 64
+  },
+  "H_regress_check:h-1": {
+   "equal_prefix": true,
+   "first_fork_step": null,
+   "fallback_len": 64,
+   "kernel_len": 64
+  }
+ }
+}

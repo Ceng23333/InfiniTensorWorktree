@@ -1,0 +1,53 @@
+{
+ "runner": "infinilm-native (LLM engine)",
+ "model": "/private/zenghua/Qwen3-32B",
+ "dtype": "bfloat16",
+ "placement": "TP4 on mars",
+ "init_build_plus_load_s": 463.9,
+ "max_new": 32,
+ "cache_type": "static",
+ "weight_load_mode": "sync",
+ "enable_graph": false,
+ "cases": {
+  "qs": {
+   "prompt": "The capital of France is",
+   "n_prompt_tokens": 5,
+   "warmup_s": 1.153,
+   "prefill_1tok_s": 0.073,
+   "gen_s": 2.316,
+   "n_gen": 32,
+   "decode_ms_per_token": 72.4,
+   "ms_per_token_incl_prefill": 72.4,
+   "text": " Paris. What is the capital of Germany? The capital of Germany is Berlin. Berlin is the largest city in Germany and serves as the political, cultural, and"
+  },
+  "long": {
+   "prompt": "The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. ",
+   "n_prompt_tokens": 298,
+   "warmup_s": 0.312,
+   "prefill_1tok_s": 0.077,
+   "gen_s": 2.219,
+   "n_gen": 32,
+   "decode_ms_per_token": 69.1,
+   "ms_per_token_incl_prefill": 69.3,
+   "text": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps"
+  }
+ },
+ "mem_after_load": {
+  "mars:0": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  },
+  "mars:1": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  },
+  "mars:2": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  },
+  "mars:3": {
+   "used_gib": 21.6,
+   "total_gib": 63.6
+  }
+ }
+}

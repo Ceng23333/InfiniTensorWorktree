@@ -1,0 +1,82 @@
+INFO 12-07 17:27:46 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-07 17:27:46 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-07 17:27:46 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-07 17:27:46 [__init__.py:272] Platform plugin mars is activated
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-07 17:27:46 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+[2026-12-07 17:27:55.761] [info] [:] Intra-node TP communicator established: node_rank=0, local_ranks=4
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+ load weights ......
+Found index file: /private/zenghua/Qwen3-32B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/17 [00:00<?, ?it/s]                                                        Processing files:   0%|          | 0/17 [00:00<?, ?it/s]Processing files:   6%|▌         | 1/17 [00:28<07:37, 28.62s/it]                                                                Processing files:   6%|▌         | 1/17 [00:28<07:37, 28.62s/it]Processing files:  12%|█▏        | 2/17 [00:56<07:00, 28.07s/it]                                                                Processing files:  12%|█▏        | 2/17 [00:56<07:00, 28.07s/it]Processing files:  18%|█▊        | 3/17 [01:24<06:31, 27.93s/it]                                                                Processing files:  18%|█▊        | 3/17 [01:24<06:31, 27.93s/it]Processing files:  24%|██▎       | 4/17 [01:51<06:01, 27.83s/it]                                                                Processing files:  24%|██▎       | 4/17 [01:51<06:01, 27.83s/it]Processing files:  29%|██▉       | 5/17 [02:19<05:34, 27.84s/it]                                                                Processing files:  29%|██▉       | 5/17 [02:19<05:34, 27.84s/it]Processing files:  35%|███▌      | 6/17 [02:47<05:08, 28.03s/it]                                                                Processing files:  35%|███▌      | 6/17 [02:47<05:08, 28.03s/it]Processing files:  41%|████      | 7/17 [03:15<04:40, 28.01s/it]                                                                Processing files:  41%|████      | 7/17 [03:15<04:40, 28.01s/it]Processing files:  47%|████▋     | 8/17 [03:44<04:12, 28.09s/it]                                                                Processing files:  47%|████▋     | 8/17 [03:44<04:12, 28.09s/it]Processing files:  53%|█████▎    | 9/17 [04:11<03:42, 27.85s/it]                                                                Processing files:  53%|█████▎    | 9/17 [04:11<03:42, 27.85s/it]Processing files:  59%|█████▉    | 10/17 [04:40<03:16, 28.06s/it]                                                                 Processing files:  59%|█████▉    | 10/17 [04:40<03:16, 28.06s/it]Processing files:  65%|██████▍   | 11/17 [05:08<02:49, 28.20s/it]                                                                 Processing files:  65%|██████▍   | 11/17 [05:08<02:49, 28.20s/it]Processing files:  71%|███████   | 12/17 [05:36<02:21, 28.24s/it]                                                                 Processing files:  71%|███████   | 12/17 [05:36<02:21, 28.24s/it]Processing files:  76%|███████▋  | 13/17 [06:05<01:53, 28.34s/it]                                                                 Processing files:  76%|███████▋  | 13/17 [06:05<01:53, 28.34s/it]Processing files:  82%|████████▏ | 14/17 [06:19<01:12, 24.15s/it]                                                                 Processing files:  82%|████████▏ | 14/17 [06:19<01:12, 24.15s/it]Processing files:  88%|████████▊ | 15/17 [06:37<00:44, 22.22s/it]                                                                 Processing files:  88%|████████▊ | 15/17 [06:37<00:44, 22.22s/it]Processing files:  94%|█████████▍| 16/17 [07:05<00:23, 23.88s/it]                                                                 Processing files:  94%|█████████▍| 16/17 [07:05<00:23, 23.88s/it]Processing files: 100%|██████████| 17/17 [07:33<00:00, 25.00s/it]Processing files: 100%|██████████| 17/17 [07:33<00:00, 26.65s/it]
+Processing: model-00007-of-00017.safetensors
+Processing: model-00008-of-00017.safetensors
+Processing: model-00009-of-00017.safetensors
+Processing: model-00014-of-00017.safetensors
+Processing: model-00006-of-00017.safetensors
+Processing: model-00011-of-00017.safetensors
+Processing: model-00003-of-00017.safetensors
+Processing: model-00015-of-00017.safetensors
+Processing: model-00016-of-00017.safetensors
+Processing: model-00004-of-00017.safetensors
+Processing: model-00002-of-00017.safetensors
+Processing: model-00010-of-00017.safetensors
+Processing: model-00013-of-00017.safetensors
+Processing: model-00017-of-00017.safetensors
+Processing: model-00001-of-00017.safetensors
+Processing: model-00005-of-00017.safetensors
+Processing: model-00012-of-00017.safetensors
+ load weights over! 453414.85929489136 ms 
+
+[infinilm] LLM ready (build+load) in 463.9s | tp=4 pp=1 cache=static graph=False load_mode=sync
+[infinilm] after-init mars:0 used=21.3 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.2
+[infinilm] after-init mars:1 used=21.3 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.2
+[infinilm] after-init mars:2 used=21.3 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.2
+[infinilm] after-init mars:3 used=21.3 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.2
+[infinilm] after-init mars:4 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] after-init mars:5 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] after-init mars:6 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] after-init mars:7 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] case qs: 5 prompt tokens
+[infinilm] post-warmup-qs mars:0 used=21.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.1
+[infinilm] post-warmup-qs mars:1 used=21.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.1
+[infinilm] post-warmup-qs mars:2 used=21.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.1
+[infinilm] post-warmup-qs mars:3 used=21.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.1
+[infinilm] post-warmup-qs mars:4 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] post-warmup-qs mars:5 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] post-warmup-qs mars:6 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] post-warmup-qs mars:7 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] case qs: decode 72 ms/tok, prefill 0.07s -> ' Paris. What is the capital of Germany? The capital of Germany is Berlin. Berlin is the largest city in Germany and serves as the political, cultural, and'
+[infinilm] case long: 298 prompt tokens
+[infinilm] post-warmup-long mars:0 used=21.6 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.0
+[infinilm] post-warmup-long mars:1 used=21.6 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.0
+[infinilm] post-warmup-long mars:2 used=21.6 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.0
+[infinilm] post-warmup-long mars:3 used=21.6 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=42.0
+[infinilm] post-warmup-long mars:4 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] post-warmup-long mars:5 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] post-warmup-long mars:6 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] post-warmup-long mars:7 used=1.5 GiB torch_alloc=0.00 GiB torch_reserved=0.00 GiB free=62.1
+[infinilm] case long: decode 69 ms/tok, prefill 0.08s -> ' The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps'
+[infinilm] mem after run {"mars:0": {"used_gib": 21.6, "total_gib": 63.6}, "mars:1": {"used_gib": 21.6, "total_gib": 63.6}, "mars:2": {"used_gib": 21.6, "total_gib": 63.6}, "mars:3": {"used_gib": 21.6, "total_gib": 63.6}}
+[infinilm] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m0_band_off.json

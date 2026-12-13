@@ -1,0 +1,14 @@
+== preflight
+preflight clean 13:24:04
+=== S3 NI decline check 13:24:04 ===
+[S3] d1_moe_cpu: ok  {'surface': 'device', 'op': 'cpu', 'reason': "device 'cpu' has no implemented shim surface (no ic kernels; vendor ops would fail on mixed devices)"}
+[S3] d2_dense_cpu: ok  {'surface': 'device', 'op': 'cpu'}
+[S3] d3_moe_cuda: ok  {'surface': 'moe.router', 'op': 'softmax_topk_route'}
+[S3] d4_structured_type: ok  {}
+M13 DECLINE VERDICT: PASS
+=== S1 HF-shim served fid128 graph-on (InfiniLM shim, Qwen3-8B) 13:24:38 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+S1: decode_p50=18.6457 rc=0 graph_recorded=True band<=21.66 (history eager 34.14) -> PASS
+=== S2 SKIPPED (supplementary leg; set M13_RUN_S2=1 to include) ===
+=== verdicts: S1=0 S3=0 (S2 supplementary: skipped)
+M13_STD_NAMING_GATE_DONE rc=0 13:26:21

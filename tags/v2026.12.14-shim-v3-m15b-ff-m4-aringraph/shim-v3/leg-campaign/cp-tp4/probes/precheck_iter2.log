@@ -1,0 +1,17 @@
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 425aded77e6087fb03a168381390bd6b
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[tp4camp] graphs live per rank (gA/gB/gC): [[36, 36, 1], [36, 36, 1], [36, 36, 1], [36, 36, 1]] | load 142.5s capture 1.8s
+[tp4camp] TP4-eager tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315] (290.7 ms/tok)
+[m9cap4 r1] L-capattn: 2556 attention graphs live, 0 -> eager fallback (s 0..70)
+[m9cap4 r3] L-capattn: 2556 attention graphs live, 0 -> eager fallback (s 0..70)
+[m9cap4 r2] L-capattn: 2556 attention graphs live, 0 -> eager fallback (s 0..70)
+[m9cap4 r0] L-capattn: 2556 attention graphs live, 0 -> eager fallback (s 0..70)
+[tp4camp] TP4-captured tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315]
+[tp4camp] ms/tok captured: 2055.8 (eager 290.7)
+[tp4camp] step ms p50 per rank: [23.735856637358665, 23.725518956780434, 23.61277863383293, 23.65800179541111]
+[tp4camp] captured-vs-eager first divergence: None | vs HF: None | min margin: 0.125
+[tp4camp] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/probes/precheck_iter2.json
+TP4 CAPTURED RESULT: PASS

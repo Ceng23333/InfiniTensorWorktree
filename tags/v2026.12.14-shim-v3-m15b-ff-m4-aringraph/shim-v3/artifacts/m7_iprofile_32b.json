@@ -1,0 +1,66 @@
+{
+  "capture": {
+    "mode": "attach",
+    "provenance": {
+      "baseline_input": null,
+      "baseline_timing_attribution": null,
+      "correlation_status": "EXPLICIT",
+      "event_count": 425532,
+      "input": "tracer_out_20261208154316/m7trace32-274771.json",
+      "timeline_database": "tracer_out_20261208154316/m7trace32-274771.timeline.sqlite3"
+    },
+    "ranks": [],
+    "source": "hctracer"
+  },
+  "host_signals": [
+    {
+      "candidate": 50618628266.0,
+      "family": "driver",
+      "source": "hctracer",
+      "unit": "us"
+    },
+    {
+      "candidate": 49658812185.0,
+      "family": "runtime",
+      "source": "hctracer",
+      "unit": "us"
+    },
+    {
+      "candidate": 959816081.0,
+      "family": "command",
+      "source": "hctracer",
+      "unit": "us"
+    },
+    {
+      "candidate": 50618628266.0,
+      "family": "api",
+      "source": "hctracer",
+      "unit": "us"
+    },
+    {
+      "candidate": 54043836.0,
+      "family": "graph",
+      "source": "hctracer",
+      "unit": "us"
+    }
+  ],
+  "metrics": [],
+  "schema_version": "infiniprofiler-normalize-1",
+  "timing_attribution": {
+    "api_submit_us": 49934460.75,
+    "cpu_gap_after_us": 13258620.75,
+    "cpu_gap_before_us": 4376802.75,
+    "evidence_mode": "EXCLUSIVE_UNION_WITH_EXPLICIT_CORRELATION",
+    "gpu_execution_us": 34883878.25,
+    "graph_launch_us": 54049.25,
+    "graph_replay_device_us": 0.0,
+    "launch_latency_us": 4376802.75,
+    "paired_event_count": 47386,
+    "sync_wait_us": 627342.25,
+    "unpaired_event_count": 0
+  },
+  "warnings": [
+    "optional_marker_names_not_contract:void (anonymous namespace)::softmax_warp_forward<float, float, float, 3, false, false>(float*, float const*, int, int, int, bool const*, int, bool),void (anonymous namespace)::softmax_warp_forward<float, float, float, 4, false, false>(float*, float const*, int, int, int, bool const*, int, bool),void (anonymous namespace)::softmax_warp_forward<float, float, float, 5, false, false>(float*, float const*, int, int, int, bool const*, int, bool),void at::native::hpcc_cat::HPCC_CatArrayBatchedCopyNoPartialWrite_any_any_any_0<float, unsigned int, 2, 1, 128, 1>(float*, at::native::hpcc_cat::impl::CatArrInputTensorMetadata<float, unsigned int, 128, 1>, int, at::native::hpcc_cat::CatArrTensorMetadataNoPartialWriteInfo),void at::native::hpcc_cat::HPCC_CatArrayBatchedCopyNoPartialWrite_any_any_any_0<float, unsigned int, 3, 1, 128, 1>(float*, at::native::hpcc_cat::impl::CatArrInputTensorMetadata<float, unsigned int, 128, 1>, int, at::native::hpcc_cat::CatArrTensorMetadataNoPartialWriteInfo),void at::native::hpcc_cat::HPCC_CatArrayBatchedCopyNoPartialWrite_any_any_any_0_non_contiguous_input_last_dim_cat<c10::BFloat16, unsigned int, 4, 8, 128, 64>(c10::BFloat16*, at::native::hpcc_cat::CatArrInputTensorMetadataNotAllContiguous<c10::BFloat16, 128>, int, at::native::hpcc_cat::CatArrTensorMetadataNoPartialWriteInfo)",
+    "launch_flow_device_duration_not_synthetic"
+  ]
+}

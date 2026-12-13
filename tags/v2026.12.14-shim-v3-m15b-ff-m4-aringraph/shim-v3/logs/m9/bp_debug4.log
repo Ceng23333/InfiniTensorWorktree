@@ -1,0 +1,46 @@
+SINGLE-CHECK 'Hello' -> [9707]
+SINGLE-CHECK ' The' -> [576]
+SINGLE-CHECK '1' -> [16]
+SINGLE-CHECK 'Q' -> [48]
+PROMPT one_tok: 1 tokens [9707]
+PROMPT multi_tok: 4 tokens [16, 10, 16, 28]
+PROMPT chat: 23 tokens [151644, 872, 198, 3838, 374, 220, 16, 22, 10, 17]
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:07<00:28,  7.06s/it]                                                               Processing files:  20%|██        | 1/5 [00:07<00:28,  7.06s/it]Processing files:  40%|████      | 2/5 [00:13<00:20,  6.83s/it]                                                               Processing files:  40%|████      | 2/5 [00:13<00:20,  6.83s/it]Processing files:  60%|██████    | 3/5 [00:15<00:08,  4.44s/it]                                                               Processing files:  60%|██████    | 3/5 [00:15<00:08,  4.44s/it]Processing files:  80%|████████  | 4/5 [00:20<00:04,  4.59s/it]                                                               Processing files:  80%|████████  | 4/5 [00:20<00:04,  4.59s/it]Processing files: 100%|██████████| 5/5 [00:26<00:00,  5.06s/it]Processing files: 100%|██████████| 5/5 [00:26<00:00,  5.21s/it]
+Processing: model-00002-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+ load weights over! 26232.56802558899 ms 
+
+[static] build 32s
+[static] one_tok GEN: [11, 358, 2776, 4460, 311, 1477, 279, 31805, 315, 279, 729, 400]
+[static] one_tok TXT: ", I'm trying to find the derivative of the function $"
+[static] multi_tok GEN: [17, 11, 220, 17, 10, 17, 28, 19, 11, 220, 19, 10]
+[static] multi_tok TXT: '2, 2+2=4, 4+'
+[static] chat GEN: [151667, 198, 32313, 11, 1077, 594, 1490, 13, 576, 1196, 374, 10161]
+[static] chat TXT: "<think>\nOkay, let's see. The user is asking"
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:02<00:08,  2.15s/it]                                                               Processing files:  20%|██        | 1/5 [00:02<00:08,  2.15s/it]Processing files:  40%|████      | 2/5 [00:04<00:06,  2.16s/it]                                                               Processing files:  40%|████      | 2/5 [00:04<00:06,  2.16s/it]Processing files:  60%|██████    | 3/5 [00:04<00:02,  1.47s/it]                                                               Processing files:  60%|██████    | 3/5 [00:04<00:02,  1.47s/it]Processing files:  80%|████████  | 4/5 [00:06<00:01,  1.58s/it]                                                               Processing files:  80%|████████  | 4/5 [00:06<00:01,  1.58s/it]Processing files: 100%|██████████| 5/5 [00:08<00:00,  1.69s/it]Processing files: 100%|██████████| 5/5 [00:08<00:00,  1.72s/it]
+Processing: model-00002-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+ load weights over! 8886.964082717896 ms 
+
+[paged] build 9s
+[paged] one_tok GEN: [11, 358, 2776, 4460, 311, 1477, 279, 31805, 315, 279, 729, 400]
+[paged] one_tok TXT: ", I'm trying to find the derivative of the function $"
+[paged] multi_tok GEN: [1019, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870]
+[paged] multi_tok TXT: '**\n Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard'
+[paged] chat GEN: [220, 220, 16, 198, 785, 198, 785, 198, 34, 198, 785, 198]
+[paged] chat TXT: '  1\nThe\nThe\nC\nThe\n'
+==== COMPARE ====
+one_tok: same=True first_div_idx=None static=[11, 358, 2776, 4460, 311, 1477, 279, 31805] paged=[11, 358, 2776, 4460, 311, 1477, 279, 31805]
+multi_tok: same=False first_div_idx=0 static=[17, 11, 220, 17, 10, 17, 28, 19] paged=[1019, 19870, 19870, 19870, 19870, 19870, 19870, 19870]
+chat: same=False first_div_idx=0 static=[151667, 198, 32313, 11, 1077, 594, 1490, 13] paged=[220, 220, 16, 198, 785, 198, 785, 198]
+BP_DEBUG4_DONE

@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-09T17:26:08.002Z",
+  "facts_dir": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts",
+  "hosts": [],
+  "iterations": [
+    {
+      "iter": 3,
+      "lever": "L-stitch",
+      "lever_kind": "source",
+      "verdict": "metrics_reject",
+      "before": {
+        "cp_decode_ms_tok": 37.1675
+      },
+      "after": {
+        "cp_decode_ms_tok": 39.25
+      },
+      "ts": "2026-12-09T16:15:37.144Z"
+    },
+    {
+      "iter": 5,
+      "lever": "L-wholelayer-torchonly",
+      "lever_kind": "none",
+      "verdict": "surpass_stop",
+      "after": {
+        "cp_decode_ms_tok": 22.1461
+      },
+      "ts": "2026-12-09T17:06:35.567Z"
+    }
+  ],
+  "backlog": [],
+  "files": {
+    "campaigns": [],
+    "campaign": [],
+    "iters": [
+      "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/iters.jsonl"
+    ],
+    "combined": [],
+    "backlog": [],
+    "rank": [],
+    "compare": [],
+    "findings": [
+      "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/FINDINGS.md"
+    ],
+    "status": [
+      "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/STATUS.md"
+    ],
+    "baseline": [
+      "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/baseline.json"
+    ]
+  },
+  "headline_ratio": 22.1461,
+  "goal_ratio": 28.2404,
+  "goal_direction": "lower",
+  "goal_met": true
+}

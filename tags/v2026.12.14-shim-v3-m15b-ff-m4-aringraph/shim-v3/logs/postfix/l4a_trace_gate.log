@@ -1,0 +1,13 @@
+(Tracer): 17:44:11 [INFO ] Rpc connection established!
+(Tracer): 17:44:11 [INFO ] Successfully sent file info for pid: 285492
+hctxAutoStart called! 
+hcToolsExtPid_UsedPort:285492-43007
+Interact with tools, pid: 285492
+Tracer client send Connect Ack: 0, pid: 285492
+[2026-12-08 17:44:22.504] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+(Tracer): 17:44:24 [INFO ] User process ends execution.
+(Tracer): 17:44:24 [INFO ] Collected all subprocess info
+Generated Trace File Success [===================================================================] 100.0%
+(Tracer): 17:44:26 [INFO ] PID: 285492     | Output Path: /private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_20261208174406/tracer_out-285492.json
+
+(Tracer): 17:44:26 [INFO ] Tracer ends execution.

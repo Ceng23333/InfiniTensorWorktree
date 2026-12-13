@@ -1,0 +1,120 @@
+{
+ "probe": "m8_probe_engine",
+ "src_model": "/private/zenghua/Qwen3-0.6B",
+ "trim_dir": "/private/zenghua/worktrees-xstream-20261207/shim-v3/m8/qwen3-0.6B-1L",
+ "checks": {
+  "A0_trim_config": {
+   "ok": true,
+   "s": 0.0,
+   "info": {
+    "hidden": 1024,
+    "heads": 16,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "layers": 1,
+    "linked": 0
+   }
+  },
+  "A1_e0_baseline": {
+   "ok": true,
+   "s": 5.33,
+   "info": "40ca16487e3b5f3d2fd092fef18e063e2d6501b5d5132dcad3f2ec7d5ea0afbb"
+  },
+  "A2_e0_after_engine_init": {
+   "ok": true,
+   "s": 0.04,
+   "info": "40ca16487e3b5f3d2fd092fef18e063e2d6501b5d5132dcad3f2ec7d5ea0afbb"
+  },
+  "A3_pool_exposed": {
+   "ok": true,
+   "s": 0.0,
+   "info": {
+    "n_ranks": 1,
+    "n_layers": 1,
+    "type": "infinicore.tensor.Tensor",
+    "shape": [
+     2,
+     32,
+     256,
+     8,
+     128
+    ],
+    "strides": [
+     8388608,
+     262144,
+     1024,
+     128,
+     1
+    ],
+    "dtype": "bfloat16",
+    "device": "mars:0",
+    "data_ptr": "0x7f32cea00000",
+    "numel": 16777216
+   }
+  },
+  "A5_pool_roundtrip": {
+   "ok": true,
+   "s": 0.0,
+   "info": {
+    "torch_view_write_read": true,
+    "view_device": "cuda:0",
+    "k_bitwise": true,
+    "v_bitwise": true,
+    "ic_narrow_readback": null,
+    "block": 3,
+    "offset": 5
+   }
+  },
+  "A6_e0_after_pool_writes": {
+   "ok": true,
+   "s": 0.0,
+   "info": "40ca16487e3b5f3d2fd092fef18e063e2d6501b5d5132dcad3f2ec7d5ea0afbb"
+  },
+  "A7_cache_config_facts": {
+   "ok": true,
+   "s": 0.0,
+   "info": {
+    "cache_config": "PagedKVCacheConfig",
+    "num_blocks": 32,
+    "block_size": 256,
+    "max_batch_size": 4,
+    "slots_total": 8192
+   }
+  }
+ },
+ "errors": [],
+ "subset_load_n": 14,
+ "subset_expected": 14,
+ "engine_init_s": 1.05,
+ "pool": {
+  "n_ranks": 1,
+  "n_layers": 1,
+  "type": "infinicore.tensor.Tensor",
+  "shape": [
+   2,
+   32,
+   256,
+   8,
+   128
+  ],
+  "strides": [
+   8388608,
+   262144,
+   1024,
+   128,
+   1
+  ],
+  "dtype": "bfloat16",
+  "device": "mars:0",
+  "data_ptr": "0x7f32cea00000",
+  "numel": 16777216
+ },
+ "notes": {
+  "ic_readback_err": "'Tensor' object has no attribute 'reshape'"
+ },
+ "verdict": {
+  "engine_tether": true,
+  "roundtrip_bitwise": true,
+  "e0_clean": true
+ }
+}

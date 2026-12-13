@@ -1,0 +1,10 @@
+{
+ "verdict": "PASS",
+ "band": "+-8%",
+ "cells": {
+  "fid128": true
+ },
+ "anchors_m11_1": {
+  "fid128": 25.15
+ }
+}

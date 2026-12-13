@@ -1,0 +1,8 @@
+ce5dc1b33a5f12458a84aec017880ecd  infinitorch/nn/modules.py
+5bf88a38acfe7fea81c95201146ee79a  infinitorch/nn/functional.py
+c2ab3c2664f3766964377868c8816cdc  infinitorch/hf/models/qwen3.py
+1541e1f426181bab890d9da884fc0e19  tests/bench_facade_eager.py
+04e04da9d426ea41dea4ff311a4a6773  tests/parity_real56.py
+629b4f33fc615ddbff213120d5d82b62  tests/profile_eager_decode.py
+f6f7e85bf84907898aaacd0d64bb532a  README-M5a.md
+5ec49e29893beb50f4d7cc1897d188b1  RESULT.md

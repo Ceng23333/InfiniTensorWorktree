@@ -1,0 +1,29 @@
+[probeM] prefill T=5 seq_len=5 step_tok=31914
+[probeM] embedding                          max|d|=0.0000e+00
+[probeM] ln1                                max|d|=0.0000e+00
+[probeM] q_proj                             max|d|=0.0000e+00
+[probeM] k_proj                             max|d|=0.0000e+00
+[probeM] v_proj                             max|d|=0.0000e+00
+[probeM] q_rope (attn_seg write)            max|d|=1.4250e+01  <-- DIVERGES
+[probeM] k_rope (attn_seg write)            max|d|=1.0700e+02  <-- DIVERGES
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/g_m4_probeM_stagechase.py", line 160, in <module>
+    D(k_arena[:, :, t_cur, :], k_rot_r, "arena k[t] after update")
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/g_m4_probeM_stagechase.py", line 104, in D
+    a = icbuf.to_torch().float().reshape(-1)
+AttributeError: 'Tensor' object has no attribute 'to_torch'
+[10:24:06.667][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270741f800
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270741a600
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270741a400
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707415200
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707415000
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270740fc00
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270740aa00
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270740a800
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707405600
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270740fe00
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707405400
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707424e00
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707400200
+[10:24:06.668][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f2707400000
+[10:24:06.669][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7f270741fa00

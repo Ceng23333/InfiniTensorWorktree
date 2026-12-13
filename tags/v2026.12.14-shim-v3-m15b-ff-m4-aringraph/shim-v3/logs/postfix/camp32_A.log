@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/619 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 230/619 [00:00<00:00, 2299.54it/s]Loading weights:  74%|███████▍  | 460/619 [00:00<00:00, 2060.09it/s]Loading weights: 100%|██████████| 619/619 [00:00<00:00, 2088.67it/s]
+[transformers] [1mQwen3ForCausalLM LOAD REPORT[0m from: /private/zenghua/Qwen3-32B
+Key                                                                           | Status     |  | 
+------------------------------------------------------------------------------+------------+--+-
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.k_norm.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.q_norm.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{56, 57, 58, 59, 60, 61, 62, 63}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[camp32-A] {"ms_tok": 131.6, "prefill_argmax": 106004}

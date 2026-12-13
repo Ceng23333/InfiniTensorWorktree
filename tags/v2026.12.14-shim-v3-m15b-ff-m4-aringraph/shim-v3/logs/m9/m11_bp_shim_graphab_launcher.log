@@ -1,0 +1,17 @@
+=== shim BP-TP4 fid128 graphoff (BP_ENABLE_GRAPH=0) 06:34:54 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+shim graphoff eval exit=0 wall=66s
+tests/run_bp_shim_graphab_20261211.sh: line 24: 686146 Killed                  env BP_TP=4 BP_DEVICE_IDS=0,1,2,3 BP_ENABLE_GRAPH=$GF EVAL_INFINILM_PAGED_LATENCY_OUT=$LAT nohup $PY tests/eval_8b_server_infinilm_paged.py 8812 > "$SLOG" 2>&1
+ROW: {"cell": "graphoff", "enable_graph": false, "leg": "BP", "tp": 4, "surface": "shim tests server", "workload": "fid128", "limit": 10, "evalscope_wall_s": 66, "requests": 10, "gen_tokens": 1280, "decode_p50": 34.3786, "decode_p90": 35.1429, "decode_mean": 34.09893, "e2e_s": 4.369400000000001, "engine_enable_graph_recorded": false, "sanity_tokens": true}
+=== shim BP-TP4 fid128 graphon (BP_ENABLE_GRAPH=1) 06:37:12 ===
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+health ok
+shim graphon eval exit=0 wall=48s
+tests/run_bp_shim_graphab_20261211.sh: line 24: 686674 Killed                  env BP_TP=4 BP_DEVICE_IDS=0,1,2,3 BP_ENABLE_GRAPH=$GF EVAL_INFINILM_PAGED_LATENCY_OUT=$LAT nohup $PY tests/eval_8b_server_infinilm_paged.py 8812 > "$SLOG" 2>&1
+ROW: {"cell": "graphon", "enable_graph": true, "leg": "BP", "tp": 4, "surface": "shim tests server", "workload": "fid128", "limit": 10, "evalscope_wall_s": 48, "requests": 10, "gen_tokens": 1280, "decode_p50": 19.6695, "decode_p90": 19.961, "decode_mean": 19.440310000000004, "e2e_s": 2.5105, "engine_enable_graph_recorded": true, "sanity_tokens": true}
+
+SHIM_GRAPHAB_DONE rows:
+2 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/m11_bp_shim_graphab_20261211/results.jsonl
+{"cell": "graphoff", "enable_graph": false, "leg": "BP", "tp": 4, "surface": "shim tests server", "workload": "fid128", "limit": 10, "evalscope_wall_s": 66, "requests": 10, "gen_tokens": 1280, "decode_p50": 34.3786, "decode_p90": 35.1429, "decode_mean": 34.09893, "e2e_s": 4.369400000000001, "engine_enable_graph_recorded": false, "sanity_tokens": true}
+{"cell": "graphon", "enable_graph": true, "leg": "BP", "tp": 4, "surface": "shim tests server", "workload": "fid128", "limit": 10, "evalscope_wall_s": 48, "requests": 10, "gen_tokens": 1280, "decode_p50": 19.6695, "decode_p90": 19.961, "decode_mean": 19.440310000000004, "e2e_s": 2.5105, "engine_enable_graph_recorded": true, "sanity_tokens": true}

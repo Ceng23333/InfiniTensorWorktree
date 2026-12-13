@@ -1,0 +1,9 @@
+[m15-proto] pool bound 128x256 x 36 layers (0s)
+[m15-proto] instance V (ruleset) built+loaded 12s (399 tensors)
+[m15-proto] V req 0: 64 tok in 13.7s head=' Paris. The capital of France is Paris. The capital of Franc'
+[m15-proto] V req 1: 64 tok in 11.4s head=' Alibaba Cloud. It is a powerful model that can handle a wid'
+[m15-proto] instance H (HF-bound) built 11s (moved 0 params to card, loaded 399 tensors; plan sha ca9535e36ea4e689)
+[m15-proto] H req 0: 64 tok in 13.2s head=' Paris. The capital of Italy is Rome. The capital of Spain i'
+[m15-proto] H req 1: 64 tok in 12.9s head=' Alibaba Cloud. It is a new generation of large-scale langua'
+[m15-proto] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m15/m15_proto_20261212/proto_fiducial.json
+[m15-proto] VERDICT: PASS  detail={'sane_v': True, 'sane_h': True, 'adapter_ok': True, 'france_marker_v': True, 'france_marker_h': True}

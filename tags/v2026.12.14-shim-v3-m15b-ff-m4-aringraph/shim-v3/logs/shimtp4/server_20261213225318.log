@@ -1,0 +1,266 @@
+/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/base_config.py:61: UserWarning: Unrecognized arguments: ['--cache-type', 'paged']. These arguments are not defined in BaseConfig.
+  warnings.warn(
+/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/base_config.py:172: UserWarning: mars device detected: forcing weight_load_mode to 'sync'
+  warnings.warn(
+2026-12-13 22:53:28 - __main__ - INFO - MoE EP backend: disabled  TP=4  DP=1  EP=1
+2026-12-13 22:53:28 - infinilm.compile.env - INFO - bench policy legacy → INFINI_FA_INGRAPH=decode
+2026-12-13 22:53:28 - __main__ - INFO - Starting API Server at 127.0.0.1:8894...
+INFO:     Started server process [1066903]
+INFO:     Waiting for application startup.
+2026-12-13 22:53:28 - infinilm.llm.model_runner.model_runner - INFO - kv_transfer_config: None
+INFO 12-13 22:53:28 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-13 22:53:28 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-13 22:53:28 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-13 22:53:28 [__init__.py:272] Platform plugin mars is activated
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-13 22:53:28 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+2026-12-13 22:53:37 - infinilm.llm.model_runner.model_runner - INFO - Mars fused MoE bridge: /opt/conda/lib/python3.10/site-packages/vllm_mars/model_executor/layers/fused_moe/fused_moe.py
+2026-12-13 22:53:37 - infinilm.llm.model_runner.model_runner - INFO - Using Paged KV Cache with num_blocks=128
+[m15-seam] ic runtime registered via context.set_device for mars:0
+[m15-seam] SHIM_TP_RANK_INIT rank=3 card=mars:3 pool=128x256 kvh=2 weights=399 mode=process pid=1067200
+[m15-seam] TP_CAPTURE rank=3: CAP_ON=False env=0 cap_max=64 pool_env=torch
+[m15-seam] SHIM_TP_RANK_INIT rank=1 card=mars:1 pool=128x256 kvh=2 weights=399 mode=process pid=1067198
+[m15-seam] TP_CAPTURE rank=1: CAP_ON=False env=0 cap_max=64 pool_env=torch
+[m15-seam] SHIM_TP_RANK_INIT rank=0 card=mars:0 pool=128x256 kvh=2 weights=399 mode=process pid=1067197
+[m15-seam] TP_CAPTURE rank=0: CAP_ON=False env=0 cap_max=64 pool_env=torch
+[m15-seam] SHIM_TP_RANK_INIT rank=2 card=mars:2 pool=128x256 kvh=2 weights=399 mode=process pid=1067199
+[m15-seam] TP_CAPTURE rank=2: CAP_ON=False env=0 cap_max=64 pool_env=torch
+[m15-seam] TP4 stack up (processes) 82s — loader check OK (84 rank-shards verified vs checkpoint)
+[m15-seam] ShimInferEngine ready: instance=vllm TP=4 model=/private/zenghua/Qwen3-8B
+2026-12-13 22:55:00 - infinilm.llm.llm - INFO - Using Paged KV Cache with num_blocks=128
+2026-12-13 22:55:00 - infinilm.llm.llm - INFO - LLMEngine initialized with model at /private/zenghua/Qwen3-8B on device mars, enable_graph=False
+2026-12-13 22:55:00 - infinilm.llm.llm - INFO - AsyncLLMEngine started
+2026-12-13 22:55:00 - __main__ - INFO - Engine initialized with model at /private/zenghua/Qwen3-8B
+2026-12-13 22:55:00 - __main__ - INFO -   enable_graph: False
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8894 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44622 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44624 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44624 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44634 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[22:57:01.607][HTC][E]xnack(0x8): kernel causes atu address translation error
+[22:57:01.607][HCR][E]ht_trapProcess.cpp       :1445: call get queue logic id fail!(queuePhyId=1,queuephyId=3)
+[22:57:01.607][HTC][E]xnack(0x8): kernel causes atu address translation error
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :130 : trapping pipeID=1,queueID=3!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :131 : trapping virtualDevice=0x55c314cf46e0!
+[22:57:01.608][HTC][E]xnack(0x8): kernel causes atu address translation error
+[22:57:01.608][HTC][E]xnack(0x8): kernel causes atu address translation error
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :1445: call get queue logic id fail!(queuePhyId=0,queuephyId=3)
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :130 : trapping pipeID=0,queueID=3!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :131 : trapping virtualDevice=0x55e71cbeb280!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :1445: call get queue logic id fail!(queuePhyId=0,queuephyId=3)
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :1445: call get queue logic id fail!(queuePhyId=0,queuephyId=3)
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :130 : trapping pipeID=0,queueID=3!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :131 : trapping virtualDevice=0x562f87130680!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :130 : trapping pipeID=0,queueID=3!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :131 : trapping virtualDevice=0x557ace2e4400!
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :1030: Node ID is 9
+[22:57:01.608][HCR][E]ht_trapProcess.cpp       :1053: debug info: 0xa6,0x83,0x81,0x03,0x02,0x01,0x00,0x00,0xd6,0x00,0x82,0x04,0x08,0x01,0x00,0x00,
+[22:57:01.608][HCR][E]ht_device.cpp            :10979: trap:precise positioning.
+[22:57:01.608][HCR][E]ht_device.cpp            :10984: trapping: kernelName: _ZN2at6native28index_elementwise_kernel_2_1ILi128ELi4EZNS0_21index_put_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorEN3c108ArrayRefIlEES9_EUlPcPKclE_jjEEviSA_SA_llllSA_SA_T2_T3_SF_SF_T1_ ,commandIndex: 1803977 , trapType: Xnack Error/ATU Fault(0x8)
+[22:57:01.609][HCR][E]ht_trapProcess.cpp       :1030: Node ID is 10
+[22:57:01.609][HCR][E]ht_trapProcess.cpp       :1053: debug info: 0x05,0x00,0x04,0x00,0x11,0x00,0x00,0x00,0x76,0x00,0x83,0x06,0x07,0x01,0x00,0x00,
+[22:57:01.609][HCR][E]ht_trapProcess.cpp       :945 : Xnack(0x8) exception happened in the shader, the hcruntime api will be disabled
+[22:57:01.609][HCR][E]ht_device.cpp            :10979: trap:precise positioning.
+[22:57:01.609][HCR][E]ht_device.cpp            :10984: trapping: kernelName: _ZN2at6native28index_elementwise_kernel_2_1ILi128ELi4EZNS0_21index_put_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorEN3c108ArrayRefIlEES9_EUlPcPKclE_jjEEviSA_SA_llllSA_SA_T2_T3_SF_SF_T1_ ,commandIndex: 1803977 , trapType: Xnack Error/ATU Fault(0x8)
+[22:57:01.609][HCR][E]ht_trapProcess.cpp       :945 : Xnack(0x8) exception happened in the shader, the hcruntime api will be disabled
+[22:57:01.612][HCR][E]ht_trapProcess.cpp       :1025: Node ID is 8, Wave ID is 32652
+[22:57:01.612][HCR][E]ht_trapProcess.cpp       :1053: debug info: 0x05,0x02,0x01,0x00,0x02,0x01,0x00,0x00,0x31,0x00,0x00,0x34,0x80,0x00,0x00,0x00,
+[22:57:01.612][HCR][E]ht_device.cpp            :10979: trap:precise positioning.
+[22:57:01.612][HCR][E]ht_device.cpp            :10984: trapping: kernelName: _ZN2at6native28index_elementwise_kernel_2_1ILi128ELi4EZNS0_21index_put_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorEN3c108ArrayRefIlEES9_EUlPcPKclE_jjEEviSA_SA_llllSA_SA_T2_T3_SF_SF_T1_ ,commandIndex: 1803977 , trapType: Xnack Error/ATU Fault(0x8)
+[22:57:01.612][HCR][E]ht_trapProcess.cpp       :945 : Xnack(0x8) exception happened in the shader, the hcruntime api will be disabled
+[22:57:01.628][HCR][E]ht_trapProcess.cpp       :1030: Node ID is 11
+[22:57:01.628][HCR][E]ht_trapProcess.cpp       :1053: debug info: 0x26,0x20,0x81,0x02,0xfe,0xff,0x7f,0x4f,0x05,0x00,0x04,0x00,0x11,0x00,0x00,0x00,
+[22:57:01.628][HCR][E]ht_device.cpp            :10979: trap:precise positioning.
+[22:57:01.628][HCR][E]ht_device.cpp            :10984: trapping: kernelName: _ZN2at6native28index_elementwise_kernel_2_1ILi128ELi4EZNS0_21index_put_kernel_implINS0_10OpaqueTypeILi2EEEEEvRNS_14TensorIteratorEN3c108ArrayRefIlEES9_EUlPcPKclE_jjEEviSA_SA_llllSA_SA_T2_T3_SF_SF_T1_ ,commandIndex: 1803977 , trapType: Xnack Error/ATU Fault(0x8)
+[22:57:01.628][HCR][E]ht_trapProcess.cpp       :945 : Xnack(0x8) exception happened in the shader, the hcruntime api will be disabled
+[rank2]:[E1213 22:57:01.017424891 ProcessGroupNCCL.cpp:2099] [PG ID 0 PG GUID 0(default_pg) Rank 2] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f5aaf73064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7f5aafb76267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7f5aafbb1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7f5a6b9b8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7f5a6b9bbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7f5ab02f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7f5ab382cb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7f5ab38b9ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 2] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f5aaf73064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7f5aafb76267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7f5aafbb1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7f5a6b9b8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7f5a6b9bbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7f5ab02f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7f5ab382cb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7f5ab38b9ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+Exception raised from run at /workspace/framework/hcPytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2105 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f5aaf73064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x83db29 (0x7f5a6b795b29 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0xd3b65 (0x7f5ab02f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #3: <unknown function> + 0x9cb84 (0x7f5ab382cb84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #4: <unknown function> + 0x129ecc (0x7f5ab38b9ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank0]:[E1213 22:57:01.026905680 ProcessGroupNCCL.cpp:2099] [PG ID 0 PG GUID 0(default_pg) Rank 0] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f9507b3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7f9507f76267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7f9507fb1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7f94c3db8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7f94c3dbbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7f95086f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7f950bc6ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7f950bcf7ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 0] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f9507b3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7f9507f76267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7f9507fb1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7f94c3db8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7f94c3dbbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7f95086f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7f950bc6ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7f950bcf7ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+Exception raised from run at /workspace/framework/hcPytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2105 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7f9507b3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x83db29 (0x7f94c3b95b29 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0xd3b65 (0x7f95086f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #3: <unknown function> + 0x9cb84 (0x7f950bc6ab84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #4: <unknown function> + 0x129ecc (0x7f950bcf7ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank1]:[E1213 22:57:01.033603071 ProcessGroupNCCL.cpp:2099] [PG ID 0 PG GUID 0(default_pg) Rank 1] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7fa1d8b3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7fa1d8f76267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7fa1d8fb1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7fa1949b8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7fa1949bbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7fa1d92f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7fa1dc926b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7fa1dc9b3ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 1] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7fa1d8b3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7fa1d8f76267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7fa1d8fb1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7fa1949b8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7fa1949bbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7fa1d92f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7fa1dc926b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7fa1dc9b3ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+Exception raised from run at /workspace/framework/hcPytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2105 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7fa1d8b3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x83db29 (0x7fa194795b29 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0xd3b65 (0x7fa1d92f1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #3: <unknown function> + 0x9cb84 (0x7fa1dc926b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #4: <unknown function> + 0x129ecc (0x7fa1dc9b3ecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+[rank3]:[E1213 22:57:01.037812382 ProcessGroupNCCL.cpp:2099] [PG ID 0 PG GUID 0(default_pg) Rank 3] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7fdbd8f3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7fdbd9376267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7fdbd93b1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7fdb951b8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7fdb951bbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7fdbd9af1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7fdbdcf70b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7fdbdcffdecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+terminate called after throwing an instance of 'c10::DistBackendError'
+  what():  [PG ID 0 PG GUID 0(default_pg) Rank 3] Process group watchdog thread terminated with exception: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from ExchangeDevice at /workspace/framework/hcPytorch/c10/cuda/CUDAFunctions.cpp:346 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7fdbd8f3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xd267 (0x7fdbd9376267 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::ExchangeDevice(signed char) + 0x36 (0x7fdbd93b1216 in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10_cuda.so)
+frame #3: c10d::ProcessGroupNCCL::Watchdog::runLoop() + 0x8da (0x7fdb951b8fea in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: c10d::ProcessGroupNCCL::Watchdog::run() + 0xfe (0x7fdb951bbdde in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0xd3b65 (0x7fdbd9af1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #6: <unknown function> + 0x9cb84 (0x7fdbdcf70b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #7: <unknown function> + 0x129ecc (0x7fdbdcffdecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+Exception raised from run at /workspace/framework/hcPytorch/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp:2105 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9c (0x7fdbd8f3064c in /opt/conda/lib/python3.10/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x83db29 (0x7fdb94f95b29 in /opt/conda/lib/python3.10/site-packages/torch/lib/libtorch_cuda.so)
+frame #2: <unknown function> + 0xd3b65 (0x7fdbd9af1b65 in /opt/conda/bin/../lib/libstdc++.so.6)
+frame #3: <unknown function> + 0x9cb84 (0x7fdbdcf70b84 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #4: <unknown function> + 0x129ecc (0x7fdbdcffdecc in /lib/x86_64-linux-gnu/libc.so.6)
+
+2026-12-13 22:57:02 - infinilm.llm.llm - ERROR - Error in step loop: 
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 963, in _step_loop
+    did_work, pending = self.engine.step()
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/llm.py", line 189, in step
+    runner_output = self.model_runner.execute_model(scheduler_output)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/model_runner/model_runner.py", line 338, in execute_model
+    sampled_tokens_list = self._model_forward(scheduler_output)
+  File "/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinilm/llm/model_runner/model_runner.py", line 380, in _model_forward
+    sampled_tokens = self.model_engine.forward(**model_input)
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/shim_engine.py", line 1045, in forward
+    kind, payload = conns[r].recv()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 414, in _recv_bytes
+    buf = self._recv(4)
+  File "/opt/conda/lib/python3.10/multiprocessing/connection.py", line 383, in _recv
+    raise EOFError
+EOFError
+2026-12-13 22:58:41 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-91f505f1522c41e2aa6ae7dc1459774b
+2026-12-13 23:00:21 - infinilm.llm.llm - WARNING - Timeout while waiting for token from request cmpl-91f505f1522c41e2aa6ae7dc1459774b

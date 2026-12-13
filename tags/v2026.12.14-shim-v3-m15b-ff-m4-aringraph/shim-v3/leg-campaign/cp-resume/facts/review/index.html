@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Promo facts review</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:960px;color:#1a1a1a}
+h1{font-size:1.4rem} h2{font-size:1.05rem;margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.2rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+td,th{border:1px solid #ddd;padding:.35rem .5rem;text-align:left}
+.badge{color:#fff;padding:.15rem .5rem;border-radius:.6rem;font-size:.72rem;font-weight:600}
+code{background:#f4f4f4;padding:.1rem .3rem}
+.kv{display:flex;gap:2rem;flex-wrap:wrap;margin:1rem 0}
+.card{border:1px solid #ddd;border-radius:.5rem;padding:.8rem 1.2rem}
+.card .n{font-size:1.6rem;font-weight:700}
+.muted{color:#666;font-size:.8rem}
+</style></head><body>
+<h1>Promo facts review</h1>
+<p class="muted">generated 2026-12-09T17:26:08.002Z from <code>/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts</code> · every number on this page is computed from the staged facts</p>
+<div class="kv">
+  <div class="card"><div class="muted">headline wall ratio</div><div class="n">22.1461</div></div>
+  <div class="card"><div class="muted">goal</div><div class="n">MET</div><div class="muted">goal ≤ 28.2404 (lower-better) — <strong>MET</strong></div></div>
+  <div class="card"><div class="muted">iterations recorded</div><div class="n">2</div></div>
+</div>
+<p>rank file not staged</p>
+<h2>Hosts / campaigns</h2>
+<table><tr><th>campaign</th><th>host</th><th>wall</th><th>ratio</th></tr><tr><td colspan=4>no campaigns.json staged</td></tr></table>
+<h2>Iterations (ledger)</h2>
+<table><tr><th>iter</th><th>lever</th><th>before</th><th>after</th><th>Δ</th><th>verdict</th><th>failed constraint</th></tr><tr><td>3</td><td>L-stitch</td><td>37.1675</td><td>39.25</td><td>+2.0825 (5.603%)</td><td><span class="badge" style="background:#b3261e">REJECT</span></td><td></td></tr><tr><td>5</td><td>L-wholelayer-torchonly</td><td>—</td><td>22.1461</td><td>—</td><td><span class="badge" style="background:#0a7d43">GOAL MET</span></td><td></td></tr></table>
+<h2>Ranked backlog</h2>
+<table><tr><th>lever</th><th>ms/tok</th><th>share</th><th>attribution</th></tr><tr><td colspan=4>no backlog staged</td></tr></table>
+<p class="muted">Review pages are chat-glance surfaces, not the campaign record. Reload uses same-directory fetch-config (<code>promo-facts-fetch-1</code>); under <code>file://</code> the embedded snapshot still renders.</p>
+<script type="application/json" id="promo-facts">{"generated_at":"2026-12-09T17:26:08.002Z","facts_dir":"/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts","hosts":[],"iterations":[{"iter":3,"lever":"L-stitch","lever_kind":"source","verdict":"metrics_reject","before":{"cp_decode_ms_tok":37.1675},"after":{"cp_decode_ms_tok":39.25},"ts":"2026-12-09T16:15:37.144Z"},{"iter":5,"lever":"L-wholelayer-torchonly","lever_kind":"none","verdict":"surpass_stop","after":{"cp_decode_ms_tok":22.1461},"ts":"2026-12-09T17:06:35.567Z"}],"backlog":[],"files":{"campaigns":[],"campaign":[],"iters":["/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/iters.jsonl"],"combined":[],"backlog":[],"rank":[],"compare":[],"findings":["/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/FINDINGS.md"],"status":["/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/STATUS.md"],"baseline":["/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/baseline.json"]},"headline_ratio":22.1461,"goal_ratio":28.2404,"goal_direction":"lower","goal_met":true}</script>
+</body></html>

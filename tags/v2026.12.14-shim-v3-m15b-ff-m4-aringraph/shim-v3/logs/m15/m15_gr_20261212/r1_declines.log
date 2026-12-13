@@ -1,0 +1,6 @@
+[G-A/a1_moe_attach] ok  {'surface': 'engine', 'op': 'moe', 'op_ok': True, 'reason': 'MoE not implemented on the captured engine', 'hint': 'captured_tp serves dense Qwen3 only; MoE models are declined at ATTACH (M14 structured decline)'}
+[G-A/a2_one_card] ok  {'surface': 'engine', 'op': 'cards', 'op_ok': True, 'reason': 'captured_tp requires 4 accelerator devices (TP4 sharding across 4 rank threads)', 'hint': 'attach with cards=(a, b, c, d) — the M14 recipe uses cards=(4, 5, 6, 7)'}
+[G-A/a3_cpu] ok  {'surface': 'device', 'op': 'cpu', 'op_ok': True, 'reason': "device 'cpu' has no implemented shim surface (no ic kernels; vendor ops would fail on mixed devices)", 'hint': 'supported devices: mars, cuda (cuda:N is mapped to the accelerator); run the shim on a free accelerator card'}
+[G-A/a4_no_engine_after_decline] ok  {'note': 'engine() must be None after declined attaches'}
+[G-A/g_e_ledger] ok  {'ledger_rows': 3, 'engine_rows': 2, 'deduped': [('device', 'cpu', 1), ('engine', 'cards', 1), ('engine', 'moe', 1)]}
+M14 DECLINES VERDICT: PASS

@@ -1,0 +1,25 @@
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:03<00:14,  3.61s/it]                                                               Processing files:  20%|██        | 1/5 [00:03<00:14,  3.61s/it]Processing files:  40%|████      | 2/5 [00:05<00:07,  2.60s/it]                                                               Processing files:  40%|████      | 2/5 [00:05<00:07,  2.60s/it]Processing files:  60%|██████    | 3/5 [00:06<00:03,  1.74s/it]                                                               Processing files:  60%|██████    | 3/5 [00:06<00:03,  1.74s/it]Processing files:  80%|████████  | 4/5 [00:08<00:02,  2.04s/it]                                                               Processing files:  80%|████████  | 4/5 [00:08<00:02,  2.04s/it]Processing files: 100%|██████████| 5/5 [00:10<00:00,  2.09s/it]Processing files: 100%|██████████| 5/5 [00:10<00:00,  2.18s/it]
+Processing: model-00001-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00002-of-00005.safetensors
+ load weights over! 11094.054460525513 ms 
+
+[eval8b-BP] warmup gen 4 tok: '2, 2'
+[eval8b-BP] engine+weights ready 19s (paged blocks=64 bs=256)
+[eval8b-BP] ready in 19s, port 8812
+[eval8b-BP] gen 128 tok in 3.8s (decode 28.52 ms/tok, prefill 1.05 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.69 ms/tok, prefill 1.01 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.61 ms/tok, prefill 1.33 ms/tok)
+[eval8b-BP] gen 128 tok in 3.8s (decode 28.97 ms/tok, prefill 0.58 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.90 ms/tok, prefill 0.29 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.65 ms/tok, prefill 0.56 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.70 ms/tok, prefill 0.75 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.71 ms/tok, prefill 0.47 ms/tok)
+[eval8b-BP] gen 128 tok in 3.7s (decode 28.83 ms/tok, prefill 0.29 ms/tok)
+[eval8b-BP] gen 128 tok in 3.8s (decode 29.06 ms/tok, prefill 0.53 ms/tok)
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P4.json: 10 reqs, 1280 tok, decode p50=28.7057 p90=29.0612 ms/tok
+[eval8b-BP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_bp_parallel_P4.json: 10 reqs, 1280 tok, decode p50=28.7057 p90=29.0612 ms/tok

@@ -1,0 +1,181 @@
+{
+ "stage": "m9ccl_probe",
+ "mode": "single-process 4 threads",
+ "devs": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "subtests": {
+  "comm_init_rank": {
+   "ok": true,
+   "errs": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "allreduce_f32": {
+   "ok": true
+  },
+  "allreduce_bf16": {
+   "ok": true
+  },
+  "allgather_f32": {
+   "ok": true
+  },
+  "reducescatter_f32": {
+   "ok": true
+  },
+  "broadcast_f32": {
+   "ok": true
+  },
+  "latency_4096_bf16": {
+   "ok": true,
+   "per_rank_us": [
+    35.37408076226711,
+    35.82973964512348,
+    35.66978499293327,
+    35.68120300769806
+   ]
+  },
+  "destroy": {
+   "results": [
+    "0 (infinicclSuccess)",
+    "0 (infinicclSuccess)",
+    "0 (infinicclSuccess)",
+    "0 (infinicclSuccess)"
+   ]
+  }
+ },
+ "ranks": {
+  "0": {
+   "allreduce_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "allreduce_bf16": {
+    "rc": 0,
+    "ok": true,
+    "bitwise": true
+   },
+   "allgather_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "reducescatter_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "broadcast_f32": {
+    "rc": 8,
+    "ok": true,
+    "note": "infinicclBroadcast -> NotSupported on Mars/HCCL backend (no Broadcast impl in InfiniCCL subrepo); use AllGather/AllReduce instead",
+    "expected_not_supported": true
+   },
+   "latency_4096_bf16": {
+    "iters": 200,
+    "per_iter_us": 35.37408076226711,
+    "still_bitwise": true
+   },
+   "mem_allocated_mb": 0.221184
+  },
+  "1": {
+   "allreduce_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "allreduce_bf16": {
+    "rc": 0,
+    "ok": true,
+    "bitwise": true
+   },
+   "allgather_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "reducescatter_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "broadcast_f32": {
+    "rc": 8,
+    "ok": true,
+    "note": "infinicclBroadcast -> NotSupported on Mars/HCCL backend (no Broadcast impl in InfiniCCL subrepo); use AllGather/AllReduce instead",
+    "expected_not_supported": true
+   },
+   "latency_4096_bf16": {
+    "iters": 200,
+    "per_iter_us": 35.82973964512348,
+    "still_bitwise": true
+   },
+   "mem_allocated_mb": 0.221184
+  },
+  "2": {
+   "allreduce_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "allreduce_bf16": {
+    "rc": 0,
+    "ok": true,
+    "bitwise": true
+   },
+   "allgather_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "reducescatter_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "broadcast_f32": {
+    "rc": 8,
+    "ok": true,
+    "note": "infinicclBroadcast -> NotSupported on Mars/HCCL backend (no Broadcast impl in InfiniCCL subrepo); use AllGather/AllReduce instead",
+    "expected_not_supported": true
+   },
+   "latency_4096_bf16": {
+    "iters": 200,
+    "per_iter_us": 35.66978499293327,
+    "still_bitwise": true
+   },
+   "mem_allocated_mb": 0.221184
+  },
+  "3": {
+   "allreduce_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "allreduce_bf16": {
+    "rc": 0,
+    "ok": true,
+    "bitwise": true
+   },
+   "allgather_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "reducescatter_f32": {
+    "rc": 0,
+    "ok": true
+   },
+   "broadcast_f32": {
+    "rc": 8,
+    "ok": true,
+    "note": "infinicclBroadcast -> NotSupported on Mars/HCCL backend (no Broadcast impl in InfiniCCL subrepo); use AllGather/AllReduce instead",
+    "expected_not_supported": true
+   },
+   "latency_4096_bf16": {
+    "iters": 200,
+    "per_iter_us": 35.68120300769806,
+    "still_bitwise": true
+   },
+   "mem_allocated_mb": 0.221184
+  }
+ },
+ "wall_s": 0.10626881197094917,
+ "ok": true
+}

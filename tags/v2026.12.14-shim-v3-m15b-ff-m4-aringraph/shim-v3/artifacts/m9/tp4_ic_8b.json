@@ -1,0 +1,29 @@
+{
+ "stage": "tp4_ic_captured",
+ "model": "/private/zenghua/Qwen3-8B",
+ "prompt": "The capital of France is",
+ "max_new": 8,
+ "devs": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "ref_tokens": [
+  12095,
+  13,
+  576,
+  6722,
+  315,
+  9625,
+  374,
+  12095
+ ],
+ "ok": false,
+ "capture_errors": [
+  "Traceback (most recent call last):\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9_tp4_ic_runner.py\", line 120, in main\n    models[r].build_ic_segments()\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_ic.py\", line 142, in build_ic_segments\n    self.gA.append(self._record(f\"gA{li}\", fn_a))\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_ic.py\", line 171, in _record\n    _ctx.sync_stream()\n  File \"/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinicore/context.py\", line 22, in sync_stream\n    _infinicore.sync_stream()\nRuntimeError: `infini::rt::runtime::StreamSynchronize(stream())` failed with error code 700 from syncStream at csrc/infinicore/src/context/runtime/runtime.cc:113.\n",
+  "Traceback (most recent call last):\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9_tp4_ic_runner.py\", line 120, in main\n    models[r].build_ic_segments()\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_ic.py\", line 69, in build_ic_segments\n    _ctx.set_device(dev)\n  File \"/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinicore/context.py\", line 14, in set_device\n    _infinicore.set_device(device(target)._underlying)\nRuntimeError: `infini::rt::runtime::SetDevice(device_.index())` failed with error code 700 from activate at csrc/infinicore/src/context/runtime/runtime.cc:100.\n",
+  "Traceback (most recent call last):\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9_tp4_ic_runner.py\", line 120, in main\n    models[r].build_ic_segments()\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_ic.py\", line 69, in build_ic_segments\n    _ctx.set_device(dev)\n  File \"/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinicore/context.py\", line 14, in set_device\n    _infinicore.set_device(device(target)._underlying)\nRuntimeError: `infini::rt::runtime::SetDevice(device_.index())` failed with error code 700 from activate at csrc/infinicore/src/context/runtime/runtime.cc:100.\n",
+  "Traceback (most recent call last):\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/m9_tp4_ic_runner.py\", line 120, in main\n    models[r].build_ic_segments()\n  File \"/private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_ic.py\", line 69, in build_ic_segments\n    _ctx.set_device(dev)\n  File \"/private/zenghua/worktrees-xstream-20261207/InfiniTensorWorktree-qwen3-235b/InfiniLM/python/infinicore/context.py\", line 14, in set_device\n    _infinicore.set_device(device(target)._underlying)\nRuntimeError: `infini::rt::runtime::SetDevice(device_.index())` failed with error code 700 from activate at csrc/infinicore/src/context/runtime/runtime.cc:100.\n"
+ ]
+}

@@ -1,0 +1,9 @@
+[m15-seam] ic runtime registered via context.set_device for mars:0
+[m15-seam] instance V (ruleset) up 9s — pool 128x256, E2=True
+[m15-seam] ShimInferEngine ready: instance=vllm model=/private/zenghua/Qwen3-8B
+[m15-seam-smoke] engine up 14s
+Generating:   0%|          | 0/2 [00:00<?, ?it/s]Generating:  50%|█████     | 1/2 [00:25<00:25, 25.87s/it]Generating: 100%|██████████| 2/2 [00:26<00:00, 10.76s/it]Generating: 100%|██████████| 2/2 [00:26<00:00, 13.02s/it]
+[m15-seam-smoke] 'The capital of France is' -> " Paris-based company that provides a range of services to the French market. The company has a strong presence in the financial sector, offering services such as investment banking, asset management, and corporate finance. Qwen3 is also expanding into the technology sector, with a focus on artificial intelligence and data analytics. The company's headquarters"
+[m15-seam-smoke] 'Qwen3 is a large language model developed by' -> ' Alibaba Cloud. It is a leading provider of AI-powered solutions for businesses. Qwen3 is known for its innovative approach and customer-centric solutions. Qwen3 is known for its innovative approach and commitment to excellence. The company is known for its innovative approach and commitment to excellence. The company is known for its innovative approach'
+[m15-seam-smoke] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m15/seam_smoke.json
+[m15-seam-smoke] VERDICT: PASS

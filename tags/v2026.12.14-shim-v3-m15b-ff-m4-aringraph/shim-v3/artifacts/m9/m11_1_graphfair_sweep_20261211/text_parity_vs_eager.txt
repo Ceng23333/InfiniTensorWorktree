@@ -1,0 +1,11 @@
+{"note": "prefix = common leading chars of generated text, eager vs graph-on, same prompt/order (first 10 rows)"}
+BP fid128    n=10 exact_equal=10 mean_matching_prefix=100.0% min=100.0% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+VL fid128    n=10 exact_equal=7 mean_matching_prefix=73.7% min=1.2% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+BP in2k_128  n=10 exact_equal=10 mean_matching_prefix=100.0% min=100.0% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+VL in2k_128  n=10 exact_equal=9 mean_matching_prefix=91.4% min=14.4% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+BP in2k_512  n=10 exact_equal=10 mean_matching_prefix=100.0% min=100.0% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+VL in2k_512  n=10 exact_equal=2 mean_matching_prefix=56.9% min=3.7% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+BP in4k_128  n=10 exact_equal=10 mean_matching_prefix=100.0% min=100.0% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+VL in4k_128  n=10 exact_equal=6 mean_matching_prefix=79.4% min=13.6% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+BP in4k_512  n=10 exact_equal=10 mean_matching_prefix=100.0% min=100.0% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]
+VL in4k_512  n=10 exact_equal=1 mean_matching_prefix=44.3% min=3.5% completion_tokens(eager,graph)=[(None, None)] finish(eager,graph)=[(None, None)]

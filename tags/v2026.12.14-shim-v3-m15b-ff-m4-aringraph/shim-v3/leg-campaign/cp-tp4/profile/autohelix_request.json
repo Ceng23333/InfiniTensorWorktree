@@ -1,0 +1,39 @@
+{
+  "schema": "autohelix-request (cp-tp4 captured TP4 variant)",
+  "campaign_id": "cp-tp4-profile-8b",
+  "state": "surpass_stop (goal met at iter-2)",
+  "metric": {
+    "name": "cp_tp4_decode_ms_tok",
+    "value": 22.36,
+    "baseline_value": 154.6394,
+    "semantics": "CapturedTP4 harness (thread per rank on cards 4-7, prompt 'The capital of France is', 32 greedy tokens); metric = p50 of the 31 per-step decode_step walls on rank 0; baseline value = median of 3 pre-campaign observes (154.64/149.06/176.61); iter-1 65.69; iter-2 22.36"
+  },
+  "phases_post_iter2": {
+    "note": "No D-series re-attribution was run after iter-2 (loop stopped at goal). Values below are the PRE-iter-2 D2 postcap split with the attention host block marked removed; a fresh capture is recommended before any further lever is ranked (R6).",
+    "attn_eager_host_removed": {"ms_per_step": 52.8, "count_per_step": 36, "note": "captured as 36 replays/step (L-capattn); device stream ~16.7 ms remains"},
+    "graph_dispatch": {"ms_per_step": 3.9, "count_per_step": 73, "note": "gA/gB/gC replay() host cost (D2); +36 attention replays after iter-2 (unmeasured, expected ~2 ms)"},
+    "sync_wait": {"ms_per_step": 10.0, "count_per_step": 73, "note": "pre-AllReduce/AllGather torch.cuda.synchronize (D2 postcap: 9.5-10.7)"},
+    "collective_call": {"ms_per_step": 5.0, "count_per_step": 73, "note": "72 AllReduce + 1 AllGather host-blocking calls (D2 postcap)"}
+  },
+  "attribution_source": {
+    "trace": "profile/m9tp4_attribution.json + probes/D1_dev.json (uncontended devtime) + probes/D2_postcap.json (post-iter-1 phases + thread CPU); hcTracer incompatible (F-TP4-2)",
+    "method": "hcTracer-free attribution vertex: M9TP4_TIMING=1 phases, schedstat on-CPU/off-CPU per rank thread, M9TP4_DEVTIME=1 CUDA-event micro-benchmark; torch capture_end UserWarning as direct empty-graph evidence",
+    "traced_binary": "tests/m9tp4_runner.py over vendored_vllm/m9_tp4_captured.py::CapturedTP4 (post-iter-2 md5 425aded77e6087fb03a168381390bd6b)",
+    "caveats": [
+      "runner field timing_ms_per_step is mislabeled: values are SECONDS per step",
+      "phases are HOST walls; ar_sync is device-wide and cross-rank coupled (F-TP4-1)",
+      "RANKING ONLY — never gating"
+    ]
+  },
+  "top_path": "L-capattn",
+  "top_path_status": "applied_surpass_stop",
+  "top_path_mechanism_note": "With all ranks capturing gA/gB/gC (iter-1), the eager exact-S attention dispatch dominated the wall: 52.8-53.2 ms/step host on every rank (36 layers x ~19 dispatches under 4-thread GIL) vs 16.7 ms device. L-capattn captures the verbatim _attn_eager body as one CUDA graph per (layer, s) (bitwise by construction; per-graph random-input validation; lazy build at the state-dead top of decode_step, serialized by a class lock). 65.69 -> 22.36 ms/step; goal <= 33.79 met.",
+  "levers": [
+    {"lever": "L-capstream", "kind": "source", "status": "applied_iter1_accept", "result_ms": 65.69},
+    {"lever": "L-capattn", "kind": "source", "status": "applied_iter2_surpass_stop", "result_ms": 22.36, "known_cost": "lazy build: one-time 24.68 s in decode step 1 (2556 captures x 4 ranks); builds s 0..70, replays only s0.."},
+    {"lever": "L-attnvec", "kind": "source", "status": "rejected_pre_gate", "evidence": "probes/opcheck_iter2.json: strided-view bmm NOT tensor-bitwise vs repeat_interleave path (P2-P4 false); qh-wide arena layout itself correct (P1 true)"},
+    {"lever": "L-syncscope", "kind": "source", "targets": ["vendored_vllm/m9_tp4_captured.py"], "mechanism": "stream-scoped event waits instead of device-wide sync before collectives (must prove hccl NULL-stream ordering safety)", "evidence_ms_per_step": 10.0, "attribution": {"sync_ms": 10.0}, "scope_reachable": "partial", "status": "candidate"},
+    {"lever": "L-gilhost", "kind": "source", "targets": ["vendored_vllm/m9_tp4_captured.py"], "mechanism": "residual host floor; step is now near the ~28 ms device-floor estimate (graphs 9.1 + attn 16.7 + collectives)", "evidence_ms_per_step": 5.0, "attribution": {"host_dispatch_ms": 3.9, "note": "estimate; needs fresh D3 capture"}, "scope_reachable": "partial", "status": "candidate"}
+  ],
+  "latency_json": "observes/obs_20261210161723.json"
+}

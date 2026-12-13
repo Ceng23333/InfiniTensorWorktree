@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/gate_b_shim_v3.py", line 23, in <module>
+    ref_path, attn_impl, dtype_name = sys.argv[1], sys.argv[2], sys.argv[3]
+IndexError: list index out of range

@@ -1,0 +1,16 @@
+== preflight 22:37:57
+preflight clean
+== server up 22:38:02 arm=fallback trace=1
+trace dir: /private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_shimprof/20261212223802
+== probe 22:38:47
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[shim_decode_ms_tok=230.5530]
+diag_decode_p90_ms=237.6969
+diag_ttft_mean_ms=387.94
+diag_tp=1
+diag_kernel_bound=0
+diag_arm=fallback
+SHIMPROF_OBSERVE_DONE rc=0 22:43:56

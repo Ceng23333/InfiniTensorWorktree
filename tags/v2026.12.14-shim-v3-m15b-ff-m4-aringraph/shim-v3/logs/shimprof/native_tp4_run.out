@@ -1,0 +1,13 @@
+== preflight 22:44:26
+preflight clean
+== native TP4 server up 22:44:31
+== probe 22:47:07
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[native_paged_tp4_decode_ms_tok=18.8830]
+diag_decode_p90_ms=19.0018
+diag_tp=4
+diag_graph=1
+NATIVE_TP4_OBSERVE_DONE rc=0 22:47:38

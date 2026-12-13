@@ -1,0 +1,39 @@
+[probeN] decoder token=0 h_norm=112.5662
+[probeN] eager token=108059 h_norm=112.5969
+[probeN] h decoder vs eager: max|d|=1.2500e-01
+[probeN] tail on decoder h: raw argmax=108059 module argmax=17057
+[probeN] raw vs module logits max|d|=1.5406e+01
+[probeN] module(decoder-h) vs eager logits max|d|=1.5469e+01
+[probeN] tail on eager h: module argmax=108059 raw argmax=108059 max|d|=0.0000e+00
+[10:28:15.225][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044225000
+[10:28:15.226][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421fc00
+[10:28:15.226][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421d000
+[10:28:15.226][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044215400
+[10:28:15.226][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044210000
+[10:28:15.226][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04420d400
+[10:28:15.226][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044217c00
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044200400
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044208000
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044224e00
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044224c00
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044215200
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044215000
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04420fe00
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04420fc00
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044205600
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421a600
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044205400
+[10:28:15.227][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04420a800
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044222400
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421a400
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04420aa00
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04420ac00
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044202c00
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044212800
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421a800
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044205800
+[10:28:15.228][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421fa00
+[10:28:15.229][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb04421f800
+[10:28:15.229][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044227800
+[10:28:15.229][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044200000
+[10:28:15.229][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fb044200200

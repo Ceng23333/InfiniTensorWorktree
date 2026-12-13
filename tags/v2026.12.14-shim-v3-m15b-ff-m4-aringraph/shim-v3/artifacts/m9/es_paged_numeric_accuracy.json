@@ -1,0 +1,87 @@
+{
+ "n": 10,
+ "numeric_correct": 0,
+ "accuracy": 0.0,
+ "rows": [
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "3",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": "'s think. To solve this problem, we need to calculate the total cost of 16 glass"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "15",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " solve this problem, we need to determine how many cups of feed Wendi needs to g"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "3",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": "'s think first.\nOkay, let me try to figure out this problem step by step. So, th"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "3",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": "'s think:\nOkay, let's see. So Janet has ducks that lay 16 eggs each day. She use"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "40",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " Wyzant Ask An Expert\nMath Word Problem\nKatie M.\nasked \u2022 04/10/18\nCarla is downl"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "2",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " If a merchant has 100 bolts of blue fiber and 50 bolts of white fiber, how many"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "5",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " find the total meters James runs in a week, we need to calculate the distance f"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "180",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " (Assume that the distance from home to his first destination is 180 miles.)\n\nOk"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "1.2",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " calculate Eliza's earnings for the week, we need to consider both her regular h"
+  },
+  {
+   "q_tail": "",
+   "gold": "",
+   "pred": "2",
+   "ok": false,
+   "gold_in_output": false,
+   "out_head": " (Profit is calculated as selling price minus cost price)\n\nTo determine Josh's p"
+  }
+ ]
+}

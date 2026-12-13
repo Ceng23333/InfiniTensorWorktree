@@ -1,0 +1,202 @@
+=== selftest ===
+selftest EXIT=0
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0
+
+=== m1_functional ===
+m1_functional EXIT=0
+[g-m1-1] PASS  (20 cases, 24 skipped, 0 failed)
+
+=== m1_race ===
+m1_race EXIT=0
+[g-m1-2] attach: raced 0/20
+[g-m1-2] verdict: PASS
+
+=== m1_lifetime ===
+m1_lifetime EXIT=0
+[g-m1-4] OK   registry clean after reset                   
+[g-m1-4] verdict: PASS
+
+=== m1_scope ===
+m1_scope EXIT=0
+[g-m1-3] PASS  (15 files, 0 hits)
+
+=== m1_capture ===
+m1_capture EXIT=0
+[2026-12-08 20:34:28.695] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m1-6] PASS  {'retention accepted': True, 'recorded with foreign operands': True, 'eager after recording correct': True, 'eager maxd': 0.0}
+
+=== m1_selftest_gate ===
+m1_selftest_gate EXIT=0
+HF fp32 vs bf16 per-module max|d|: {'model.embed_tokens': 0.0001, 'model.layers.0.input_layernorm': 0.0123, 'model.layers.0.self_attn.q_proj': 0.0051, 'model.layers.0.self_attn.q_norm': 0.0145, 'model.layers.0.self_attn': 0.0015, 'model.layers.0.post_attention_layernorm': 0.0246, 'model.layers.0.mlp.gate_proj': 0.0072, 'model.layers.0.mlp': 0.0008, 'model.layers.0': 0.0017, 'model.layers.1': 0.0037, 'model.norm': 0.0321, 'lm_head': 0.0091, 'logits': 0.0091}
+saved --help
+
+=== gateb_fp32 ===
+gateb_fp32 EXIT=0
+[gate-b-v3] greedy MATCH=True  16 tokens in 0.35s (22 ms/token)
+[gate-b-v3] verdict: PASS
+
+=== gateb_bf16 ===
+gateb_bf16 EXIT=0
+[gate-b-v3] greedy MATCH=True  16 tokens in 1.26s (79 ms/token)
+[gate-b-v3] verdict: PASS
+
+=== m4_oracle ===
+m4_oracle EXIT=0
+[g-m4-1] cancel-on-error: state INVALID=True recording clean=True eager sane=True
+[g-m4-1] verdict: PASS
+
+=== m4_lifecycle ===
+m4_lifecycle EXIT=0
+[g-m4-2] OK   selective re-capture                           
+[g-m4-2] verdict: PASS
+
+=== m3_arena ===
+m3_arena EXIT=0
+[g-m3-3] OK   views are exact-length (t, not max_len)        shape (1, 2, 16, 32)
+[g-m3-3] verdict: PASS
+
+=== m3_allocfree ===
+m3_allocfree EXIT=0
+[g-m3-2] (d) dynamic contrast: {'live': 0, 'registered': 2200, 'released': 0}
+[g-m3-2] verdict: PASS
+
+=== m3_static ===
+m3_static EXIT=0
+[g-m3-1] bf16 layer1: K bitwise True | V bitwise True
+[g-m3-1] verdict: PASS
+
+=== SUITE DONE ===
+--- artifacts/postfix/batchrope_8.json
+"verdict": "FAIL"
+--- artifacts/postfix/camp06_b.json
+--- artifacts/postfix/campaign_06b.json
+--- artifacts/postfix/g_m1_capture_probe.json
+"verdict": "PASS"
+--- artifacts/postfix/g_m1_functional.json
+"verdict": "PASS"
+"pass": true
+--- artifacts/postfix/g_m1_lifetime.json
+"verdict": "PASS"
+"pass": true
+--- artifacts/postfix/g_m1_race.json
+"verdict": "PASS"
+--- artifacts/postfix/g_m1_scope.json
+"verdict": "PASS"
+--- artifacts/postfix/g_m3_alloc_free.json
+"verdict": "PASS"
+"pass": true
+--- artifacts/postfix/g_m3_arena_lifetime.json
+"verdict": "PASS"
+"pass": true
+--- artifacts/postfix/g_m3_static_parity.json
+"verdict": "PASS"
+"pass": true
+--- artifacts/postfix/g_m4_capture_oracle.json
+"verdict": "PASS"
+--- artifacts/postfix/g_m4_lifecycle.json
+"verdict": "PASS"
+"pass": true
+--- artifacts/postfix/gate_a_entry.json
+"verdict": "PASS"
+--- artifacts/postfix/gate_a_entry_guarded.json
+"verdict": "PASS"
+--- artifacts/postfix/gate_b_bf16.json
+"verdict": "PASS"
+--- artifacts/postfix/gate_b_fp32.json
+"verdict": "PASS"
+--- artifacts/postfix/guarded_1.json
+"verdict": "PASS"
+--- artifacts/postfix/l1_base_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l1_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l1_revert_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l1_trace_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l1v2_trace_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l2c_linear_bench.json
+"verdict": "KEEP-MATMUL-KN"
+--- artifacts/postfix/l3_chase.json
+--- artifacts/postfix/l3b_chase.json
+--- artifacts/postfix/l4a_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l4a_gate_32b.json
+"verdict": "FAIL"
+--- artifacts/postfix/l4a_probe.json
+--- artifacts/postfix/l4a_trace_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l4b_gate.json
+"verdict": "PASS"
+--- artifacts/postfix/l4b_gate_32b.json
+"verdict": "FAIL"
+--- artifacts/postfix/l4b_gate_8b.json
+"verdict": "PASS"
+--- artifacts/postfix/l4b_probe.json
+--- artifacts/postfix/l4b_probe_append_only.json
+--- artifacts/postfix/l4b_probe_full.json
+--- artifacts/postfix/l4b_probe_ropeonly.json
+--- artifacts/postfix/l4c_gate.json
+"verdict": "FAIL"
+--- artifacts/postfix/l4c_gate_8b.json
+"verdict": "PASS"
+--- artifacts/postfix/l4c_gate_8b_fused.json
+"verdict": "PASS"
+--- artifacts/postfix/l4c_gate_tailonly.json
+"verdict": "PASS"
+--- artifacts/postfix/m7trace.json
+"verdict": "PASS"
+--- artifacts/postfix/m7trace32.json
+"verdict": "PASS"
+--- artifacts/postfix/rollback_check4.json
+"verdict": "PASS"
+--- artifacts/postfix/s64_gate_a.json
+"verdict": "PASS"
+--- artifacts/postfix/s64_replay.json
+"verdict": "PASS"
+--- artifacts/postfix/stackrope_8.json
+"verdict": "FAIL"
+--- artifacts/postfix/teardown_1.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_10.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_11.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_12.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_13.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_14.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_15.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_16.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_17.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_18.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_19.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_2.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_20.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_3.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_4.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_5.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_6.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_7.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_8.json
+"verdict": "PASS"
+--- artifacts/postfix/teardown_9.json
+"verdict": "PASS"
+--- artifacts/postfix/unpatched_check.json
+"verdict": "PASS"

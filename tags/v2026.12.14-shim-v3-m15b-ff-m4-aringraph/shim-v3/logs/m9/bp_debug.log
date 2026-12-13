@@ -1,0 +1,19 @@
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:03<00:14,  3.52s/it]                                                               Processing files:  20%|██        | 1/5 [00:03<00:14,  3.52s/it]Processing files:  40%|████      | 2/5 [00:05<00:08,  2.74s/it]                                                               Processing files:  40%|████      | 2/5 [00:05<00:08,  2.74s/it]Processing files:  60%|██████    | 3/5 [00:07<00:04,  2.24s/it]                                                               Processing files:  60%|██████    | 3/5 [00:07<00:04,  2.24s/it]Processing files:  80%|████████  | 4/5 [00:09<00:02,  2.04s/it]                                                               Processing files:  80%|████████  | 4/5 [00:09<00:02,  2.04s/it]Processing files: 100%|██████████| 5/5 [00:11<00:00,  2.00s/it]Processing files: 100%|██████████| 5/5 [00:11<00:00,  2.20s/it]
+Processing: model-00002-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00005-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+ load weights over! 11314.8033618927 ms 
+
+build 17s
+PROMPT: '1+1='
+TOKENS: [1019, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870, 19870]
+TEXT: '**\n Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard Howard'
+PROMPT: 'nswer with the number only.<|im_end|>\n<|im_start|>assistant\n'
+TOKENS: [220, 220, 16, 198, 785, 198, 785, 198, 34, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198, 785, 198]
+TEXT: '  1\nThe\nThe\nC\nThe\nThe\nThe\nThe\nThe\nThe\nThe\nThe\nThe\nThe\nThe\n'
+BP_DEBUG_DONE
+BP_DEBUG_EXIT=0

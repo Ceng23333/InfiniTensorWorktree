@@ -1,0 +1,4343 @@
+{
+ "harness": "m9_iclinear_matrix",
+ "backend": "infiniops",
+ "trials": 100,
+ "rows": [
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001676656655035913,
+     "col_max_median": 0.021762847900390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001676656655035913,
+     "col_max_median": 0.021762847900390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001676656655035913,
+     "col_max_median": 0.021762847900390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001676656655035913,
+     "col_max_median": 0.021762847900390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001659320667386055,
+     "col_max_median": 0.09698486328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001659320667386055,
+     "col_max_median": 0.09698486328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001659320667386055,
+     "col_max_median": 0.09698486328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001659320667386055,
+     "col_max_median": 0.09698486328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016578073846176267,
+     "col_max_median": 0.18863677978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016578073846176267,
+     "col_max_median": 0.18863677978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016578073846176267,
+     "col_max_median": 0.18863677978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016578073846176267,
+     "col_max_median": 0.18863677978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00028996981563977897,
+     "col_max_median": 0.006504058837890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00028996981563977897,
+     "col_max_median": 0.006504058837890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00028996981563977897,
+     "col_max_median": 0.006504058837890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00028996981563977897,
+     "col_max_median": 0.006504058837890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029593805084005,
+     "col_max_median": 0.016025543212890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029593805084005,
+     "col_max_median": 0.016025543212890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029593805084005,
+     "col_max_median": 0.016025543212890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029593805084005,
+     "col_max_median": 0.016025543212890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q06",
+   "K": 1024,
+   "N": 2048,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002951405185740441,
+     "col_max_median": 0.024019241333007812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002951405185740441,
+     "col_max_median": 0.024019241333007812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002951405185740441,
+     "col_max_median": 0.024019241333007812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002951405185740441,
+     "col_max_median": 0.024019241333007812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016554445028305054,
+     "col_max_median": 0.021303176879882812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016554445028305054,
+     "col_max_median": 0.021303176879882812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016554445028305054,
+     "col_max_median": 0.021303176879882812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016554445028305054,
+     "col_max_median": 0.021303176879882812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016542066587135196,
+     "col_max_median": 0.09725189208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016542066587135196,
+     "col_max_median": 0.09725189208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016542066587135196,
+     "col_max_median": 0.09725189208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016542066587135196,
+     "col_max_median": 0.09725189208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016618574736639857,
+     "col_max_median": 0.19110107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016618574736639857,
+     "col_max_median": 0.19110107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016618574736639857,
+     "col_max_median": 0.19110107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016618574736639857,
+     "col_max_median": 0.19110107421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00030144682386890054,
+     "col_max_median": 0.006106376647949219,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00030144682386890054,
+     "col_max_median": 0.006106376647949219,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00030144682386890054,
+     "col_max_median": 0.006106376647949219,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00030144682386890054,
+     "col_max_median": 0.006106376647949219,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029839095077477396,
+     "col_max_median": 0.016307830810546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029839095077477396,
+     "col_max_median": 0.016307830810546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029839095077477396,
+     "col_max_median": 0.016307830810546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029839095077477396,
+     "col_max_median": 0.016307830810546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002929524052888155,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002929524052888155,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002929524052888155,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002929524052888155,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016637564403936267,
+     "col_max_median": 0.02276611328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016637564403936267,
+     "col_max_median": 0.02276611328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016637564403936267,
+     "col_max_median": 0.02276611328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016637564403936267,
+     "col_max_median": 0.02276611328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016612281324341893,
+     "col_max_median": 0.10233306884765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016612281324341893,
+     "col_max_median": 0.10233306884765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016612281324341893,
+     "col_max_median": 0.10233306884765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016612281324341893,
+     "col_max_median": 0.10233306884765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016674319049343467,
+     "col_max_median": 0.19216156005859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016674319049343467,
+     "col_max_median": 0.19216156005859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016674319049343467,
+     "col_max_median": 0.19216156005859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016674319049343467,
+     "col_max_median": 0.19216156005859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00030794448684901,
+     "col_max_median": 0.0060634613037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00030794448684901,
+     "col_max_median": 0.0060634613037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00030794448684901,
+     "col_max_median": 0.0060634613037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00030794448684901,
+     "col_max_median": 0.0060634613037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002928534522652626,
+     "col_max_median": 0.016536712646484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002928534522652626,
+     "col_max_median": 0.016536712646484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002928534522652626,
+     "col_max_median": 0.016536712646484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002928534522652626,
+     "col_max_median": 0.016536712646484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v06",
+   "K": 1024,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002931469934992492,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002931469934992492,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002931469934992492,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002931469934992492,
+     "col_max_median": 0.02384185791015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001690976321697235,
+     "col_max_median": 0.03519248962402344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001690976321697235,
+     "col_max_median": 0.03519248962402344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001690976321697235,
+     "col_max_median": 0.03519248962402344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001690976321697235,
+     "col_max_median": 0.03519248962402344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016653486527502537,
+     "col_max_median": 0.125640869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016653486527502537,
+     "col_max_median": 0.125640869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016653486527502537,
+     "col_max_median": 0.125640869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016653486527502537,
+     "col_max_median": 0.125640869140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016552896704524755,
+     "col_max_median": 0.2371673583984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016552896704524755,
+     "col_max_median": 0.2371673583984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016552896704524755,
+     "col_max_median": 0.2371673583984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016552896704524755,
+     "col_max_median": 0.2371673583984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029275857377797365,
+     "col_max_median": 0.008840560913085938,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029275857377797365,
+     "col_max_median": 0.008840560913085938,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029275857377797365,
+     "col_max_median": 0.008840560913085938,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029275857377797365,
+     "col_max_median": 0.008840560913085938,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002909016329795122,
+     "col_max_median": 0.02264404296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002909016329795122,
+     "col_max_median": 0.02264404296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002909016329795122,
+     "col_max_median": 0.02264404296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002909016329795122,
+     "col_max_median": 0.02264404296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o06",
+   "K": 2048,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.000292438140604645,
+     "col_max_median": 0.03401947021484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.000292438140604645,
+     "col_max_median": 0.03401947021484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.000292438140604645,
+     "col_max_median": 0.03401947021484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.000292438140604645,
+     "col_max_median": 0.03401947021484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate06",
+   "K": 1024,
+   "N": 3072,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00162989879027009,
+     "col_max_median": 0.022353172302246094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00162989879027009,
+     "col_max_median": 0.022353172302246094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00162989879027009,
+     "col_max_median": 0.022353172302246094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00162989879027009,
+     "col_max_median": 0.022353172302246094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate06",
+   "K": 1024,
+   "N": 3072,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016520856879651546,
+     "col_max_median": 0.09778976440429688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016520856879651546,
+     "col_max_median": 0.09778976440429688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016520856879651546,
+     "col_max_median": 0.09778976440429688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016520856879651546,
+     "col_max_median": 0.09778976440429688,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate06",
+   "K": 1024,
+   "N": 3072,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016699767438694835,
+     "col_max_median": 0.19329071044921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016699767438694835,
+     "col_max_median": 0.19329071044921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016699767438694835,
+     "col_max_median": 0.19329071044921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016699767438694835,
+     "col_max_median": 0.19329071044921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate06",
+   "K": 1024,
+   "N": 3072,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002832977916114032,
+     "col_max_median": 0.00611114501953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002832977916114032,
+     "col_max_median": 0.00611114501953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002832977916114032,
+     "col_max_median": 0.00611114501953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002832977916114032,
+     "col_max_median": 0.00611114501953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate06",
+   "K": 1024,
+   "N": 3072,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029307472868822515,
+     "col_max_median": 0.016063690185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029307472868822515,
+     "col_max_median": 0.016063690185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029307472868822515,
+     "col_max_median": 0.016063690185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029307472868822515,
+     "col_max_median": 0.016063690185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate06",
+   "K": 1024,
+   "N": 3072,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002934907388407737,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002934907388407737,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002934907388407737,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002934907388407737,
+     "col_max_median": 0.023944854736328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up06",
+   "K": 1024,
+   "N": 3072,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016294412780553102,
+     "col_max_median": 0.022171974182128906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016294412780553102,
+     "col_max_median": 0.022171974182128906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016294412780553102,
+     "col_max_median": 0.022171974182128906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016294412780553102,
+     "col_max_median": 0.022171974182128906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up06",
+   "K": 1024,
+   "N": 3072,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001658727996982634,
+     "col_max_median": 0.09992218017578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001658727996982634,
+     "col_max_median": 0.09992218017578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001658727996982634,
+     "col_max_median": 0.09992218017578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001658727996982634,
+     "col_max_median": 0.09992218017578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up06",
+   "K": 1024,
+   "N": 3072,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001661464455537498,
+     "col_max_median": 0.18955230712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001661464455537498,
+     "col_max_median": 0.18955230712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001661464455537498,
+     "col_max_median": 0.18955230712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001661464455537498,
+     "col_max_median": 0.18955230712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up06",
+   "K": 1024,
+   "N": 3072,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029783116769976914,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029783116769976914,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029783116769976914,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029783116769976914,
+     "col_max_median": 0.006237030029296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up06",
+   "K": 1024,
+   "N": 3072,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029619448469020426,
+     "col_max_median": 0.016459941864013672,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029619448469020426,
+     "col_max_median": 0.016459941864013672,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029619448469020426,
+     "col_max_median": 0.016459941864013672,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029619448469020426,
+     "col_max_median": 0.016459941864013672,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up06",
+   "K": 1024,
+   "N": 3072,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029281817842274904,
+     "col_max_median": 0.024013519287109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029281817842274904,
+     "col_max_median": 0.024013519287109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029281817842274904,
+     "col_max_median": 0.024013519287109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029281817842274904,
+     "col_max_median": 0.024013519287109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down06",
+   "K": 3072,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0018041831208392978,
+     "col_max_median": 0.03769493103027344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0018041831208392978,
+     "col_max_median": 0.03769493103027344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0018041831208392978,
+     "col_max_median": 0.03769493103027344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0018041831208392978,
+     "col_max_median": 0.03769493103027344,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down06",
+   "K": 3072,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016542364610359073,
+     "col_max_median": 0.171661376953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016542364610359073,
+     "col_max_median": 0.171661376953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016542364610359073,
+     "col_max_median": 0.171661376953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016542364610359073,
+     "col_max_median": 0.171661376953125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down06",
+   "K": 3072,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016684811562299728,
+     "col_max_median": 0.24993896484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016684811562299728,
+     "col_max_median": 0.24993896484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016684811562299728,
+     "col_max_median": 0.24993896484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016684811562299728,
+     "col_max_median": 0.24993896484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down06",
+   "K": 3072,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00031174119794741273,
+     "col_max_median": 0.011142730712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00031174119794741273,
+     "col_max_median": 0.011142730712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00031174119794741273,
+     "col_max_median": 0.011142730712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00031174119794741273,
+     "col_max_median": 0.011142730712890625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down06",
+   "K": 3072,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002903302083723247,
+     "col_max_median": 0.0284576416015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002903302083723247,
+     "col_max_median": 0.0284576416015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002903302083723247,
+     "col_max_median": 0.0284576416015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002903302083723247,
+     "col_max_median": 0.0284576416015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down06",
+   "K": 3072,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029338631429709494,
+     "col_max_median": 0.041278839111328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029338631429709494,
+     "col_max_median": 0.041278839111328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029338631429709494,
+     "col_max_median": 0.041278839111328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029338631429709494,
+     "col_max_median": 0.041278839111328125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm06",
+   "K": 1024,
+   "N": 151936,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016571317100897431,
+     "col_max_median": 0.023967742919921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016571317100897431,
+     "col_max_median": 0.023967742919921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016571317100897431,
+     "col_max_median": 0.023967742919921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016571317100897431,
+     "col_max_median": 0.023967742919921875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm06",
+   "K": 1024,
+   "N": 151936,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016615759814158082,
+     "col_max_median": 0.099609375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016615759814158082,
+     "col_max_median": 0.099609375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016615759814158082,
+     "col_max_median": 0.099609375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016615759814158082,
+     "col_max_median": 0.099609375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm06",
+   "K": 1024,
+   "N": 151936,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016613545594736934,
+     "col_max_median": 0.191436767578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016613545594736934,
+     "col_max_median": 0.191436767578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016613545594736934,
+     "col_max_median": 0.191436767578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016613545594736934,
+     "col_max_median": 0.191436767578125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm06",
+   "K": 1024,
+   "N": 151936,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002915605728048831,
+     "col_max_median": 0.006481170654296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002915605728048831,
+     "col_max_median": 0.006481170654296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002915605728048831,
+     "col_max_median": 0.006481170654296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002915605728048831,
+     "col_max_median": 0.006481170654296875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm06",
+   "K": 1024,
+   "N": 151936,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029406289104372263,
+     "col_max_median": 0.016335010528564453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029406289104372263,
+     "col_max_median": 0.016335010528564453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029406289104372263,
+     "col_max_median": 0.016335010528564453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029406289104372263,
+     "col_max_median": 0.016335010528564453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm06",
+   "K": 1024,
+   "N": 151936,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029278587317094207,
+     "col_max_median": 0.02391815185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029278587317094207,
+     "col_max_median": 0.02391815185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029278587317094207,
+     "col_max_median": 0.02391815185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029278587317094207,
+     "col_max_median": 0.02391815185546875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016103963134810328,
+     "col_max_median": 0.04526710510253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016103963134810328,
+     "col_max_median": 0.04526710510253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016103963134810328,
+     "col_max_median": 0.04526710510253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016103963134810328,
+     "col_max_median": 0.04526710510253906,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001669699908234179,
+     "col_max_median": 0.1990814208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001669699908234179,
+     "col_max_median": 0.1990814208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001669699908234179,
+     "col_max_median": 0.1990814208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001669699908234179,
+     "col_max_median": 0.1990814208984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001658831024542451,
+     "col_max_median": 0.3775634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001658831024542451,
+     "col_max_median": 0.3775634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001658831024542451,
+     "col_max_median": 0.3775634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001658831024542451,
+     "col_max_median": 0.3775634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00030540439183823764,
+     "col_max_median": 0.012969970703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00030540439183823764,
+     "col_max_median": 0.012969970703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00030540439183823764,
+     "col_max_median": 0.012969970703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00030540439183823764,
+     "col_max_median": 0.012969970703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002937644603662193,
+     "col_max_median": 0.03250885009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002937644603662193,
+     "col_max_median": 0.03250885009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002937644603662193,
+     "col_max_median": 0.03250885009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002937644603662193,
+     "col_max_median": 0.03250885009765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "q8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029443477978929877,
+     "col_max_median": 0.04791831970214844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029443477978929877,
+     "col_max_median": 0.04791831970214844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029443477978929877,
+     "col_max_median": 0.04791831970214844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029443477978929877,
+     "col_max_median": 0.04791831970214844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016415060963481665,
+     "col_max_median": 0.041439056396484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016415060963481665,
+     "col_max_median": 0.041439056396484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016415060963481665,
+     "col_max_median": 0.041439056396484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016415060963481665,
+     "col_max_median": 0.041439056396484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001639033667743206,
+     "col_max_median": 0.193572998046875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001639033667743206,
+     "col_max_median": 0.193572998046875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001639033667743206,
+     "col_max_median": 0.193572998046875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001639033667743206,
+     "col_max_median": 0.193572998046875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016580598894506693,
+     "col_max_median": 0.377960205078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016580598894506693,
+     "col_max_median": 0.377960205078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016580598894506693,
+     "col_max_median": 0.377960205078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016580598894506693,
+     "col_max_median": 0.377960205078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029372857534326613,
+     "col_max_median": 0.01206207275390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029372857534326613,
+     "col_max_median": 0.01206207275390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029372857534326613,
+     "col_max_median": 0.01206207275390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029372857534326613,
+     "col_max_median": 0.01206207275390625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029638761770911515,
+     "col_max_median": 0.03284263610839844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029638761770911515,
+     "col_max_median": 0.03284263610839844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029638761770911515,
+     "col_max_median": 0.03284263610839844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029638761770911515,
+     "col_max_median": 0.03284263610839844,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "k8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002946264576166868,
+     "col_max_median": 0.0484619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002946264576166868,
+     "col_max_median": 0.0484619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002946264576166868,
+     "col_max_median": 0.0484619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002946264576166868,
+     "col_max_median": 0.0484619140625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001645034528337419,
+     "col_max_median": 0.048053741455078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001645034528337419,
+     "col_max_median": 0.048053741455078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001645034528337419,
+     "col_max_median": 0.048053741455078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001645034528337419,
+     "col_max_median": 0.048053741455078125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016370653174817562,
+     "col_max_median": 0.2000274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016370653174817562,
+     "col_max_median": 0.2000274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016370653174817562,
+     "col_max_median": 0.2000274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016370653174817562,
+     "col_max_median": 0.2000274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016666887095198035,
+     "col_max_median": 0.3786773681640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016666887095198035,
+     "col_max_median": 0.3786773681640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016666887095198035,
+     "col_max_median": 0.3786773681640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016666887095198035,
+     "col_max_median": 0.3786773681640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00028143878444097936,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00028143878444097936,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00028143878444097936,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00028143878444097936,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002878677623812109,
+     "col_max_median": 0.03311920166015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002878677623812109,
+     "col_max_median": 0.03311920166015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002878677623812109,
+     "col_max_median": 0.03311920166015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002878677623812109,
+     "col_max_median": 0.03311920166015625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "v8b",
+   "K": 4096,
+   "N": 1024,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002929158217739314,
+     "col_max_median": 0.04775238037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002929158217739314,
+     "col_max_median": 0.04775238037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002929158217739314,
+     "col_max_median": 0.04775238037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002929158217739314,
+     "col_max_median": 0.04775238037109375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001631376682780683,
+     "col_max_median": 0.046207427978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001631376682780683,
+     "col_max_median": 0.046207427978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001631376682780683,
+     "col_max_median": 0.046207427978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001631376682780683,
+     "col_max_median": 0.046207427978515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001667636795900762,
+     "col_max_median": 0.1999359130859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001667636795900762,
+     "col_max_median": 0.1999359130859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001667636795900762,
+     "col_max_median": 0.1999359130859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001667636795900762,
+     "col_max_median": 0.1999359130859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016633177874609828,
+     "col_max_median": 0.3855438232421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016633177874609828,
+     "col_max_median": 0.3855438232421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016633177874609828,
+     "col_max_median": 0.3855438232421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016633177874609828,
+     "col_max_median": 0.3855438232421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002936991222668439,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002936991222668439,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002936991222668439,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002936991222668439,
+     "col_max_median": 0.0125274658203125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029209477361291647,
+     "col_max_median": 0.032601356506347656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029209477361291647,
+     "col_max_median": 0.032601356506347656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029209477361291647,
+     "col_max_median": 0.032601356506347656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029209477361291647,
+     "col_max_median": 0.032601356506347656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "o8b",
+   "K": 4096,
+   "N": 4096,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.000292821554467082,
+     "col_max_median": 0.047725677490234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.000292821554467082,
+     "col_max_median": 0.047725677490234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.000292821554467082,
+     "col_max_median": 0.047725677490234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.000292821554467082,
+     "col_max_median": 0.047725677490234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016556947957724333,
+     "col_max_median": 0.0458984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016556947957724333,
+     "col_max_median": 0.0458984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016556947957724333,
+     "col_max_median": 0.0458984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016556947957724333,
+     "col_max_median": 0.0458984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001669389079324901,
+     "col_max_median": 0.1993255615234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001669389079324901,
+     "col_max_median": 0.1993255615234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001669389079324901,
+     "col_max_median": 0.1993255615234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001669389079324901,
+     "col_max_median": 0.1993255615234375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016628096345812082,
+     "col_max_median": 0.3807525634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016628096345812082,
+     "col_max_median": 0.3807525634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016628096345812082,
+     "col_max_median": 0.3807525634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016628096345812082,
+     "col_max_median": 0.3807525634765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029160178382880986,
+     "col_max_median": 0.012571334838867188,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029160178382880986,
+     "col_max_median": 0.012571334838867188,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029160178382880986,
+     "col_max_median": 0.012571334838867188,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029160178382880986,
+     "col_max_median": 0.012571334838867188,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029408151749521494,
+     "col_max_median": 0.032485008239746094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029408151749521494,
+     "col_max_median": 0.032485008239746094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029408151749521494,
+     "col_max_median": 0.032485008239746094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029408151749521494,
+     "col_max_median": 0.032485008239746094,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "gate8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029407988768070936,
+     "col_max_median": 0.048126220703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029407988768070936,
+     "col_max_median": 0.048126220703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029407988768070936,
+     "col_max_median": 0.048126220703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029407988768070936,
+     "col_max_median": 0.048126220703125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016698003746569157,
+     "col_max_median": 0.04685211181640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016698003746569157,
+     "col_max_median": 0.04685211181640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016698003746569157,
+     "col_max_median": 0.04685211181640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016698003746569157,
+     "col_max_median": 0.04685211181640625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016687058378010988,
+     "col_max_median": 0.19857025146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016687058378010988,
+     "col_max_median": 0.19857025146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016687058378010988,
+     "col_max_median": 0.19857025146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016687058378010988,
+     "col_max_median": 0.19857025146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016600460512563586,
+     "col_max_median": 0.3816986083984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016600460512563586,
+     "col_max_median": 0.3816986083984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016600460512563586,
+     "col_max_median": 0.3816986083984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016600460512563586,
+     "col_max_median": 0.3816986083984375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002974889357574284,
+     "col_max_median": 0.012989044189453125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002974889357574284,
+     "col_max_median": 0.012989044189453125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002974889357574284,
+     "col_max_median": 0.012989044189453125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002974889357574284,
+     "col_max_median": 0.012989044189453125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029154904768802226,
+     "col_max_median": 0.03230762481689453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029154904768802226,
+     "col_max_median": 0.03230762481689453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029154904768802226,
+     "col_max_median": 0.03230762481689453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029154904768802226,
+     "col_max_median": 0.03230762481689453,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "up8b",
+   "K": 4096,
+   "N": 12288,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002943451108876616,
+     "col_max_median": 0.04812049865722656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002943451108876616,
+     "col_max_median": 0.04812049865722656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002943451108876616,
+     "col_max_median": 0.04812049865722656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002943451108876616,
+     "col_max_median": 0.04812049865722656,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down8b",
+   "K": 12288,
+   "N": 4096,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016302242875099182,
+     "col_max_median": 0.07979202270507812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016302242875099182,
+     "col_max_median": 0.07979202270507812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016302242875099182,
+     "col_max_median": 0.07979202270507812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016302242875099182,
+     "col_max_median": 0.07979202270507812,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down8b",
+   "K": 12288,
+   "N": 4096,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00166586774867028,
+     "col_max_median": 0.347564697265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00166586774867028,
+     "col_max_median": 0.347564697265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00166586774867028,
+     "col_max_median": 0.347564697265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00166586774867028,
+     "col_max_median": 0.347564697265625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down8b",
+   "K": 12288,
+   "N": 4096,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016584097174927592,
+     "col_max_median": 0.499755859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016584097174927592,
+     "col_max_median": 0.499755859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016584097174927592,
+     "col_max_median": 0.499755859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016584097174927592,
+     "col_max_median": 0.499755859375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down8b",
+   "K": 12288,
+   "N": 4096,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002924746659118682,
+     "col_max_median": 0.022037506103515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002924746659118682,
+     "col_max_median": 0.022037506103515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002924746659118682,
+     "col_max_median": 0.022037506103515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002924746659118682,
+     "col_max_median": 0.022037506103515625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down8b",
+   "K": 12288,
+   "N": 4096,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002942037826869637,
+     "col_max_median": 0.05644989013671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002942037826869637,
+     "col_max_median": 0.05644989013671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002942037826869637,
+     "col_max_median": 0.05644989013671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002942037826869637,
+     "col_max_median": 0.05644989013671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "down8b",
+   "K": 12288,
+   "N": 4096,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029283217736519873,
+     "col_max_median": 0.0828094482421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029283217736519873,
+     "col_max_median": 0.0828094482421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029283217736519873,
+     "col_max_median": 0.0828094482421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029283217736519873,
+     "col_max_median": 0.0828094482421875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm8b",
+   "K": 4096,
+   "N": 151936,
+   "T": 1,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.001661544549278915,
+     "col_max_median": 0.04551506042480469,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.001661544549278915,
+     "col_max_median": 0.04551506042480469,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.001661544549278915,
+     "col_max_median": 0.04551506042480469,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.001661544549278915,
+     "col_max_median": 0.04551506042480469,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm8b",
+   "K": 4096,
+   "N": 151936,
+   "T": 8,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016627218574285507,
+     "col_max_median": 0.19916534423828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016627218574285507,
+     "col_max_median": 0.19916534423828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016627218574285507,
+     "col_max_median": 0.19916534423828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016627218574285507,
+     "col_max_median": 0.19916534423828125,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm8b",
+   "K": 4096,
+   "N": 151936,
+   "T": 64,
+   "dtype": "bfloat16",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0016610599122941494,
+     "col_max_median": 0.381591796875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0016610599122941494,
+     "col_max_median": 0.381591796875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0016610599122941494,
+     "col_max_median": 0.381591796875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0016610599122941494,
+     "col_max_median": 0.381591796875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm8b",
+   "K": 4096,
+   "N": 151936,
+   "T": 1,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.00029089025338180363,
+     "col_max_median": 0.012432098388671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.00029089025338180363,
+     "col_max_median": 0.012432098388671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.00029089025338180363,
+     "col_max_median": 0.012432098388671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.00029089025338180363,
+     "col_max_median": 0.012432098388671875,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm8b",
+   "K": 4096,
+   "N": 151936,
+   "T": 8,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002929144538938999,
+     "col_max_median": 0.0325775146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002929144538938999,
+     "col_max_median": 0.0325775146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002929144538938999,
+     "col_max_median": 0.0325775146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002929144538938999,
+     "col_max_median": 0.0325775146484375,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  },
+  {
+   "name": "lm8b",
+   "K": 4096,
+   "N": 151936,
+   "T": 64,
+   "dtype": "float32",
+   "variants": {
+    "v0": {
+     "rel_err_fro": 0.0002934665826614946,
+     "col_max_median": 0.04791259765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v1": {
+     "rel_err_fro": 0.0002934665826614946,
+     "col_max_median": 0.04791259765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v2": {
+     "error": "ValueError('only one element tensors can be converted to Python scalars')"
+    },
+    "v3": {
+     "rel_err_fro": 0.0002934665826614946,
+     "col_max_median": 0.04791259765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    },
+    "v4": {
+     "rel_err_fro": 0.0002934665826614946,
+     "col_max_median": 0.04791259765625,
+     "n_bad_cols": 0,
+     "bad_tail": false,
+     "bad_col_range": null,
+     "deterministic": true
+    }
+   }
+  }
+ ],
+ "nsweep": [
+  {
+   "rel_err_fro": 0.0016854923451319337,
+   "col_max_median": 0.019962310791015625,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 256
+  },
+  {
+   "rel_err_fro": 0.0017658116994425654,
+   "col_max_median": 0.02370452880859375,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 512
+  },
+  {
+   "rel_err_fro": 0.0017015538178384304,
+   "col_max_median": 0.023418426513671875,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 768
+  },
+  {
+   "rel_err_fro": 0.0016281011048704386,
+   "col_max_median": 0.023517608642578125,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1024
+  },
+  {
+   "rel_err_fro": 0.0017309170216321945,
+   "col_max_median": 0.022726058959960938,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1025
+  },
+  {
+   "rel_err_fro": 0.0016854350687935948,
+   "col_max_median": 0.021635055541992188,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1088
+  },
+  {
+   "rel_err_fro": 0.0016764833126217127,
+   "col_max_median": 0.022068023681640625,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1280
+  },
+  {
+   "rel_err_fro": 0.0016722861910238862,
+   "col_max_median": 0.023176193237304688,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 1536
+  },
+  {
+   "rel_err_fro": 0.0016845999052748084,
+   "col_max_median": 0.0224761962890625,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 2048
+  },
+  {
+   "rel_err_fro": 0.0016826670616865158,
+   "col_max_median": 0.023511886596679688,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 3072
+  },
+  {
+   "rel_err_fro": 0.0016738900449126959,
+   "col_max_median": 0.02315521240234375,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 4096
+  },
+  {
+   "rel_err_fro": 0.0016488626133650541,
+   "col_max_median": 0.02188873291015625,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 6144
+  },
+  {
+   "rel_err_fro": 0.0016765748150646687,
+   "col_max_median": 0.02259063720703125,
+   "n_bad_cols": 0,
+   "bad_tail": false,
+   "bad_col_range": null,
+   "N": 8192
+  }
+ ],
+ "verdict": {
+  "rows_total": 96,
+  "rows_failing": 0,
+  "nsweep_failing": 0,
+  "reproduced_F_M8_P1_4": false
+ }
+}

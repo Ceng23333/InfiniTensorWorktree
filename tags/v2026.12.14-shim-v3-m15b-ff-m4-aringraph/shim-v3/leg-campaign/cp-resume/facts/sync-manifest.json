@@ -1,0 +1,147 @@
+{
+  "schema": "autohelix-facts-sync-1",
+  "entries": [
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/.tmp/tj-yklw-1796837057074-15sal6-CP-RESUME-RESULT.md",
+      "host": "tj-yklw",
+      "ts": "2026-12-09T17:24:17.515Z",
+      "bytes": 6477,
+      "sha256": "19e3dc60358afec3649a1ce225917ccb49d49234fc5ac37993b262411fdd0933",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/tj-yklw/tj-yklw-1796837057074-15sal6-CP-RESUME-RESULT.md",
+      "outcome": "staged"
+    },
+    {
+      "path": "ledger.jsonl",
+      "host": "local",
+      "ts": "2026-12-09T17:24:18.372Z",
+      "outcome": "failed",
+      "reason": "source file not found"
+    },
+    {
+      "path": "baseline.json",
+      "host": "local",
+      "ts": "2026-12-09T17:24:18.374Z",
+      "outcome": "failed",
+      "reason": "source file not found"
+    },
+    {
+      "path": "STATUS.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:18.374Z",
+      "outcome": "failed",
+      "reason": "source file not found"
+    },
+    {
+      "path": "FINDINGS.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:18.375Z",
+      "outcome": "failed",
+      "reason": "source file not found"
+    },
+    {
+      "path": "iter-3.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:18.375Z",
+      "outcome": "failed",
+      "reason": "source file not found"
+    },
+    {
+      "path": "iter-4b.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:18.376Z",
+      "outcome": "failed",
+      "reason": "source file not found"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/.tmp/tj-yklw-1796837066762-h3ep9f-CP-RESUME-RESULT.md",
+      "host": "tj-yklw",
+      "ts": "2026-12-09T17:24:27.183Z",
+      "bytes": 6477,
+      "sha256": "19e3dc60358afec3649a1ce225917ccb49d49234fc5ac37993b262411fdd0933",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/tj-yklw/tj-yklw-1796837066762-h3ep9f-CP-RESUME-RESULT.md",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/.tmp/tj-yklw-1796837067186-2acb25-autohelix_request.json",
+      "host": "tj-yklw",
+      "ts": "2026-12-09T17:24:27.572Z",
+      "bytes": 4194,
+      "sha256": "bb0f6bd07139906f5fafe20788db7d269aabcf3a6226b4f80c5960cb855b3868",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/tj-yklw/tj-yklw-1796837067186-2acb25-autohelix_request.json",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/.tmp/tj-yklw-1796837067574-2v5eeg-m9cp_attribution.json",
+      "host": "tj-yklw",
+      "ts": "2026-12-09T17:24:28.031Z",
+      "bytes": 20396,
+      "sha256": "2e1238172b96d99500bbbd572b0f69a1b64e1bf4462eccb6231ac2a049584353",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/tj-yklw/tj-yklw-1796837067574-2v5eeg-m9cp_attribution.json",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/ledger.jsonl",
+      "host": "local",
+      "ts": "2026-12-09T17:24:28.032Z",
+      "bytes": 1653,
+      "sha256": "55fd1920676ff5dc45790fe4970978f743879d47e4f111bd733f2e8b44413aba",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/ledger.jsonl",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/baseline.json",
+      "host": "local",
+      "ts": "2026-12-09T17:24:28.034Z",
+      "bytes": 951,
+      "sha256": "ed5a61a0e6ce635d36ea2c8a123bc119be4e316c9c7bb227e72a8d81e6850a40",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/baseline.json",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/STATUS.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:28.035Z",
+      "bytes": 3501,
+      "sha256": "e607c2f6a62c1ac2f150f151bd8998b072ca74ab52667e5a49a1324efc78f108",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/STATUS.md",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/FINDINGS.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:28.036Z",
+      "bytes": 442,
+      "sha256": "2b2b3c6639f486c96430f7484c7686ad39f762792eb68e14bce438c40fbcf06f",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/FINDINGS.md",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/iter-3.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:28.037Z",
+      "bytes": 1044,
+      "sha256": "644219858d633de3f0d59af6569eb72d5884783c964b864516c0936e8af3378f",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/iter-3.md",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/iter-4b.md",
+      "host": "local",
+      "ts": "2026-12-09T17:24:28.038Z",
+      "bytes": 3126,
+      "sha256": "10ac505a53619d12e095ac95d1c92a52bd0819dfdaef6cf3a7d5c72d914f992d",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/iter-4b.md",
+      "outcome": "staged"
+    },
+    {
+      "path": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/iters.jsonl",
+      "host": "local",
+      "ts": "2026-12-09T17:24:59.362Z",
+      "bytes": 1653,
+      "sha256": "55fd1920676ff5dc45790fe4970978f743879d47e4f111bd733f2e8b44413aba",
+      "staged_to": "/Users/ceng/Documents/deepseek-harness/InfiniTorch/leg-campaign/cp-resume/facts/local/iters.jsonl",
+      "outcome": "staged"
+    }
+  ],
+  "updated_at": "2026-12-09T17:24:59.363Z"
+}

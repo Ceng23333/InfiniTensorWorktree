@@ -1,0 +1,140 @@
+/private/zenghua/worktrees-iso-20261206/dsv4-round27/hybrid-graphfix/infinilm/base_config.py:168: UserWarning: mars device detected: forcing weight_load_mode to 'sync'
+  warnings.warn(
+2026-12-11 00:25:20 - __main__ - INFO - MoE EP backend: disabled  TP=4  DP=1  EP=1
+2026-12-11 00:25:20 - infinilm.compile.env - INFO - bench policy legacy → INFINI_FA_INGRAPH=decode
+2026-12-11 00:25:20 - __main__ - INFO - Starting API Server at 127.0.0.1:8822...
+INFO:     Started server process [685064]
+INFO:     Waiting for application startup.
+2026-12-11 00:25:20 - infinilm.llm.model_runner.model_runner - INFO - kv_transfer_config: None
+INFO 12-11 00:25:20 [__init__.py:52] Available plugins for group vllm.platform_plugins:
+INFO 12-11 00:25:20 [__init__.py:54] - mars -> vllm_mars:register
+INFO 12-11 00:25:20 [__init__.py:57] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-11 00:25:20 [__init__.py:272] Platform plugin mars is activated
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_USE_FLASHINFER_SAMPLER default to False. Reason: controlled by VLLM_MARS_USE_FLASHINFER_SAMPLER; disabled by default
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_ENGINE_READY_TIMEOUT_S default to 7200. Reason: set timeout to 7200s for model loading
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_FLOAT32_MATMUL_PRECISION default to high. Reason: set float32 matmul precision to high for better performance on Hpcc platform
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_USE_DEEP_GEMM_E8M0 default to False. Reason: USE_DEEP_GEMM_E8M0 default to false on Hpcc platform
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_DEEP_GEMM_WARMUP default to skip. Reason: Skip deep gemm warmup on Hpcc platform to avoid potential issues with some models
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_DISABLE_SHARED_EXPERTS_STREAM default to True. Reason: Disabling MoE shared_experts cuda stream on Hpcc
+INFO 12-11 00:25:20 [envs.py:136] vllm-mars would try to sets VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS default to False. Reason: disable CUDA graph memory estimate in the KV cache budget on Hpcc platform
+Version info:Mcoplib_Version = '0.4.15'
+Build_Hpcc_Version = '3.9.0.31'
+Build_Torch_Version = '2.10.0+mars3.9.0.8'
+Min_Compatibility_Hpcc_Version = '3.7.0'
+GIT_BRANCH = 'HEAD'
+GIT_COMMIT = '369cd71'
+Vllm Op Version = 0.30.0
+SGlang Op Version  = 0.5.21 
+
+INFO hcoplib version: None
+
+INFO: Torch version compatibility check passed: build=2.10.0+mars3.9.0.8, runtime=2.10.0+mars3.9.0.8.
+
+INFO: Release major.minor matching,  successful:3.9. 
+
+INFO: HPCC minimum compatibility check passed: 3.9.0 >= 3.7.0.
+
+2026-12-11 00:25:29 - infinilm.llm.model_runner.model_runner - INFO - Mars fused MoE bridge: /opt/conda/lib/python3.10/site-packages/vllm_mars/model_executor/layers/fused_moe/fused_moe.py
+2026-12-11 00:25:29 - infinilm.llm.model_runner.model_runner - INFO - Using Paged KV Cache with num_blocks=512 max_cache_len=4096
+[2026-12-11 00:25:29.787] [info] [:] Intra-node TP communicator established: node_rank=0, local_ranks=4
+[2026-12-11 00:25:29.787] [info] [:] TP all-reduce: libinfiniccl (set INFINILM_TP_AR_BACKEND=torch for graph capture)
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing: model-00005-of-00005.safetensors
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:02<00:09,  2.35s/it]                                                               Processing: model-00001-of-00005.safetensors
+Processing files:  20%|██        | 1/5 [00:02<00:09,  2.35s/it]Processing files:  40%|████      | 2/5 [00:07<00:11,  3.95s/it]                                                               Processing: model-00003-of-00005.safetensors
+Processing files:  40%|████      | 2/5 [00:07<00:11,  3.95s/it]Processing files:  60%|██████    | 3/5 [00:12<00:09,  4.57s/it]                                                               Processing: model-00004-of-00005.safetensors
+Processing files:  60%|██████    | 3/5 [00:12<00:09,  4.57s/it]Processing files:  80%|████████  | 4/5 [00:16<00:04,  4.35s/it]                                                               Processing: model-00002-of-00005.safetensors
+Processing files:  80%|████████  | 4/5 [00:16<00:04,  4.35s/it]Processing files: 100%|██████████| 5/5 [00:21<00:00,  4.57s/it]Processing files: 100%|██████████| 5/5 [00:21<00:00,  4.34s/it]
+[2026-12-11 00:25:53.241] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/1 for this capture window
+[2026-12-11 00:25:53.241] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/2 for this capture window
+[2026-12-11 00:25:53.241] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/3 for this capture window
+[2026-12-11 00:25:53.241] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/4 for this capture window
+[2026-12-11 00:25:53.279] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/1 held for replay (never released)
+[2026-12-11 00:25:53.279] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[2026-12-11 00:25:53.279] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/4 held for replay (never released)
+[2026-12-11 00:25:53.279] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/2 held for replay (never released)
+[2026-12-11 00:25:53.279] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/3 held for replay (never released)
+[2026-12-11 00:25:53.484] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/5 for this capture window
+[2026-12-11 00:25:53.484] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/6 for this capture window
+[2026-12-11 00:25:53.484] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/7 for this capture window
+[2026-12-11 00:25:53.484] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/8 for this capture window
+[2026-12-11 00:25:53.520] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/8 held for replay (never released)
+[2026-12-11 00:25:53.520] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/6 held for replay (never released)
+[2026-12-11 00:25:53.520] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/7 held for replay (never released)
+[2026-12-11 00:25:53.520] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/5 held for replay (never released)
+[2026-12-11 00:25:53.727] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/9 for this capture window
+[2026-12-11 00:25:53.727] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/10 for this capture window
+[2026-12-11 00:25:53.727] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/11 for this capture window
+[2026-12-11 00:25:53.727] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/12 for this capture window
+[2026-12-11 00:25:53.763] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/9 held for replay (never released)
+[2026-12-11 00:25:53.763] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/11 held for replay (never released)
+[2026-12-11 00:25:53.763] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/12 held for replay (never released)
+[2026-12-11 00:25:53.763] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/10 held for replay (never released)
+[2026-12-11 00:25:53.981] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/13 for this capture window
+[2026-12-11 00:25:53.981] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/14 for this capture window
+[2026-12-11 00:25:53.981] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/15 for this capture window
+[2026-12-11 00:25:53.981] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/16 for this capture window
+[2026-12-11 00:25:54.016] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/13 held for replay (never released)
+[2026-12-11 00:25:54.016] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/14 held for replay (never released)
+[2026-12-11 00:25:54.017] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/16 held for replay (never released)
+[2026-12-11 00:25:54.017] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/15 held for replay (never released)
+[2026-12-11 00:25:54.239] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/17 for this capture window
+[2026-12-11 00:25:54.239] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/18 for this capture window
+[2026-12-11 00:25:54.239] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/19 for this capture window
+[2026-12-11 00:25:54.239] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/20 for this capture window
+[2026-12-11 00:25:54.278] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/18 held for replay (never released)
+[2026-12-11 00:25:54.278] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/17 held for replay (never released)
+[2026-12-11 00:25:54.278] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/19 held for replay (never released)
+[2026-12-11 00:25:54.278] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/20 held for replay (never released)
+[2026-12-11 00:25:54.503] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/21 for this capture window
+[2026-12-11 00:25:54.503] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/22 for this capture window
+[2026-12-11 00:25:54.503] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/23 for this capture window
+[2026-12-11 00:25:54.503] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/24 for this capture window
+[2026-12-11 00:25:54.546] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/23 held for replay (never released)
+[2026-12-11 00:25:54.546] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/22 held for replay (never released)
+[2026-12-11 00:25:54.546] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/21 held for replay (never released)
+[2026-12-11 00:25:54.546] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/24 held for replay (never released)
+[2026-12-11 00:25:54.774] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/25 for this capture window
+[2026-12-11 00:25:54.774] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/26 for this capture window
+[2026-12-11 00:25:54.774] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/27 for this capture window
+[2026-12-11 00:25:54.775] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/28 for this capture window
+[2026-12-11 00:25:54.814] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/26 held for replay (never released)
+[2026-12-11 00:25:54.814] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/25 held for replay (never released)
+[2026-12-11 00:25:54.814] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/27 held for replay (never released)
+[2026-12-11 00:25:54.814] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/28 held for replay (never released)
+[2026-12-11 00:25:55.090] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 3 into graph-private pool 3235826430/29 for this capture window
+[2026-12-11 00:25:55.090] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 2 into graph-private pool 3235826430/30 for this capture window
+[2026-12-11 00:25:55.090] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 0 into graph-private pool 3235826430/31 for this capture window
+[2026-12-11 00:25:55.090] [info] [:] ATEN_POOL_GUARD: routing ATen allocations on device 1 into graph-private pool 3235826430/32 for this capture window
+[2026-12-11 00:25:55.138] [info] [:] ATEN_POOL_GUARD: capture window ended on device 0; graph-private pool 3235826430/31 held for replay (never released)
+[2026-12-11 00:25:55.138] [info] [:] ATEN_POOL_GUARD: capture window ended on device 2; graph-private pool 3235826430/30 held for replay (never released)
+[2026-12-11 00:25:55.138] [info] [:] ATEN_POOL_GUARD: capture window ended on device 3; graph-private pool 3235826430/29 held for replay (never released)
+[2026-12-11 00:25:55.138] [info] [:] ATEN_POOL_GUARD: capture window ended on device 1; graph-private pool 3235826430/32 held for replay (never released)
+ load weights over! 31755.812406539917 ms 
+
+2026-12-11 00:26:02 - infinilm.llm.llm - INFO - Using Paged KV Cache with num_blocks=512
+2026-12-11 00:26:02 - infinilm.llm.llm - INFO - LLMEngine initialized with model at /private/zenghua/Qwen3-8B on device mars, enable_graph=True
+2026-12-11 00:26:02 - infinilm.llm.llm - INFO - AsyncLLMEngine started
+2026-12-11 00:26:02 - __main__ - INFO - Engine initialized with model at /private/zenghua/Qwen3-8B
+2026-12-11 00:26:02 - __main__ - INFO -   enable_graph: True
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8822 (Press CTRL+C to quit)
+INFO:     127.0.0.1:38376 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38378 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38378 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38382 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38384 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38392 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38396 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38398 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-11 00:26:39 - infinilm.llm.llm - INFO - AsyncLLMEngine stopped
+INFO:     Application shutdown complete.
+INFO:     Finished server process [685064]

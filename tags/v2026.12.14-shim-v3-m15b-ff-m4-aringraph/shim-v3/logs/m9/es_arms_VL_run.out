@@ -1,0 +1,12 @@
+=== leg VL: vendored mars vLLM offline engine 11:43:53 ===
+VL server pid=455380
+curl: /opt/conda/lib/libcurl.so.4: no version information available (required by curl)
+{"status": "ok", "arm": "VL"} <- health
+evalscope exit=0
+leg VL exit done
+tests/run_evalscope_arms.sh: line 30: 455380 Killed                  EVAL_VLLM_LATENCY_OUT=$W/artifacts/m9/es_vllm_latency.json nohup $PY $W/tests/eval_8b_server_vllm.py 8809 $W > logs/m9/es_legVL_server.log 2>&1
+-rw-r--r-- 1 root root 1048 Dec  9 11:46 /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_vllm_latency.json
+[eval8b-VL] gen 128 tok in 3.8s (decode 29.30 ms/tok, prefill 0.62 ms/tok)
+[eval8b-VL] gen 128 tok in 3.8s (decode 29.05 ms/tok, prefill 0.97 ms/tok)
+[eval8b-VL] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_vllm_latency.json: 10 reqs, 1280 tok, decode p50=28.9804 p90=29.301 ms/tok
+EVALSCOPE_LEGS_BP_VL_DONE

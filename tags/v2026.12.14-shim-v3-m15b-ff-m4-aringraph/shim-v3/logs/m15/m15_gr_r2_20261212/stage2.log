@@ -1,0 +1,10 @@
+== preflight 21:09:41
+preflight clean
+== R2' native server up (restored runtime) 21:09:46
+diag_served_model=Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[R2_native_m15_decode_ms_tok=19.2488]
+G-R R2': p50=19.248752209438585 band<=31.889 -> PASS
+M15_GR_DONE rc=0 21:12:47

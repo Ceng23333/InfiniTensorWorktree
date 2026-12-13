@@ -1,0 +1,2 @@
+{"iter": 1, "lever": "L-roll", "lever_kind": "source", "verdict": "accept", "metrics_before": {"cp_decode_ms_tok": 43.3267}, "metrics_after": {"cp_decode_ms_tok": 38.6788}, "paths_changed": ["vendored_vllm/m9_captured_paged.py"]}
+{"iter": 2, "lever": "L-appbatch", "lever_kind": "source", "verdict": "accept", "metrics_before": {"cp_decode_ms_tok": 38.6788}, "metrics_after": {"cp_decode_ms_tok": 38.6842}, "paths_changed": ["vendored_vllm/m9_captured_paged.py"]}

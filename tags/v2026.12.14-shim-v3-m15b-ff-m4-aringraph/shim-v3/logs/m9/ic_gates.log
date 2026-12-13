@@ -1,0 +1,44 @@
+=== ic 0.6B gm82 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 28 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 28 layers, canonical IL layout)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6328.80it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+[m8] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m8_vllm_paged_gm82.json
+[m8] G-M8-2 verdict: True
+=== ic 0.6B gm83 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 28 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 28 layers, canonical IL layout)
+[m8] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m8_vllm_paged_gm83.json
+[m8] G-M8-3 verdict: False (sharing True, match False, stats {'cow_events': 4, 'sharing_events': 8})
+=== ic 0.6B gm84 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 28 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 28 layers, canonical IL layout)
+[m8] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m8_vllm_paged_gm84.json
+[m8] G-M8-4: decode 193.95 ms/tok (prefill 0.27s)
+=== ic 8B gm81 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[m8] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m8_vllm_paged_gm81.json
+[m8] G-M8-1 verdict: True (kv True, argmax 8/8)
+=== ic 8B gm82 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+Terminated
+FAIL_gm82_8b
+=== ic 8B gm83 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[m8] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m8_vllm_paged_gm83.json
+[m8] G-M8-3 verdict: True (sharing True, match True, stats {'cow_events': 4, 'sharing_events': 8})
+=== ic 8B gm84 ===
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[m8] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m8_vllm_paged_gm84.json
+[m8] G-M8-4: decode 243.99 ms/tok (prefill 0.38s)
+IC_GATES_DONE

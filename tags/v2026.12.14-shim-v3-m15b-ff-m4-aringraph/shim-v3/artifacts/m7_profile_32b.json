@@ -1,0 +1,18 @@
+{
+ "model": "/private/zenghua/Qwen3-32B",
+ "layers": 56,
+ "new_tokens": 32,
+ "capture_s": 0.65,
+ "steps_profiled": 16,
+ "wall_ms_per_tok": 111.47,
+ "segment_ms_per_tok": {
+  "proj": 8.067,
+  "attn": 1.695,
+  "o": 8.643,
+  "mlp": 31.925
+ },
+ "segment_total_ms": 50.33,
+ "eager_stitch_ms_per_tok": 61.14,
+ "eager_fraction": 0.548,
+ "verdict": "OK"
+}

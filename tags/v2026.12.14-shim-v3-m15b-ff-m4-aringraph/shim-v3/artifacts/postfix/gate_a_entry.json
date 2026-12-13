@@ -1,0 +1,25 @@
+{
+ "gate": "Gate-A (v3 entry: HF modeling file read->parse->bind->ic-native run)",
+ "verdict": "PASS",
+ "provenance": {
+  "plan_file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py",
+  "plan_sha256": "ca9535e36ea4e689c76d7d753b91aec9ea00da837fbf223c8ea4c01a3b50cac0",
+  "ops": [
+   "arange",
+   "contiguous",
+   "reshape",
+   "transpose",
+   "view"
+  ],
+  "num_hidden_layers": 56
+ },
+ "prompt": "The capital of France is",
+ "text": "The capital of France is巴黎市长是谁؟这个问题的答案是什么样的呢喃喃喈々ażャ吽了一声🔤🔤🔤🔤🔤🔤🔤",
+ "argmax_eq": 1.0,
+ "mean_kl": 0.0024631437845528126,
+ "greedy_common_prefix": 29,
+ "greedy_total": 24,
+ "avg_pos_ms": 281.9,
+ "gen_s": 8.17,
+ "duration_s": 141.8
+}

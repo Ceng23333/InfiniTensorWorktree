@@ -1,0 +1,10 @@
+repair waiting for ladder campaign 21:39:34
+ladder done 21:46:34
+=== CP gen256 RETRY (timeout 3000s) 21:46:34 ===
+gen256 retry rc=124
+ROW: gen256 retry FAILED rc=124
+M11 waiting for ladder campaign 22:36:37
+ladder campaign done 22:36:37
+GATE_SUMMARY: {"rows": 13, "served": 8, "g1_ok": true, "cp_cells": 4, "g2_ok": false, "g3_ok": false, "g3_p50": null, "g4_vl_in2k128": 36.297}
+M11_GATE_FAILED rc=1 — no M11 arms run
+M11_CHAIN_EXIT=1

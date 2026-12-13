@@ -1,0 +1,54 @@
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[2026-12-09 11:16:04.935] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[eval8b-CP] decoder captured once at startup (partial=False, segments=290)
+[eval8b-CP] model+capture build 27s
+[eval8b-CP] ready in 27s, port 8807
+[eval8b-CP] gen 128 tok in 8.6s (decode 63.90 ms/tok, prefill 6.41 ms/tok)
+[eval8b-CP] gen 128 tok in 6.9s (decode 51.34 ms/tok, prefill 3.21 ms/tok)
+[eval8b-CP] gen 128 tok in 5.9s (decode 43.86 ms/tok, prefill 6.46 ms/tok)
+[eval8b-CP] gen 128 tok in 5.6s (decode 41.61 ms/tok, prefill 4.38 ms/tok)
+[eval8b-CP] gen 128 tok in 5.6s (decode 41.54 ms/tok, prefill 4.13 ms/tok)
+[eval8b-CP] gen 128 tok in 5.9s (decode 44.30 ms/tok, prefill 9.45 ms/tok)
+[eval8b-CP] gen 128 tok in 5.6s (decode 41.43 ms/tok, prefill 7.24 ms/tok)
+[eval8b-CP] gen 128 tok in 5.6s (decode 41.56 ms/tok, prefill 3.10 ms/tok)
+[eval8b-CP] gen 128 tok in 5.6s (decode 41.84 ms/tok, prefill 4.59 ms/tok)
+[eval8b-CP] gen 128 tok in 5.6s (decode 41.44 ms/tok, prefill 4.89 ms/tok)
+[eval8b-CP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_paged_latency.json: 10 reqs, 1280 tok, decode p50=41.8423 p90=63.9031 ms/tok
+[eval8b-CP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_paged_latency.json: 10 reqs, 1280 tok, decode p50=41.8423 p90=63.9031 ms/tok
+[11:17:30.966][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe3f7600000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe3fae00000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe3fe600000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe401e00000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe408e00000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe40fe00000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe416e00000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe41de00000
+[11:17:30.967][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe405e00000
+[11:17:30.968][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe41a600000
+[11:17:30.970][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe455e00000
+[11:17:30.970][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe448600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe463e00000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe42be00000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe40ce00000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe413600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe43a600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe459600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe421600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe42fe00000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe44b600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe467600000
+[11:17:30.971][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe43d600000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe46ee00000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe46b600000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe460e00000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe45d600000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe452e00000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe44ee00000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe444e00000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe440e00000
+[11:17:30.972][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe436e00000
+[11:17:30.973][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe433600000
+[11:17:30.973][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe428e00000
+[11:17:30.973][HCR][E]hc_memory.cpp            :1091: bad ptr 0x7fe425600000

@@ -1,0 +1,14 @@
+[selftest] OK   foreign wrap zero-copy (ptr + mutation)    
+[selftest] OK   strided foreign add vs torch               max|d|=0.00e+00 (tol 0.0001)
+[selftest] OK   ic-owned to_torch ptr identity             Tensor cuda:0
+[selftest] OK   torch->ic mutation visibility              got 7.0
+[selftest] OK   ic->torch mutation visibility              
+[selftest] OK   bf16 foreign mul vs torch                  max|d|=0.00e+00 (tol 0.01)
+[selftest] OK   bf16 dlpack roundtrip                      
+[selftest] OK   fp32 foreign matmul vs torch               max|d|=6.38e-03
+[selftest] OK   fp32 strided-foreign matmul vs torch       max|d|=5.47e-03 (tol 0.01)
+[selftest] OK   native add into foreign out                max|d|=0.00e+00
+[selftest] OK   strict use-after-release raises            
+[selftest] OK   service retains holder while registered    
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0

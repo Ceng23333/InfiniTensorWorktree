@@ -1,0 +1,59 @@
+{
+ "gate": "G-M4-3",
+ "verdict": "FAIL",
+ "eager_ms_tok": 79.1,
+ "replay_ms_tok": 3.4,
+ "speedup_vs_eager": 23.14,
+ "target_ms_tok": 222.0,
+ "replay_parity_with_eager": false,
+ "tokens_eager": [
+  108059,
+  7673,
+  24230,
+  39239,
+  21563,
+  110082,
+  105565,
+  109637,
+  99370,
+  104972,
+  26703,
+  108373,
+  103170,
+  97554,
+  105698
+ ],
+ "tokens_captured": [
+  31914,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419,
+  91419
+ ],
+ "alloc_free_replay": true,
+ "ic_alloc_delta": 0,
+ "capture_s": 0.23,
+ "segments": 41,
+ "duration_s": 49.2,
+ "m13_gate": {
+  "ok": false,
+  "history": {
+   "eager_ms_tok": 84.2,
+   "replay_ms_tok": 17.9,
+   "speedup_vs_eager": 4.71
+  },
+  "band_replay_max": 20.58,
+  "verdict": "FAIL"
+ }
+}

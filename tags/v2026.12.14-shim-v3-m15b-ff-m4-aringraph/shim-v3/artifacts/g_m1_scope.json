@@ -1,0 +1,22 @@
+{
+ "gate": "G-M1-3",
+ "verdict": "PASS",
+ "files": [
+  "__init__.py",
+  "tensor.py",
+  "cuda.py",
+  "selftest.py",
+  "memory/__init__.py",
+  "memory/static_cache.py",
+  "oracle.py",
+  "nn/__init__.py",
+  "nn/modules.py",
+  "nn/functional.py",
+  "hf/__init__.py",
+  "hf/models/__init__.py",
+  "hf/models/qwen3.py",
+  "services/__init__.py",
+  "services/foreign_stream.py"
+ ],
+ "hits": []
+}

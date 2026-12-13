@@ -1,0 +1,5 @@
+diag_served_model=/private/zenghua/Qwen3-8B
+diag_requests=10
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[VLprod_decode_ms_tok=14.0097]

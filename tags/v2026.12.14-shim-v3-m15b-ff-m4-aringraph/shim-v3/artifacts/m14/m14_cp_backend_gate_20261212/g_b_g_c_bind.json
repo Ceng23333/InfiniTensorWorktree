@@ -1,0 +1,42 @@
+{
+ "verdict": "PASS",
+ "wall_s": 167.2,
+ "checks": {
+  "g_b_sharded_loader": {
+   "ok": true,
+   "key_parity": {
+    "checkpoint_keys": 399,
+    "missing": [],
+    "unexpected": []
+   },
+   "reconstruction": {
+    "tensors_checked": 253,
+    "failures": []
+   },
+   "wall_s": 116.4
+  },
+  "g_c_bind_audit": {
+   "ok": true,
+   "hf_file": "/opt/conda/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py",
+   "drift": {}
+  },
+  "release": {
+   "ok": true,
+   "rel": {
+    "released": true,
+    "freed_gb_per_rank_was": [
+     5.1,
+     5.1,
+     5.1,
+     5.1
+    ],
+    "cards": [
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  }
+ }
+}

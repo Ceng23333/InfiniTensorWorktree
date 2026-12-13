@@ -1,0 +1,29 @@
+== preflight 20:13:41
+preflight clean
+server ready 20:15:04
+=== native fid128 (maxtok=128) 20:15:04 ===
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[BPprod_fid128_decode_ms_tok=28.8588]
+=== native in2k_128 (maxtok=128) 20:15:42 ===
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[BPprod_in2k_128_decode_ms_tok=38.2672]
+=== native in2k_512 (maxtok=512) 20:16:33 ===
+diag_errors=0
+diag_total_tokens=5120
+##autohelix[BPprod_in2k_512_decode_ms_tok=38.9877]
+=== native in4k_128 (maxtok=128) 20:19:54 ===
+diag_errors=0
+diag_total_tokens=1280
+##autohelix[BPprod_in4k_128_decode_ms_tok=46.0457]
+=== native in4k_512 (maxtok=512) 20:20:55 ===
+diag_errors=0
+diag_total_tokens=5120
+##autohelix[BPprod_in4k_512_decode_ms_tok=46.8536]
+== column done rc=0 20:25:05
+column_20261212/ p50= 28.858759660479123 reqs= 10 err= 0 tok= 1280
+column_20261212/ p50= 38.267236430285955 reqs= 10 err= 0 tok= 1280
+column_20261212/ p50= 38.987749620703454 reqs= 10 err= 0 tok= 5120
+column_20261212/ p50= 46.04570616007321 reqs= 10 err= 0 tok= 1280
+column_20261212/ p50= 46.853598004932394 reqs= 10 err= 0 tok= 5120

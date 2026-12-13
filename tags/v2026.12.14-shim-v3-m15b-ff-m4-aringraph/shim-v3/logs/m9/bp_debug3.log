@@ -1,0 +1,14 @@
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:01<00:04,  1.05s/it]                                                               Processing files:  20%|██        | 1/5 [00:01<00:04,  1.05s/it]Processing files:  40%|████      | 2/5 [00:03<00:06,  2.01s/it]                                                               Processing files:  40%|████      | 2/5 [00:03<00:06,  2.01s/it]Processing files:  60%|██████    | 3/5 [00:06<00:04,  2.18s/it]                                                               Processing files:  60%|██████    | 3/5 [00:06<00:04,  2.18s/it]Processing files:  80%|████████  | 4/5 [00:08<00:02,  2.08s/it]                                                               Processing files:  80%|████████  | 4/5 [00:08<00:02,  2.08s/it]Processing files: 100%|██████████| 5/5 [00:10<00:00,  2.26s/it]Processing files: 100%|██████████| 5/5 [00:10<00:00,  2.12s/it]
+Processing: model-00005-of-00005.safetensors
+Processing: model-00004-of-00005.safetensors
+Processing: model-00003-of-00005.safetensors
+Processing: model-00001-of-00005.safetensors
+Processing: model-00002-of-00005.safetensors
+ load weights over! 10793.732404708862 ms 
+
+build 15s
+TEXT: '  1\nThe\nThe\nC\nThe\nThe\nThe\nThe\nThe\nThe\nThe\n'
+BP_DEBUG3_DONE
+BP_DEBUG_EXIT=0

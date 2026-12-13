@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/private/zenghua/worktrees-xstream-20261207/shim-v3/tests/g_probe_f3_exit.py", line 29, in <module>
+    b.release()
+AttributeError: 'Tensor' object has no attribute 'release'

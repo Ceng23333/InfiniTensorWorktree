@@ -1,0 +1,12 @@
+{
+ "rank": 3,
+ "device": 7,
+ "subtests": {
+  "comm_init_rank": {
+   "rc": 2,
+   "ok": false
+  }
+ },
+ "mpi_rank": 0,
+ "mpi_size": 0
+}

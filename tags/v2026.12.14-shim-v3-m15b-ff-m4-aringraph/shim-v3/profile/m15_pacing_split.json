@@ -1,0 +1,21 @@
+{
+ "schema": "shim-pacing-split-1",
+ "trace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_shimprof/20261212223802/raw/shim_seam_fallback-853464.json",
+ "gemvt_wave_events": 18268,
+ "steps_estimated": 508,
+ "step_wall_median_ms": 108.005,
+ "step_wall_p90_ms": 132.975,
+ "step_wall_mean_ms": 116.651,
+ "request_boundaries_detected": 5,
+ "boundary_deltas_ms": [
+  551.5,
+  480.8,
+  514.4,
+  674.8,
+  451.2
+ ],
+ "client_observed_ms_tok": 182.1914,
+ "server_share_pct": 59.3,
+ "client_pacing_share_ms_tok_upper": 74.187,
+ "method_note": "server step clock = gemvt_wave every 36th event (per-layer cycle, B=1); boundary = delta >= 3x median step"
+}

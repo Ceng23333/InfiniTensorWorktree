@@ -1,0 +1,47 @@
+[watch] waiting for /private/zenghua/Qwen3-0.6B ...
+[watch] poll 2: cfg=0 weights=0 size=11422654
+[watch] poll 3: cfg=1 weights=1 size=52309636
+[watch] poll 4: cfg=1 weights=1 size=93367940
+[watch] poll 5: cfg=1 weights=1 size=133049988
+[watch] poll 6: cfg=1 weights=1 size=174239364
+[watch] poll 7: cfg=1 weights=1 size=214904452
+[watch] poll 8: cfg=1 weights=1 size=253111940
+[watch] poll 9: cfg=1 weights=1 size=293187204
+[watch] poll 10: cfg=1 weights=1 size=331361924
+[watch] poll 11: cfg=1 weights=1 size=369602180
+[watch] poll 12: cfg=1 weights=1 size=408399492
+[watch] poll 13: cfg=1 weights=1 size=447098500
+[watch] poll 14: cfg=1 weights=1 size=485142148
+[watch] poll 15: cfg=1 weights=1 size=525086340
+[watch] poll 16: cfg=1 weights=1 size=565882500
+[watch] poll 17: cfg=1 weights=1 size=603008644
+[watch] poll 18: cfg=1 weights=1 size=643935876
+[watch] poll 19: cfg=1 weights=1 size=690302596
+[watch] poll 20: cfg=1 weights=1 size=730672772
+[watch] poll 21: cfg=1 weights=1 size=770059908
+[watch] poll 22: cfg=1 weights=1 size=810397316
+[watch] poll 23: cfg=1 weights=1 size=853585540
+[watch] poll 24: cfg=1 weights=1 size=895069828
+[watch] poll 25: cfg=1 weights=1 size=937275012
+[watch] poll 26: cfg=1 weights=1 size=976170628
+[watch] poll 27: cfg=1 weights=1 size=1017523844
+[watch] poll 28: cfg=1 weights=1 size=1058614916
+[watch] poll 29: cfg=1 weights=1 size=1097936516
+[watch] poll 30: cfg=1 weights=1 size=1137716868
+[watch] poll 31: cfg=1 weights=1 size=1173270148
+[watch] poll 32: cfg=1 weights=1 size=1213509252
+[watch] poll 33: cfg=1 weights=1 size=1252404868
+[watch] poll 34: cfg=1 weights=1 size=1292217988
+[watch] poll 35: cfg=1 weights=1 size=1336913540
+[watch] poll 36: cfg=1 weights=1 size=1376071300
+[watch] poll 37: cfg=1 weights=1 size=1414213252
+[watch] poll 38: cfg=1 weights=1 size=1452191364
+[watch] poll 39: cfg=1 weights=1 size=1495772804
+[watch] poll 40: cfg=1 weights=1 size=1517510512
+[watch] poll 41: cfg=1 weights=1 size=1517510512
+[watch] poll 42: cfg=1 weights=1 size=1517510512
+[watch] SYNC READY
+[watch] num_hidden_layers=28
+s64_selftest EXIT=0
+[selftest] OK   allocator stats balance (200 cycles)       live 7168->7168, alloc 8->208, free 2->202
+[selftest] all 13 checks passed on cuda:0

@@ -1,0 +1,487 @@
+2026-12-09 15:34:45 - evalscope - [32mINFO[0m: Args: Task config is provided with CommandLine type.[0m
+2026-12-09 15:34:45 - evalscope - [32mINFO[0m: api_url is provided, setting eval_type to 'openai_api'.[0m
+2026-12-09 15:34:51 - evalscope - [32mINFO[0m: Running with native backend[0m
+2026-12-09 15:34:52 - evalscope - [32mINFO[0m: Dump task config to /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/evalscope_legBP_TP4/20261209_153451/configs/task_config.yaml[0m
+2026-12-09 15:34:52 - evalscope - [32mINFO[0m: {
+    "model_id": "qwen3-8b-legBP-tp4",
+    "model_args": {},
+    "model_task": "text_generation",
+    "chat_template": null,
+    "datasets": [
+        "general_qa"
+    ],
+    "dataset_args": {
+        "general_qa": {
+            "local_path": "/private/zenghua/evaldata/gsm8k200",
+            "prompt_template": "{question}\nAnswer directly with the final numeric value only (a single number), no explanation.",
+            "metric_list": [
+                "BLEU",
+                "Rouge"
+            ]
+        }
+    },
+    "dataset_dir": "/root/.cache/modelscope/hub/datasets",
+    "dataset_hub": "modelscope",
+    "repeats": 1,
+    "eval_type": "openai_api",
+    "eval_backend": "Native",
+    "eval_config": null,
+    "limit": 10,
+    "eval_batch_size": 8,
+    "use_cache": null,
+    "rerun_review": false,
+    "work_dir": "/private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/evalscope_legBP_TP4/20261209_153451",
+    "no_timestamp": false,
+    "enable_progress_tracker": false,
+    "ignore_errors": false,
+    "debug": false,
+    "dry_run": false,
+    "seed": 42,
+    "api_url": "http://127.0.0.1:8810/v1",
+    "api_key": "**********",
+    "timeout": null,
+    "stream": null,
+    "judge": {
+        "strategy": "auto",
+        "models": [],
+        "contract": {
+            "system_prompt": null,
+            "prompt_template": null,
+            "score_mapping": null,
+            "score_type": "pattern"
+        },
+        "repeats": 1,
+        "position_swap": "auto",
+        "aggregation": "mean",
+        "min_valid_judges": 1
+    },
+    "analysis_report": false,
+    "collect_perf": true,
+    "use_sandbox": false,
+    "sandbox_type": "docker",
+    "sandbox_manager_config": {},
+    "evalscope_version": "1.14.1",
+    "model": "qwen3-8b-legBP-tp4",
+    "generation_config": {
+        "batch_size": 8,
+        "max_tokens": 128,
+        "temperature": 0.0
+    },
+    "sandbox": {
+        "enabled": false,
+        "engine": "docker",
+        "default_config": {},
+        "manager_config": {},
+        "pool_size": null
+    },
+    "agent_config": null
+}[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]                                                           2026-12-09 15:34:52 - evalscope - [32mINFO[0m: Start loading benchmark dataset: general_qa[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Processing records:   0%|          | 0/10 [00:00<?, ?it/s][AProcessing records: 100%|██████████| 10/10 [00:00<00:00, 8097.11it/s]
+                                                           2026-12-09 15:34:52 - evalscope - [33mWARNING[0m: general_qa: 10 samples to evaluate (1 subset, --limit=10 per subset). Remove `--limit` for a formal evaluation.[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]                                                           2026-12-09 15:34:52 - evalscope - [32mINFO[0m: Subsets of general_qa: ['default'][0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-09 15:34:52 - evalscope - [32mINFO[0m: Loading model for prediction...[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-09 15:34:52 - evalscope - [32mINFO[0m: Creating model qwen3-8b-legBP-tp4 with eval_type=openai_api base_url=http://127.0.0.1:8810/v1, config={'retries': 5, 'retry_interval': 10, 'batch_size': 8, 'max_tokens': 128, 'temperature': 0.0, 'anthropic_cache_strategy': 'evaluation'}, model_args={}[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A                                                           
+                                                              [A2026-12-09 15:34:52 - evalscope - [32mINFO[0m: Model loaded successfully.[0m
+Running[eval]:   0%|          | 0/1 [00:00<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:00<?, ?it/s][A2026-12-09 15:34:57,101 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+/opt/conda/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-12-09 15:34:57,669 - openai._base_client - INFO: Retrying request in 0.420072 seconds (retry 1 of 2)
+                                                           
+                                                              [A2026-12-09 15:34:57 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:05<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:05<?, ?it/s][A                                                           
+                                                              [A2026-12-09 15:34:57 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:05<?, ?benchmark/s]
+Evaluating[general_qa]:   0%|          | 0/10 [00:05<?, ?it/s][A
+Evaluating[general_qa]:  10%|█         | 1/10 [00:06<00:54,  6.01s/it][A2026-12-09 15:35:01,707 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:01 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:09<?, ?benchmark/s]
+Evaluating[general_qa]:  10%|█         | 1/10 [00:09<00:54,  6.01s/it][A                                                           
+                                                                      [A2026-12-09 15:35:01 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:09<?, ?benchmark/s]
+Evaluating[general_qa]:  10%|█         | 1/10 [00:09<00:54,  6.01s/it][A
+Evaluating[general_qa]:  20%|██        | 2/10 [00:10<00:38,  4.83s/it][A2026-12-09 15:35:03,096 - openai._base_client - INFO: Retrying request in 0.993747 seconds (retry 2 of 2)
+2026-12-09 15:35:05,983 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:05 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:13<?, ?benchmark/s]
+Evaluating[general_qa]:  20%|██        | 2/10 [00:13<00:38,  4.83s/it][A                                                           
+                                                                      [A2026-12-09 15:35:05 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:13<?, ?benchmark/s]
+Evaluating[general_qa]:  20%|██        | 2/10 [00:13<00:38,  4.83s/it][A
+Evaluating[general_qa]:  30%|███       | 3/10 [00:14<00:31,  4.45s/it][A2026-12-09 15:35:10,352 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:10 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:18<?, ?benchmark/s]
+Evaluating[general_qa]:  30%|███       | 3/10 [00:18<00:31,  4.45s/it][A                                                           
+                                                                      [A2026-12-09 15:35:10 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:18<?, ?benchmark/s]
+Evaluating[general_qa]:  30%|███       | 3/10 [00:18<00:31,  4.45s/it][A
+Evaluating[general_qa]:  40%|████      | 4/10 [00:19<00:28,  4.67s/it][A2026-12-09 15:35:14,773 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:14 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:22<?, ?benchmark/s]
+Evaluating[general_qa]:  40%|████      | 4/10 [00:22<00:28,  4.67s/it][A                                                           
+                                                                      [A2026-12-09 15:35:14 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:22<?, ?benchmark/s]
+Evaluating[general_qa]:  40%|████      | 4/10 [00:22<00:28,  4.67s/it][A
+Evaluating[general_qa]:  50%|█████     | 5/10 [00:23<00:22,  4.43s/it][A2026-12-09 15:35:19,051 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:19 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:27<?, ?benchmark/s]
+Evaluating[general_qa]:  50%|█████     | 5/10 [00:26<00:22,  4.43s/it][A                                                           
+                                                                      [A2026-12-09 15:35:19 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:27<?, ?benchmark/s]
+Evaluating[general_qa]:  50%|█████     | 5/10 [00:26<00:22,  4.43s/it][A
+Evaluating[general_qa]:  60%|██████    | 6/10 [00:27<00:17,  4.28s/it][A2026-12-09 15:35:23,328 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:23 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:31<?, ?benchmark/s]
+Evaluating[general_qa]:  60%|██████    | 6/10 [00:31<00:17,  4.28s/it][A                                                           
+                                                                      [A2026-12-09 15:35:23 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:31<?, ?benchmark/s]
+Evaluating[general_qa]:  60%|██████    | 6/10 [00:31<00:17,  4.28s/it][A
+Evaluating[general_qa]:  70%|███████   | 7/10 [00:32<00:13,  4.52s/it][A2026-12-09 15:35:27,626 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:27 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:35<?, ?benchmark/s]
+Evaluating[general_qa]:  70%|███████   | 7/10 [00:35<00:13,  4.52s/it][A                                                           
+                                                                      [A2026-12-09 15:35:27 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:35<?, ?benchmark/s]
+Evaluating[general_qa]:  70%|███████   | 7/10 [00:35<00:13,  4.52s/it][A
+Evaluating[general_qa]:  80%|████████  | 8/10 [00:36<00:08,  4.35s/it][A2026-12-09 15:35:31,956 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:31 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:39<?, ?benchmark/s]
+Evaluating[general_qa]:  80%|████████  | 8/10 [00:39<00:08,  4.35s/it][A                                                           
+                                                                      [A2026-12-09 15:35:31 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:39<?, ?benchmark/s]
+Evaluating[general_qa]:  80%|████████  | 8/10 [00:39<00:08,  4.35s/it][A
+Evaluating[general_qa]:  90%|█████████ | 9/10 [00:40<00:04,  4.24s/it][A2026-12-09 15:35:36,351 - httpx2 - INFO: HTTP Request: POST http://127.0.0.1:8810/v1/chat/completions "HTTP/1.0 200 OK"
+                                                           
+                                                                      [A2026-12-09 15:35:36 - evalscope - [31mERROR[0m: Error calculating metric BLEU: 
+**********************************************************************
+  Resource 'punkt_tab' not found.
+  Please use the NLTK Downloader to obtain the resource:
+
+  >>> import nltk
+  >>> nltk.download('punkt_tab')
+
+  For more information see: https://www.nltk.org/data.html
+
+  Attempted to load 'tokenizers/punkt_tab/english/'
+
+  Searched in:
+    - '/root/nltk_data'
+    - '/opt/conda/nltk_data'
+    - '/opt/conda/share/nltk_data'
+    - '/opt/conda/lib/nltk_data'
+    - '/usr/share/nltk_data'
+    - '/usr/local/share/nltk_data'
+    - '/usr/lib/nltk_data'
+    - '/usr/local/lib/nltk_data'
+**********************************************************************
+[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]
+Evaluating[general_qa]:  90%|█████████ | 9/10 [00:44<00:04,  4.24s/it][A                                                           
+                                                                      [A2026-12-09 15:35:36 - evalscope - [31mERROR[0m: Error calculating metric Rouge: cannot import name 'tokenizers' from 'rouge_score' (/opt/conda/lib/python3.10/site-packages/rouge_score/__init__.py)[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]
+Evaluating[general_qa]:  90%|█████████ | 9/10 [00:44<00:04,  4.24s/it][A
+Evaluating[general_qa]: 100%|██████████| 10/10 [00:44<00:00,  4.25s/it][A                                                           
+                                                                       [A2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Evaluating[general_qa] 100%| 10/10 [Elapsed: 00:44 < Remaining: 00:00,  4.25s/it][0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]
+Evaluating[general_qa]: 100%|██████████| 10/10 [00:44<00:00,  4.25s/it][AEvaluating[general_qa]: 100%|██████████| 10/10 [00:44<00:00,  4.43s/it]
+                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: general_qa: predictions complete, aggregating scores...[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Aggregating scores for subset: default[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Generating report...[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: 
+general_qa report table:
+┌────────────────────┬────────────┬────────────────────────────────┬──────────┬───────┬─────────┐
+│ Model              │ Dataset    │ Metric                         │ Subset   │   Num │ Score   │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 1              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 2              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 3              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 4              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 1 · Recall    │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 1 · Precision │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 1 · F1        │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 2 · Recall    │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 2 · Precision │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 2 · F1        │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · L · Recall           │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · L · Precision        │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · L · F1               │ default  │    10 │ 0%      │
+└────────────────────┴────────────┴────────────────────────────────┴──────────┴───────┴─────────┘ 
+[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Skipping report analysis (`analysis_report=False`).[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Dump report to: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/evalscope_legBP_TP4/20261209_153451/reports/qwen3-8b-legBP-tp4/general_qa.json 
+[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: 
+general_qa perf table:
+Model               Dataset       Num  Avg Lat    Avg TTFT    Avg TPOT    Avg Thpt      Avg In    Avg Out
+------------------  ----------  -----  ---------  ----------  ----------  ----------  --------  ---------
+qwen3-8b-legBP-tp4  General-QA     10  22.688 s   —           —           5.64 tok/s        63        128
+[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]                                                           2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Benchmark general_qa evaluation finished.[0m
+Running[eval]:   0%|          | 0/1 [00:44<?, ?benchmark/s]Running[eval]: 100%|██████████| 1/1 [00:44<00:00, 44.34s/benchmark]                                                                   2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Running[eval] 100%| 1/1 [Elapsed: 00:44 < Remaining: 00:00, 44.34s/benchmark][0m
+Running[eval]: 100%|██████████| 1/1 [00:44<00:00, 44.34s/benchmark]Running[eval]: 100%|██████████| 1/1 [00:44<00:00, 44.34s/benchmark]
+2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Overall report table: 
+┌────────────────────┬────────────┬────────────────────────────────┬──────────┬───────┬─────────┐
+│ Model              │ Dataset    │ Metric                         │ Subset   │   Num │ Score   │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 1              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 2              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 3              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ BLEU ↑ · n-gram 4              │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 1 · Recall    │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 1 · Precision │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 1 · F1        │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 2 · Recall    │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 2 · Precision │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · n-gram 2 · F1        │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · L · Recall           │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · L · Precision        │ default  │    10 │ 0%      │
+├────────────────────┼────────────┼────────────────────────────────┼──────────┼───────┼─────────┤
+│ qwen3-8b-legBP-tp4 │ General-QA │ ROUGE ↑ · L · F1               │ default  │    10 │ 0%      │
+└────────────────────┴────────────┴────────────────────────────────┴──────────┴───────┴─────────┘ 
+[0m
+2026-12-09 15:35:36 - evalscope - [32mINFO[0m: Overall perf table: 
+Model               Dataset       Num  Avg Lat    Avg TTFT    Avg TPOT    Avg Thpt      Avg In    Avg Out
+------------------  ----------  -----  ---------  ----------  ----------  ----------  --------  ---------
+qwen3-8b-legBP-tp4  General-QA     10  22.688 s   —           —           5.64 tok/s        63        128 
+[0m
+2026-12-09 15:35:36 - evalscope - [32mINFO[0m: HTML report generated: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/evalscope_legBP_TP4/20261209_153451/reports/report.html[0m
+2026-12-09 15:35:37 - evalscope - [32mINFO[0m: Finished evaluation for qwen3-8b-legBP-tp4 on ['general_qa'][0m
+2026-12-09 15:35:37 - evalscope - [32mINFO[0m: Output directory: /private/zenghua/worktrees-xstream-20261207/shim-v3/workdir/evalscope_legBP_TP4/20261209_153451[0m

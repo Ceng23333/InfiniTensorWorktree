@@ -1,0 +1,8 @@
+[probeI] M=1: raw-ic/ic vs torch-copy-module  7.5391e-01
+[probeI] M=1: module(ic-view) vs module(torch) 1.0385e+34
+[probeI] M=1: module(torch) vs functional     nan
+[probeI] M=1: norms raw=5.966 mod-ic=4.015 mod-torch=2.328
+[probeI] M=5: raw-ic/ic vs torch-copy-module  9.0234e-01
+[probeI] M=5: module(ic-view) vs module(torch) inf
+[probeI] M=5: module(torch) vs functional     1.6615e+35
+[probeI] M=5: norms raw=13.938 mod-ic=7.672 mod-torch=5.015

@@ -1,0 +1,18 @@
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[eval8b-CP] decoder captured once at startup (partial=False, segments=74)
+[eval8b-CP] model+capture build 42s
+[eval8b-CP] ready in 42s, port 8807
+[eval8b-CP] gen 128 tok in 6.1s (decode 44.60 ms/tok, prefill 5.87 ms/tok)
+[eval8b-CP] gen 128 tok in 4.0s (decode 28.82 ms/tok, prefill 10.35 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.07 ms/tok, prefill 4.85 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.05 ms/tok, prefill 7.25 ms/tok)
+[eval8b-CP] gen 128 tok in 4.2s (decode 30.40 ms/tok, prefill 3.02 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.12 ms/tok, prefill 4.98 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.10 ms/tok, prefill 6.51 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.05 ms/tok, prefill 4.16 ms/tok)
+[eval8b-CP] gen 128 tok in 3.2s (decode 22.16 ms/tok, prefill 3.11 ms/tok)
+[eval8b-CP] gen 128 tok in 3.1s (decode 22.04 ms/tok, prefill 4.60 ms/tok)
+[eval8b-CP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CP_P1_fid128.latency.json: 10 reqs, 1280 tok, decode p50=22.1229 p90=44.6005 ms/tok
+[eval8b-CP] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/matrix_full_20261210/CP_P1_fid128.latency.json: 10 reqs, 1280 tok, decode p50=22.1229 p90=44.6005 ms/tok

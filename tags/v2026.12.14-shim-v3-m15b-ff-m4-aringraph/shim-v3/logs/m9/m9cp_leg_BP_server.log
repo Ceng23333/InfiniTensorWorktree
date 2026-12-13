@@ -1,0 +1,30 @@
+(Tracer): 20:58:35 [INFO ] =====Name Enable=====
+hctxAutoStart called! 
+hcToolsExtPid_UsedPort:558772-41071
+Tracer client send Connect Ack: 0, pid: 558772
+(Tracer): 20:58:42 [INFO ] Rpc connection established!
+(Tracer): 20:58:42 [INFO ] Successfully sent file info for pid: 558772
+Interact with tools, pid: 558772
+ load weights ......
+Found index file: /private/zenghua/Qwen3-8B/model.safetensors.index.json. Loading shards by index.
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]                                                       Processing: model-00002-of-00005.safetensors
+Processing files:   0%|          | 0/5 [00:00<?, ?it/s]Processing files:  20%|██        | 1/5 [00:07<00:28,  7.07s/it]                                                               Processing: model-00003-of-00005.safetensors
+Processing files:  20%|██        | 1/5 [00:07<00:28,  7.07s/it]Processing files:  40%|████      | 2/5 [00:14<00:21,  7.13s/it]                                                               Processing: model-00004-of-00005.safetensors
+Processing files:  40%|████      | 2/5 [00:14<00:21,  7.13s/it]Processing files:  60%|██████    | 3/5 [00:19<00:12,  6.16s/it]                                                               Processing: model-00005-of-00005.safetensors
+Processing files:  60%|██████    | 3/5 [00:19<00:12,  6.16s/it]Processing files:  80%|████████  | 4/5 [00:21<00:04,  4.44s/it]                                                               Processing: model-00001-of-00005.safetensors
+Processing files:  80%|████████  | 4/5 [00:21<00:04,  4.44s/it]Processing files: 100%|██████████| 5/5 [00:26<00:00,  4.89s/it]Processing files: 100%|██████████| 5/5 [00:26<00:00,  5.35s/it]
+ load weights over! 26941.094636917114 ms 
+
+[eval8b-BP] warmup gen 4 tok: '2, 2'
+[eval8b-BP] engine+weights ready 34s (paged blocks=64 bs=256)
+[eval8b-BP] ready in 34s, port 8812
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.39 ms/tok, prefill 0.85 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.78 ms/tok, prefill 0.69 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.35 ms/tok, prefill 0.65 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.78 ms/tok, prefill 0.36 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.30 ms/tok, prefill 1.56 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.79 ms/tok, prefill 0.56 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.46 ms/tok, prefill 1.12 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.75 ms/tok, prefill 0.37 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.56 ms/tok, prefill 0.66 ms/tok)
+[eval8b-BP] gen 128 tok in 4.6s (decode 35.49 ms/tok, prefill 0.95 ms/tok)

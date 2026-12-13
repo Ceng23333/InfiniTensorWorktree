@@ -1,0 +1,9 @@
+[2026-12-08 16:25:00.229] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[g-m4-3] loaded 56L (27s) | prompt 5 tok | new 4
+[g-m4-3] eager static: [31914, 108059, 7673, 24230] | 85.1 ms/tok (1.0s)
+[g-m4-3] capture: 0.1s | states READY=32/32
+[dbg] q4s (8, 1, 64, 1, 128) cos (1, 1, 1, 128) q_rot (8, 1, 64, 1, 128)
+[g-m4-3] replay step1 token 91419 (eager: 108059) | h_norm=2.457e+04 logits_max=6.000e+00 logits_nan=0
+[g-m4-3] attn_out0 norm=2.968e+00 h norm mid=2.457e+04
+[dbg] q4s (8, 1, 64, 1, 128) cos (1, 1, 1, 128) q_rot (8, 1, 64, 1, 128)
+[dbg] q4s (8, 1, 64, 1, 128) cos (1, 1, 1, 128) q_rot (8, 1, 64, 1, 128)

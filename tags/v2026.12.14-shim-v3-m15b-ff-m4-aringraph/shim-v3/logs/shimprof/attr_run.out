@@ -1,0 +1,14 @@
+{
+ "top_path": "L-stitch",
+ "status": "confirmed",
+ "phases": {
+  "attention_ms": 0.0,
+  "gemv_gemm_ms": 2.18,
+  "copy_ms": 1.236,
+  "elementwise_reduce_ms": 1.355,
+  "other_kernel_ms": 0.216,
+  "host_submit_ms": 10.142,
+  "sync_ms": 2.55,
+  "gap_ms": 32.159
+ }
+}

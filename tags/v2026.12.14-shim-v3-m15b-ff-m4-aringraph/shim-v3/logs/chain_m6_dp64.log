@@ -1,0 +1,26 @@
+run 1: already PASS (skipped)
+run 2: already PASS (skipped)
+run 3: already PASS (skipped)
+run 4: already PASS (skipped)
+run 5: already PASS (skipped)
+run 6: already PASS (skipped)
+run 7 exit=0 verdict="verdict": "PASS"
+run 8 exit=0 verdict="verdict": "PASS"
+run 9 exit=0 verdict="verdict": "PASS"
+run 10 exit=0 verdict="verdict": "PASS"
+run 11 exit=0 verdict="verdict": "PASS"
+run 12 exit=0 verdict="verdict": "PASS"
+run 13 exit=0 verdict="verdict": "PASS"
+run 14 exit=0 verdict="verdict": "PASS"
+run 15 exit=0 verdict="verdict": "PASS"
+run 16 exit=0 verdict="verdict": "PASS"
+run 17 exit=0 verdict="verdict": "PASS"
+run 18 exit=0 verdict="verdict": "PASS"
+run 19 exit=0 verdict="verdict": "PASS"
+run 20 exit=0 verdict="verdict": "PASS"
+TEARDOWN_X20: verdict-PASS 20/20 | exit-0 14/20
+DP64_EXIT=0
+[g-m4-3] replay step1 token 108059 (eager: 108059) | h_norm=1.126e+02 logits_max=1.356e+01 logits_nan=0
+[g-m4-3] attn_out0 norm=2.968e+00 h norm mid=1.126e+02
+[g-m4-3] captured replay: [108059, 7673, 24230, 39239, 21563, 110082, 105565, 109637, 99370, 104972, 26703, 108373, 103170, 97554, 105698] | 16.9 ms/tok
+[g-m4-3] verdict: PASS | replay 16.9 vs eager 64.6 ms/tok (3.82x) | parity=True alloc_free=True

@@ -1,0 +1,19 @@
+{
+ "gate": "G-M4-1",
+ "verdict": "PASS",
+ "checks": {
+  "ic_capture_READY": true,
+  "no_recording_left_active": true,
+  "ic_replay_tracks_input": true,
+  "ic_worst_abs_diff": 0.10338163375854492,
+  "ic_worst_rel": 0.006973596654016817,
+  "ic_replay_us": 585.5,
+  "ic_replay_alloc_free": true,
+  "torch_capture_READY": true,
+  "torch_replay_tracks_input": true,
+  "torch_worst_abs_diff": 0.0,
+  "torch_replay_us": 46.7,
+  "cancel_on_error_no_poison": true
+ },
+ "duration_s": 7.6
+}

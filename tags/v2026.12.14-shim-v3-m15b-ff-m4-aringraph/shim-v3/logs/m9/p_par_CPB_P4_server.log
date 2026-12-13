@@ -1,0 +1,18 @@
+[m8] shim-side ic pool bound FIRST: 64x256 x 36 layers
+[m8] vendored models built+loaded (paged & static)
+[m8] shim-side ic-owned pool already bound (64x256, 36 layers, canonical IL layout)
+[2026-12-09 16:32:35.652] [info] [:] Using InfiniRT C++ segmented graph runtime API for graph capture and replay.
+[eval8b-CPB] decoder captured once at startup (partial=False, segments=290)
+[eval8b-CPB] model+capture build 32s (conc=4)
+[eval8b-CPB] ready in 32s, port 8814, conc 4
+[eval8b-CPB] gen 128 tok e2e 28.0s (decode 215.86 ms/tok under load, step device 47.03 ms, admission 0.38s, occ@admit 1)
+[eval8b-CPB] gen 128 tok e2e 28.0s (decode 211.66 ms/tok under load, step device 48.42 ms, admission 0.91s, occ@admit 3)
+[eval8b-CPB] gen 128 tok e2e 28.0s (decode 209.46 ms/tok under load, step device 45.79 ms, admission 1.20s, occ@admit 4)
+[eval8b-CPB] gen 128 tok e2e 28.0s (decode 213.62 ms/tok under load, step device 67.41 ms, admission 0.66s, occ@admit 2)
+[eval8b-CPB] gen 128 tok e2e 24.0s (decode 183.21 ms/tok under load, step device 42.73 ms, admission 0.59s, occ@admit 2)
+[eval8b-CPB] gen 128 tok e2e 24.0s (decode 179.14 ms/tok under load, step device 42.53 ms, admission 1.10s, occ@admit 4)
+[eval8b-CPB] gen 128 tok e2e 24.0s (decode 181.29 ms/tok under load, step device 42.46 ms, admission 0.83s, occ@admit 3)
+[eval8b-CPB] gen 128 tok e2e 24.0s (decode 185.24 ms/tok under load, step device 50.79 ms, admission 0.33s, occ@admit 1)
+[eval8b-CPB] gen 128 tok e2e 11.1s (decode 84.48 ms/tok under load, step device 41.14 ms, admission 0.31s, occ@admit 1)
+[eval8b-CPB] gen 128 tok e2e 11.1s (decode 82.49 ms/tok under load, step device 41.09 ms, admission 0.56s, occ@admit 2)
+[eval8b-CPB] latency JSON -> /private/zenghua/worktrees-xstream-20261207/shim-v3/artifacts/m9/es_cp_parallel_P4.json: 10 reqs, 1280 tok, decode p50=185.2427 p90=215.8619 ms/tok, occ={4: 1024, 2: 256}
