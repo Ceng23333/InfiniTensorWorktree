@@ -151,3 +151,18 @@ stager and is now enforced, plus a hard 90 MB per-file stage guard. The trace
 remains in the EVIDENCE tarball (content-addressed by sha256 above) — pruned
 from git only. Tracked set re-staged: 587 regular files + 5 pointer files,
 manifest.git.md5 re-verified.
+
+
+## ADDENDUM 2 (2026-12-14 13:xx +08) — cleaned republish per CLEANING-RULES
+
+Operator-directed prune per CLEANING-RULES-freeze-convention-20261214.md
+(distill-then-prune + citation closure): root working papers (README-M*,
+CAMPAIGN-*, L3/L4/F3 chases, TAKEOVER, TRACE-DIFF, TP4-RESULT, executed
+PLAN-levers), historical notes/ results (quickstarts/spec/arch/diff kept),
+and leg-campaign/ history pruned from the TAG TREE — citation closure
+rescued 44 cited files. Capability + verdict layers intact
+(code/tests/drivers/results/ledger/profile current-campaign docs).
+The tag was force-moved from 5375c0b564df956ad64a6f43ed76a272d0940003 to this commit per operator
+directive ("do clean and republish"); the prior commit remains reachable
+in history; nothing was destroyed remotely (evidence tarball sha256
+7d515a4f… on Lustre + parent tag unchanged).
