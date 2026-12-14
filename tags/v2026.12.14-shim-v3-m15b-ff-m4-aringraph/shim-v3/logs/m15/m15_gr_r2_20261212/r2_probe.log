@@ -1,5 +1,0 @@
-diag_served_model=Qwen3-8B
-diag_requests=10
-diag_errors=0
-diag_total_tokens=1280
-##autohelix[R2_native_m15_decode_ms_tok=19.2488]

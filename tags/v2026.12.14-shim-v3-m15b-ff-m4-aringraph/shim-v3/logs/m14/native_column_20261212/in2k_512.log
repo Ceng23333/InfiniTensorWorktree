@@ -1,5 +1,0 @@
-diag_served_model=Qwen3-8B
-diag_requests=10
-diag_errors=0
-diag_total_tokens=5120
-##autohelix[BPprod_in2k_512_decode_ms_tok=38.9877]

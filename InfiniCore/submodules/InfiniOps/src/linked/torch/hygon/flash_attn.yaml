@@ -1,2 +1,0 @@
-python_distribution_package: flash-attn
-library_glob: flash_attn_2_cuda*.so

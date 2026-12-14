@@ -1,8 +1,0 @@
-{
- "steps_estimated": 508,
- "step_wall_median_ms": 108.005,
- "step_wall_p90_ms": 132.975,
- "request_boundaries_detected": 5,
- "server_share_pct": 59.3,
- "client_pacing_share_ms_tok_upper": 74.187
-}
