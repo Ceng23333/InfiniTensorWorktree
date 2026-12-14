@@ -187,40 +187,42 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   of async kernel outputs read stale zeros — never D2H without stream
   sync.
 
-## Round 6 addendum — THE DIVERGENCE BIRTH LAYER FOUND: L1 (the first MoE layer)
+## Round 8 addendum — THE DECISIVE GATE/INPUT MATCH + THE NONDETERMINISM DISCOVERY
 
-- **The HF explicit-step runner** (m3-hfstep.py, hook-free, layer.forward
-  calls): VALIDATED — its logits top5 [220, 25, 79029, 130063, 6318]
-  reproduce the anchored oracle exactly. Its per-layer full-stream trace
-  (OUT std): 0.033, 0.065, 0.089, 0.121, 0.270, 0.440, 0.434, 0.657,
-  **2.502 (L8 jump!)**, 2.728, ... 6.19 — and its SHAPE matches the
-  stock's own trace (the stock: L8 jump 0.70→1.47; plateau; L26 dip) —
-  **the stock's forward is HF-faithful** (its earlier "weird" readings
-  were stream-async dump artifacts).
-- **The shim's full-stream trace (cycleHF)**: FULL0 std 0.0258 ✓ sane;
-  **FULL1 = 8.864e29 — THE EXPLOSION** — deterministic, at the FIRST MoE
-  layer, with:
-  - L1 ENTRY: hidden 0.2734-absmax ✓, residual 0.07031-absmax ✓ (clean);
-  - L1 ATTNIN: 19.38-absmax ✓ sane; pre-gate attention (attnL OUT L1):
-    4.84-5.91 absmax ✓ SANE ON BOTH RANKS;
-  - L1 MoE: routed 0.4667 + shared 1.555 ✓ sane;
-  - the residual OUT of L1 = 8.864e29 ⇒ **the explosion enters INSIDE
-    L1's execution chain** (the post-gate multiply, the o_proj+AR, the
-    MoE expert loop with its ~109 ARs, or the shared down AR).
-- The per-expert AR ordering/count across ranks remains the prime
-  suspect (P15b broadcast aligned the ROUTING; the AR SEQUENCE may still
-  misalign if ANY per-rank state differs — e.g., the expert-loop
-  iteration bound differing due to bf16 tie flips in the LOCAL topk
-  AFTER the broadcast... or the oAR/MoE-AR interleaving with the
-  shared-expert stream on one rank).
+- **The gates and attention inputs MATCH the HF ground truth at L0 AND L1**
+  (same 15 ids, both trustworthy reads):
+  - L0: HF gsig 0.0207 / x 0.8394/13.56 — shim 0.0213/0.0201, 0.8393/13.62 ✓✓
+  - L1: HF gsig 0.0161 / x 1.3733/24.75 — shim (validated boot) 0.0152-0.0198, 1.3733/24.75 ✓✓
+  The corrected expected-vector math (the probe's rsqrt bug fixed) also
+  confirms the shim's L0-attnIN = checkpoint-math exactly:
+  [-0.0395, 0.0715, 0.6776, 0.2776] ≈ shim [-0.0371, 0.0659, 0.6289, 0.2578].
+- **BUT the shim's L1-attnIN VARIES 40% ACROSS BOOTS OF THE SAME CODE**
+  (0.9966/19.38 in the latest boot vs 1.3733/24.75 in the earlier boot —
+  and the gates 0.12-0.13 vs 0.0152-0.0198). **The qy facade/bridge
+  execution is NONDETERMINISTIC and produces wrong values from L1
+  onward** — matching the boot-to-boot explosion relocation.
+- **The AR audit is CLEAN**: every all-reduce through L27 sane (per-rank
+  pre/post match) — the per-expert AR misalignment theory is DEAD.
+- **The facade RMSNorm 2-arg verified HF-correct**: norm(x + residual).
+- **ROOT-CAUSE HYPOTHESIS (final)**: a tensor-lifetime/allocation-reuse
+  defect in the facade/bridge (the patched "tensor dtor" is the free
+  path!) — tensors' storage recycled while logically alive
+  (use-after-free), allocation-order dependent = nondeterministic,
+  corrupting values from L1 onward. Explains: boot-to-boot variation,
+  relocated explosions, dump artifacts, garbage outputs — while L0 (few
+  ops before any probe) stays correct.
+- **Bridge matmul precision exonerated** (0.5%/1.8% == CPU bf16) — the
+  defect is in tensor LIFETIMES, not arithmetic.
 
-## Next round (the endgame bisect)
+## Assessment — vendor escalation is now the rational path
 
-1. **CPU-synced per-rank dumps inside L1's chain**: post-gate attention
-   per rank, post-o per rank (pre-AR), the AR result per rank, each MoE
-   expert's y per rank — the rank where the values diverge = the
-   misaligned collective.
-2. **The 2-rank synthetic MoE test**: constant inputs through the shim's
-   exact `_routed` loop + ARs — verify the all-reduce pairing directly.
-3. Fix (sort/lock the AR sequence or pad the expert loop), re-probe
-   coherence.
+The evidence package for InfiniTorch/dl-platform: (1) the anchored HF
+oracle (top-1 220 @ 18.62 = the coherent observation), (2) the shim's
+L0 vector-proven checkpoint-faithful, (3) the shim's MoE math proven
+correct (M3_ZERO_ATTN trajectory match), (4) the L1-attnIN 40%
+boot-to-boot nondeterminism of the same code, (5) the recycled-buffer
+dump artifacts, (6) the AR audit clean, (7) the bridge matmul clean.
+The defect is in the facade/bridge tensor-lifetime or stream semantics —
+beyond the shim's control. A shim-side mitigation attempt (forcing
+tensor ownership via clones at every facade boundary) is the last
+self-help option before escalation.

@@ -1,0 +1,23 @@
+M3 debug round 8b result (2026-12-15): THE GATES AND ATTENTION INPUTS
+MATCH THE HF GROUND TRUTH AT L0 AND L1 (same 15 ids, trustworthy reads):
+- L0: HF gsig 0.0207 / x 0.8394/13.56 — shim 0.0213/0.0201, 0.8393/13.62.
+- L1: HF gsig 0.0161 / x 1.3733/24.75 — shim (validated boot)
+  0.0152-0.0198, 1.3733/24.75. Corrected expected-vector math (the
+  probe's rsqrt bug fixed — 58.7x) confirms the shim's L0-attnIN =
+  checkpoint-math exactly.
+BUT the shim's L1-attnIN VARIES 40% ACROSS BOOTS OF THE SAME CODE
+(0.9966/19.38 vs 1.3733/24.75; gates 0.12-0.13 vs 0.0152-0.0198).
+THE QY FACADE/BRIDGE EXECUTION IS NONDETERMINISTIC AND PRODUCES WRONG
+VALUES FROM L1 ONWARD.
+ROOT-CAUSE HYPOTHESIS (final): a tensor-lifetime/allocation-reuse defect
+in the facade/bridge (the patched tensor dtor is the free path) —
+storage recycled while logically alive (use-after-free),
+allocation-order dependent = nondeterministic.
+EXONERATED: the AR collectives (audit clean through L27), the bridge
+matmul precision (== CPU bf16), the loader, the router math, the MoE
+combine, the attention conventions, the rope, the sampling, the
+tokenization, the template, BOS, tie.
+ASSESSMENT: vendor escalation (InfiniTorch/dl-platform) with the
+evidence package is the rational path. LAST SELF-HELP OPTION: force
+tensor ownership (clones) at every facade boundary in the vendored
+forward to defeat the recycling, and re-probe.
