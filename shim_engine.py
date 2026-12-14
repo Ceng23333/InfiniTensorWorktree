@@ -88,7 +88,7 @@ def _tp4_worker_main(args):
     import vllm_compat_il as vc_il
     import infinitorch as _it
     import infinicore as _ic
-    from transformers import Qwen3Config
+    from transformers import AutoConfig
     conn = args["conn"]
     r = int(args["rank"])
     tp = int(args["tp"])
@@ -123,8 +123,8 @@ def _tp4_worker_main(args):
                 _log(f"DEC eos mismatch: bundle={_dec_bundle.eos_ids} "
                      f"engine={_EOS_IDS} (engine constant wins — recorded)")
         if hf_cfg is None:
-            from transformers import Qwen3Config
-            hf_cfg = Qwen3Config.from_pretrained(args["model_dir"])
+            hf_cfg = AutoConfig.from_pretrained(args["model_dir"],
+                                                trust_remote_code=True)
         # serve-surface gate (GG): BEFORE any device allocation / weight load,
         # classify the checkpoint — an unimplemented model fails here with
         # the kernel/feature list (fail-closed, GPU-silent, race-free vs the
@@ -1055,8 +1055,9 @@ class ShimInferEngine:
             from transformers import Qwen3MoeConfig as _QM
             hf_cfg = _QM.from_pretrained(model_dir)
         else:
-            from transformers import Qwen3Config
-            hf_cfg = Qwen3Config.from_pretrained(model_dir)
+            from transformers import AutoConfig
+            hf_cfg = AutoConfig.from_pretrained(model_dir,
+                                                trust_remote_code=True)
         if self._dec_bundle is not None:
             _log(f"DEC bundle kind={self._dec_bundle.kind} "
                  f"eos={self._dec_bundle.eos_ids} "
@@ -1073,7 +1074,7 @@ class ShimInferEngine:
                 # engine; fail-loud, no silent TP1 fallback — plan risk R-H').
                 self._init_tp4(config, hf_cfg, cache_config, num_blocks,
                                block_size, tp_requested)
-                self.model_type = "qwen3"
+                self.model_type = self.hf_config.get("model_type", "qwen3")
                 self.dtype = "bfloat16"
                 self.eos_token_id = self.tok.eos_token_id
                 _log(f"ShimInferEngine ready: instance=vllm TP={tp_requested} "
@@ -1105,7 +1106,10 @@ class ShimInferEngine:
                 max_len=4096, block_size=block_size)
             self._face.bind_vendored_model(
                 vendored_model=(self._dec_bundle.vendored_model
-                                if self._dec_bundle is not None else None))
+                                if self._dec_bundle is not None else
+                                ("vllm_minicpm5_model_v3"
+                                 if self.hf_config.get("model_type")
+                                 == "minicpm5_moe" else None)))
             m8.load_model_weights(self._face.model, model_dir)
             if os.environ.get("INFINITORCH_M15_E2", "1") == "1":
                 self._face.kernels.bind_from_pool(dev_idx=_DEV)
@@ -1132,7 +1136,7 @@ class ShimInferEngine:
             raise ValueError(f"INFINITORCH_M15_INSTANCE={self._instance!r} "
                              "not in {vllm, hf}")
 
-        self.model_type = "qwen3"
+        self.model_type = self.hf_config.get("model_type", "qwen3")
         self.dtype = "bfloat16"
         self.eos_token_id = self.tok.eos_token_id
         _log(f"ShimInferEngine ready: instance={self._instance} "
@@ -1262,6 +1266,9 @@ class ShimInferEngine:
         else:
             check_keys = [(f"model.layers.{li}.{sfx}", dim)
                           for li in sample for sfx, dim in _PLAN.items()]
+            check_keys = [k for k in check_keys if k[0] in weight_map]
+            if not check_keys:
+                raise RuntimeError("loader check: no sample keys present")
         ctx = _mp.get_context("spawn")
         conns = []
         procs = []
@@ -1295,8 +1302,7 @@ class ShimInferEngine:
         for key, dim in check_keys:
             shard_file = weight_map.get(key)
             if shard_file is None:
-                raise RuntimeError(
-                    f"loader check: {key} missing from checkpoint index")
+                continue  # M3: MoE layers lack the dense-mlp sample keys
             with safe_open(os.path.join(config.model_path, shard_file),
                            framework="pt") as f:
                 whole = f.get_tensor(key).to("cpu", _torch.float32)

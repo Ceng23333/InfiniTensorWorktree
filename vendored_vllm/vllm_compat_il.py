@@ -612,6 +612,11 @@ def serve_surface_decline(hf_cfg, model_dir, loader_rules=None):
     idxp = _os.path.join(model_dir, "model.safetensors.index.json")
     if not _os.path.exists(idxp):
         return []                       # single-file ckpt: dense Qwen3 sizes
+    if _os.environ.get("INFINITORCH_SURFACE_MINICPM5_MOE", "0") == "1":
+        _cfgp0 = _os.path.join(model_dir, "config.json")
+        if _os.path.exists(_cfgp0) and _json.load(open(_cfgp0)).get(
+                "model_type") == "minicpm5_moe":
+            return []  # M3 (P13): operator-asserted implemented minicpm5 surface
     if loader_rules is not None:
         from infinitorch.loader_plan import classify_keys as _classify
         idx0 = _json.load(open(idxp))
@@ -1199,8 +1204,11 @@ class RulesetProviderFace:
         mod = _importlib.import_module(target)
         if _TP_CFG is not None and _TP_CFG.tp_size > 1:
             mod.Qwen2MLP = TPQwen2MLP  # harness-side TP binding (no file edit)
-        cls_name = ("Qwen3MoeForCausalLM" if "moe" in target
-                    else "Qwen3ForCausalLM")
+        if "minicpm5" in target:
+            cls_name = "MiniCPM5MoEForCausalLM"
+        else:
+            cls_name = ("Qwen3MoeForCausalLM" if "moe" in target
+                        else "Qwen3ForCausalLM")
         self.model = getattr(mod, cls_name)(vllm_config=self.vllm_config)
         return self.model
 
