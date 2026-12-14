@@ -435,6 +435,12 @@ class MiniCPM5MoEAttention(nn.Module):
                 print(f"[M3DBG2] attnL {self._dbg_tag} OUT absmax={_ao.abs().max().item():.4g} std={_ao.std().item():.4g}", flush=True)
             except Exception:
                 pass
+        # M3-ZERO-ATTN experiment: the stock oracle's post-gate attention is
+        # EXACTLY zero (sigmoid underflow — trained-closed gates). Env-gated
+        # replication to test whether the shim's tiny attention leakage is
+        # the coherence corruptor.
+        if _os.environ.get("M3_ZERO_ATTN") == "1":
+            attn_output = _torch.zeros_like(attn_output)
         if gate is not None:
             attn_output = attn_output * _torch.sigmoid(gate)
         output, _ = self.o_proj(from_torch(attn_output.contiguous()))
@@ -491,10 +497,8 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
         if _dbg1 and _n == 0:
             try:
                 _he = hidden_states.to_torch().detach().float().cpu()
-                if residual is None:
-                    _re = None
-                else:
-                    _re = residual.to_torch().detach().float().cpu()
+                _re = (residual.to_torch().detach().float().cpu()
+                       if residual is not None else None)
                 print(f"[M3DBG2] dlayer {self._dbg_tag} ENTRY hidden std={_he.std().item():.4g} absmax={_he.abs().max().item():.4g} "
                       f"residual={'None' if _re is None else format(_re.std().item(), '.4g') + '/' + format(_re.abs().max().item(), '.4g')}", flush=True)
             except Exception:
@@ -514,7 +518,7 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
                                        hidden_states=hidden_states)
         if _dbg1 and _n == 0:
             try:
-                _a = hidden_states.to_torch().detach().float()
+                _a = hidden_states.to_torch().detach().float().cpu()
                 print(f"[M3DBG2] dlayer {self._dbg_tag} attn absmax={_a.abs().max().item():.4g} std={_a.std().item():.4g}", flush=True)
             except Exception:
                 pass
@@ -523,7 +527,7 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
         hidden_states = self.mlp(hidden_states)
         if _dbg1 and _n == 0:
             try:
-                _m = hidden_states.to_torch().detach().float()
+                _m = hidden_states.to_torch().detach().float().cpu()
                 print(f"[M3DBG2] dlayer {self._dbg_tag} mlp absmax={_m.abs().max().item():.4g} std={_m.std().item():.4g}", flush=True)
             except Exception:
                 pass

@@ -155,14 +155,50 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   prompts, base 10000, short==long factors), tie_word_embeddings off,
   branch-norm/residual conventions — ALL match.
 
-## Assessment
+## Round 4 addendum — the divergence localized to the MoE output (~1.5x)
 
-The shim's forward deviates from the stock by a systematic 1.5-4x
-over-contribution in the first MoE layers, but python-level probing of the
-bridge tensors has hit its reliability limit (facade buffer reuse corrupts
-late reads; in-place reads are only valid for the immediate consumer). The
-stock model itself, when instrumented the same way, would provide
-trustworthy layer-level numbers (torch-native buffers) — that comparison,
-plus a vendor escalation with the evidence package, is the rational path.
-The alternative — accepting "serves but quality degraded" for M3 — fails
-the campaign's coherence gate and is not acceptable.
+- **The stock's attention internals captured** (ATTNDBG + dl-component dumps,
+  BOS-16 anchor): L0/L1/L2 raw attention output (pre-gate) reads EXACTLY
+  0.0 — diagnosed as **stream-async stale reads of the qy attention kernel's
+  output** (the kernel lands later on another stream; D2H without stream
+  sync reads pre-kernel zeros). The stock's coherent output proves its real
+  attention is NOT zero — the zeros are instrumentation artifacts.
+- **Gate stats are REAL though** (computed pre-kernel): stock gatesig L0
+  0.019-0.023, **L1 0.40 (!!)**, L2 0.08 — per-layer varied, matching the
+  shim at L0 (0.021 ✓) but NOT at L1 (shim 0.0177 = 23x under stock 0.40).
+- **L1 attention input (x) fingerprint**: stock x_std 0.917 absmax 16.25;
+  rig 1.184/25.44; shim 1.373/24.75 — **three different values**; the
+  stock's is the coherent one. The stock's L0 res_std 0.0144 vs shim 0.0280
+  (2x) and rig 0.0279 (2x) — **the stock is the outlier AND the coherent
+  one — the divergence starts at L0's MLP/attention contributions.**
+- **L0 MLP branch fingerprint**: stock absmax 0.2734/std 0.01683 — **the
+  shim's tainted read (0.2637) actually MATCHES the stock (3.7%)**, while
+  the rig's fp32 value (0.4807) is 1.8x OFF — **the rig's L0 MLP is wrong**
+  (the rig is formally disqualified as an oracle).
+- **L1 MoE output fingerprint**: stock moeOUT absmax 1.023/std 0.0854 vs
+  shim combined (routed 0.4667 + shared 1.555) — **the shim's MoE output
+  runs ~1.5x above the stock** — the same systematic factor seen in the
+  residual table. THE 1.5x OVER-CONTRIBUTION IS LOCALIZED TO THE MoE
+  OUTPUT (routed and/or shared), with correct weights, correct routing
+  convention, and clean bridge matmuls.
+- **Oracle lifecycle hazard**: the oracle container exits after ~1 probe
+  when D2H-heavy dumps run inside generation; recovered via docker start +
+  the idempotent docker-cp patch (m3-stock-patch-full.py). ATTNDBG dumps
+  of async kernel outputs read stale zeros — never D2H without stream
+  sync.
+
+## Next round (final attack order)
+
+1. **MoE decomposition**: dump the stock's routed-vs-shared separately
+   (patch inside FusedMoE or before the shared add) and the shim's same —
+   isolate whether the 1.5x is in routed, shared, or both.
+2. **Router-logits fingerprint**: both engines' gate logits for token 0
+   (raw logits, pre-sigmoid) — a direct weight/path check.
+3. If routed diverges: per-expert output fingerprint (expert 3: shim vs
+   stock FusedMoE internal) — the FusedMoE's expert compute convention
+   (sigmoid scoring inside FusedMoE may differ from the shim's external
+   sigmoid+bias router — e.g., FusedMoE applies its own softmax/sigmoid
+   AND the bias differently).
+4. Fix the vendored MoE to mirror the STOCK FusedMoE's exact scoring
+   pipeline (it is the oracle's convention, not HF's, that defines
+   correctness for this campaign).

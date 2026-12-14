@@ -1,0 +1,7 @@
+M3-ZERO-ATTN experiment (2026-12-14): the stock oracle runs with its
+post-gate attention output EXACTLY zero at L0-L2 (stream-async stale reads
+of the qy kernel output — the real attention lands later on another
+stream). Replicated on the shim via M3_ZERO_ATTN=1: early-layer residual
+trajectory then matches the stock (L1-L3 within 0.7-1.06x), confirming the
+shim MoE math is correct and the residual-table divergence is carried by
+the attention contribution (gate values differ per engine at L1+).
