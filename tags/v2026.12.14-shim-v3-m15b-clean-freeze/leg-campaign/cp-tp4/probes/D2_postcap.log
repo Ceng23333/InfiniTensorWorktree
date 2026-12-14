@@ -1,0 +1,18 @@
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 3f9d15476a7b4c9398bfadf5f323de5a
+[tp4camp] loading HF reference on card 4 ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 6349.32it/s]
+[tp4camp] HF ref tokens: [12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315]
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r1] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+[tp4camp] graphs live per rank (gA/gB/gC): [[36, 36, 1], [36, 36, 1], [36, 36, 1], [36, 36, 1]] | load 25.1s capture 1.2s
+[tp4camp] TP4-eager tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315, 17689, 374, 24081, 13, 576, 6722, 315, 9856, 374, 19846, 13, 576, 6722, 315, 279, 25662, 374, 37741, 13, 576, 6722, 315, 32961, 374, 37169, 13, 576, 6722, 315, 33311, 374, 80701, 13, 576, 6722, 315, 29121, 374, 14168, 13, 576, 6722, 315, 34898, 374, 46287, 13, 576, 6722, 315, 27602, 374, 72176, 13, 576, 6722, 315, 33150, 5429, 374, 67289, 13, 576, 6722, 315, 42776, 374, 69595, 13, 576, 6722, 315, 23190, 374, 52082, 13, 576, 6722, 315, 31503, 374, 57858, 13, 576] (252.4 ms/tok)
+[tp4camp] TP4-captured tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315, 17689, 374, 24081, 13, 576, 6722, 315, 9856, 374, 19846, 13, 576, 6722, 315, 279, 25662, 374, 37741, 13, 576, 6722, 315, 32961, 374, 37169, 13, 576, 6722, 315, 33311, 374, 80701, 13, 576, 6722, 315, 29121, 374, 14168, 13, 576, 6722, 315, 34898, 374, 46287, 13, 576, 6722, 315, 27602, 374, 72176, 13, 576, 6722, 315, 33150, 5429, 374, 67289, 13, 576, 6722, 315, 42776, 374, 69595, 13, 576, 6722, 315, 23190, 374, 52082, 13, 576, 6722, 315, 31503, 374, 57858, 13, 576]
+[tp4camp] ms/tok captured: 80.5 (eager 252.4)
+[tp4camp] step ms p50 per rank: [78.19211296737194, 78.16286943852901, 78.1626608222723, 78.25168408453465]
+[tp4camp] captured-vs-eager first divergence: None | vs HF: 5 | min margin: 0.125
+[tp4camp] devtime (uncontended, ms per step): [(0, 9.11, 16.733), (1, 9.091, 16.707), (2, 9.092, 16.751), (3, 9.125, 17.084)]
+[tp4camp] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/probes/D2_postcap.json
+TP4 CAPTURED RESULT: PASS

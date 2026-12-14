@@ -1,0 +1,20 @@
+[tp4camp] measured module: /private/zenghua/worktrees-xstream-20261207/shim-v3/vendored_vllm/m9_tp4_captured.py md5 5c4a66928d2cff0bb241710006310522
+[tp4camp] loading HF reference on card 4 ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   7%|▋         | 27/399 [00:00<00:01, 257.99it/s]Loading weights:  13%|█▎        | 53/399 [00:00<00:01, 242.70it/s]Loading weights:  20%|█▉        | 78/399 [00:00<00:02, 155.23it/s]Loading weights:  26%|██▋       | 105/399 [00:00<00:01, 185.11it/s]Loading weights:  32%|███▏      | 127/399 [00:00<00:01, 166.72it/s]Loading weights:  37%|███▋      | 146/399 [00:00<00:01, 164.14it/s]Loading weights:  41%|████      | 164/399 [00:00<00:01, 159.40it/s]Loading weights:  47%|████▋     | 187/399 [00:01<00:01, 152.49it/s]Loading weights:  51%|█████     | 203/399 [00:01<00:01, 143.70it/s]Loading weights:  55%|█████▍    | 218/399 [00:01<00:01, 126.66it/s]Loading weights:  61%|██████    | 244/399 [00:01<00:01, 154.42it/s]Loading weights:  71%|███████   | 284/399 [00:01<00:00, 210.74it/s]Loading weights:  77%|███████▋  | 307/399 [00:01<00:00, 191.43it/s]Loading weights:  82%|████████▏ | 328/399 [00:01<00:00, 189.10it/s]Loading weights:  87%|████████▋ | 348/399 [00:02<00:00, 159.21it/s]Loading weights:  94%|█████████▍| 375/399 [00:02<00:00, 179.69it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 180.28it/s]
+[tp4camp] HF ref tokens: [12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625, 374, 12095, 13, 576, 6722, 315, 9625]
+[m9cap4 r0] graph validation (random-input): gA bad=0 gB bad=0 gC bad=0 (bad -> eager fallback)
+/opt/conda/lib/python3.10/site-packages/torch/cuda/graphs.py:130: UserWarning: The CUDA Graph is empty. This usually means that the graph was attempted to be captured on wrong device or stream. (Triggered internally at /workspace/framework/hcPytorch/aten/src/ATen/cuda/CUDAGraph.cpp:145.)
+  super().capture_end()
+[m9cap4 r1] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[m9cap4 r2] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[m9cap4 r3] graph validation (random-input): gA bad=36 gB bad=36 gC bad=1 (bad -> eager fallback)
+[tp4camp] graphs live per rank (gA/gB/gC): [[36, 36, 1], [0, 0, 0], [0, 0, 0], [0, 0, 0]] | load 26.6s capture 1.0s
+[tp4camp] TP4-eager tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315, 17689, 374, 24081, 13, 576, 6722, 315, 9856, 374, 19846, 13, 576, 6722, 315, 279, 25662, 374, 37741, 13, 576, 6722, 315, 32961, 374, 37169, 13, 576, 6722, 315, 33311, 374, 80701, 13, 576, 6722, 315] (249.4 ms/tok)
+[tp4camp] TP4-captured tokens: [12095, 13, 576, 6722, 315, 15344, 374, 21718, 13, 576, 6722, 315, 17689, 374, 24081, 13, 576, 6722, 315, 9856, 374, 19846, 13, 576, 6722, 315, 279, 25662, 374, 37741, 13, 576, 6722, 315, 32961, 374, 37169, 13, 576, 6722, 315, 33311, 374, 80701, 13, 576, 6722, 315]
+[tp4camp] ms/tok captured: 175.5 (eager 249.4)
+[tp4camp] step ms p50 per rank: [160.89203022420406, 160.9501987695694, 161.06719337403774, 160.98820976912975]
+[tp4camp] captured-vs-eager first divergence: None | vs HF: 5 | min margin: 0.125
+[tp4camp] devtime (uncontended, ms per step): [(0, 9.207, 16.887), (1, 0.0, 77.751), (2, 0.0, 76.59), (3, 0.0, 75.786)]
+[tp4camp] saved /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/probes/D1_dev.json
+TP4 CAPTURED RESULT: PASS

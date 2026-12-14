@@ -1,0 +1,94 @@
+{
+ "schema": "autohelix-attribution (shim-tp4-8b, rank2 re-rank after iter-1 + procspine observation)",
+ "campaign_id": "shim-tp4-8b",
+ "written": "2026-12-13T01:56+08",
+ "top_path": "none \u2014 FLOOR ARM recorded 2026-12-13 04:1x",
+ "top_path_status": "floor",
+ "re_rank": "FLOOR ARM (plan stop arm 2) RECORDED: bounded lever list exhausted \u2014 L-stitch-TP thin (clone barriers model-file frozen, F-M8-P1-3), L-vocabshard sub-noise by ceiling (logits GEMM 0.751ms CUDA/step; sharding saves <=0.6ms, 7x below the +-2.7% band); the structural owner is host dispatch (facade op-ladder, ~120-140ms/step) = facade-fusion PROJECT scale (TP1 ruling) or WD. Six iterations: 697/766 -> 215.75 -> 205.79 -> 193.57 -> 165.85 -> 163.81 ms/tok (0.91x the traced TP1 ref 180.72; 8.6x native). Loop parks; ledger clean (6 records).",
+ "attribution_source": "W0 mechanism study (PLAN-M15b) + iter-1 threads measurements (697.23/766.49, ledger iter 1) + procspine first observation 219.5138 (detached_procs3_014647.txt, tool-routed retrieval pending) + m9_parallel collective-seam design (backend swap anticipated)",
+ "hypotheses": {
+  "H1": {
+   "status": "confirmed",
+   "evidence_ms_per_tok": null,
+   "note": "per-rank dispatch \u2014 now PARALLEL across rank processes (GIL serialization removed by L-procspine)"
+  },
+  "H2": {
+   "status": "blocked-vendor-rebuild",
+   "evidence_ms_per_tok": null,
+   "note": "score-math fallback; WD-gated"
+  },
+  "H3": {
+   "status": "needs-attribution",
+   "evidence_ms_per_tok": null,
+   "note": "pool copies per rank; P3 vertex"
+  },
+  "H4": {
+   "status": "needs-attribution",
+   "evidence_ms_per_tok": null,
+   "note": "allreduce share now over torch.distributed nccl; P3 vertex + L-syncbarrier candidate"
+  },
+  "H5": {
+   "status": "needs-attribution",
+   "evidence_ms_per_tok": null,
+   "note": "per-rank pacing split pending"
+  },
+  "H6": {
+   "status": "blocked-vendor-rebuild",
+   "evidence_ms_per_tok": null,
+   "note": "E2 kernel arm WD-gated"
+  },
+  "H7": {
+   "status": "confirmed",
+   "evidence_ms_per_tok": null,
+   "note": "dispatch duplication: threads-mode 3.8x regression measured; processes-mode \u221271% vs threads \u2014 mechanism settled; residual above-TP1 gap (~39 ms/tok) attributed to allreduce + IPC + per-op sync barrier (candidates L-syncbarrier/L-ranksync)"
+  }
+ },
+ "next_lever": "BOUNDED LIST NOW EMPTY: L-stitch-TP assessed thin (copy_ churn \u2014 the material clone barriers are model-file frozen F-M8-P1-3), L-vocabshard assessed sub-noise (logits GEMM 0.751ms CUDA per step; sharding saves ~0.6ms << the +-2.7% noise). The structural owner (host dispatch, ~120-140ms/step) = the facade op-ladder = facade-fusion PROJECT scale (the TP1 ruling stands) or WD \u2014 operator decisions. FLOOR ARM next unless the operator re-arms with the project.",
+ "provenance": {
+  "loader_check": "M12 bitwise gate: coordinator-computed checkpoint-slice hashes vs worker shard hashes (process mode)",
+  "votes": "cross-rank vote equality enforced per step",
+  "transport": "torch.distributed nccl (m9ccl uid-file cross-process bootstrap SEGFAULTS on this stack \u2014 bisected all-4-together, recorded)",
+  "runtime_integrity": "_infinicore 5a50787a restored state; pure-python lever"
+ },
+ "vertex": {
+  "instrument": "torch.profiler single profiled decode step (TP_PROF at n=33, rank 0), T=1, 72 allreduces",
+  "self_cuda_top": {
+   "nccl_all_reduce_72": "25.530ms (58.3%)",
+   "aten_copy_1121": "6.172ms",
+   "aten_mm_253": "4.133ms",
+   "aten_mul_614": "2.627ms",
+   "logits_gemm_b16gemvt_wave_1": "0.751ms"
+  },
+  "host_cpu_top": {
+   "aten_copy_": "35.542ms CPU total",
+   "aten_mul": "19.086ms",
+   "aten_mm": "13.387ms",
+   "record_param_comms": "9.983ms",
+   "aten_add": "12.545ms",
+   "aten_mean": "7.216ms"
+  },
+  "phase": {
+   "fwd": "~220ms",
+   "step_end_sync": "0.75-3.24ms",
+   "argmax": "~0.5ms"
+  },
+  "implication": "AR lockstep tax (25.5ms) ~= the whole residual vs TP1 (25.07ms) \u2014 host dispatch reduction shrinks BOTH the wall and the peer-drift that feeds the tax"
+ },
+ "ff_m1": {
+  "status": "PASS \u2014 gates green on all 4 ranks (2026-12-13 12:5x)",
+  "gates": {
+   "G1 op-order replication": "piecewise-eager tokens == face.step tokens (4 ranks x 2 spans)",
+   "G2 parity": "captured token == eager token, 3 trials x 4 ranks, TRUE; logits bitwise FALSE (near-tie class \u2014 recorded, not gated; the M15 v-1 precedent)",
+   "G3 replay wall": "20.033 ms/step vs eager 170.219 ms/step = 8.5x (identical across ranks)"
+  },
+  "mechanism": "72 per-layer segment graphs (pre/post per layer) on a shared graph pool + per-rank capture stream (F-M9-14) + ARs eager between replays + sync-before-collective",
+  "fixes_en_route": [
+   "nccl-in-capture not supported (probe) -> ARs eager",
+   "from_torch ic-runtime C calls not capture-safe -> capture-mode wrapper-free regions",
+   "rope D2H tolist not capture-safe -> host-known capture position",
+   "capture-read tensors must be non-legacy-stream allocated (warm-stream discipline)",
+   "PG-init resets torch current device -> re-set after"
+  ],
+  "proto": "tests/ff_capture_proto.py (standalone; the serving integration is FF-M2)"
+ }
+}

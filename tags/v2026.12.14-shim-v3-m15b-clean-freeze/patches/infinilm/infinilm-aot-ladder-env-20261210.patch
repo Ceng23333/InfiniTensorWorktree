@@ -1,0 +1,50 @@
+--- a/infinilm/compile/env.py
++++ b/infinilm/compile/env.py
+@@ -154,16 +154,44 @@
+     return default
+ 
+ 
++_AOT_CFG_WARNED = False
++
++
+ def moe_aot_step_max_tokens() -> int:
+-    """Largest MoE/piecewise AOT bucket (shape-gate ceiling)."""
++    """Largest MoE/piecewise AOT bucket (shape-gate ceiling).
++
++    Default: bench-frozen ``_MOE_AOT_STEP_LADDER_MAX`` (4096). Optional
++    ``INFINI_AOT_STEP_MAX`` override (M11 ``L-ladder-tune``); unset env means
++    the shipped value — behavior is identical when unset.
++    """
++    global _AOT_CFG_WARNED
++    raw = (os.environ.get("INFINI_AOT_STEP_MAX") or "").strip()
++    if raw:
++        if not _AOT_CFG_WARNED:
++            logger.warning(
++                "AOT step ladder overridden by env: INFINI_AOT_STEP_MAX=%s", raw
++            )
++            _AOT_CFG_WARNED = True
++        return max(1, int(raw))
+     return _MOE_AOT_STEP_LADDER_MAX
+ 
+ 
+ def moe_aot_step_token_ladder() -> Tuple[int, ...]:
+-    """MoE/piecewise AOT bucket sizes (powers of two through 4096)."""
++    """MoE/piecewise AOT bucket sizes (powers of two through 4096 by default).
++
++    Optional ``INFINI_AOT_STEP_LADDER`` override: comma-separated sizes, e.g.
++    ``256,512,1024,2048,4096``; unset env means the shipped ladder unchanged.
++    """
++    raw = (os.environ.get("INFINI_AOT_STEP_LADDER") or "").strip()
++    if raw:
++        ladder = tuple(
++            int(x) for x in raw.replace(";", ",").split(",") if x.strip()
++        )
++        if ladder:
++            return tuple(sorted(set(ladder)))
+     return _MOE_AOT_STEP_TOKEN_LADDER
+ 
+ 
+ def moe_aot_step_total_allowed(total: int) -> bool:
+     """True if step total can be served by MoE AOT (runtime pads up to a bucket)."""
+-    return 0 < total <= _MOE_AOT_STEP_LADDER_MAX
++    return 0 < total <= moe_aot_step_max_tokens()

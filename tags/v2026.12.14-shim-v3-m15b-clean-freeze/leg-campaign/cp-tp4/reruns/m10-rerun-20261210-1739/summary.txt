@@ -1,0 +1,7 @@
+tree md5 425aded77e6087fb03a168381390bd6b (expect 425aded77e6087fb03a168381390bd6b)
+run 1 rc=0 value=22.1647 wall=137s graphs=36,36,1/36,36,1/36,36,1/36,36,1 p50_per_rank=22.165,22.091,22.072,22.170 md5=425aded77e6087fb03a168381390bd6b json=/private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210173903.json
+run 2 rc=0 value=22.6763 wall=100s graphs=36,36,1/36,36,1/36,36,1/36,36,1 p50_per_rank=22.676,22.578,22.557,22.598 md5=425aded77e6087fb03a168381390bd6b json=/private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210174125.json
+run 3 rc=0 value=22.7419 wall=98s graphs=36,36,1/36,36,1/36,36,1/36,36,1 p50_per_rank=22.742,22.640,22.693,22.628 md5=425aded77e6087fb03a168381390bd6b json=/private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210174311.json
+run 4 rc=0 value=22.7459 wall=99s graphs=36,36,1/36,36,1/36,36,1/36,36,1 p50_per_rank=22.746,22.792,22.624,22.714 md5=425aded77e6087fb03a168381390bd6b json=/private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210174454.json
+run 5 rc=0 value=24.1165 wall=105s graphs=36,36,1/36,36,1/36,36,1/36,36,1 p50_per_rank=24.116,24.110,23.960,24.032 md5=425aded77e6087fb03a168381390bd6b json=/private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/observes/obs_20261210174638.json
+RERUN_DONE /private/zenghua/worktrees-xstream-20261207/shim-v3/leg-campaign/cp-tp4/reruns/m10-rerun-20261210-1739

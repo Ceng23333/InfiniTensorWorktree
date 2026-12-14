@@ -1,0 +1,1 @@
+{"lever": "L-stitch (gate-noise reject; A/B showed −0.34 ms/step in-process)", "rejected_ref": "cp-resume/iter-3", "failure_class": "gate_noise", "reason": "gate observe exceeded 2% vs baseline during a +2.6% host-drift window; A/B proved edit faster; retry with tiebreaker protocol as iter-5"}

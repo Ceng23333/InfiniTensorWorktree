@@ -1,0 +1,80 @@
+{
+ "schema": "m9cp-attribution-1",
+ "campaign_id": "cp-tp4-profile-8b",
+ "created_at": "2026-12-10T14:00:00+08:00",
+ "provenance": {
+  "method": "in-process phase timers (M9TP4_TIMING=1), per-thread /proc/<pid>/task/<tid>/schedstat+stat CPU accounting, and an uncontended per-card CUDA-event micro-benchmark (M9TP4_DEVTIME=1), all inside the campaign runner tests/m9tp4_runner.py (= canonical TP4 captured harness + instrumentation only, measured module md5 5c4a66928d2cff0bb241710006310522). hcTracer is INCOMPATIBLE with this 4-thread process (F-TP4-2): -t api,stream kills it during threaded weight load, -t api gets through load and dies (SIGSEGV, faulthandler stacks in all 4 rank threads inside TP4Rank.forward) at the first concurrent eager step. Torch's own capture_end UserWarning ('The CUDA Graph is empty ... wrong device or stream') is retained as direct evidence for F-TP4-3.",
+  "traces": {
+   "X1_api_stream": "profile/traces/X1-20261210132838/raw/tp4-622873.json (4.9 MB, process died during weight load)",
+   "X2_api": "profile/traces/X2-20261210133025/raw/tp4-624292.json (440 MB, died at first concurrent eager step; evidence artifact)",
+   "X4_api_skipeager": "profile/traces/X4-20261210134552/raw/tp4-627119.json (died during load)"
+  },
+  "diagnostic_runs": {
+   "T1_nopin": "probes/T1_nopin.json (95 steps, phase timers, unpinned)",
+   "T2_pin": "probes/T2_pin.json (95 steps, per-GPU-NUMA pinning — SLOWER, rejected)",
+   "T3_nopin": "probes/T3_nopin.json (95 steps + thread CPU accounting)",
+   "T4_same": "probes/T4_same.json (95 steps, all threads on card4 NUMA node — not better, rejected)",
+   "D1_dev": "probes/D1_dev.json (47 steps + uncontended devtime micro-benchmark)"
+  },
+  "traced_binary": "tests/m9tp4_runner.py over vendored_vllm/m9_tp4_captured.py::CapturedTP4 (cards 4-7, thread per rank)",
+  "caveats": [
+   "phase timers are HOST walls around dispatch (ar_sync includes device-drain and, per F-TP4-1, the completion of the PREVIOUS AllReduce -> cross-rank coupled)",
+   "device kernel attribution is from the uncontended micro-benchmark (M9TP4_DEVTIME=1), not from stream traces (tracer crash); contended device times may differ",
+   "all profiled walls are RANKING ONLY — gates use unprofiled observe walls exclusively",
+   "run-to-run noise has regime shifts (fast ~149, mid ~160, slow ~176 ms/step; all ranks move together) — F-TP4-4; the campaign gates use the 10% baseline tolerance"
+  ]
+ },
+ "window": {"steps_captured_t1": 95, "steps_captured_d1": 47, "max_new_observe": 32},
+ "phases": {
+  "note": "ms per captured decode step, unpinned T1 run (95 steps); rank0 = captured, ranks 1-3 = eager fallback (73 eager closures/step)",
+  "rank0_captured": {"step_wall": 156.2, "graph_replay_host": 3.0, "attn_eager_host": 46.1, "ar_sync": 97.4, "ar_call": 4.0, "ag": 1.0, "other_host": 4.8},
+  "rank1_3_eager_mean": {"step_wall": 156.2, "fn_a_host": 81.1, "fn_b_host": 35.7, "fn_c_host": 0.5, "attn_eager_host": 27.2, "ar_sync": 6.0, "ar_call": 3.7, "other_host": 3.5},
+  "thread_cpu_t3": {"rank0_on_cpu_ms": 62.2, "rank0_off_cpu_ms": 94.8, "eager_rank_on_cpu_ms": 125.7, "eager_rank_off_cpu_ms": 31.3, "sum_on_cpu_per_step_ms": 439.3},
+  "devtime_uncontended_d1": {"rank0_graph_replays_ms": 9.21, "rank0_attn_eager_ms": 16.89, "rank0_device_total_ms": 26.1, "eager_rank_closures_ms": 76.7}
+ },
+ "host_device_sync_split": {
+  "host": "ranks 1-3 burn ~126 ms/step ON-CPU each dispatching 73 eager closures + 36 attention op-sequences under the GIL (~150 us per eager op, vs ~20 us on the TP1 single-thread leg); rank0 burns ~60 ms/step",
+  "device": "one step's stream work: 26.1 ms if captured (9.2 graphs + 16.9 attention), ~93 ms if eager (76.7 closures + attention) — uncontended",
+  "sync": "HCCL calls themselves are cheap: 72 AllReduce + 1 AllGather = 4.2 ms/step total host; the 97-110 ms/step ar_sync on rank0 is a device-wide sync that also waits for the PREVIOUS AllReduce to complete (F-TP4-1), i.e. for the slowest eager rank to arrive"
+ },
+ "levers": [
+  {
+   "lever": "L-capstream",
+   "kind": "source",
+   "targets": ["vendored_vllm/m9_tp4_captured.py"],
+   "mechanism": "torch.cuda.graph keeps ONE class-level default_capture_stream created for the first device that captured (rank0/card4); ranks 1-3 'capture' onto that foreign-device stream, the closures run UNCAPTURED on their default stream, and the graphs instantiate EMPTY (torch capture_end UserWarning; random-input validation fails 73/73 per rank) -> whole-rank eager fallback. Fix: give every rank its own capture stream (torch.cuda.Stream(device=self.torch_dev)) passed to torch.cuda.graph(stream=...). Replay semantics unchanged (replays are issued on the current default stream as before).",
+   "attribution": {
+    "host_ms_per_step_removed": "~116 on-CPU dispatch per eager rank (126 -> ~10), 3 ranks",
+    "device_ms_per_step": "76.7 -> 9.2 (+16.9 attention unchanged) per rank, uncontended",
+    "sync_ms_per_step": "ar_sync 97 -> expected ~ device-drain only; AR call 4.2 unchanged"
+   },
+   "evidence_ms_per_step": 116.0,
+   "scope_reachable": true,
+   "status": "candidate"
+  },
+  {
+   "lever": "L-syncscope",
+   "kind": "source",
+   "targets": ["vendored_vllm/m9_tp4_captured.py"],
+   "mechanism": "replace the device-wide torch.cuda.synchronize(dev) before each collective with a stream-scoped event wait, decoupling the previous AllReduce completion from the next layer's submissions",
+   "attribution": {"sync_ms_per_step": 97.4, "caveat": "hccl NULL-stream kernels do NOT order against default-stream torch work (F-M8-P1-8 analog): a stream-scoped wait must be proven race-free; hold until L-capstream lands and re-measure"},
+   "evidence_ms_per_step": 97.4,
+   "scope_reachable": "partial",
+   "status": "candidate"
+  },
+  {
+   "lever": "L-gilhost",
+   "kind": "source",
+   "targets": ["vendored_vllm/m9_tp4_captured.py"],
+   "mechanism": "residual host floor after L-capstream: single-dispatcher design (one thread submits all ranks) or op-batching; only relevant if the wall stays host-bound after all ranks capture",
+   "attribution": {"host_ms_per_step_after_capstream_projection": "~60 on rank0; eager ranks' dispatch collapses to replay calls"},
+   "evidence_ms_per_step": 60.0,
+   "scope_reachable": "partial",
+   "status": "candidate"
+  }
+ ],
+ "ranked_by_evidence": "L-capstream",
+ "top_path": "L-capstream",
+ "top_path_mechanism_note": "L-syncscope ranks second by wall share but its evidence block (ar_sync) is cross-rank coupled and partly a CONSEQUENCE of the eager ranks' slowness (previous-AR completion wait); L-capstream removes the root cause (73 eager closures/step on 3 ranks) and is provably bitwise-safe (same closures, now captured; validation + C2 parity gate). top_path = L-capstream for iteration 1.",
+ "top_path_status": "ranked"
+}

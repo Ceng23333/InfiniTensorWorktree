@@ -1,0 +1,483 @@
+{
+ "schema": "m9cp-leg-attr-1",
+ "leg": "VL",
+ "trace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_cp/leg_VL_210043/raw/leg_VL-559580.json",
+ "events_kept": 2980722,
+ "region": "middle 75% by ts",
+ "top": [
+  {
+   "cat": "",
+   "name": "hcLaunchKernel",
+   "count": 192096,
+   "median_ns": 16792,
+   "sum_trimmed_ms": 3438.366471,
+   "outliers": 2
+  },
+  {
+   "cat": "0",
+   "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(int, int, float, long long, __hpcc_bfl",
+   "count": 13625,
+   "median_ns": 125952,
+   "sum_trimmed_ms": 1951.597568,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void b16gemvt_kernel<64, 8, 4, 4, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(int, int, float, long long, __hpcc_bfloa",
+   "count": 13252,
+   "median_ns": 65536,
+   "sum_trimmed_ms": 870.562816,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void b16gemvt_kernel<64, 8, 8, 4, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(int, int, float, long long, __hpcc_bfloa",
+   "count": 13252,
+   "median_ns": 35584,
+   "sum_trimmed_ms": 471.734272,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcGetDevice",
+   "count": 1698670,
+   "median_ns": 210,
+   "sum_trimmed_ms": 412.395325,
+   "outliers": 3
+  },
+  {
+   "cat": "0",
+   "name": "void b16gemvt_kernel<64, 16, 8, 4, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(int, int, float, long long, __hpcc_bflo",
+   "count": 13251,
+   "median_ns": 25600,
+   "sum_trimmed_ms": 339.777024,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcMemcpyAsync",
+   "count": 14968,
+   "median_ns": 14667,
+   "sum_trimmed_ms": 238.867834,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, c10::BFloat16, 8, 3, true, false, false>(c10::BFloat16*, c10::BFloat16",
+   "count": 26612,
+   "median_ns": 9472,
+   "sum_trimmed_ms": 235.09888,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 16, 16, 1, true, true, hctlass::bfloat16_t, 128, Flas",
+   "count": 13251,
+   "median_ns": 17408,
+   "sum_trimmed_ms": 230.882048,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "memcpy HTOA(device,device)",
+   "count": 13431,
+   "median_ns": 10496,
+   "sum_trimmed_ms": 146.592768,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void FusedAddRMSNormKernelOpt<8u, 1u, __hpcc_bfloat16, __hpcc_bfloat16, 512, true, false>(__hpcc_bfloat16*, __hpcc_bfloa",
+   "count": 26863,
+   "median_ns": 4352,
+   "sum_trimmed_ms": 119.5776,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 16, 16, 1, true, true, hctlass::bfloat16_t, 128, Flash_kernel",
+   "count": 13251,
+   "median_ns": 8192,
+   "sum_trimmed_ms": 107.029248,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void vllm::silu_and_mul_fast_kernel<c10::BFloat16, __hpcc_bfloat16, 8>(c10::BFloat16*, c10::BFloat16 const*, int, int)",
+   "count": 13432,
+   "median_ns": 7424,
+   "sum_trimmed_ms": 103.485696,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, true>(long const*, c10::BFloat16*, c10::BFloat16*, c10:",
+   "count": 13432,
+   "median_ns": 6912,
+   "sum_trimmed_ms": 94.628864,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void vllm::reshape_and_cache_flash_kernel<__hpcc_bfloat16, __hpcc_bfloat16, (vllm::Fp8KVCacheDataType)0>(__hpcc_bfloat16",
+   "count": 13432,
+   "median_ns": 6144,
+   "sum_trimmed_ms": 84.287744,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcModuleLaunchKernel",
+   "count": 3017,
+   "median_ns": 18124,
+   "sum_trimmed_ms": 59.766261,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcGetDeviceProperties",
+   "count": 40294,
+   "median_ns": 661,
+   "sum_trimmed_ms": 40.294431,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::elementwise_kernel_3_1_transpose12_half_copy_64<c10::BFloat16, c10::BFloat16, unsigned int, at::native:",
+   "count": 13251,
+   "median_ns": 2816,
+   "sum_trimmed_ms": 38.478848,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcCtxGetCurrent",
+   "count": 54100,
+   "median_ns": 271,
+   "sum_trimmed_ms": 15.273683,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcEventRecordWithFlags",
+   "count": 789,
+   "median_ns": 14808,
+   "sum_trimmed_ms": 12.638604,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "memcpy HTOD(pinned,device)",
+   "count": 789,
+   "median_ns": 11520,
+   "sum_trimmed_ms": 9.639424,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_256x64x128_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 72,
+   "median_ns": 133120,
+   "sum_trimmed_ms": 9.567232,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_256x32x128_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 72,
+   "median_ns": 127232,
+   "sum_trimmed_ms": 9.17248,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_64x32x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 180,
+   "median_ns": 36352,
+   "sum_trimmed_ms": 8.532992,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcPointerGetAttribute",
+   "count": 16359,
+   "median_ns": 321,
+   "sum_trimmed_ms": 7.547943,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_64x48x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 108,
+   "median_ns": 44032,
+   "sum_trimmed_ms": 5.796352,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_0",
+   "count": 36,
+   "median_ns": 159744,
+   "sum_trimmed_ms": 5.772032,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_128x80x128_4m1n8k_256t_bf16_bf16_fp32_sb_0_2",
+   "count": 72,
+   "median_ns": 81408,
+   "sum_trimmed_ms": 5.700608,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "std::enable_if<((std::is_same<thrust::pair<float, long>, thrust::pair<c10::BFloat16, long> >::value||std::is_same<thrust",
+   "count": 374,
+   "median_ns": 14848,
+   "sum_trimmed_ms": 5.542912,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::indexSelectSmallIndexWithoutAssert<c10::BFloat16, long, unsigned int, 2, 2, -2>(at::cuda::detail::Tenso",
+   "count": 371,
+   "median_ns": 9216,
+   "sum_trimmed_ms": 3.425024,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "_compute_slot_mappings_kernel",
+   "count": 374,
+   "median_ns": 7168,
+   "sum_trimmed_ms": 2.669056,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_64x64x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 72,
+   "median_ns": 37376,
+   "sum_trimmed_ms": 2.61248,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcStreamSynchronize",
+   "count": 1122,
+   "median_ns": 2495,
+   "sum_trimmed_ms": 2.546877,
+   "outliers": 371
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}:",
+   "count": 374,
+   "median_ns": 5376,
+   "sum_trimmed_ms": 1.97632,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void hcblas::DevDstElementwiseAdd<__hpcc_bfloat16, float, float, 0>(__hpcc_bfloat16*, __hpcc_bfloat16 const*, float cons",
+   "count": 108,
+   "median_ns": 18176,
+   "sum_trimmed_ms": 1.953792,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "_gather_block_tables_kernel",
+   "count": 374,
+   "median_ns": 5120,
+   "sum_trimmed_ms": 1.896192,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::index_elementwise_kernel_1_1<128, 4, at::native::index_kernel_impl_hpcc<at::native::OpaqueType<2> >(at:",
+   "count": 374,
+   "median_ns": 4864,
+   "sum_trimmed_ms": 1.863424,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, at::detail::Array<char*, 1> >(int, at::n",
+   "count": 753,
+   "median_ns": 2560,
+   "sum_trimmed_ms": 1.829888,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "memcpy DTOH(device,pageable)",
+   "count": 748,
+   "median_ns": 2304,
+   "sum_trimmed_ms": 1.752576,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "_prepare_pos_seq_lens_kernel",
+   "count": 374,
+   "median_ns": 4608,
+   "sum_trimmed_ms": 1.725184,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "_post_update_kernel",
+   "count": 374,
+   "median_ns": 4608,
+   "sum_trimmed_ms": 1.711104,
+   "outliers": 0
+  },
+  {
+   "cat": "",
+   "name": "hcPointerGetAttributes",
+   "count": 752,
+   "median_ns": 1984,
+   "sum_trimmed_ms": 1.610752,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_128x128x128_4m1n8k_256t_4stage_bf16_bf16_fp32_sb_0_2",
+   "count": 36,
+   "median_ns": 43520,
+   "sum_trimmed_ms": 1.572096,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "_combine_sampled_and_draft_tokens_kernel",
+   "count": 374,
+   "median_ns": 4096,
+   "sum_trimmed_ms": 1.558528,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_64x80x256_4m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 36,
+   "median_ns": 40448,
+   "sum_trimmed_ms": 1.449472,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void vllm::rms_norm_cached_kernel<c10::BFloat16, c10::BFloat16, 8, 2, true, false, 512, 1, false>(c10::BFloat16*, c10::B",
+   "count": 374,
+   "median_ns": 3840,
+   "sum_trimmed_ms": 1.448704,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "_get_num_sampled_and_rejected_kernel",
+   "count": 374,
+   "median_ns": 3584,
+   "sum_trimmed_ms": 1.328384,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "hcblas__Hck_bf16gemm_tn_64x32x256_2m1n8k_256t_bf16_bf16_fp32_sb_0_0",
+   "count": 36,
+   "median_ns": 36608,
+   "sum_trimmed_ms": 1.323264,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<bool>, at::detail::Array<char*, 1> >(int, at::",
+   "count": 374,
+   "median_ns": 3072,
+   "sum_trimmed_ms": 1.148672,
+   "outliers": 0
+  },
+  {
+   "cat": "0",
+   "name": "void vllm::rms_norm_subwarp_kernel<c10::BFloat16, c10::BFloat16, 8, 3, true, false, 256, 8, 2, false>(c10::BFloat16*, c1",
+   "count": 252,
+   "median_ns": 4608,
+   "sum_trimmed_ms": 1.129216,
+   "outliers": 0
+  }
+ ],
+ "step_candidates": [
+  {
+   "name": "hcLaunchKernel",
+   "count": 192096,
+   "per_tok@1280": 150.07,
+   "per_tok@2560": 75.04
+  },
+  {
+   "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __hpcc_bfloat16, __hpcc_bfloat16",
+   "count": 13625,
+   "per_tok@1280": 10.64,
+   "per_tok@2560": 5.32
+  },
+  {
+   "name": "void b16gemvt_kernel<64, 8, 4, 4, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(",
+   "count": 13252,
+   "per_tok@1280": 10.35,
+   "per_tok@2560": 5.18
+  },
+  {
+   "name": "void b16gemvt_kernel<64, 8, 8, 4, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(",
+   "count": 13252,
+   "per_tok@1280": 10.35,
+   "per_tok@2560": 5.18
+  },
+  {
+   "name": "hcGetDevice",
+   "count": 1698670,
+   "per_tok@1280": 1327.09,
+   "per_tok@2560": 663.54
+  },
+  {
+   "name": "void b16gemvt_kernel<64, 16, 8, 4, int, float, __hpcc_bfloat16, __hpcc_bfloat16>",
+   "count": 13251,
+   "per_tok@1280": 10.35,
+   "per_tok@2560": 5.18
+  },
+  {
+   "name": "hcMemcpyAsync",
+   "count": 14968,
+   "per_tok@1280": 11.69,
+   "per_tok@2560": 5.85
+  },
+  {
+   "name": "void vllm::rms_norm_default_kernel<c10::BFloat16, c10::BFloat16, 8, 3, true, fal",
+   "count": 26612,
+   "per_tok@1280": 20.79,
+   "per_tok@2560": 10.4
+  },
+  {
+   "name": "void flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<128, 16, 16, 1, tr",
+   "count": 13251,
+   "per_tok@1280": 10.35,
+   "per_tok@2560": 5.18
+  },
+  {
+   "name": "memcpy HTOA(device,device)",
+   "count": 13431,
+   "per_tok@1280": 10.49,
+   "per_tok@2560": 5.25
+  },
+  {
+   "name": "void FusedAddRMSNormKernelOpt<8u, 1u, __hpcc_bfloat16, __hpcc_bfloat16, 512, tru",
+   "count": 26863,
+   "per_tok@1280": 20.99,
+   "per_tok@2560": 10.49
+  },
+  {
+   "name": "void flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<128, 16, 16, 1, true, true",
+   "count": 13251,
+   "per_tok@1280": 10.35,
+   "per_tok@2560": 5.18
+  }
+ ]
+}
