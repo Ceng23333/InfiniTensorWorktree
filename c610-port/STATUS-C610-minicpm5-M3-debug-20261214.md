@@ -121,14 +121,48 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   anchoring it (or instrumenting the stock model) is prerequisite to
   calling the shim broken.
 
-## Next round (revised attack order)
+## Round 3 addendum — the oracle anchored, the shim-vs-stock table, the wall
 
-1. **Ground-truth the input**: patch the ORACLE container's chat serving to
-   log the exact `prompt_token_ids` it feeds (throwaway, read-only intent)
-   — removes ALL guesswork about BOS/template/append differences.
-2. Feed those ids to BOTH engines (shim: bypass-template path or a raw-ids
-   hook in `face.step`; stock: same log line) and capture per-layer
-   residual traces on both (shim dumps are CPU-synced now).
-3. Bisect the first diverging layer; inspect that layer's shim-only ops
-   (paged gather, per-expert AR, index_add_) with a synthetic 2-rank test.
-4. Escalate to the vendor with the trace if the shim-only ops are clean.
+- **vLLM chat's REAL input ids secured** (patched `chat_completion/serving.py`
+  in the oracle to print them): **exactly the 15-token template ids —
+  [130072, 8448, 70, 47, 2928, 454, 279, 54175, 1378, 32581, 111381, 47,
+  130073, 130072, 130071] — no BOS, no think tokens.** Identical to the
+  shim's P14-era input. Input composition is definitively NOT the defect.
+- **BOS hypothesis dead** (P16/P16b): prepending id 0 at the ASYNC
+  add_request site (the one the server uses — P16's sync site was dead
+  code) changed nothing.
+- **Bridge matmul exonerated**: qy bf16 vs CPU fp32, rel-err 0.5%/1.8% —
+  identical to CPU bf16.
+- **KV pool verified at L1**: active-slice keys/values healthy
+  (kh16_std 3.2-3.8); append/gather/table correct for every layer.
+- **The stock's per-layer residual trace captured** (STOCKDBG, 15 ids,
+  torch-native = trustworthy): 0.0144, 0.0243, 0.0884, 0.1424, 0.3346,
+  0.5094, 0.5218, 0.7017, 1.467, 1.763, then a PLATEAU 1.65-1.95 (L10-21),
+  ending 3.073.
+- **The shim's trace (CPU-synced, 15 ids)**: 0.028, 0.0366, 0.254, 0.567,
+  0.68, 0.84 — **1.5-4x ABOVE the stock through the early MoE layers**
+  (worst at L3, 4x), with a deterministic huge-value artifact at L6.
+- **Dump-hazard confirmed as the artifact source**: facade-wrapped branch
+  tensors read after their torch storage is recycled return garbage (the
+  huge "explosion" readings); CPU-synced residual reads matched the stock
+  at L0 (0.5%) but are ALSO suspect deeper (the facade reuses the residual
+  buffer across layers — identical dump values on consecutive layers prove
+  stale-buffer reads).
+- **Structural audit vs the stock is CLEAN everywhere**: attention packing,
+  gate placement (fp32 sigmoid after attention), router (GateLinear +
+  e_score_correction_bias, fp32), MoE combine (fp32 accumulate + shared
+  add), rope (vLLM Phi3LongRoPE formula == the vendored formula for short
+  prompts, base 10000, short==long factors), tie_word_embeddings off,
+  branch-norm/residual conventions — ALL match.
+
+## Assessment
+
+The shim's forward deviates from the stock by a systematic 1.5-4x
+over-contribution in the first MoE layers, but python-level probing of the
+bridge tensors has hit its reliability limit (facade buffer reuse corrupts
+late reads; in-place reads are only valid for the immediate consumer). The
+stock model itself, when instrumented the same way, would provide
+trustworthy layer-level numbers (torch-native buffers) — that comparison,
+plus a vendor escalation with the evidence package, is the rational path.
+The alternative — accepting "serves but quality degraded" for M3 — fails
+the campaign's coherence gate and is not acceptable.

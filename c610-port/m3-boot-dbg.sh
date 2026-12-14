@@ -9,7 +9,7 @@ sudo -n docker run -d --name c610-m3-boot \
   -e TZ=Asia/Shanghai -e HOME=/tmp/home \
   -e INFINITORCH_DEVICE_TYPE=qy \
   -e INFINITORCH_SURFACE_MINICPM5_MOE=1 \
-  -e M3DBG2=1 -e INFINI_PREPEND_BOS=1 \
+  -e M3DBG2=1 -e INFINI_PREPEND_BOS=0 -e FF_DBG_ATTN=1 \
   -e INFINILM_MARS_GEMM_BACKEND=infiniops \
   -e INFINILM_MARS_PAGED_CACHE_BACKEND=native \
   -e HCCL_SOCKET_IFNAME=eno3 \
