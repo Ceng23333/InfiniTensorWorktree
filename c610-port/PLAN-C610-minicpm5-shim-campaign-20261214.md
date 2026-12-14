@@ -12,6 +12,17 @@ Parent docs: QUICKSTART-shimming-generic-20261214.md (recipes A/B/C) ·
 M8 vendoring rules (notes/M8-probe.md) · the C610 port README
 (README-C610-PORT.md).
 
+**Refinement R1 (2026-12-14, user direction) — pluggable engine support**:
+the campaign gains **M3P** (engine plugin seams) between M3 and M4, so the
+engine side of model support becomes pluggable. Rationale is M3's own scar
+set: teaching the monolithic engine ONE new model cost 11 surgical engine
+edits + an env capability flag (`patch-m3.sh` is the evidence) — every one
+of those sites is a seam a plugin descriptor should own. Active state at
+refinement time: M1 ✓ LOCKED (native vLLM TP2 116.2 tok/s) · M2 ✓ (NI TODO
+locked) · M3 in progress (TP2 boot GREEN, decode flows, coherence OPEN).
+M3 keeps its current working patch shape; M3P runs immediately after M3
+exits and BEFORE M4 (see the sequencing note in M4).
+
 **What is new ground, said up front**: the seam has never served a MoE —
 on tj-112, Qwen3-MoE declines BY DESIGN (Recipe C). MiniCPM5-16A3 is the
 first MoE adaptation, so M2/M3 are correctness-first by construction: the
@@ -45,6 +56,10 @@ has same-day references.
    the M4 campaign instead of being pre-locked here.)
 
 Budget ~half a day. Exit: native vLLM TP4 baseline locked; reshard manifest clean.
+
+**R1-aligned record**: M1 EXITED per the LOCK — baseline locked at **TP2**
+(116.2 tok/s; TP4 blocked by the stock-image kvh<tp qkv-split bug, LOCK §2);
+the shim leg and M4 pair against TP2 accordingly.
 
 ## M2 — shim the adapted vllm model.py → the NI TODO list
 
@@ -93,10 +108,88 @@ rig, in the gate's own correctness-first order:
    layers), G-C parity 3/3, `diag_ni_rows=0` — the dense serving surface is
    then COMPLETE for minicpm5.
 
-Budget ~2–4 days (dominated by the parity rigs). Exit: shim TP4 serves
-minicpm5 10/10 with all gates green and an empty NI ledger.
+Budget ~2–4 days (dominated by the parity rigs). Exit: shim TP2 serves
+minicpm5 10/10 with all gates green and an empty NI ledger — **TP2 per the
+M1 LOCK deviation** (same-TP pair with the locked 116.2 tok/s native
+baseline; TP4 = stretch pending the stock-image qkv-split fix).
+
+**R1 note (2026-12-14)**: M3 lands in its CURRENT patch shape. The open
+blocker is vendored-file numerics (coherence), and an engine refactor
+mid-debug would multiply the debug surface for zero gain on it — M3's live
+debug cycles (tuple into `.to_torch()`, nonzero column shape, CPU
+accumulate buffer) were vendored-file bugs no registry would have caught.
+The engine-side generalization is M3P's job, immediately after this exit.
+
+## M3P — engine plugin seams: pluggable model support (refinement R1)
+
+Goal: adding the NEXT shim model costs a descriptor + a vendored v3 file —
+**zero engine edits**. Two stages, one commit each, each hardware-gated
+before the next. Budget ~1.5 days total.
+
+### M3P.1 — model registry (Stage 1, ~half day, one commit)
+
+- `vendored_vllm/shim_model_registry.py`; each vendored v3 file declares a
+  `MODEL_PLUGIN` descriptor: `model_type` · `model_cls` · `config_loader` ·
+  `surface_classes_implemented` · `loader_plan_builder` · `decode_arms` ·
+  `rope` key · optional `surface_key_map`.
+- Absorbs the M3 scar set (evidence: `patch-m3.sh`):
+  `bind_vendored_model` if/else → registry lookup keyed by
+  `hf_config.model_type`; 4× `Qwen3Config` sites → per-plugin
+  `config_loader`; 2× hardcoded `model_type` → the registry key; the M12
+  dense `_PLAN` → `loader_plan_builder` (MoE layers have no dense sample
+  keys); the P13 env flag `INFINITORCH_SURFACE_MINICPM5_MOE` RETIRED →
+  `surface_classes_implemented` declaration (no env side channels).
+- Fail-closed gets STRONGER: registry miss → structured
+  `ShimNotImplemented` decline — the P9 silent-native-fallback hazard
+  class stays dead, and no env bypass exists.
+- qwen3 + minicpm5_moe registered as the two initial plugins.
+- Regression gate — behavior preservation is PROVEN, not hoped for:
+  surface check v2 (CPU) + Recipe A TP4 re-cert at the 184.9759 ms/tok
+  anchor + minicpm5 TP2 boot gates — ALL must reproduce.
+- Dry-run proof of the goal: register a stub model_type → clean
+  structured decline with zero engine edits.
+
+### M3P.2 — facade contracts (Stage 2, ~1 day, one commit)
+
+Where the silent wrongness lived, so every future model benefits:
+
+- **Rope registry** keyed by config `rope_type` (theta | longrope | …) with
+  a gate-visible rope-table fingerprint: G-A extended so a SHARED wrong
+  table becomes detectable (the M3 LongRoPE blindspot — the facade built
+  theta-only rope and G-A passed because both sides shared it).
+- **Explicit per-construction TP markers** replace the `TPLinear`
+  `_TP_INTER_TOTAL` global sniff (minicpm5's 512-dim experts fell into the
+  wrong branch until hand-stamped).
+- **Dims convention declared**: TP editions take FULL dims and split
+  internally (attention passes LOCAL) → construct-time assert, not
+  folklore.
+
+**Exit**: both regression gates green on the refactored engine; next-model
+port = descriptor + vendored file only.
+
+**Honest limits (recorded)**: pluggability removes ENGINE surgery, not
+model understanding — per-model numerics (rope factors, router bias
+placement, dtype flow, accumulation order) stay in the vendored file and
+keep their per-model parity-oracle requirement.
+
+**Upstream shape**: the registry keys at the upstream `model_backend` seam
+slot (IL `aab60461`'s M15 5-file delta) — a completion of the vendor's own
+direction, upstreamable as normal commits rather than divergence (the P9
+lesson).
+
+## Follow-up — MoE component library (rule of three; NOT scheduled)
+
+Router flavors / dispatch / expert bridges as shared components (one per
+NI-ledger class, each with its parity rig) only when a SECOND MoE model
+arrives; minicpm5's vendored file is donor #1.
 
 ## M4 — campaign: shim vLLM leg vs the native vLLM baseline
+
+**R1 sequencing (2026-12-14)**: M4 runs on the M3P-refactored engine — the
+campaign records the deliverable numbers on the FINAL engine shape, so no
+re-run is owed after a later refactor. M3P must not run concurrently with
+M4 measured legs (host-exclusive discipline); M4 prep (scripts, client,
+matrix staging) may proceed during M3P.
 
 1. **Legs**: (a) native vLLM TP4 (locked in M1) = the reference; (b) shim
    vLLM-vendored (M3) = the deliverable. No InfiniLM leg (dropped per
@@ -133,10 +226,16 @@ Budget ~half a day. Exit: LOCK written; both legs' numbers recorded as-is.
    pool sizing from config — validated at M3 boot gates.
 6. **Tenant discipline** — measured phases stay host-exclusive; the Dec-14
    kill authorization covered that session's stale containers only.
+7. **M3P refactor regression (R1)** — mitigated by the byte-verifiable
+   series (`git am --keep-cr` + full-tree equality) and the hardware
+   re-cert harness (surface v2 / Recipe A TP4 anchor / minicpm5 TP2
+   gates); each stage lands as its own commit, gated before the next.
 
 ## Standing rules honored
 
 All changes as commits on the c610-port series (this plan itself = the next
 commit); fail-closed declines never bypassed; model files never edited in
 place (vendoring only); original checkpoint never mutated; every measured
-phase archives server log + probe JSON + dlsmi + env.
+phase archives server log + probe JSON + dlsmi + env. R1 adds: M3P stages
+land one commit each, hardware-gated in sequence; the P13 env flag is
+RETIRED by M3P.1, not left standing as a second mechanism.
