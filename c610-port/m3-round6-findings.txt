@@ -1,0 +1,36 @@
+M3 debug round 6 findings (2026-12-15):
+- ORACLE ANCHOR: vLLM chat's real prompt_token_ids logged from inside
+  chat_completion/serving.py = EXACTLY the 15-token template ids (no BOS,
+  no think tokens) — identical to the shim's P14-era input.
+- THE STOCK'S MODEL RECEIVES 512-FLATTENED IDS: its embedding output shape
+  is (512, 2048) — the 15 chat ids padded/expanded 32x16 by the stock's
+  OMNI/engine path (a stock-stack quirk its own metadata handles).
+- THE STOCK'S EMBEDDING LOOKUP DIFFERS FROM THE SHIM'S for the same ids:
+  stock L0-entry (embed) std 0.01444 vs shim 0.01649 (same 15 ids, same
+  parity-verified checkpoint) — and L0 attnIN vectors are completely
+  different (stock x0 [0.309, 0.394, -0.052, 0.152] vs shim
+  [-0.037, 0.066, 0.629, 0.258]). THE DIVERGENCE BIRTH SITE IS THE VERY
+  FIRST OP (the embedding lookup) — everything downstream cascades.
+- M3_ZERO_ATTN: with the shim's attention zeroed, its residual trajectory
+  matches the stock's attention-free trajectory (L1-L3 within 0.7-1.06x)
+  — the shim MoE/residual math is CORRECT.
+- The remaining shim-vs-stock deltas (L3 4x etc.) are entangled with the
+  512-row padding semantics (positions, causal mask over pads) — the
+  stock's "coherent" forward runs under padding conditions the shim does
+  not replicate.
+- Bridge matmul exonerated (0.5%/1.8% == CPU bf16). Rope tables MATCH
+  (vLLM Phi3LongRoPE == vendored formula, base 10000 — config has NO
+  rope_theta; get_rope defaults to 10000, same as the vendored fallback).
+- Loader exonerated (row-level fingerprints: dense gate/up halves, gated
+  q_proj halves, experts, shared, router bias — all exact matches).
+- Dump-hazard: facade-wrapped tensors read after their torch storage
+  recycles return garbage; only CPU-synced reads near the producing op
+  are trustworthy; stock-side dumps read stream-async stale zeros (the
+  qy kernel output lands later on another stream).
+
+NEXT ROUND: replicate the stock's 512-row padding semantics on the shim
+(pad-left to 512 with pad id 1, positions per the engine) OR extract the
+stock's pad/layout convention precisely (input_ids[:24], ids[-8:], the
+position_ids the engine feeds) and mirror it — then re-probe coherence.
+The 512-row input difference is the last untested variable between the
+coherent stock and the garbage shim.
