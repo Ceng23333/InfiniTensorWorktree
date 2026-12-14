@@ -27,7 +27,6 @@ from vllm_compat_v3 import (
     LocalArgmaxMixin,
     LogitsProcessor,
     PPMissingLayer,
-    ParallelLMHead,
     QuantizationConfig,
     RMSNorm,
     RowParallelLinear,
@@ -74,17 +73,14 @@ class RouterGate(nn.Module):
     """Replicated router: fp32 sigmoid + e_score_correction_bias, per the
     stock vendored comment ("keep gate matmul / bias in float32 like HF
     TopkRouter"). NOT TP-sharded — every rank sees all experts so the
-    selected set is identical across ranks. Params are plain torch tensors
-    (the shim nn.Module registers them via __setattr__ — no nn.Parameter)."""
+    selected set is identical across ranks."""
 
     def __init__(self, hidden_size, n_routed_experts, prefix=""):
         super().__init__()
-        dev = _torch.device("cuda") if _torch.cuda.is_available() \
-            else _torch.device("cpu")
-        self.weight = _torch.empty(n_routed_experts, hidden_size,
-                                   dtype=_torch.bfloat16, device=dev)
-        self.e_score_correction_bias = _torch.zeros(
-            n_routed_experts, dtype=_torch.float32, device=dev)
+        self.weight = nn.Parameter(
+            _torch.empty(n_routed_experts, hidden_size, dtype=_torch.bfloat16))
+        self.e_score_correction_bias = nn.Parameter(
+            _torch.zeros(n_routed_experts, dtype=_torch.float32))
 
     def forward(self, x_torch):
         logits = x_torch.to(_torch.float32) @ self.weight.to(_torch.float32).T \
@@ -92,47 +88,17 @@ class RouterGate(nn.Module):
         return logits  # bridge [T, n_routed_experts] fp32
 
 
-class SharedExpertShim(nn.Module):
-    """The minicpm5 shared expert is a DENSE MLP — served through the same
-    correctly-marked col/row modules as the routed experts (the patched
-    Qwen2MLP targets the layer-0 dense MLP whose dims match _TP_INTER_TOTAL)."""
-
-    def __init__(self, hidden_size, inter_full):
-        super().__init__()
-        inter_local = max(1, inter_full // tp_size)
-        self.gate_proj = Linear(hidden_size, inter_local, bias=False)
-        self.gate_proj._tp_shard = ("col",)
-        self.gate_proj._ckpt_out_total = inter_full
-        self.up_proj = Linear(hidden_size, inter_local, bias=False)
-        self.up_proj._tp_shard = ("col",)
-        self.up_proj._ckpt_out_total = inter_full
-        self.down_proj = RowParallelLinear(inter_full, hidden_size, bias=False)
-
-    def forward(self, x_ic):
-        g = self.gate_proj(x_ic).to_torch()
-        u = self.up_proj(x_ic).to_torch()
-        h = _F.silu(g) * u
-        return self.down_proj(from_torch(h.contiguous()))[0]
-
-
 class ExpertMLPShim(nn.Module):
-    """One routed expert, intermediate-split across TP. TPLinear sniffs the
-    kind against the global _TP_INTER_TOTAL (the dense 8192) — wrong for the
-    512-dim experts — so the markers are stamped EXPLICITLY here: col Linears
-    constructed LOCAL out with _ckpt_out_total = inter_full; down as
-    RowParallelLinear over the FULL in (self-reducing). Checkpoint keys map
-    1:1: experts.{M}.gate_proj.weight / up_proj / down_proj."""
+    """One routed expert, intermediate-split across TP: gate/up are column
+    halves (Linear auto-marks col; ckpt rows 512 -> local 256), down is the
+    row half (RowParallelLinear, ckpt in 512 -> local 256). Checkpoint keys
+    map 1:1: experts.{M}.gate_proj.weight / up_proj / down_proj."""
 
-    def __init__(self, hidden_size, inter_full):
+    def __init__(self, hidden_size, inter_local):
         super().__init__()
-        inter_local = max(1, inter_full // tp_size)
         self.gate_proj = Linear(hidden_size, inter_local, bias=False)
-        self.gate_proj._tp_shard = ("col",)
-        self.gate_proj._ckpt_out_total = inter_full
         self.up_proj = Linear(hidden_size, inter_local, bias=False)
-        self.up_proj._tp_shard = ("col",)
-        self.up_proj._ckpt_out_total = inter_full
-        self.down_proj = RowParallelLinear(inter_full, hidden_size, bias=False)
+        self.down_proj = RowParallelLinear(inter_local, hidden_size, bias=False)
 
 
 class MiniCPM5MoESparseMoeBlockShim(nn.Module):
@@ -149,9 +115,7 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
         self.n_routed_experts = int(config.n_routed_experts)
         self.n_shared_experts = int(getattr(config, "n_shared_experts", 0) or 0)
         self.top_k = int(config.num_experts_per_tok)
-        # TP editions take FULL dims and split internally (attention passes
-        # LOCAL — different convention, see MiniCPM5MoEAttention).
-        inter_full = int(config.moe_intermediate_size)
+        self.inter_local = int(config.moe_intermediate_size) // max(1, tp_size)
         self.routed_scaling_factor = float(
             getattr(config, "routed_scaling_factor", 1.0) or 1.0)
         self.norm_topk = bool(getattr(config, "norm_topk_prob", True))
@@ -159,41 +123,37 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
 
         self.gate = RouterGate(hidden, self.n_routed_experts, prefix=f"{prefix}.gate")
         self.experts = nn.ModuleList([
-            ExpertMLPShim(hidden, inter_full)
+            ExpertMLPShim(hidden, self.inter_local)
             for _ in range(self.n_routed_experts)
         ])
         if self.n_shared_experts > 0:
-            shared_inter = inter_full * self.n_shared_experts
-            self.shared_experts = SharedExpertShim(hidden, shared_inter)
+            shared_inter = int(config.moe_intermediate_size) * self.n_shared_experts
+            self.shared_experts = Qwen2MLP(
+                hidden, shared_inter // max(1, tp_size), prefix=f"{prefix}.shared_experts")
         else:
             self.shared_experts = None
 
     def _routed(self, x_t, topk_w, topk_i):
         """Weighted sum over selected experts on this rank's halves.
-        x_t bridge 2-D [T, H]; returns bridge [T, H] partial (pre-reduce)."""
-        acc = _torch.zeros(x_t.shape[0], self.hidden_size, dtype=x_t.dtype,
-                           device=x_t.device)
+        x_t bridge [T, H]; returns bridge [T, H] partial (pre-TP-reduce)."""
+        acc = _torch.zeros(x_t.shape[0], self.hidden_size, dtype=x_t.dtype)
         flat_i = topk_i.reshape(-1)
         flat_w = topk_w.reshape(-1)
-        kk = topk_i.shape[1]
         for e in topk_i.unique().tolist():
-            sel = (topk_i == e).nonzero(as_tuple=False)  # [n, 2] (token, slot)
-            toks = sel[:, 0]
-            xs = x_t[toks]
+            sel = (flat_i == e).nonzero(as_tuple=False)
+            xs = x_t[sel[:, 0]]
             expert = self.experts[e]
             g = expert.gate_proj(from_torch(xs)).to_torch()
             u = expert.up_proj(from_torch(xs)).to_torch()
             h = _F.silu(g) * u
-            y = expert.down_proj(from_torch(h))[0].to_torch()
-            w = topk_w[toks, sel[:, 1]].unsqueeze(-1)
-            acc.index_add_(0, toks, (y * w.to(acc.dtype)).to(acc.dtype))
+            y = expert.down_proj(from_torch(h)).to_torch()
+            w = flat_w[sel[:, 0] * topk_w.shape[1] + sel[:, 1]].unsqueeze(-1)
+            acc.index_add_(0, sel[:, 0], (y * w.to(acc.dtype)).to(acc.dtype))
         return acc
 
     def forward(self, hidden_states_ic):
         x_t = hidden_states_ic.to_torch().clone()
-        is_1d = x_t.dim() == 1
-        if is_1d:
-            x_t = x_t.view(1, -1)
+        T = x_t.shape[0]
         logits = self.gate.forward(x_t)
         scores = logits.sigmoid()
         topk_w, topk_i = _torch.topk(scores, k=self.top_k, dim=-1)
@@ -201,14 +161,19 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
             topk_w = topk_w / topk_w.sum(dim=-1, keepdim=True)
         topk_w = topk_w * self.routed_scaling_factor
         routed = self._routed(x_t, topk_w, topk_i)
-        # no extra TP reduce: each expert's RowParallel down self-reduces, so
-        # `routed` is already the full weighted MoE output on every rank.
+        if tp_size > 1:
+            # one reduce for the routed halves (down partials per expert)
+            try:
+                import torch.distributed as _dist
+                if _dist.is_initialized():
+                    _dist.all_reduce(routed)
+            except Exception:
+                pass
         out = routed
         if self.shared_experts is not None:
             shared = self.shared_experts(hidden_states_ic).to_torch()
             out = out + shared
-        out = from_torch(out.contiguous())
-        return out.view(-1) if is_1d else out
+        return from_torch(out.contiguous())
 
 
 class MiniCPM5MoEAttention(nn.Module):
@@ -390,10 +355,8 @@ class MiniCPM5MoEForCausalLM(
         self.model = MiniCPM5MoEModel(
             vllm_config=vllm_config, prefix=maybe_prefix(prefix, "model"))
         if get_pp_group().is_last_rank:
-            self.lm_head = ParallelLMHead(
-                int(config.vocab_size), int(config.hidden_size),
-                quant_config=quant_config,
-                prefix=maybe_prefix(prefix, "lm_head"))
+            self.lm_head = Linear(int(config.hidden_size), int(config.vocab_size),
+                                  bias=False)
         else:
             self.lm_head = PPMissingLayer()
         self.logits_processor = LogitsProcessor(int(config.vocab_size))
