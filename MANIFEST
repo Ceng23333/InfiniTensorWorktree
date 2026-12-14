@@ -1,6 +1,36 @@
-ITW_SHA=9e2fc6588b93ea284ca378fd4c27502faf5959b8
-IC_SHA=f9c11542a0dc77aa32445e827d78c729b2f63356
-IL_SHA=3970b94aaf8220fdf9e7ceb415800c5007ac7a41
+# MANIFEST — InfiniTensorWorktree pin sheet (refreshed 2026-12-14)
+# Schema: *_SHA  = commit sha in the standalone repo (provenance base).
+#         *_TREE = git tree OID of the vendored copy inside THIS repo — the
+#                  authoritative content pin; verify offline with
+#                  `git rev-parse <commit>:<path>`.
+# Vendored trees are authoritative since the m9 freeze; .gitmodules is
+# historical (true gitlinks were last used by the v2026.12.08-shim-v3-m7 tag:
+# IC e94f410 / IL 38fe773). `git submodule update` is a NO-OP on this tree.
+
+ITW_SHA=54c9ea48eb077fb7df76a212e5a30c57ccefab1b
+ITW_TAG=v2026.12.14-shim-v3-m15b-clean-freeze
 IC_URL=https://github.com/Ceng23333/InfiniCore.git
 IL_URL=https://github.com/Ceng23333/InfiniLM.git
-PIN_DATE=2026-11-25T08:24:48Z
+
+# InfiniCore — vendored, untouched since import 3741da3
+# (2026-11-27, base v2026.11.25-infinilm-policy-freeze)
+IC_SHA=f9c11542a0dc77aa32445e827d78c729b2f63356
+IC_TREE=8692066e46f74308e0bee19b1682a291ce356e05
+
+# InfiniLM — vendored = Nov-25 base + 9 in-repo campaign patches.
+# IL_SHA is the BASE pin only: the standalone IL repo does NOT carry the
+# patches (see IL_PATCHES) — assembling from IL_SHA alone will NOT
+# reproduce the campaign stack. Use IL_TREE.
+IL_SHA=3970b94aaf8220fdf9e7ceb415800c5007ac7a41
+IL_TREE=62db3a868ba5a0c2236aef45ccc919e3e518ceb1
+IL_PATCHES=eb21621,05e7c13,4937a25,949434c,1032567,5e284a3,7149170,4cf885c,edf074e
+
+# Shim freeze layer (inside the tag tree)
+IT_TREE=8b5b68519ae7e0f271e0c82bfbb7039f294312ad
+VV_TREE=a239aed5c3661837a24a80be0810d2ec517047ac
+SHIM_BLOB=dd5fb41a1876b39ac15932ee1c2bffee7564e524
+
+# Tracked-set tarball (what the tag tree carries), PC-side copy
+TRACKED_TARBALL_SHA256=c5c063ae446fdb36f8589248f44f50c904b131b24ce6c05861b961074303a913
+
+PIN_DATE=2026-12-14T14:27:28+08:00
