@@ -147,10 +147,23 @@ def set_capture_position(pos):
     _CAPTURE_POS[0] = int(pos)
 
 
+_FT_OWNERS = []
+
+
 def from_torch(t):
     if _CAPTURE:
-        return _CaptureTensor(t)
-    return _from_torch_ic(t)
+        ft = _CaptureTensor(t)
+    else:
+        ft = _from_torch_ic(t)
+    # P20 (2026-12-15): keep the torch tensor ALIVE as long as the facade
+    # wrapper is referenced — infinitorch's from_torch wraps the storage
+    # without holding the owner, so the wrapper could point at freed and
+    # recycled memory (use-after-free -> nondeterministic corruption).
+    try:
+        ft._torch_owner = t
+    except Exception:
+        _FT_OWNERS.append(t)
+    return ft
 
 
 # ------------------------------------------------ TP4 sharding rules (L-tp4)
@@ -546,7 +559,22 @@ class TPRowParallelLinear(nn.Module):
         out = xt @ self.weight.t()
         if "bias" in self._parameters:
             out = out + self._parameters["bias"]
+        import os as _os
+        if _os.environ.get("M3_ARDBG") == "1":
+            _c = getattr(self, "_arc", 0)
+            self._arc = _c + 1
+            try:
+                _pre = out.detach().float().cpu()
+                print(f"[ARDBG] r{_tp_rank()} c{_c} PRE std={_pre.std().item():.4g} absmax={_pre.abs().max().item():.4g}", flush=True)
+            except Exception:
+                pass
         out = _tp_allreduce(out)
+        if _os.environ.get("M3_ARDBG") == "1":
+            try:
+                _po = out.detach().float().cpu()
+                print(f"[ARDBG] r{_tp_rank()} c{_c} POST std={_po.std().item():.4g} absmax={_po.abs().max().item():.4g}", flush=True)
+            except Exception:
+                pass
         return from_torch(out), None
 
     def forward_partial(self, x):

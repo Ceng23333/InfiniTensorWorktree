@@ -1,0 +1,13 @@
+M3 debug round 10 result (2026-12-15): P20 (the from_torch owner-hold
+fix) applied and tested — STILL GARBAGE (a different pattern). The
+torch-side storage lifetime was not the root cause (or not the only one).
+NEW VALIDATED FINDING: the GATES MATCH THE HF GROUND TRUTH at L0 AND L1
+(same 15 ids, both trustworthy reads): HF L0 gsig 0.0207/gpre -4.016/x
+0.8394 vs shim 0.0213, gpre -4-ish, 0.8393; HF L1 gsig 0.0161/gpre
+-4.249/x_std 1.3733 vs shim gpre -4-ish, x_std 1.3733. The gate path
+(q_proj slice, the normed input, the sigmoid) is CORRECT through L1.
+The stock's L1 gpre (-0.46) differs because its input includes
+BOS+512-padding — not comparable; the HF-15 is the comparable truth.
+NEXT: dump the HF's L0-L2 attention OUTPUT (post-gate post-o_proj) and
+compare vs the shim's a per layer — the diverging component = the
+defect; fix or vendor-escalate with the complete package.

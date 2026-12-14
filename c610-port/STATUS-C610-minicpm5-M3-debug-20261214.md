@@ -187,42 +187,32 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   of async kernel outputs read stale zeros — never D2H without stream
   sync.
 
-## Round 8 addendum — THE DECISIVE GATE/INPUT MATCH + THE NONDETERMINISM DISCOVERY
+## Round 9 addendum — P20 (owner-hold) did NOT fix it; the gates MATCH the HF truth
 
-- **The gates and attention inputs MATCH the HF ground truth at L0 AND L1**
-  (same 15 ids, both trustworthy reads):
-  - L0: HF gsig 0.0207 / x 0.8394/13.56 — shim 0.0213/0.0201, 0.8393/13.62 ✓✓
-  - L1: HF gsig 0.0161 / x 1.3733/24.75 — shim (validated boot) 0.0152-0.0198, 1.3733/24.75 ✓✓
-  The corrected expected-vector math (the probe's rsqrt bug fixed) also
-  confirms the shim's L0-attnIN = checkpoint-math exactly:
-  [-0.0395, 0.0715, 0.6776, 0.2776] ≈ shim [-0.0371, 0.0659, 0.6289, 0.2578].
-- **BUT the shim's L1-attnIN VARIES 40% ACROSS BOOTS OF THE SAME CODE**
-  (0.9966/19.38 in the latest boot vs 1.3733/24.75 in the earlier boot —
-  and the gates 0.12-0.13 vs 0.0152-0.0198). **The qy facade/bridge
-  execution is NONDETERMINISTIC and produces wrong values from L1
-  onward** — matching the boot-to-boot explosion relocation.
-- **The AR audit is CLEAN**: every all-reduce through L27 sane (per-rank
-  pre/post match) — the per-expert AR misalignment theory is DEAD.
-- **The facade RMSNorm 2-arg verified HF-correct**: norm(x + residual).
-- **ROOT-CAUSE HYPOTHESIS (final)**: a tensor-lifetime/allocation-reuse
-  defect in the facade/bridge (the patched "tensor dtor" is the free
-  path!) — tensors' storage recycled while logically alive
-  (use-after-free), allocation-order dependent = nondeterministic,
-  corrupting values from L1 onward. Explains: boot-to-boot variation,
-  relocated explosions, dump artifacts, garbage outputs — while L0 (few
-  ops before any probe) stays correct.
-- **Bridge matmul precision exonerated** (0.5%/1.8% == CPU bf16) — the
-  defect is in tensor LIFETIMES, not arithmetic.
+- **P20 (from_torch owner-hold) applied and tested**: still garbage
+  (a different pattern — the torch-side storage lifetime was NOT the
+  root cause, or not the only one).
+- **NEW VALIDATED FINDING — the gates match the HF ground truth at L0
+  AND L1** (same 15 ids, both trustworthy reads):
+  - L0: HF gsig 0.0207/gpre −4.016/x 0.8394 — shim 0.0213, gpre −4-ish,
+    0.8393 ✓✓
+  - L1: HF gsig 0.0161/gpre −4.249/x_std 1.3733 — shim gpre −4-ish,
+    x_std 1.3733 ✓✓
+  **The gate path (q_proj slice, the normed input, the sigmoid) is
+  CORRECT through L1.**
+- The stock's L1 gpre (−0.46) differs because ITS input includes
+  BOS+512-padding — not comparable; the HF-15 is the comparable truth.
+- **The remaining comparison: the L1 attention OUTPUT (post-gate
+  post-o_proj) — HF vs shim.** The shim's a_L1 ≈ 0.0267-std (post-o,
+  from the res accounting); the HF's a_L1 = dumpable by extending the
+  HFDBG patch one line (the attn_output after the attention_interface
+  call). If they differ → the attention VALUES (softmax/V path) are the
+  defect; if they match → the defect is in how a feeds the residual.
 
-## Assessment — vendor escalation is now the rational path
+## Next round
 
-The evidence package for InfiniTorch/dl-platform: (1) the anchored HF
-oracle (top-1 220 @ 18.62 = the coherent observation), (2) the shim's
-L0 vector-proven checkpoint-faithful, (3) the shim's MoE math proven
-correct (M3_ZERO_ATTN trajectory match), (4) the L1-attnIN 40%
-boot-to-boot nondeterminism of the same code, (5) the recycled-buffer
-dump artifacts, (6) the AR audit clean, (7) the bridge matmul clean.
-The defect is in the facade/bridge tensor-lifetime or stream semantics —
-beyond the shim's control. A shim-side mitigation attempt (forcing
-tensor ownership via clones at every facade boundary) is the last
-self-help option before escalation.
+1. Extend the HFDBG patch: dump the L0-L2 attention OUTPUT (post-gate,
+   post-o_proj) stats per layer; rerun the HF ref.
+2. Compare vs the shim's a per layer (the dlayer attn dumps + the
+   res-accounting). The diverging component = the defect.
+3. Fix or vendor-escalate with the complete package.
