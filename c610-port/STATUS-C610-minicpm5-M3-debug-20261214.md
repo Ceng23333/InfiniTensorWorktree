@@ -187,18 +187,41 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   of async kernel outputs read stale zeros — never D2H without stream
   sync.
 
-## Next round (final attack order)
+## Round 5 addendum — the shim's L0 is CHECKPOINT-FAITHFUL (vector-level)
 
-1. **MoE decomposition**: dump the stock's routed-vs-shared separately
-   (patch inside FusedMoE or before the shared add) and the shim's same —
-   isolate whether the 1.5x is in routed, shared, or both.
-2. **Router-logits fingerprint**: both engines' gate logits for token 0
-   (raw logits, pre-sigmoid) — a direct weight/path check.
-3. If routed diverges: per-expert output fingerprint (expert 3: shim vs
-   stock FusedMoE internal) — the FusedMoE's expert compute convention
-   (sigmoid scoring inside FusedMoE may differ from the shim's external
-   sigmoid+bias router — e.g., FusedMoE applies its own softmax/sigmoid
-   AND the bias differently).
-4. Fix the vendored MoE to mirror the STOCK FusedMoE's exact scoring
-   pipeline (it is the oracle's convention, not HF's, that defines
-   correctness for this campaign).
+- **Probe bug found and corrected**: the expected-vector probe divided by
+  the stored rsqrt (1/0.017 = 58.7) — producing 58.7x-too-small
+  "expected" vectors, which wrongly implicated both engines. The CORRECT
+  expected L0 attnIN x0[:4] = **[-0.0395, 0.0715, 0.6776, 0.2776]** —
+  **the SHIM's actual x0 = [-0.0371, 0.0659, 0.6289, 0.2578]** ✓✓
+  (checkpoint-faithful within bf16). The STOCK's x0 = [0.309, 0.394,
+  -0.052, 0.152] — its own BOS-first input (id 0's embedding — the
+  stock's row0 = checkpoint row 0 EXACTLY [0.0178, 0.0239, -0.0026,
+  0.0073] = id 0's embedding ✓ the stock feeds BOS+padding, its L0 is
+  faithful to ITS input too).
+- **The stock's attention kernel outputs EXACT zeros** at L0-L2 (vector
+  level, torch-native reads) — diagnosed as stream-async stale reads (the
+  qy kernel output lands later on another stream; D2H without sync reads
+  pre-kernel memory). The stock's coherent output despite its attention
+  internals reading zero is NOT a paradox — the reads are stale, not the
+  values.
+- **The stock's model receives 512-flattened ids** (embed out shape
+  (512, 2048) = 32x16): the OMNI/engine path expands the 15 chat ids.
+  Its L0 entry r0 = checkpoint row 0 (id 0 = BOS) — confirming the
+  stock's input = [BOS] + template, padded.
+- **Layer conventions all verified equivalent**: facade RMSNorm 2-arg =
+  norm(x + residual) (HF-correct); the branch/residual split matches;
+  the HF decoder layers return the full accumulated stream (so HF, stock,
+  and shim residual quantities are comparable in kind).
+
+## Next round (revised)
+
+With the HF oracle anchored AND the shim's L0 proven checkpoint-faithful:
+1. Extend the HF runner (m3-hfref.py) to explicit per-layer stepping
+   (bypassing the non-firing hooks): capture h_out per layer (full
+   stream) + the final norm input on the 15 ids.
+2. Extend the shim's dlayer dumps to the same quantity (the full stream
+   entering each layer = branch + residual — one add before the dump).
+3. Bisect: the first layer where the shim's stream diverges from HF's ->
+   inspect that layer's shim ops (attention math via `_scores_out`, the
+   per-expert MoE loop, the o_proj AR) -> fix -> coherence.

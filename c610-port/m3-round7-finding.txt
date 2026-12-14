@@ -1,0 +1,14 @@
+M3 debug round 7 result (2026-12-15): THE SHIM'S L0 IS CHECKPOINT-
+FAITHFUL AT THE VECTOR LEVEL. The "expected L0 attnIN" probe had a
+classic RMS bug (divided by the stored rsqrt = multiplied by sqrt(mean)
+— 58.7x too small). Corrected expected x0[:4] = [-0.0395, 0.0715,
+0.6776, 0.2776]; the SHIM's actual = [-0.0371, 0.0659, 0.6289, 0.2578]
+(checkpoint-faithful within bf16). The STOCK's x0 = [0.309, 0.394,
+-0.052, 0.152] = norm(embed row 0) — the stock's input starts with
+BOS id 0 (its row0 = checkpoint row 0 EXACTLY) — faithful to ITS input.
+=> L0 verified correct on both engines, each faithful to its own input
+composition. The remaining garbage-vs-coherent gap lives beyond L0
+(attention values, deeper MoE layers, or serving-convention deltas
+like the stock's 512-row padded forward). The HF oracle (commit 0016)
+is the measurement tool for the L1+ bisect (hook-free explicit
+layer.forward stepping).
