@@ -577,7 +577,33 @@ class TPQwen2MLP(nn.Module):
         gate = self.gate_proj(x).to_torch().clone()
         up = self.up_proj(x).to_torch().clone()
         h = _F.silu(gate) * up
-        return self.down_proj(from_torch(h.contiguous()))
+        import os as _os
+        if _os.environ.get("M3DBG2") == "1":
+            try:
+                _wg = self.gate_proj.weight
+                _wgf = (_wg if isinstance(_wg, _torch.Tensor)
+                        else _wg.to_torch()).detach().float()
+                print(f"[M3DBG2] q2tp Wg shape={tuple(_wgf.shape)} "
+                      f"absmax={_wgf.abs().max().item():.4g} "
+                      f"std={_wgf.std().item():.4g} "
+                      f"row0={_wgf[0].abs().max().item():.4g} "
+                      f"rowlast={_wgf[-1].abs().max().item():.4g}", flush=True)
+                print(f"[M3DBG2] q2tp gate={gate.abs().max().item():.4g} "
+                      f"up={up.abs().max().item():.4g} hh={h.abs().max().item():.4g} "
+                      f"shape={tuple(h.shape)} gstd={gate.std().item():.4g}", flush=True)
+            except Exception:
+                pass
+        out = self.down_proj(from_torch(h.contiguous()))
+        if _os.environ.get("M3DBG2") == "1":
+            try:
+                _o = out[0] if isinstance(out, tuple) else out
+                _of = _o.to_torch().detach().float()
+                print(f"[M3DBG2] q2tp out={_of.abs().max().item():.4g} "
+                      f"std={_of.std().item():.4g} tuple={isinstance(out, tuple)} "
+                      f"shape={tuple(_of.shape)}", flush=True)
+            except Exception:
+                pass
+        return out
 
 
 def dec_plan_stats():

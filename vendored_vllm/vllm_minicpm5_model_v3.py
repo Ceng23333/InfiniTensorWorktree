@@ -10,6 +10,8 @@
 
 from collections.abc import Iterable
 
+import math as _math
+
 import torch as _torch  # bridge math
 import torch.nn.functional as _F
 
@@ -27,6 +29,7 @@ from vllm_compat_v3 import (
     LocalArgmaxMixin,
     LogitsProcessor,
     PPMissingLayer,
+    ParallelLMHead,
     QuantizationConfig,
     RMSNorm,
     RowParallelLinear,
@@ -55,6 +58,7 @@ class Qwen2MLP(nn.Module):
     def __init__(self, hidden_size, intermediate_size, hidden_act="silu",
                  quant_config=None, prefix=""):
         super().__init__()
+        self._dbg_tag = prefix or ""
         self.gate_proj = Linear(hidden_size, intermediate_size, bias=False)
         self.up_proj = Linear(hidden_size, intermediate_size, bias=False)
         self.down_proj = Linear(intermediate_size, hidden_size, bias=False)
@@ -63,42 +67,93 @@ class Qwen2MLP(nn.Module):
         gate = self.gate_proj(x).to_torch().clone()
         up = self.up_proj(x).to_torch().clone()
         h = _F.silu(gate) * up
-        return self.down_proj(from_torch(h.contiguous()))
+        import os as _os
+        if _os.environ.get("M3DBG2") == "1" and "layers.0." in self._dbg_tag:
+            try:
+                print(f"[M3DBG2] qwen2mlp L0 gate absmax={gate.abs().max().item():.4g} "
+                      f"up absmax={up.abs().max().item():.4g} "
+                      f"hh absmax={h.abs().max().item():.4g} shape={tuple(h.shape)}", flush=True)
+            except Exception:
+                pass
+        out = self.down_proj(from_torch(h.contiguous()))
+        if _os.environ.get("M3DBG2") == "1" and "layers.0." in self._dbg_tag:
+            try:
+                _o = out[0] if isinstance(out, tuple) else out
+                _o = _o.to_torch().detach().float()
+                print(f"[M3DBG2] qwen2mlp L0 out absmax={_o.abs().max().item():.4g} "
+                      f"std={_o.std().item():.4g} tuple={isinstance(out, tuple)}", flush=True)
+            except Exception:
+                pass
+        return out
 
 
 MiniCPM5MoEMLP = Qwen2MLP  # original class name (dense/shared expert MLP)
 
 
 class RouterGate(nn.Module):
-    """Replicated router: fp32 sigmoid + e_score_correction_bias, per the
-    stock vendored comment ("keep gate matmul / bias in float32 like HF
-    TopkRouter"). NOT TP-sharded — every rank sees all experts so the
-    selected set is identical across ranks."""
+    """HF TopkRouter semantics (modeling_minicpm.py L108-152): fp32 logits
+    (no bias), scores = sigmoid(logits), choice = scores + e_score_correction_bias,
+    top-k over choice, weights = scores.gather(choice) -> norm (denominator
+    +1e-20) -> * routed_scaling_factor. Replicated on every rank (n_group=1
+    per the config class default — the group mask is a no-op, plain top-k)."""
 
     def __init__(self, hidden_size, n_routed_experts, prefix=""):
         super().__init__()
-        self.weight = nn.Parameter(
-            _torch.empty(n_routed_experts, hidden_size, dtype=_torch.bfloat16))
-        self.e_score_correction_bias = nn.Parameter(
-            _torch.zeros(n_routed_experts, dtype=_torch.float32))
+        dev = _torch.device("cuda") if _torch.cuda.is_available() \
+            else _torch.device("cpu")
+        self.weight = _torch.empty(n_routed_experts, hidden_size,
+                                   dtype=_torch.bfloat16, device=dev)
+        self.e_score_correction_bias = _torch.zeros(
+            n_routed_experts, dtype=_torch.float32, device=dev)
 
     def forward(self, x_torch):
-        logits = x_torch.to(_torch.float32) @ self.weight.to(_torch.float32).T \
-            + self.e_score_correction_bias.to(_torch.float32)
-        return logits  # bridge [T, n_routed_experts] fp32
+        logits = x_torch.to(_torch.float32) @ self.weight.to(_torch.float32).T
+        scores = logits.sigmoid()
+        choice = scores + self.e_score_correction_bias.to(_torch.float32)
+        return scores, choice  # fp32 [T, n_routed_experts]
+
+
+class SharedExpertShim(nn.Module):
+    """The minicpm5 shared expert is a DENSE MLP — served through the same
+    correctly-marked col/row modules as the routed experts (the patched
+    Qwen2MLP targets the layer-0 dense MLP whose dims match _TP_INTER_TOTAL)."""
+
+    def __init__(self, hidden_size, inter_full):
+        super().__init__()
+        inter_local = max(1, inter_full // tp_size)
+        self.gate_proj = Linear(hidden_size, inter_local, bias=False)
+        self.gate_proj._tp_shard = ("col",)
+        self.gate_proj._ckpt_out_total = inter_full
+        self.up_proj = Linear(hidden_size, inter_local, bias=False)
+        self.up_proj._tp_shard = ("col",)
+        self.up_proj._ckpt_out_total = inter_full
+        self.down_proj = RowParallelLinear(inter_full, hidden_size, bias=False)
+
+    def forward(self, x_ic):
+        g = self.gate_proj(x_ic).to_torch()
+        u = self.up_proj(x_ic).to_torch()
+        h = _F.silu(g) * u
+        return self.down_proj(from_torch(h.contiguous()))[0]
 
 
 class ExpertMLPShim(nn.Module):
-    """One routed expert, intermediate-split across TP: gate/up are column
-    halves (Linear auto-marks col; ckpt rows 512 -> local 256), down is the
-    row half (RowParallelLinear, ckpt in 512 -> local 256). Checkpoint keys
-    map 1:1: experts.{M}.gate_proj.weight / up_proj / down_proj."""
+    """One routed expert, intermediate-split across TP. TPLinear sniffs the
+    kind against the global _TP_INTER_TOTAL (the dense 8192) — wrong for the
+    512-dim experts — so the markers are stamped EXPLICITLY here: col Linears
+    constructed LOCAL out with _ckpt_out_total = inter_full; down as
+    RowParallelLinear over the FULL in (self-reducing). Checkpoint keys map
+    1:1: experts.{M}.gate_proj.weight / up_proj / down_proj."""
 
-    def __init__(self, hidden_size, inter_local):
+    def __init__(self, hidden_size, inter_full):
         super().__init__()
+        inter_local = max(1, inter_full // tp_size)
         self.gate_proj = Linear(hidden_size, inter_local, bias=False)
+        self.gate_proj._tp_shard = ("col",)
+        self.gate_proj._ckpt_out_total = inter_full
         self.up_proj = Linear(hidden_size, inter_local, bias=False)
-        self.down_proj = RowParallelLinear(inter_local, hidden_size, bias=False)
+        self.up_proj._tp_shard = ("col",)
+        self.up_proj._ckpt_out_total = inter_full
+        self.down_proj = RowParallelLinear(inter_full, hidden_size, bias=False)
 
 
 class MiniCPM5MoESparseMoeBlockShim(nn.Module):
@@ -115,65 +170,189 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
         self.n_routed_experts = int(config.n_routed_experts)
         self.n_shared_experts = int(getattr(config, "n_shared_experts", 0) or 0)
         self.top_k = int(config.num_experts_per_tok)
-        self.inter_local = int(config.moe_intermediate_size) // max(1, tp_size)
+        # TP editions take FULL dims and split internally (attention passes
+        # LOCAL — different convention, see MiniCPM5MoEAttention).
+        inter_full = int(config.moe_intermediate_size)
         self.routed_scaling_factor = float(
             getattr(config, "routed_scaling_factor", 1.0) or 1.0)
         self.norm_topk = bool(getattr(config, "norm_topk_prob", True))
         self.hidden_size = hidden
 
         self.gate = RouterGate(hidden, self.n_routed_experts, prefix=f"{prefix}.gate")
+        self._dbg_on = "layers.1." in (prefix or "")
         self.experts = nn.ModuleList([
-            ExpertMLPShim(hidden, self.inter_local)
+            ExpertMLPShim(hidden, inter_full)
             for _ in range(self.n_routed_experts)
         ])
         if self.n_shared_experts > 0:
-            shared_inter = int(config.moe_intermediate_size) * self.n_shared_experts
-            self.shared_experts = Qwen2MLP(
-                hidden, shared_inter // max(1, tp_size), prefix=f"{prefix}.shared_experts")
+            shared_inter = inter_full * self.n_shared_experts
+            self.shared_experts = SharedExpertShim(hidden, shared_inter)
         else:
             self.shared_experts = None
 
     def _routed(self, x_t, topk_w, topk_i):
-        """Weighted sum over selected experts on this rank's halves.
-        x_t bridge [T, H]; returns bridge [T, H] partial (pre-TP-reduce)."""
-        acc = _torch.zeros(x_t.shape[0], self.hidden_size, dtype=x_t.dtype)
+        """HF MiniCPM5MoE.moe(): experts run bf16; accumulate into an fp32
+        buffer (zeros dtype = topk_weights dtype) via weighted index_add_.
+        x_t bf16 [T, H]."""
+        acc = _torch.zeros(x_t.shape[0], self.hidden_size,
+                           dtype=_torch.float32, device=x_t.device)
+        _dbg2 = getattr(self, "_dbg_on", False)
+        _e_max = {}
         flat_i = topk_i.reshape(-1)
         flat_w = topk_w.reshape(-1)
-        for e in topk_i.unique().tolist():
-            sel = (flat_i == e).nonzero(as_tuple=False)
-            xs = x_t[sel[:, 0]]
+        kk = topk_i.shape[1]
+        # P15 (2026-12-14): visit experts in SORTED id order — bf16 topk
+        # tie-breaking can differ between TP ranks, and the per-expert
+        # RowParallel all-reduces are collective: mismatched visitation
+        # order pairs WRONG rank partials (nondeterministic explosions and
+        # subtle corruption; qwen3 has no expert loop, so it never hit it).
+        for e in sorted(topk_i.unique().tolist()):
+            sel = (topk_i == e).nonzero(as_tuple=False)  # [n, 2] (token, slot)
+            toks = sel[:, 0]
+            xs = x_t[toks]
             expert = self.experts[e]
             g = expert.gate_proj(from_torch(xs)).to_torch()
             u = expert.up_proj(from_torch(xs)).to_torch()
             h = _F.silu(g) * u
-            y = expert.down_proj(from_torch(h)).to_torch()
-            w = flat_w[sel[:, 0] * topk_w.shape[1] + sel[:, 1]].unsqueeze(-1)
-            acc.index_add_(0, sel[:, 0], (y * w.to(acc.dtype)).to(acc.dtype))
+            y = expert.down_proj(from_torch(h))[0].to_torch()
+            if _dbg2:
+                _e_max[int(e)] = float(y.abs().max().item())
+            w = topk_w[toks, sel[:, 1]].unsqueeze(-1)
+            acc.index_add_(0, toks, (y.to(_torch.float32) * w).to(acc.dtype))
+        if _dbg2 and _e_max:
+            _top3 = sorted(_e_max.items(), key=lambda kv: -kv[1])[:3]
+            print(f"[M3DBG2] routed ymax top3={[(e, round(v, 3)) for e, v in _top3]} over {len(_e_max)} experts", flush=True)
         return acc
 
     def forward(self, hidden_states_ic):
         x_t = hidden_states_ic.to_torch().clone()
-        T = x_t.shape[0]
-        logits = self.gate.forward(x_t)
-        scores = logits.sigmoid()
-        topk_w, topk_i = _torch.topk(scores, k=self.top_k, dim=-1)
-        if self.norm_topk:
-            topk_w = topk_w / topk_w.sum(dim=-1, keepdim=True)
+        is_1d = x_t.dim() == 1
+        if is_1d:
+            x_t = x_t.view(1, -1)
+        scores, choice = self.gate.forward(x_t)
+        import os as _os
+        _dbg = (_os.environ.get("M3DBG2") == "1" and getattr(self, "_dbg_on", False))
+        if _dbg:
+            _n = getattr(self, "_dbg_n", 0)
+            self._dbg_n = _n + 1
+            if _n < 3:
+                try:
+                    _s = scores.detach().float()
+                    print(f"[M3DBG2] moe#{_n} scores mean={_s.mean().item():.4f} max={_s.max().item():.4f} bias_sum={float(self.gate.e_score_correction_bias.sum().item()):.4f}", flush=True)
+                except Exception as _e:
+                    print(f"[M3DBG2] moe dump failed: {_e}", flush=True)
+            if _n == 0:
+                try:
+                    for tag, m in (("e3.g", self.experts[3].gate_proj),
+                                   ("e3.u", self.experts[3].up_proj),
+                                   ("e3.d", self.experts[3].down_proj),
+                                   ("sh.g", self.shared_experts.gate_proj),
+                                   ("sh.u", self.shared_experts.up_proj),
+                                   ("sh.d", self.shared_experts.down_proj)):
+                        _w = m.weight if isinstance(m.weight, _torch.Tensor) \
+                            else m.weight.to_torch()
+                        _wf = _w.detach().float()
+                        print(f"[M3DBG2] loaded {tag} shape={tuple(_wf.shape)} absmax={_wf.abs().max().item():.4g} std={_wf.std().item():.4g}", flush=True)
+                except Exception as _e:
+                    print(f"[M3DBG2] loaded-w dump failed: {_e}", flush=True)
+        topk_i = _torch.topk(choice, k=self.top_k, dim=-1, sorted=False)[1]
+        topk_w = scores.gather(1, topk_i)
+        topk_w = topk_w / (topk_w.sum(dim=-1, keepdim=True) + 1e-20)
         topk_w = topk_w * self.routed_scaling_factor
-        routed = self._routed(x_t, topk_w, topk_i)
-        if tp_size > 1:
-            # one reduce for the routed halves (down partials per expert)
+        # P15b (2026-12-14): bf16 score matmuls can differ in the last bits
+        # across the two rank CARDS, so topk tie flips can give DIFFERENT
+        # expert SETS per rank — the per-expert RowParallel all-reduces are
+        # collective and would pair mismatched partials (nondeterministic
+        # explosions; P15's sorted order alone does not fix set flips).
+        # Rank 0's routing is authoritative: broadcast (ids, weights).
+        import torch.distributed as _td
+        if _td.is_initialized() and _td.get_world_size() > 1:
+            _ti = topk_i.contiguous()
+            _tw = topk_w.contiguous()
+            _td.broadcast(_ti, src=0)
+            _td.broadcast(_tw, src=0)
+            topk_i, topk_w = _ti, _tw
+        if _dbg and getattr(self, "_dbg_n", 0) <= 3:
             try:
-                import torch.distributed as _dist
-                if _dist.is_initialized():
-                    _dist.all_reduce(routed)
+                _w = topk_w.detach().float()
+                print(f"[M3DBG2] moe#{getattr(self, '_dbg_n', 0)-1} topk_i={topk_i.tolist()[:4]} topk_w={ [round(x, 3) for x in _w.tolist()[0][:4]] }", flush=True)
             except Exception:
                 pass
-        out = routed
-        if self.shared_experts is not None:
-            shared = self.shared_experts(hidden_states_ic).to_torch()
-            out = out + shared
-        return from_torch(out.contiguous())
+        routed = self._routed(x_t, topk_w, topk_i)
+        # no extra TP reduce: each expert's RowParallel down self-reduces, so
+        # `routed` (fp32, like the HF reference) is the full MoE output.
+        shared = self.shared_experts(hidden_states_ic).to_torch().to(
+            _torch.float32)
+        if _dbg and getattr(self, "_dbg_n", 0) == 1:
+            try:
+                _r = routed.detach().float().cpu()
+                _s = shared.detach().float().cpu()
+                print(f"[M3DBG2] L1 split routed_absmax={_r.abs().max().item():.4g} "
+                      f"shared_absmax={_s.abs().max().item():.4g} "
+                      f"x_absmax={x_t.abs().max().item():.4g} "
+                      f"routed00={_r[0, :4].tolist()}", flush=True)
+            except Exception:
+                pass
+        out = (routed + shared).to(x_t.dtype)
+        out = from_torch(out.contiguous())
+        return out.view(-1) if is_1d else out
+
+
+class MiniCPM5Rotary(nn.Module):
+    """HF MiniCPM5MoERotaryEmbedding + transformers longrope (modeling_rope_
+    utils _compute_longrope_parameters + longrope_frequency_update), ported:
+    per-dimension short/long factor rescale of the theta base frequencies;
+    long branch activates when seq_len > original_max_position_embeddings
+    (our decode stays <=131072 -> short branch); attention_scaling = 1.0 at
+    factor <= 1.0 (131072/131072). forward(positions, q, k) with flat
+    [T, H*D] q/k — the vendored convention."""
+
+    def __init__(self, rope_scaling, head_dim, max_position):
+        super().__init__()
+        rp = dict(rope_scaling or {})
+        self.base = float(rp.get("rope_theta", 10000.0))
+        self.dim = head_dim
+        self.original_max = int(rp.get("original_max_position_embeddings",
+                                       max_position))
+        self.long_factor = [float(x) for x in rp.get("long_factor", [])]
+        self.short_factor = [float(x) for x in rp.get("short_factor", [])]
+        factor = float(rp.get("factor", max_position / self.original_max))
+        if factor <= 1.0:
+            self.attention_scaling = 1.0
+        else:
+            self.attention_scaling = (1.0 + _math.log(factor)
+                                      / _math.log(self.original_max)) ** 0.5
+
+    def _inv_freq(self, seq_len, device):
+        ext = (self.long_factor if seq_len > self.original_max
+               else self.short_factor)
+        ext_t = _torch.tensor(ext, dtype=_torch.float32, device=device)
+        shape = _torch.arange(0, self.dim, 2, dtype=_torch.int64,
+                              device=device).float() / self.dim
+        return 1.0 / (ext_t * self.base ** shape)
+
+    def forward(self, positions, q, k):
+        pos = positions if isinstance(positions, _torch.Tensor) \
+            else positions.to_torch()
+        pos = pos.to(_torch.long).reshape(-1)
+        seq_len = (int(pos.max()) + 1) if pos.numel() else 1
+        inv_freq = self._inv_freq(seq_len, pos.device)
+        freqs = pos[:, None].to(_torch.float32) * inv_freq[None, :]
+        emb = _torch.cat((freqs, freqs), dim=-1)
+        cos = (emb.cos() * self.attention_scaling)[:, None, :]
+        sin = (emb.sin() * self.attention_scaling)[:, None, :]
+
+        def apply(x):
+            xt = x if isinstance(x, _torch.Tensor) else x.to_torch()
+            T, flat = xt.shape[0], xt.shape[-1]
+            H = flat // self.dim
+            xh = xt.view(T, H, self.dim)
+            x1, x2 = xh[..., :self.dim // 2], xh[..., self.dim // 2:]
+            rot = _torch.cat((-x2, x1), dim=-1)              # HF rotate_half
+            o = xh * cos.to(xt.dtype) + rot * sin.to(xt.dtype)
+            return o.reshape(xt.shape).clone()   # materialize (F-M8-P1-3)
+
+        return apply(q), apply(k)
 
 
 class MiniCPM5MoEAttention(nn.Module):
@@ -213,13 +392,16 @@ class MiniCPM5MoEAttention(nn.Module):
         self.o_proj = RowParallelLinear(
             self.total_num_heads * self.head_dim, hidden_size, bias=False)
 
-        self.rotary_emb = get_rope(self.head_dim, max_position=max_position,
-                                   rope_parameters=rope_parameters)
+        self.rotary_emb = MiniCPM5Rotary(rope_parameters, head_dim=self.head_dim,
+                                         max_position=max_position)
         self.attn = AttentionShim(
             self.num_heads, self.head_dim, self.scaling,
             num_kv_heads=self.num_kv_heads, cache_config=cache_config,
             quant_config=quant_config, prefix=f"{prefix}.attn",
             attn_type=AttentionType.DECODER)
+        import os as _os
+        self._dbg_on = (_os.environ.get("M3DBG2") == "1"
+                        and "layers.0." in (prefix or ""))
 
     def forward(self, positions, hidden_states):
         T = hidden_states.to_torch().shape[0]
@@ -234,10 +416,26 @@ class MiniCPM5MoEAttention(nn.Module):
         k = self.k_proj(hidden_states).to_torch().clone()
         v = self.v_proj(hidden_states).to_torch().clone()
         q, k = self.rotary_emb(positions, q, k)
+        import os as _os
+        if _os.environ.get("M3DBG2") == "1" and getattr(self, "_dbg_on", False):
+            _n = getattr(self, "_dbg_n", 0)
+            self._dbg_n = _n + 1
+            if _n < 2:
+                try:
+                    _q = q.detach().float()
+                    _g = _torch.sigmoid(gate).detach().float()
+                    print(f"[M3DBG2] attn q_std={_q.std().item():.4f} gatesig mean={_g.mean().item():.4f} min={_g.min().item():.4f} max={_g.max().item():.4f}", flush=True)
+                    _wp = self.q_proj.weight
+                    _wq = _wp if isinstance(_wp, _torch.Tensor) else _wp.to_torch()
+                    _wq = _wq.detach().float()
+                    _hs = hidden_states.to_torch().detach().float()
+                    print(f"[M3DBG2] qW shape={tuple(_wq.shape)} absmax={_wq.abs().max().item():.4g} std={_wq.std().item():.4g} row0={_wq[0].abs().max().item():.4g} row127={_wq[127].abs().max().item():.4g} row128={_wq[128].abs().max().item():.4g} row4095={_wq[4095].abs().max().item():.4g}", flush=True)
+                    print(f"[M3DBG2] attnIN mean={_hs.mean().item():.4g} std={_hs.std().item():.4g} absmax={_hs.abs().max().item():.4g}", flush=True)
+                except Exception as _e:
+                    print(f"[M3DBG2] attn dump failed: {_e}", flush=True)
         attn_output = self.attn(q, k, v).to_torch().clone()
         if gate is not None:
-            attn_output = attn_output * _torch.sigmoid(gate.to(_torch.float32)).to(
-                attn_output.dtype)
+            attn_output = attn_output * _torch.sigmoid(gate)
         output, _ = self.o_proj(from_torch(attn_output.contiguous()))
         return output
 
@@ -281,18 +479,53 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
         self.input_layernorm = RMSNorm(self.hidden_size, eps=config.rms_norm_eps)
         self.post_attention_layernorm = RMSNorm(self.hidden_size,
                                                 eps=config.rms_norm_eps)
+        self._dbg_tag = prefix
 
     def forward(self, positions, hidden_states, residual):
+        import os as _os
+        _dbg1 = _os.environ.get("M3DBG2") == "1"
+        _n = getattr(self, "_dbg_n", 0)
+        if _dbg1:
+            self._dbg_n = _n + 1
+        if _dbg1 and _n == 0:
+            try:
+                _he = hidden_states.to_torch().detach().float().cpu()
+                if residual is None:
+                    _re = None
+                else:
+                    _re = residual.to_torch().detach().float().cpu()
+                print(f"[M3DBG2] dlayer {self._dbg_tag} ENTRY hidden std={_he.std().item():.4g} absmax={_he.abs().max().item():.4g} "
+                      f"residual={'None' if _re is None else format(_re.std().item(), '.4g') + '/' + format(_re.abs().max().item(), '.4g')}", flush=True)
+            except Exception:
+                pass
         if residual is None:
             residual = hidden_states
             hidden_states = self.input_layernorm(hidden_states)
         else:
             hidden_states, residual = self.input_layernorm(hidden_states, residual)
+        if _dbg1 and _n == 0:
+            try:
+                _hl = hidden_states.to_torch().detach().float().cpu()
+                print(f"[M3DBG2] dlayer {self._dbg_tag} ATTNIN std={_hl.std().item():.4g} absmax={_hl.abs().max().item():.4g}", flush=True)
+            except Exception:
+                pass
         hidden_states = self.self_attn(positions=positions,
                                        hidden_states=hidden_states)
+        if _dbg1 and _n == 0:
+            try:
+                _a = hidden_states.to_torch().detach().float()
+                print(f"[M3DBG2] dlayer {self._dbg_tag} attn absmax={_a.abs().max().item():.4g} std={_a.std().item():.4g}", flush=True)
+            except Exception:
+                pass
         hidden_states, residual = self.post_attention_layernorm(hidden_states,
                                                                 residual)
         hidden_states = self.mlp(hidden_states)
+        if _dbg1 and _n == 0:
+            try:
+                _m = hidden_states.to_torch().detach().float()
+                print(f"[M3DBG2] dlayer {self._dbg_tag} mlp absmax={_m.abs().max().item():.4g} std={_m.std().item():.4g}", flush=True)
+            except Exception:
+                pass
         return hidden_states, residual
 
 
@@ -323,8 +556,39 @@ class MiniCPM5MoEModel(nn.Module):
         else:
             hidden_states = inputs_embeds
         residual = None
-        for layer in self.layers:
+        import os as _os
+        _dbg = _os.environ.get("M3DBG2") == "1"
+        if _dbg:
+            try:
+                _t = hidden_states.to_torch().detach().float()
+                print(f"[M3DBG2] emb shape={tuple(_t.shape)} mean={_t.mean().item():.4f} std={_t.std().item():.4f}", flush=True)
+                if input_ids is not None:
+                    try:
+                        _ids = input_ids.to_torch().detach().tolist()
+                    except Exception:
+                        _ids = list(input_ids)
+                    print(f"[M3DBG2] ids[:24]={_ids[:24]}", flush=True)
+                try:
+                    _p = positions if isinstance(positions, _torch.Tensor) \
+                        else positions.to_torch()
+                    _pl = _p.detach().reshape(-1).tolist()
+                    print(f"[M3DBG2] pos[:12]={_pl[:12]}", flush=True)
+                except Exception as _e:
+                    print(f"[M3DBG2] pos dump failed: {_e}", flush=True)
+            except Exception as _e:
+                print(f"[M3DBG2] emb dump failed: {_e}", flush=True)
+        for _li, layer in enumerate(self.layers):
             hidden_states, residual = layer(positions, hidden_states, residual)
+            if _dbg:
+                try:
+                    # P15c: force a D2H sync copy — bridge-wrapped tensors may
+                    # be backed by recycled memory if read late; the CPU copy
+                    # is the only trustworthy read.
+                    _t = residual.to_torch().detach().float().cpu()
+                    _mx = float(_t.abs().max().item())
+                    print(f"[M3DBG2] L{_li} mean={_t.mean().item():.4g} std={_t.std().item():.4g} absmax={_mx:.4g}", flush=True)
+                except Exception:
+                    pass
         hidden_states = from_torch(residual.to_torch() + hidden_states.to_torch())
         hidden_states = self.norm(hidden_states)
         return hidden_states
@@ -355,8 +619,10 @@ class MiniCPM5MoEForCausalLM(
         self.model = MiniCPM5MoEModel(
             vllm_config=vllm_config, prefix=maybe_prefix(prefix, "model"))
         if get_pp_group().is_last_rank:
-            self.lm_head = Linear(int(config.hidden_size), int(config.vocab_size),
-                                  bias=False)
+            self.lm_head = ParallelLMHead(
+                int(config.vocab_size), int(config.hidden_size),
+                quant_config=quant_config,
+                prefix=maybe_prefix(prefix, "lm_head"))
         else:
             self.lm_head = PPMissingLayer()
         self.logits_processor = LogitsProcessor(int(config.vocab_size))
@@ -372,6 +638,25 @@ class MiniCPM5MoEForCausalLM(
                           inputs_embeds)
 
     def compute_logits(self, hidden_states):
+        import os as _os
+        if _os.environ.get("M3DBG2") == "1":
+            try:
+                _n = getattr(self, "_dbg_calls", 0)
+                self._dbg_calls = _n + 1
+                if _n < 3:
+                    _t = hidden_states.to_torch().detach().float()
+                    _lg = self.logits_processor(self.lm_head, hidden_states)
+                    try:
+                        _lg = _lg.to_torch().detach().float()
+                    except Exception:
+                        pass
+                    _lgr = _lg.reshape(-1) if _lg.dim() == 1 else _lg[-1]
+                    _top = _lgr.topk(5)
+                    _tv = [round(v, 2) for v in _top.values.tolist()]
+                    print(f"[M3DBG2] logits#{_n} hs_mean={_t.mean().item():.4f} hs_std={_t.std().item():.4f} top_ids={_top.indices.tolist()} top_vals={_tv}", flush=True)
+                    return _lg
+            except Exception as _e:
+                print(f"[M3DBG2] logits dump failed: {_e}", flush=True)
         return self.logits_processor(self.lm_head, hidden_states)
 
     def load_weights(self, weights: Iterable):
