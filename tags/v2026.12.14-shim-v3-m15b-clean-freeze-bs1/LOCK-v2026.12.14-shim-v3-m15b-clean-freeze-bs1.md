@@ -49,3 +49,14 @@ are gated by bs_gate, which is true).
   cptp4-tagstage/<TAG>/<TAG>/ on tj-112 Lustre.
 - Publish: plumbing commit child of 54c9ea4 on adapt/qwen3-235b-mars +
   annotated tag (no tag rewrite anywhere).
+
+## ADDENDUM 4 (2026-12-14 16:0x +08) — operator prune: tests/, profile/, *M*.md
+
+Per operator directive, this tag's tree prunes `tests/` (incl. the BS-M1
+proto and all drivers), `profile/`, and every `*M*.md` document. The verdict
+layer stands: results/ledger.jsonl (13 lines, BS-M1 gate row included) and
+this LOCK. Recovery: everything pruned is in the EVIDENCE tarball
+(sha256 3d173794… on tj-112 Lustre) and in the parent tags
+(v2026.12.14-shim-v3-m15b-clean-freeze → 54c9ea4 carries the full 424-file
+set; the BS-M1 gate transcripts are also in the Batched-shim campaign
+records). B=1 serving default unchanged.
