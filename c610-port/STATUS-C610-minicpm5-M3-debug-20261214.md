@@ -1,0 +1,134 @@
+# STATUS — M3 coherence debug, round 1 (this session) — 2026-12-14
+
+Plan: PLAN-C610-minicpm5-shim-campaign-20261214.md (M3, refined R1) · base:
+refined series 0001..0009 + M3-WIP runtime tree. Goal: explain why the shim's
+minicpm5 output is incoherent while the stock stack serves it.
+
+## Established (evidence-backed)
+
+1. **Checkpoint/reshard/tokenizer/template are VALID**: the native vLLM M1
+   image, chat path, serves the `-st` checkpoint coherently (gated thinking
+   reasoning, correct facts) — oracle text archived via m3-oracle-query.sh.
+2. **Weights load exactly**: row-level fingerprints match the checkpoint for
+   dense gate/up (L0 halves), gated q_proj (L0 halves), MoE experts (e3),
+   shared expert, and the router bias (sum 14770.9883 = checkpoint, and the
+   bias IS genuinely ~92.3±0.02/expert — model-trained, not a load bug).
+3. **The rank slices are swapped-but-symmetric**: rank0 holds checkpoint
+   half2, rank1 half1 (exact match). For GQA pairing (q16-31↔kv1 on rank0,
+   q0-15↔kv0 on rank1) and the intermediate split this is mathematically
+   identical output — heads swapped between cards, not a bug.
+4. **Tokenization/template correct**: the IL server's 15-token template ids ==
+   HF reference ids exactly; positions 0..N sane; greedy_argmax takes the
+   last row correctly.
+5. **L0 (dense layer) matches CPU fp32 ground truth to 0.5-1.3%**: residual
+   std 0.02797 vs 0.02784, attnIN std 0.838 vs 0.8393, attn out 0.4414 vs
+   0.4357 (m3-cpuref.py, hand-written eager reference — no transformers).
+
+## Root-cause candidates ELIMINATED
+
+Serve-surface gate, config resolution, model binding, loader slicing (all
+markers), router semantics (HF-exact verified vs modeling_minicpm.py),
+attention packing (HF chunk semantics), GQA expand at KVH=1, rope registry
+(short branch verified), sampling/greedy path, template application
+(add_chat_request hard-wires apply_chat_template=True), BOS presence (P16
+tested: no effect), dtype flow (bf16 experts/fp32 accumulate verified).
+
+## Defects FOUND and FIXED (in the runtime tree, staged this round)
+
+- **P14** (IL server `inference_server.py`): the server ALWAYS defined
+  `enable_thinking` (env default 0 → False), so the minicpm5 chat template
+  PRE-APPENDED think tokens — `[8,9]`=`<think></think>` (17-token prompt) or
+  `[8]`=`<think>` (16). The stock model only behaves when it GENERATES
+  `<think>` itself. P14 leaves it undefined unless the request sets it.
+- **P15** (vendored model `_routed`): experts visited in SORTED id order —
+  bf16 topk tie-breaking can differ between rank cards.
+- **P15b** (vendored model MoE forward): rank 0's routing `(ids, weights)` is
+  BROADCAST to all ranks before the expert loop (torch.distributed on the
+  same PG as the all-reduces). With P15+P15b the run became DETERMINISTIC
+  (the nondeterministic per-boot explosions — L3/L5/L7, 1e15..1e31 — stopped
+  changing shape every boot).
+
+##OPEN (the actual blocker, honestly stated)
+
+**The shim's computed logits still diverge from a correct forward** —
+deterministically: top-5 ids/vals differ from both the (partial) CPU eager
+reference AND real vLLM behavior, logit scale ~2× low, residual stream grows
+too slowly (L1 res_std 0.0366 vs reference 0.5026 on the same 15 ids). The
+divergence is born between L0 (matches truth to 0.5%) and the logits.
+Suspects ranked: (a) bridge bf16 matmul numerics on qy (L0 matched though —
+0.5% — so plain matmuls are fine there); (b) something in the FIRST MoE
+layer's execution path on the bridge (topk/index_add_/per-expert AR) that
+CPU and vLLM don't share; (c) my instrumentation is partially blind —
+branch-tensor dumps read recycled bridge memory (huge-value artifacts, e.g.
+the "5.166e31" L1-mlp readings vs a clean 0.0366 residual), so several
+earlier readings are void; residual + logits dumps (CPU-synced / in-place)
+are trustworthy.
+
+NOTE: the hand-written CPU reference (m3-cpuref.py) had TWO bugs found and
+fixed this round (gate slice chunking; branch-vs-stream RMSNorm convention)
+— its current output disagrees with real vLLM observation on the same ids,
+so IT ALSO still has at least one semantic bug and is NOT yet a usable
+oracle. Next round must fix the rig (compare vs vLLM chat top-ids first
+token as the sanity anchor) OR instrument the vLLM stock model with the same
+per-layer dumps for a direct shim-vs-stock layer trace.
+
+## Artifacts (this round)
+
+patch-p14.sh, patch-p16.sh (llm.py BOS knob, INFINI_PREPEND_BOS, no effect),
+patch-q2tp-dbg.sh, m3-oracle-*.sh, m3-shim-probe2.sh, m3-shim-think.sh,
+m3-cpuref*.py/sh, m3-ckpt-*.py/sh, m3-tok-check*.py/sh, m3-*check*.sh,
+runner-m3-oracle.sh, runner-m3-ilnative.sh (IL native TP2 does NOT boot on
+C610: InfiniCCL infinicclGetUniqueId fails — result 8, independent of
+iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
+
+## Next round (attack order)
+
+1. Sanity-anchor the CPU rig against vLLM chat's REAL first token (obtain
+   vLLM chat input ids via `return_token_ids` ext or a logged prompt; feed
+   the rig the EXACT ids; require top-1 match).
+2. Once anchored: layer-wise bisect shim vs rig from L1 on (CPU-synced
+   residual dumps are trustworthy).
+3. Re-audit `_routed`'s `index_add_` and the per-expert AR path on the qy
+   bridge with a 2-rank synthetic (constant inputs) — the only shim-only op
+   chain left unverified.
+4. If (3) is clean and the rig anchors: the divergence is real shim numerics
+   — escalate to the vendor with the layer trace.
+
+## Round 2 addendum (same day, later) — the investigation narrows
+
+- **P16 was in the WRONG function**: the server uses the ASYNC
+  `AsyncLLMEngine.add_request` (llm.py ~line 1082), not the sync
+  `generate()` (~line 691) that P16 patched. P16b applies the same
+  env-gated BOS prepend at the async site — verified reaching the model
+  (ids start `[0, 130072, ...]`). **BOS made no difference to coherence.**
+- **Bridge matmul exonerated**: qy-device bf16 matmul vs CPU fp32 on the
+  same data: rel-err mean 0.5% / p95 1.8% — identical to CPU bf16
+  (m3-bridge-audit.py). Numerics of plain matmuls are NOT the defect.
+- **KV pool verified at L1**: active-slice gathered keys/values healthy
+  (kh16_std 3.2-3.8, vh16 up to 6.9, q_std ~1.0-1.3) — the write/gather/
+  table path works for every layer (FF_DBG_ATTN=1 + extended stats).
+- **The real residual divergence, valid dumps only**: L0 res_std 0.0280
+  (shim) vs 0.0279 (rig) — match. L1 res_std **0.0366 vs 0.5026** —
+  the shim's L1 attention+MoE contribution is ~14x under truth. Shim L1
+  attention internals: inputs healthy, raw attention out std 0.59-0.94,
+  gates 0.0152-0.0198 (rig L1 gates 0.0613), post-o_proj std 0.0267.
+- **Dump-hazard recorded**: facade-wrapped branch tensors read via
+  `.to_torch()` AFTER their torch owner is freed return recycled-buffer
+  garbage (the 5e31-class readings). Only CPU-synced (`.cpu()` before
+  stats) or in-place (logits topk before any free) reads are trustworthy.
+  The CPU rig's own trajectory also disagrees with the real vLLM
+  observation on identical ids, so the rig is NOT yet a validated oracle —
+  anchoring it (or instrumenting the stock model) is prerequisite to
+  calling the shim broken.
+
+## Next round (revised attack order)
+
+1. **Ground-truth the input**: patch the ORACLE container's chat serving to
+   log the exact `prompt_token_ids` it feeds (throwaway, read-only intent)
+   — removes ALL guesswork about BOS/template/append differences.
+2. Feed those ids to BOTH engines (shim: bypass-template path or a raw-ids
+   hook in `face.step`; stock: same log line) and capture per-layer
+   residual traces on both (shim dumps are CPU-synced now).
+3. Bisect the first diverging layer; inspect that layer's shim-only ops
+   (paged gather, per-expert AR, index_add_) with a synthetic 2-rank test.
+4. Escalate to the vendor with the trace if the shim-only ops are clean.

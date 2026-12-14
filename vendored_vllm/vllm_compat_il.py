@@ -1065,11 +1065,25 @@ class PagedAttentionIL(nn.Module):
             kh = pool_k[table].reshape(-1, self.num_kv_heads, self.head_dim)
             vh = pool_v[table].reshape(-1, self.num_kv_heads, self.head_dim)
             if _dbg:
+                _kf = kh.float()
+                _vf = vh.float()
+                _t16 = int(ctx.get("t0", 0)) + T
+                _k16 = _kf[:_t16]
+                _v16 = _vf[:_t16]
+                _qf = qt.float()
                 print(f"[ff-attn] L{self.layer_idx} gather DONE "
-                      f"rows={kh.shape[0]}", flush=True)
+                      f"rows={kh.shape[0]} kh16_absmax={_k16.abs().max().item():.4g} "
+                      f"kh16_std={_k16.std().item():.4g} "
+                      f"vh16_absmax={_v16.abs().max().item():.4g} "
+                      f"q_absmax={_qf.abs().max().item():.4g} "
+                      f"q_std={_qf.std().item():.4g}", flush=True)
             out = _scores_out(qt.view(T, self.num_heads, self.head_dim),
                               kh, vh, T, ctx["t0"], self.num_heads,
                               self.num_kv_heads, self.head_dim, self.scaling)
+            if _dbg:
+                _of = out.float()
+                print(f"[ff-attn] L{self.layer_idx} OUT absmax={_of.abs().max().item():.4g} "
+                      f"std={_of.std().item():.4g}", flush=True)
         return from_torch(out.contiguous())
 
 

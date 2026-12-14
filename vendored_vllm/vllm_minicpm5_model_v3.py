@@ -402,6 +402,7 @@ class MiniCPM5MoEAttention(nn.Module):
         import os as _os
         self._dbg_on = (_os.environ.get("M3DBG2") == "1"
                         and "layers.0." in (prefix or ""))
+        self._dbg_tag = prefix or ""
 
     def forward(self, positions, hidden_states):
         T = hidden_states.to_torch().shape[0]
@@ -417,23 +418,23 @@ class MiniCPM5MoEAttention(nn.Module):
         v = self.v_proj(hidden_states).to_torch().clone()
         q, k = self.rotary_emb(positions, q, k)
         import os as _os
-        if _os.environ.get("M3DBG2") == "1" and getattr(self, "_dbg_on", False):
+        if _os.environ.get("M3DBG2") == "1":
             _n = getattr(self, "_dbg_n", 0)
             self._dbg_n = _n + 1
-            if _n < 2:
+            if _n == 0:
                 try:
-                    _q = q.detach().float()
-                    _g = _torch.sigmoid(gate).detach().float()
-                    print(f"[M3DBG2] attn q_std={_q.std().item():.4f} gatesig mean={_g.mean().item():.4f} min={_g.min().item():.4f} max={_g.max().item():.4f}", flush=True)
-                    _wp = self.q_proj.weight
-                    _wq = _wp if isinstance(_wp, _torch.Tensor) else _wp.to_torch()
-                    _wq = _wq.detach().float()
-                    _hs = hidden_states.to_torch().detach().float()
-                    print(f"[M3DBG2] qW shape={tuple(_wq.shape)} absmax={_wq.abs().max().item():.4g} std={_wq.std().item():.4g} row0={_wq[0].abs().max().item():.4g} row127={_wq[127].abs().max().item():.4g} row128={_wq[128].abs().max().item():.4g} row4095={_wq[4095].abs().max().item():.4g}", flush=True)
-                    print(f"[M3DBG2] attnIN mean={_hs.mean().item():.4g} std={_hs.std().item():.4g} absmax={_hs.abs().max().item():.4g}", flush=True)
+                    _q = q.detach().float().cpu()
+                    _g = _torch.sigmoid(gate).detach().float().cpu()
+                    print(f"[M3DBG2] attnL {self._dbg_tag} q_std={_q.std().item():.4f} gatesig mean={_g.mean().item():.4f} min={_g.min().item():.4f} max={_g.max().item():.4f}", flush=True)
                 except Exception as _e:
                     print(f"[M3DBG2] attn dump failed: {_e}", flush=True)
         attn_output = self.attn(q, k, v).to_torch().clone()
+        if _os.environ.get("M3DBG2") == "1" and getattr(self, "_dbg_n", 0) == 1:
+            try:
+                _ao = attn_output.detach().float().cpu()
+                print(f"[M3DBG2] attnL {self._dbg_tag} OUT absmax={_ao.abs().max().item():.4g} std={_ao.std().item():.4g}", flush=True)
+            except Exception:
+                pass
         if gate is not None:
             attn_output = attn_output * _torch.sigmoid(gate)
         output, _ = self.o_proj(from_torch(attn_output.contiguous()))
@@ -644,10 +645,10 @@ class MiniCPM5MoEForCausalLM(
                 _n = getattr(self, "_dbg_calls", 0)
                 self._dbg_calls = _n + 1
                 if _n < 3:
-                    _t = hidden_states.to_torch().detach().float()
+                    _t = hidden_states.to_torch().detach().float().cpu()
                     _lg = self.logits_processor(self.lm_head, hidden_states)
                     try:
-                        _lg = _lg.to_torch().detach().float()
+                        _lg = _lg.to_torch().detach().float().cpu()
                     except Exception:
                         pass
                     _lgr = _lg.reshape(-1) if _lg.dim() == 1 else _lg[-1]
