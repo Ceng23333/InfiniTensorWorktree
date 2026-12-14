@@ -1,0 +1,4 @@
+c2ab3c2664f3766964377868c8816cdc  infinitorch/hf/models/qwen3.py
+71e500adeba8ab36fd6f7c4821a5692b  tests/smoke_eager.py
+f725bd73a0725f5df31f0e5ae2a58fc6  tests/smoke_real32.py
+c67b79e33017fdd5f4f05f02190dd030  README-M3.md

@@ -1,0 +1,28 @@
+# clean-freeze convention (2026-12-14) — tiered tracking, m12 rule generalised:
+# "diagnostics and caches, never verdicts" — enforced by default-deny.
+# Verdicts live in results/ (tracked). Raw evidence lives in the freeze tarball
+# (release asset, sha256 in LOCK). Derived state is regenerable (triton rules).
+
+# derived/runtime state — regenerable, never committed
+generated/
+
+# raw campaign output — evidence lives in the freeze tarball, not git
+logs/
+artifacts/
+*.latency.json
+tracer_out_*/
+workdir/
+
+# superseded working copies
+*.bak-*
+*.bak.*
+tmp_deploy/
+tmp_ff/
+
+# caches
+__pycache__/
+*.pyc
+
+# legacy snapshots (content already frozen in their own tags)
+snapshots/*.tar.gz
+snapshots/*.tar

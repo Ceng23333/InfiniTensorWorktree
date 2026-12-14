@@ -1,0 +1,322 @@
+{
+ "schema": "m9cp-stream-attr-1",
+ "provenance": {
+  "trace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_cp/20261209183317/raw/m9cp-555372.json",
+  "method": "index-advancing raw_decode stream pass",
+  "window_subtrace": "/private/zenghua/worktrees-xstream-20261207/shim-v3/tracer_out_cp/20261209183317/raw/m9cp_window.json"
+ },
+ "window": {
+  "start_us": 1.7968124265866314e+18,
+  "end_us": 1.7968124583781888e+18,
+  "wall_s": 31791.6,
+  "hcGraphLaunch_count": 85133,
+  "steps": 294,
+  "tids": [
+   "1",
+   "1024",
+   "555372"
+  ]
+ },
+ "cats_device_us": {
+  "": 10350939630.0,
+  "1": 6416109465.0,
+  "3": 675328.0,
+  "0": 22016.0
+ },
+ "phase": {
+  "api_submit_ms_per_step": 0.0,
+  "host_submit_ms_per_step": 0.0,
+  "launch_per_step": 0.0,
+  "sync_wait_ms_per_step": 0.0,
+  "sync_per_step": 0.0,
+  "graph_dispatch_ms_per_step": 0.0,
+  "graphlaunch_per_step": 0.0,
+  "getdev_ms_per_step": 0.0,
+  "getdev_per_step": 0.0,
+  "memcpy_ms_per_step": 0.0,
+  "memcpy_per_step": 0.0
+ },
+ "per_api_top": [],
+ "per_kernel_top": [
+  {
+   "cat": "",
+   "name": "hcStreamSynchronize",
+   "count": 43946,
+   "wall_ms_total": 5150233915.0,
+   "ms_per_step": 17517802.432
+  },
+  {
+   "cat": "",
+   "name": "hcLaunchKernel",
+   "count": 98538,
+   "wall_ms_total": 2103122766.0,
+   "ms_per_step": 7153478.7959
+  },
+  {
+   "cat": "",
+   "name": "hcGraphLaunch",
+   "count": 85133,
+   "wall_ms_total": 1680484649.0,
+   "ms_per_step": 5715934.1803
+  },
+  {
+   "cat": "1",
+   "name": "void b16gemvn_kernel<512, 128, 4, 8, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(int, int, float, long long, __hpcc_bfloat16 const*, long long, int, long long, __hpcc_bfloat16 const*, long long, long long, float, long long, __hpcc_bfloat16*, long long, long long, int)",
+   "count": 21043,
+   "wall_ms_total": 1415525528.0,
+   "ms_per_step": 4814712.6803
+  },
+  {
+   "cat": "1",
+   "name": "memcpy HTOA(device,device)",
+   "count": 119151,
+   "wall_ms_total": 1083276453.0,
+   "ms_per_step": 3684613.7857
+  },
+  {
+   "cat": "",
+   "name": "hcMemcpyAsync",
+   "count": 67049,
+   "wall_ms_total": 779070536.0,
+   "ms_per_step": 2649899.7823
+  },
+  {
+   "cat": "1",
+   "name": "void b16gemvn_kernel<512, 128, 4, 4, int, float, __hpcc_bfloat16, float>(int, int, float, long long, __hpcc_bfloat16 const*, long long, int, long long, __hpcc_bfloat16 const*, long long, long long, float, long long, float*, long long, long long, int)",
+   "count": 42092,
+   "wall_ms_total": 725681225.0,
+   "ms_per_step": 2468303.4864
+  },
+  {
+   "cat": "1",
+   "name": "void b16gemvn_row_double_buffer_kernel<512, 256, 4, 8, int, float, __hpcc_bfloat16, float>(int, int, float, long long, __hpcc_bfloat16 const*, long long, int, long long, __hpcc_bfloat16 const*, long long, long long, float, long long, float*, long long, long long, int)",
+   "count": 10522,
+   "wall_ms_total": 700421007.0,
+   "ms_per_step": 2382384.3776
+  },
+  {
+   "cat": "",
+   "name": "hcGetDevice",
+   "count": 1627629,
+   "wall_ms_total": 401107036.0,
+   "ms_per_step": 1364309.6463
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::elementwise_kernel_4_1_input_lowdim_contiuous<128, 4, c10::BFloat16, c10::BFloat16, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, 2, false>(long, char*, char*, OffsetCalculator<2, unsigned int, false>, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1})",
+   "count": 21352,
+   "wall_ms_total": 392387584.0,
+   "ms_per_step": 1334651.6463
+  },
+  {
+   "cat": "1",
+   "name": "void b16gemvt_wave_kernel<64, 2, 8, int, float, __hpcc_bfloat16, __hpcc_bfloat16>(int, int, float, long long, __hpcc_bfloat16 const*, long long, int, long long, __hpcc_bfloat16 const*, long long, long long, float, long long, __hpcc_bfloat16*, long long, long long, int)",
+   "count": 293,
+   "wall_ms_total": 219422974.0,
+   "ms_per_step": 746336.6463
+  },
+  {
+   "cat": "1",
+   "name": "void gemv_splitk_combine_kernel<__hpcc_bfloat16, float, float>(__hpcc_bfloat16*, float const*, int, int, float, int, long long, long long)",
+   "count": 52614,
+   "wall_ms_total": 147716286.0,
+   "ms_per_step": 502436.3469
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::elementwise_kernel_2_2_broadcast<512, 2, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, int, int)",
+   "count": 42236,
+   "wall_ms_total": 121681196.0,
+   "ms_per_step": 413881.619
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::unrolled_elementwise_kernel_copy_cast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, unsigned long, float, c10::BFloat16, 4>(at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, char*, char*)",
+   "count": 43279,
+   "wall_ms_total": 111337992.0,
+   "ms_per_step": 378700.6531
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "count": 42963,
+   "wall_ms_total": 105631253.0,
+   "ms_per_step": 359289.9762
+  },
+  {
+   "cat": "1",
+   "name": "std::enable_if<(((!std::is_same<float, thrust::pair<float, long> >::value)&&(!std::is_same<float, thrust::pair<float, long> >::value))&&(!std::is_same<float, thrust::pair<float, long> >::value))||std::is_same<float, thrust::pair<long, long> >::value, void>::type at::native::InputPerOutputContinuousReduceKernel<float, float, float, 4, true, false, at::native::MeanOps<float, float, float, float>, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false> >(float const*, at::native::MeanOps<float, float, float, float>, float, int, int, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false>, int, bool, char const*, char const*, void*, int*, void*, long, bool, bool)",
+   "count": 21629,
+   "wall_ms_total": 103363882.0,
+   "ms_per_step": 351577.8299
+  },
+  {
+   "cat": "1",
+   "name": "std::enable_if<(((!std::is_same<float, thrust::pair<float, long> >::value)&&(!std::is_same<float, thrust::pair<float, long> >::value))&&(!std::is_same<float, thrust::pair<float, long> >::value))||std::is_same<float, thrust::pair<long, long> >::value, void>::type at::native::InputPerOutputContinuousReduceKernel<float, float, float, 1, true, false, at::native::MeanOps<float, float, float, float>, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false> >(float const*, at::native::MeanOps<float, float, float, float>, float, int, int, at::native::reduce::OffsetCalculator<1, unsigned int, false>, at::native::reduce::OffsetCalculator<2, unsigned int, false>, int, bool, char const*, char const*, void*, int*, void*, long, bool, bool)",
+   "count": 21334,
+   "wall_ms_total": 91713658.0,
+   "ms_per_step": 311951.2177
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)::{lambda(float)#1}, std::array<char*, 2ul>)",
+   "count": 42963,
+   "wall_ms_total": 89308216.0,
+   "ms_per_step": 303769.4422
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul> >(int, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>)",
+   "count": 42962,
+   "wall_ms_total": 88206638.0,
+   "ms_per_step": 300022.5782
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 3>)",
+   "count": 32370,
+   "wall_ms_total": 86905419.0,
+   "ms_per_step": 295596.6633
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::unrolled_elementwise_kernel_copy_cast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, unsigned long, c10::BFloat16, float, 4>(at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, char*, char*)",
+   "count": 43287,
+   "wall_ms_total": 85859085.0,
+   "ms_per_step": 292037.7041
+  },
+  {
+   "cat": "1",
+   "name": "void infini::ops::AddKernel<(infini::rt::Device::Type)9, __hpcc_bfloat16, 256u>(__hpcc_bfloat16*, __hpcc_bfloat16 const*, __hpcc_bfloat16 const*, unsigned long const*, unsigned long const*, unsigned long const*, long const*, long const*, long const*, unsigned long, unsigned long, bool, bool, bool, double)",
+   "count": 21045,
+   "wall_ms_total": 67973566.0,
+   "ms_per_step": 231202.6054
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::hpcc_cat::HPCC_CatArrayBatchedCopyNoPartialWrite_any_any_any_0_non_contiguous_input_last_dim_cat<c10::BFloat16, unsigned int, 4, 8, 128, 64>(c10::BFloat16*, at::native::hpcc_cat::CatArrInputTensorMetadataNotAllContiguous<c10::BFloat16, 128>, int, at::native::hpcc_cat::CatArrTensorMetadataNoPartialWriteInfo)",
+   "count": 21118,
+   "wall_ms_total": 66605553.0,
+   "ms_per_step": 226549.5
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::elementwise_kernel_2_2_broadcast<512, 2, c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, true>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, int, int)",
+   "count": 21334,
+   "wall_ms_total": 65331660.0,
+   "ms_per_step": 222216.5306
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3>)",
+   "count": 21550,
+   "wall_ms_total": 59869482.0,
+   "ms_per_step": 203637.6939
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::elementwise_kernel_2_2_broadcast_uncontiguous<512, 2, float, float, float, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, int, int)",
+   "count": 21334,
+   "wall_ms_total": 57685854.0,
+   "ms_per_step": 196210.3878
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::unrolled_elementwise_kernel_copy_cast_no_align<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, unsigned long, c10::BFloat16, float, 4>(long, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, char*, char*)",
+   "count": 10784,
+   "wall_ms_total": 46241536.0,
+   "ms_per_step": 157284.1361
+  },
+  {
+   "cat": "",
+   "name": "hcModuleLaunchKernel",
+   "count": 975,
+   "wall_ms_total": 44520217.0,
+   "ms_per_step": 151429.3095
+  },
+  {
+   "cat": "",
+   "name": "hcStreamCreateWithPriority",
+   "count": 96,
+   "wall_ms_total": 44296115.0,
+   "ms_per_step": 150667.0578
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::unrolled_elementwise_kernel_copy_cast_no_align<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, unsigned long, float, c10::BFloat16, 4>(long, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, char*, char*)",
+   "count": 10352,
+   "wall_ms_total": 43692032.0,
+   "ms_per_step": 148612.3537
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::elementwise_kernel_1_2_broadcast<512, 4, float, float, float, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, unsigned int, unsigned int, false>(long, char*, char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >)",
+   "count": 21410,
+   "wall_ms_total": 40364787.0,
+   "ms_per_step": 137295.1939
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2> >(int, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, at::detail::Array<char*, 2>)",
+   "count": 10676,
+   "wall_ms_total": 38822400.0,
+   "ms_per_step": 132048.9796
+  },
+  {
+   "cat": "",
+   "name": "hcSetDevice",
+   "count": 84548,
+   "wall_ms_total": 37759526.0,
+   "ms_per_step": 128433.7619
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2> >(int, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{lambda()#4}::operator()() const::{lambda(c10::BFloat16)#1}, at::detail::Array<char*, 2>)",
+   "count": 10666,
+   "wall_ms_total": 34164263.0,
+   "ms_per_step": 116204.9762
+  },
+  {
+   "cat": "1",
+   "name": "void at::native::elementwise_kernel_transpose_half_copy_64<c10::BFloat16, c10::BFloat16, unsigned int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}, c10::BFloat16>(char*, char*, unsigned int, unsigned int, unsigned int, unsigned int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1})",
+   "count": 252,
+   "wall_ms_total": 30725632.0,
+   "ms_per_step": 104508.9524
+  },
+  {
+   "cat": "1",
+   "name": "void (anonymous namespace)::softmax_warp_forward<float, float, float, 8, false, false>(float*, float const*, int, int, int, bool const*, int, bool)",
+   "count": 4932,
+   "wall_ms_total": 29991424.0,
+   "ms_per_step": 102011.6463
+  },
+  {
+   "cat": "",
+   "name": "hcMalloc",
+   "count": 277,
+   "wall_ms_total": 25455921.0,
+   "ms_per_step": 86584.7653
+  },
+  {
+   "cat": "",
+   "name": "hcGraphInstantiateWithFlags",
+   "count": 146,
+   "wall_ms_total": 22337584.0,
+   "ms_per_step": 75978.1769
+  },
+  {
+   "cat": "1",
+   "name": "void (anonymous namespace)::softmax_warp_forward<float, float, float, 7, false, false>(float*, float const*, int, int, int, bool const*, int, bool)",
+   "count": 3188,
+   "wall_ms_total": 17845760.0,
+   "ms_per_step": 60699.8639
+  },
+  {
+   "cat": "",
+   "name": "hcStreamIsCapturing",
+   "count": 43284,
+   "wall_ms_total": 17092265.0,
+   "ms_per_step": 58136.9558
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "runner": "shim-inferengine (M4-S1 T2/T3)",
+  "model": "/private/zenghua/Qwen3-32B",
+  "pp": 4,
+  "max_new": 32,
+  "max_cache_len": 1024,
+  "init_s": 67.2,
+  "mem_after": {
+    "mars:0": 20.6,
+    "mars:1": 16.9,
+    "mars:2": 17.7,
+    "mars:3": 20.1
+  },
+  "parity": "1/1",
+  "cases": {
+    "long": {
+      "engine_s": 19.68,
+      "n_gen": 32,
+      "text": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps",
+      "ref": " The quick brown fox jumps over the lazy dog near the river bank where old willows lean over calm water and birds gather at dawn. The quick brown fox jumps",
+      "parity": true,
+      "ms_per_tok_incl_engine": 614.9
+    }
+  }
+}
