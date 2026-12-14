@@ -500,7 +500,8 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
                 _re = (residual.to_torch().detach().float().cpu()
                        if residual is not None else None)
                 print(f"[M3DBG2] dlayer {self._dbg_tag} ENTRY hidden std={_he.std().item():.4g} absmax={_he.abs().max().item():.4g} "
-                      f"residual={'None' if _re is None else format(_re.std().item(), '.4g') + '/' + format(_re.abs().max().item(), '.4g')}", flush=True)
+                      f"h0={_he[0, :4].tolist()} "
+                      f"residual={'None' if _re is None else format(_re.std().item(), '.4g') + '/' + format(_re.abs().max().item(), '.4g') + ' r0=' + str([round(v, 4) for v in _re[0, :4].tolist()])}", flush=True)
             except Exception:
                 pass
         if residual is None:
@@ -511,7 +512,7 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
         if _dbg1 and _n == 0:
             try:
                 _hl = hidden_states.to_torch().detach().float().cpu()
-                print(f"[M3DBG2] dlayer {self._dbg_tag} ATTNIN std={_hl.std().item():.4g} absmax={_hl.abs().max().item():.4g}", flush=True)
+                print(f"[M3DBG2] dlayer {self._dbg_tag} ATTNIN std={_hl.std().item():.4g} absmax={_hl.abs().max().item():.4g} x0={_hl[0, :4].tolist()}", flush=True)
             except Exception:
                 pass
         hidden_states = self.self_attn(positions=positions,
