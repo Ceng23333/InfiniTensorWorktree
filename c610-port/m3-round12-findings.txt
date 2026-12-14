@@ -1,0 +1,25 @@
+M3 debug round 12 findings (2026-12-15):
+- The COMPLETE HF component table captured (the model's own code, CPU,
+  trustworthy reads): per-layer gates, x vectors (attnIN), attention
+  outputs (post-gate pre-o) at L0-L2, plus the final norm input and
+  logits. The shim MATCHES at every probed point: L0 gates/x/post-gate/
+  post-o; L1 gates/x. The full stream after L0: HF 0.0331/0.6797 vs
+  shim 0.0258/0.2554 (28%) — with everything verified matching, THE L0
+  MLP BRANCH IS THE DISCRIMINATOR: stock 0.2734-absmax (torch-native
+  valid), shim tainted-read 0.2637, rig-fp32 (buggy) 0.4807.
+- The MLPDBG (the decoder-layer MLP dump in the HF code) anomalously
+  does not print despite being present in the executing file (the
+  attention's dumps in the same file fire; the decoder forward confirmed
+  executing via 28x entry prints). Not determined remotely.
+- The instrumentation reliability hierarchy established: (1) in-place
+  reads (logits topk before any free) = trustworthy; (2) CPU-synced
+  reads at the producing op = trustworthy for torch-native tensors,
+  suspect for facade-wrapped tensors (recycled storage); (3) late reads
+  = garbage. The stock's dumps are stream-async stale (the qy kernel
+  output lands later) — its internals effectively unmeasurable.
+- The stock's 512-flattened input ids (32x16) and its left-padded
+  forward recorded as stock-stack quirks handled by its own metadata.
+NEXT SESSION: (1) fix the MLP dump (insert inside the MLP module);
+(2) complete the L0/L1/L2 MLP fingerprints (HF vs shim vs stock);
+(3) attribute the FULL0 28% gap; (4) fix the shim or vendor-escalate
+with the complete evidence package (rounds 1-12).

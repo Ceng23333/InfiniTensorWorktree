@@ -209,10 +209,33 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   call). If they differ → the attention VALUES (softmax/V path) are the
   defect; if they match → the defect is in how a feeds the residual.
 
+## Round 10 addendum — the complete HF component table; the shim matches at L0-L1 attention; the MLP dump anomaly
+
+- **The complete HF component table** (the model's own code, trustworthy
+  reads, 15 ids): L0 gsig 0.0207/gpre −4.016/x 0.8394/13.56 (x0
+  [-0.0371, 0.0659, 0.6289, 0.2578]) / ATTNG (post-gate pre-o) 0.3535/
+  0.01484; L1 gsig 0.0161/gpre −4.249/x 1.373/24.75 (x0 [-0.0053,
+  -0.2344, 0.1885, 0.2715]) / ATTNG 0.2676/0.01402; L2 gsig 0.0245/x
+  1.215/32.75 / ATTNG 0.4277/0.01722.
+- **The shim matches at EVERY probed point**: L0 gates 0.0213 ✓, x
+  0.8393/13.62 (x0 IDENTICAL) ✓, post-gate (derived) ~0.013 ✓, post-o
+  0.4414/0.0205 ✓; L1 gates 0.0152-0.0198 ✓, x 1.3733/24.75 (x0
+  IDENTICAL) ✓.
+- **The full stream after L0**: HF 0.0331/0.6797 vs shim FULL0
+  0.0258/0.2554 — 28% — with the attention, embedding, and gates
+  verified, THE L0 MLP BRANCH IS THE DISCRIMINATOR: stock 0.2734-absmax
+  (torch-native ✓), shim (tainted read) 0.2637, rig fp32 0.4807.
+- **The MLPDBG (the shim-side... no — the HF-side decoder-layer MLP
+  dump) anomalously does not print** despite being verifiably present in
+  the executing file (the attention's dumps in the same file fire; the
+  decoder forward confirmed executing via 28× entry prints). Not
+  determined remotely.
+- **P20 (the from_torch owner-hold) tested**: did not fix the garbage.
+
 ## Next round
 
-1. Extend the HFDBG patch: dump the L0-L2 attention OUTPUT (post-gate,
-   post-o_proj) stats per layer; rerun the HF ref.
-2. Compare vs the shim's a per layer (the dlayer attn dumps + the
-   res-accounting). The diverging component = the defect.
-3. Fix or vendor-escalate with the complete package.
+1. Fix the MLP dump non-printing (insert inside the MLP module itself
+   rather than the decoder layer).
+2. Complete the L0/L1/L2 MLP-branch fingerprints (HF vs shim vs stock).
+3. Attribute the FULL0 28% gap; fix or escalate with the complete
+   package (the traces + the exonerations + this table).
