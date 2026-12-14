@@ -187,41 +187,40 @@ iface; recorded), m3-boot-dbg.sh (M3DBG2 + INFINI_PREPEND_BOS envs).
   of async kernel outputs read stale zeros — never D2H without stream
   sync.
 
-## Round 5 addendum — the shim's L0 is CHECKPOINT-FAITHFUL (vector-level)
+## Round 6 addendum — THE DIVERGENCE BIRTH LAYER FOUND: L1 (the first MoE layer)
 
-- **Probe bug found and corrected**: the expected-vector probe divided by
-  the stored rsqrt (1/0.017 = 58.7) — producing 58.7x-too-small
-  "expected" vectors, which wrongly implicated both engines. The CORRECT
-  expected L0 attnIN x0[:4] = **[-0.0395, 0.0715, 0.6776, 0.2776]** —
-  **the SHIM's actual x0 = [-0.0371, 0.0659, 0.6289, 0.2578]** ✓✓
-  (checkpoint-faithful within bf16). The STOCK's x0 = [0.309, 0.394,
-  -0.052, 0.152] — its own BOS-first input (id 0's embedding — the
-  stock's row0 = checkpoint row 0 EXACTLY [0.0178, 0.0239, -0.0026,
-  0.0073] = id 0's embedding ✓ the stock feeds BOS+padding, its L0 is
-  faithful to ITS input too).
-- **The stock's attention kernel outputs EXACT zeros** at L0-L2 (vector
-  level, torch-native reads) — diagnosed as stream-async stale reads (the
-  qy kernel output lands later on another stream; D2H without sync reads
-  pre-kernel memory). The stock's coherent output despite its attention
-  internals reading zero is NOT a paradox — the reads are stale, not the
-  values.
-- **The stock's model receives 512-flattened ids** (embed out shape
-  (512, 2048) = 32x16): the OMNI/engine path expands the 15 chat ids.
-  Its L0 entry r0 = checkpoint row 0 (id 0 = BOS) — confirming the
-  stock's input = [BOS] + template, padded.
-- **Layer conventions all verified equivalent**: facade RMSNorm 2-arg =
-  norm(x + residual) (HF-correct); the branch/residual split matches;
-  the HF decoder layers return the full accumulated stream (so HF, stock,
-  and shim residual quantities are comparable in kind).
+- **The HF explicit-step runner** (m3-hfstep.py, hook-free, layer.forward
+  calls): VALIDATED — its logits top5 [220, 25, 79029, 130063, 6318]
+  reproduce the anchored oracle exactly. Its per-layer full-stream trace
+  (OUT std): 0.033, 0.065, 0.089, 0.121, 0.270, 0.440, 0.434, 0.657,
+  **2.502 (L8 jump!)**, 2.728, ... 6.19 — and its SHAPE matches the
+  stock's own trace (the stock: L8 jump 0.70→1.47; plateau; L26 dip) —
+  **the stock's forward is HF-faithful** (its earlier "weird" readings
+  were stream-async dump artifacts).
+- **The shim's full-stream trace (cycleHF)**: FULL0 std 0.0258 ✓ sane;
+  **FULL1 = 8.864e29 — THE EXPLOSION** — deterministic, at the FIRST MoE
+  layer, with:
+  - L1 ENTRY: hidden 0.2734-absmax ✓, residual 0.07031-absmax ✓ (clean);
+  - L1 ATTNIN: 19.38-absmax ✓ sane; pre-gate attention (attnL OUT L1):
+    4.84-5.91 absmax ✓ SANE ON BOTH RANKS;
+  - L1 MoE: routed 0.4667 + shared 1.555 ✓ sane;
+  - the residual OUT of L1 = 8.864e29 ⇒ **the explosion enters INSIDE
+    L1's execution chain** (the post-gate multiply, the o_proj+AR, the
+    MoE expert loop with its ~109 ARs, or the shared down AR).
+- The per-expert AR ordering/count across ranks remains the prime
+  suspect (P15b broadcast aligned the ROUTING; the AR SEQUENCE may still
+  misalign if ANY per-rank state differs — e.g., the expert-loop
+  iteration bound differing due to bf16 tie flips in the LOCAL topk
+  AFTER the broadcast... or the oAR/MoE-AR interleaving with the
+  shared-expert stream on one rank).
 
-## Next round (revised)
+## Next round (the endgame bisect)
 
-With the HF oracle anchored AND the shim's L0 proven checkpoint-faithful:
-1. Extend the HF runner (m3-hfref.py) to explicit per-layer stepping
-   (bypassing the non-firing hooks): capture h_out per layer (full
-   stream) + the final norm input on the 15 ids.
-2. Extend the shim's dlayer dumps to the same quantity (the full stream
-   entering each layer = branch + residual — one add before the dump).
-3. Bisect: the first layer where the shim's stream diverges from HF's ->
-   inspect that layer's shim ops (attention math via `_scores_out`, the
-   per-expert MoE loop, the o_proj AR) -> fix -> coherence.
+1. **CPU-synced per-rank dumps inside L1's chain**: post-gate attention
+   per rank, post-o per rank (pre-AR), the AR result per rank, each MoE
+   expert's y per rank — the rank where the values diverge = the
+   misaligned collective.
+2. **The 2-rank synthetic MoE test**: constant inputs through the shim's
+   exact `_routed` loop + ARs — verify the all-reduce pairing directly.
+3. Fix (sort/lock the AR sequence or pad the expert loop), re-probe
+   coherence.

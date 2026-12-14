@@ -1,0 +1,21 @@
+M3 debug round 8 result (2026-12-15): THE DIVERGENCE BIRTH LAYER = L1
+(the first MoE layer), deterministic explosion in the shim's execution
+chain.
+- The HF explicit-step runner (m3-hfstep.py, hook-free) VALIDATED:
+  reproduces the anchored logits [220, 25, ...] and its trajectory SHAPE
+  matches the stock's own trace (L8 jump, plateau, L26 dip) — the stock
+  forward is HF-faithful; its earlier weird readings were dump artifacts.
+- THE SHIM: FULL0 sane (0.0258/0.2554); FULL1 = 8.864e29 — the explosion
+  — with L1 ENTRY clean (hidden 0.2734-absmax, res 0.07031-absmax),
+  L1 ATTNIN sane (19.38-absmax), pre-gate attention sane on BOTH RANKS
+  (4.84-5.91 absmax), and the MoE routed/shared sane (0.4667/1.555).
+- The explosion enters INSIDE L1's chain: the post-gate multiply, the
+  o_proj+AR, the MoE expert loop (~109 ARs), or the shared down AR.
+- PRIME SUSPECT: the per-expert AR ordering/count across ranks (P15b
+  aligned the routing broadcast; the AR SEQUENCE may still misalign —
+  bf16 tie flips in the local topk could change the expert-visit count
+  per rank even after the broadcast, if the broadcast happens AFTER the
+  local sets are formed... or the shared-expert AR interleaving).
+NEXT: CPU-synced per-rank dumps inside L1's chain (post-gate, post-o
+pre-AR, AR result, each expert's y) — the rank where values diverge =
+the misaligned collective; the 2-rank synthetic MoE test; fix; re-probe.

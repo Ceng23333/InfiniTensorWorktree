@@ -587,12 +587,13 @@ class MiniCPM5MoEModel(nn.Module):
             hidden_states, residual = layer(positions, hidden_states, residual)
             if _dbg:
                 try:
-                    # P15c: force a D2H sync copy — bridge-wrapped tensors may
-                    # be backed by recycled memory if read late; the CPU copy
-                    # is the only trustworthy read.
-                    _t = residual.to_torch().detach().float().cpu()
-                    _mx = float(_t.abs().max().item())
-                    print(f"[M3DBG2] L{_li} mean={_t.mean().item():.4g} std={_t.std().item():.4g} absmax={_mx:.4g}", flush=True)
+                    # P15c: D2H-synced read — the FULL residual stream after
+                    # this layer (branch + residual), the same quantity the
+                    # HF oracle records per layer.
+                    _b = hidden_states.to_torch().detach().float().cpu()
+                    _r = residual.to_torch().detach().float().cpu()
+                    _f = _b + _r
+                    print(f"[M3DBG2] FULL{_li} std={_f.std().item():.4g} absmax={_f.abs().max().item():.4g} x0={[round(v, 4) for v in _f[0, :4].tolist()]}", flush=True)
                 except Exception:
                     pass
         hidden_states = from_torch(residual.to_torch() + hidden_states.to_torch())
