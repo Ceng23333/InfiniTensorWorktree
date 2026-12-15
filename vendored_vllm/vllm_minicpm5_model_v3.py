@@ -525,11 +525,17 @@ class MiniCPM5MoEDecoderLayer(nn.Module):
                 pass
         hidden_states, residual = self.post_attention_layernorm(hidden_states,
                                                                 residual)
+        if _dbg1 and _n == 0:
+            try:
+                _mi = hidden_states.to_torch().detach().float().cpu()
+                print(f"[M3DBG2] dlayer {self._dbg_tag} MLPIN std={_mi.std().item():.4g} absmax={_mi.abs().max().item():.4g} x0={_mi[0, :4].tolist()}", flush=True)
+            except Exception:
+                pass
         hidden_states = self.mlp(hidden_states)
         if _dbg1 and _n == 0:
             try:
                 _m = hidden_states.to_torch().detach().float().cpu()
-                print(f"[M3DBG2] dlayer {self._dbg_tag} mlp absmax={_m.abs().max().item():.4g} std={_m.std().item():.4g}", flush=True)
+                print(f"[M3DBG2] dlayer {self._dbg_tag} mlp absmax={_m.abs().max().item():.4g} std={_m.std().item():.4g} x0={_m[0, :4].tolist()}", flush=True)
             except Exception:
                 pass
         return hidden_states, residual

@@ -602,11 +602,23 @@ class TPQwen2MLP(nn.Module):
         self.down_proj = Linear(intermediate_size, hidden_size, bias=False)
 
     def forward(self, x):
+        import os as _os
+        _dbg1 = _os.environ.get("M3DBG2") == "1"
+        _dn = getattr(self, "_dbg_n", 0)
+        if _dbg1:
+            self._dbg_n = _dn + 1
+        if _dbg1 and _dn == 0:
+            try:
+                _xf = x.to_torch().detach().float().cpu()
+                print(f"[M3DBG2] q2tp IN std={_xf.std().item():.4g} "
+                      f"absmax={_xf.abs().max().item():.4g} "
+                      f"x0={_xf[0, :4].tolist()} shape={tuple(_xf.shape)}", flush=True)
+            except Exception:
+                pass
         gate = self.gate_proj(x).to_torch().clone()
         up = self.up_proj(x).to_torch().clone()
         h = _F.silu(gate) * up
-        import os as _os
-        if _os.environ.get("M3DBG2") == "1":
+        if _dbg1 and _dn == 0:
             try:
                 _wg = self.gate_proj.weight
                 _wgf = (_wg if isinstance(_wg, _torch.Tensor)
@@ -617,18 +629,19 @@ class TPQwen2MLP(nn.Module):
                       f"row0={_wgf[0].abs().max().item():.4g} "
                       f"rowlast={_wgf[-1].abs().max().item():.4g}", flush=True)
                 print(f"[M3DBG2] q2tp gate={gate.abs().max().item():.4g} "
+                      f"gstd={gate.std().item():.4g} "
                       f"up={up.abs().max().item():.4g} hh={h.abs().max().item():.4g} "
-                      f"shape={tuple(h.shape)} gstd={gate.std().item():.4g}", flush=True)
+                      f"shape={tuple(h.shape)}", flush=True)
             except Exception:
                 pass
         out = self.down_proj(from_torch(h.contiguous()))
-        if _os.environ.get("M3DBG2") == "1":
+        if _dbg1 and _dn == 0:
             try:
                 _o = out[0] if isinstance(out, tuple) else out
-                _of = _o.to_torch().detach().float()
-                print(f"[M3DBG2] q2tp out={_of.abs().max().item():.4g} "
+                _of = _o.to_torch().detach().float().cpu()
+                print(f"[M3DBG2] q2tp OUT absmax={_of.abs().max().item():.4g} "
                       f"std={_of.std().item():.4g} tuple={isinstance(out, tuple)} "
-                      f"shape={tuple(_of.shape)}", flush=True)
+                      f"shape={tuple(_of.shape)} x0={_of[0, :4].tolist()}", flush=True)
             except Exception:
                 pass
         return out

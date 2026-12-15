@@ -1,0 +1,29 @@
+M3 debug round 13 findings (2026-12-15):
+- TP1 (the session ask): NEVER validated and IMPOSSIBLE on C610 - the single
+  TP1 attempt (runner-m3-tp1.sh, archived log 2026-12-14 19:00) died with
+  CUDA OOM during expert Linear construction (16.39 GiB PyTorch-allocated of
+  32 GiB, 23.56 MiB free; 30 GB bf16 weights + ~15.6 GiB qy runtime context
+  do not fit one card). Front-layer validations are TP2-only; the HF CPU
+  oracle is the TP1-equivalent full-model reference.
+- Probe-input correction: the anchored 15-token ids belong to the FRANCE
+  prompt; m3-coherence.sh's 15+27 prompt is 14 ids. Cross-run comparisons
+  that mixed the two prompts are void; everything re-run on FRANCE ids.
+- Instance-level forward wrapping BREAKS the HF model (attention gate
+  silently dropped, anchor failed); MLP-only wraps are safe (anchor
+  [220,25,79029,130063,6318]@18.62 reproduced). Attention truth = by
+  subtraction (OUT - IN - MLP).
+- THE COMPLETE SAME-INPUT COMPONENT TABLE (France ids, CPU-synced):
+  L0 embed/attn/MLP/FULL0 = EXACT match (x0 identical; L0-MLP discriminator
+  closed: shim correct). L1 attnIN + attn branch = match. L1 MoE input +
+  routing top-15 = match (slot-16: HF 139 vs shim 129, bf16 tie flip).
+  L1 ROUTED diverges (0.208 vs 0.2537, different vectors) and L1 SHARED
+  diverges 1.77x (HF 0.5898 vs shim 1.047, different signs) - THE BIRTH
+  SITE of the coherence failure. Downstream: shim stream runs hot and
+  overflows bf16 to NaN by L22; completion remains garbage.
+- Infrastructure: container /fx + /models bind mounts can go STALE mid-life
+  (recovered by fresh boot; runners docker-cp'd to /tmp); m3_boot.log is
+  truncated per reboot - extract first.
+NEXT: instrument ExpertMLPShim (shared) internals + loaded-weight row
+mapping (n_shared_experts doubled-intermediate suspicion); per-expert
+routed partials vs HF for the 15 common experts; fix, re-probe coherence,
+M3 gates -> M3P -> M4.
