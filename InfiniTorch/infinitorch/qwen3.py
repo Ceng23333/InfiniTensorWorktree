@@ -12,6 +12,9 @@ rope, mask, silu, residual add, repeat_kv) runs on the zero-copy bridge
 (documented per-op below — the fused ic silu_and_mul is an M4 optimization
 deliberately NOT taken in M2 to preserve HF-exact rounding).
 """
+import os as _os
+_DEV_TYPE = _os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6b: device type env-selected
+
 import math
 
 import torch as _torch
@@ -281,7 +284,7 @@ class Qwen3ForCausalLM(Module):
             past = StaticKVCache(self.config.num_hidden_layers, self.config.num_key_value_heads,
                                  self.config.head_dim,
                                  min(self.config.max_position_embeddings, int(ids.shape[1]) + max_new_tokens),
-                                 _dtype_from_torch(pdt), _device("mars", int(ids.device.index or 0)))
+                                 _dtype_from_torch(pdt), _device(_DEV_TYPE, int(ids.device.index or 0)))
         else:
             past = Qwen3Cache()
         out = self.forward(input_ids=ids, past_key_values=past, use_cache=True)

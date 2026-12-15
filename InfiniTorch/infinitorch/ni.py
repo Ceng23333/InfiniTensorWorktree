@@ -17,6 +17,9 @@ The ledger is the deliverable: rows are deduped per (surface, op) with a hit
 count, and closed against the AST op inventory of the HF file being shimmed
 (completeness gate of M12).
 """
+import os as _os
+_DEV_TYPE = _os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6b: device type env-selected
+
 import json
 import os
 import threading
@@ -101,7 +104,7 @@ def record(surface, op, *, kind="feature", cls="", reason="", hint="", hf_file_s
 # torch wheel maps cuda:N -> the accelerator). CPU has no ic kernels on this
 # build: a shim attempt targeting it is DECLINED here, with the structured
 # signal, instead of dying later in a vendor mixed-device error.
-SUPPORTED_DEVICES = ("mars", "cuda")
+SUPPORTED_DEVICES = (_DEV_TYPE, "cuda")
 
 
 def require_device(device, *, supported=SUPPORTED_DEVICES, surface="runtime"):
@@ -117,7 +120,7 @@ def require_device(device, *, supported=SUPPORTED_DEVICES, surface="runtime"):
     else:
         name = str(getattr(device, "type", device)).lower()
         index = getattr(device, "index", None)
-    canon = name if name in supported else ("mars" if name == "cuda" else name)
+    canon = name if name in supported else (_DEV_TYPE if name == "cuda" else name)
     if canon in supported:
         return canon
     ni_raise(

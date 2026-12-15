@@ -1,6 +1,9 @@
 # ported: v0 cuda.py (FROZEN snapshot; pattern-neutral torch.cuda stand-in — necessary
 # bulk pick per the v3 skeleton; the mars accelerator presents itself as torch "cuda")
 """torch.cuda stand-in: MetaX torch's 'cuda' is the mars accelerator."""
+import os as _os
+_DEV_TYPE = _os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6b: device type env-selected
+
 import torch as _torch
 import infinicore
 
@@ -22,7 +25,7 @@ class cuda:
     def set_device(index):
         idx = index.index if hasattr(index, "index") else int(index)
         _torch.cuda.set_device(idx)
-        infinicore.set_device(infinicore.device("mars", idx))
+        infinicore.set_device(infinicore.device(_DEV_TYPE, idx))
 
     @staticmethod
     def synchronize(device=None):

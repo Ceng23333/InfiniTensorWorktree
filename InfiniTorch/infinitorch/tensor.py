@@ -23,6 +23,9 @@ Vendor facts fixed by the takeover probes (2026-12-07, tj-yklw fork build):
   (fp32 matmul bit-exact vs torch on this build).
 - DLPack route: kDLCUDA=2 for accelerator devices, bf16 = code 4 / bits 16.
 """
+import os as _os
+_DEV_TYPE = _os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6b: device type env-selected
+
 import ctypes
 import os
 
@@ -472,7 +475,7 @@ def from_torch(t):
     """
     if not isinstance(t, _torch.Tensor):
         raise TypeError(f"from_torch expects torch.Tensor, got {type(t)}")
-    sdev = _device("mars", t.device.index) if t.is_cuda else _device("cpu")
+    sdev = _device(_DEV_TYPE, t.device.index) if t.is_cuda else _device("cpu")
     sdt = _dt.from_torch(t.dtype)
     shape = tuple(int(s) for s in t.shape)
     strides = tuple(int(s) for s in t.stride())
@@ -504,7 +507,7 @@ def empty(*shape, dtype=None, device=None):
         shape = tuple(shape[0])
     dt = dtype if dtype is not None else _dt.float32
     if device is None:
-        device = _device("mars", _torch.cuda.current_device()) if _torch.cuda.is_available() else _device("cpu")
+        device = _device(_DEV_TYPE, _torch.cuda.current_device()) if _torch.cuda.is_available() else _device("cpu")
     # vendor python factories take vendor-level dtype/device objects (C underlyings
     # are only for the C.* pybind surface)
     w = infinicore.empty([int(s) for s in shape], dtype=_shim_dtype(dt), device=_shim_device(device).infinicore)

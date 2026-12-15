@@ -1,9 +1,12 @@
 # ported: v0 device.py (FROZEN snapshot)
 """device: infinicore device with a torch twin (mars:i <-> cuda:i on MetaX torch)."""
+import os as _os
+_DEV_TYPE = _os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6b: device type env-selected
+
 import builtins
 import infinicore
 
-_ALIAS = {"cuda": "mars", "nvidia": "mars", "metax": "mars", "mars": "mars", "cpu": "cpu"}
+_ALIAS = {"cuda": _DEV_TYPE, "nvidia": _DEV_TYPE, "metax": _DEV_TYPE, "mars": _DEV_TYPE, "qy": _DEV_TYPE, "cpu": "cpu"}
 
 
 class device:
@@ -18,7 +21,7 @@ class device:
             self.index = type.index
             return
         if isinstance(type, int):
-            self.type, self.index = "mars", type
+            self.type, self.index = _DEV_TYPE, type
             return
         if not isinstance(type, str):
             raise TypeError(f"unsupported device: {type!r}")
@@ -27,9 +30,9 @@ class device:
             index = builtins.int(idx)
         type = type.lower()
         self.type = _ALIAS.get(type, type)
-        if self.type not in ("mars", "cpu"):
+        if self.type not in (_DEV_TYPE, "cpu"):
             raise ValueError(f"unsupported device type: {type}")
-        self.index = (0 if self.type == "mars" else None) if index is None else builtins.int(index)
+        self.index = (0 if self.type == _DEV_TYPE else None) if index is None else builtins.int(index)
 
     @property
     def infinicore(self):
@@ -63,4 +66,4 @@ def current_device():
         return device(d.type, d.index)
     except Exception:
         import torch
-        return device("mars", torch.cuda.current_device())
+        return device(_DEV_TYPE, torch.cuda.current_device())

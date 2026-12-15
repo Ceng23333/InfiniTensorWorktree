@@ -44,6 +44,9 @@ the IL-facing core, the metadata adapter, the kernel face, the loader and
 the regime declaration.
 """
 import os as _os
+_DEV_TYPE = _os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6b: device type env-selected
+
+import os as _os
 import sys as _sys
 
 import torch as _torch  # the bridge tier — model math (HF kernels)
@@ -900,7 +903,7 @@ class ILKernelFace:
         if _i32 is None:
             _i32 = getattr(it.dtype, "i32")
         _dt_i32 = _i32._underlying
-        _dev = ic.device("mars", dev_idx)._underlying
+        _dev = ic.device(_DEV_TYPE, dev_idx)._underlying
 
         class _Dev:
             def __init__(self, t, i):
@@ -933,7 +936,7 @@ class ILKernelFace:
             ic.context.sync_stream()
             th = _ttv(out.data_ptr(), [int(s) for s in out.shape],
                       [int(s) for s in out.strides], "bfloat16",
-                      _Dev("mars", dev_idx))
+                      _Dev(_DEV_TYPE, dev_idx))
             return th.reshape(T, H * D)
 
         self.bind(_decode)
