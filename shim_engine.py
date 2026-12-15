@@ -48,6 +48,7 @@ if _TESTS not in sys.path:
     sys.path.insert(0, _TESTS)
 
 _DEV = int(os.environ.get("INFINITORCH_M15_DEV", "0"))
+_DEV_TYPE = os.environ.get("INFINITORCH_DEVICE_TYPE", "mars")  # C610 port P6: device type env-selected (qy on C610)
 _INSTANCE = os.environ.get("INFINITORCH_M15_INSTANCE", "vllm")
 _TP_MODE = os.environ.get("INFINITORCH_M15_TP_MODE", "processes")  # L-procspine
 _EOS_IDS = (151645, 151643)
@@ -156,7 +157,7 @@ def _tp4_worker_main(args):
         num_blocks = int(args["num_blocks"])
         block_size = int(args["block_size"])
         _it.cuda.set_device(card)
-        _ic.context.set_device(_ic.device("mars", card))
+        _ic.context.set_device(_ic.device(_DEV_TYPE, card))
         svc = m8.M8PagedKV(None, hf_cfg.num_hidden_layers)
         # FF-M2b: allocate the pool INSIDE the capture stream context — pool
         # memory allocated on the default stream and read inside graph capture
@@ -189,7 +190,7 @@ def _tp4_worker_main(args):
             if key in params:
                 t = params[key].detach().to("cpu", _torch.float32).contiguous()
                 hashes[key] = hashlib.sha256(t.numpy().tobytes()).hexdigest()
-        _log(f"SHIM_TP_RANK_INIT rank={r} card=mars:{card} "
+        _log(f"SHIM_TP_RANK_INIT rank={r} card={_DEV_TYPE}:{card} "
              f"pool={num_blocks}x{block_size} "
              f"kvh={hf_cfg.num_key_value_heads // tp} weights={n} "
              f"mode=process pid={os.getpid()}"
@@ -1033,9 +1034,9 @@ class ShimInferEngine:
         # it.cuda.set_device does not reach it.
         import infinicore as _ic
         try:
-            _ic.context.set_device(_ic.device("mars", _DEV))
+            _ic.context.set_device(_ic.device(_DEV_TYPE, _DEV))
             _log(f"ic runtime registered via context.set_device "
-                 f"for mars:{_DEV}")
+                 f"for {_DEV_TYPE}:{_DEV}")
         except Exception as _e:  # noqa: BLE001 — warm is best-effort
             _log(f"ic runtime warm SKIPPED: {_e!r}")
 
@@ -1401,7 +1402,7 @@ class ShimInferEngine:
                 n = vc_il.load_tp_weights(face.model, config.model_path)
                 models[r] = face.model
                 faces[r] = face
-                _log(f"SHIM_TP_RANK_INIT rank={r} card=mars:{card} "
+                _log(f"SHIM_TP_RANK_INIT rank={r} card={_DEV_TYPE}:{card} "
                      f"pool={num_blocks}x{block_size} "
                      f"kvh={hf_cfg.num_key_value_heads // tp} weights={n}")
                 acks[r].put(("ok", None))
