@@ -1,0 +1,7 @@
+{
+  "mode": "v2",
+  "iters": 20,
+  "raced": 0,
+  "device": "cuda:0",
+  "n": 1048576
+}
