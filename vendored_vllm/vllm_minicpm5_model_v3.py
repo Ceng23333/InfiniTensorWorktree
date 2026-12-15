@@ -130,8 +130,28 @@ class SharedExpertShim(nn.Module):
         self.down_proj = RowParallelLinear(inter_full, hidden_size, bias=False)
 
     def forward(self, x_ic):
-        g = self.gate_proj(x_ic).to_torch()
-        u = self.up_proj(x_ic).to_torch()
+        # P22 (2026-12-15): materialize (clone) each facade output BEFORE the
+        # next bridge call — the allocator recycles the previous output's
+        # device buffer, so without clones `u` aliases `g` and
+        # h = silu(g)*u pairs the up-values against themselves (the L1
+        # shared branch read 1.77x the true mass; the routed experts were
+        # corrupted identically). Same discipline as TPQwen2MLP/the M8
+        # materialize fixes.
+        g = self.gate_proj(x_ic).to_torch().clone()
+        u = self.up_proj(x_ic).to_torch().clone()
+        import os as _os
+        if _os.environ.get("M3SHD") == "1" and getattr(self, "_shd_once", 0) == 0:
+            self._shd_once = 1
+            try:
+                import torch.distributed as _td
+                _rk = _td.get_rank() if _td.is_initialized() else 0
+                _h0 = _F.silu(g) * u
+                print(f"[M3SHD] shared r{_rk} x0={x_ic.to_torch().detach().float().cpu()[0, :4].tolist()} "
+                      f"g absmax={g.abs().max().item():.4g} g0={g[0, :4].tolist()} "
+                      f"u absmax={u.abs().max().item():.4g} "
+                      f"h absmax={_h0.abs().max().item():.4g} h0={_h0[0, :4].tolist()}", flush=True)
+            except Exception as _e:
+                print(f"[M3SHD] shared dbg failed: {_e}", flush=True)
         h = _F.silu(g) * u
         return self.down_proj(from_torch(h.contiguous()))[0]
 
@@ -194,6 +214,9 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
         """HF MiniCPM5MoE.moe(): experts run bf16; accumulate into an fp32
         buffer (zeros dtype = topk_weights dtype) via weighted index_add_.
         x_t bf16 [T, H]."""
+        import os as _osr
+        _ys = {} if (_osr.environ.get("M3SHD") == "1"
+                     and getattr(self, "_dbg_n", 0) == 1) else None
         acc = _torch.zeros(x_t.shape[0], self.hidden_size,
                            dtype=_torch.float32, device=x_t.device)
         _dbg2 = getattr(self, "_dbg_on", False)
@@ -211,10 +234,33 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
             toks = sel[:, 0]
             xs = x_t[toks]
             expert = self.experts[e]
-            g = expert.gate_proj(from_torch(xs)).to_torch()
-            u = expert.up_proj(from_torch(xs)).to_torch()
+            # P22: materialize g/u before the next bridge call (u otherwise
+            # aliases g's recycled output buffer — h pairs up-values with
+            # themselves; see SharedExpertShim.forward).
+            g = expert.gate_proj(from_torch(xs)).to_torch().clone()
+            u = expert.up_proj(from_torch(xs)).to_torch().clone()
             h = _F.silu(g) * u
             y = expert.down_proj(from_torch(h))[0].to_torch()
+            # P23a: materialize the AR output before index_add_ — the read
+            # must not race the collective's write across streams.
+            y = y.clone()
+            if _ys is not None:
+                _ys[int(e)] = y.detach().float().cpu().clone()
+            if _dbg2 and e == 3:
+                import os as _os3
+                if _os3.environ.get("M3SHD") == "1" and getattr(self, "_shd_e3", 0) == 0:
+                    self._shd_e3 = 1
+                    self._shd_e3_y = y.detach().float().cpu().clone()
+                    try:
+                        import torch.distributed as _td3
+                        _rk3 = _td3.get_rank() if _td3.is_initialized() else 0
+                        print(f"[M3SHD] e3 r{_rk3} xs0={xs[0, :4].tolist()} "
+                              f"g absmax={g.abs().max().item():.4g} g0={g[0, :4].tolist()} "
+                              f"u absmax={u.abs().max().item():.4g} "
+                              f"h absmax={h.abs().max().item():.4g} h0={h[0, :4].tolist()} "
+                              f"y absmax={y.abs().max().item():.4g} y0={y[0, :4].tolist()}", flush=True)
+                    except Exception as _e4:
+                        print(f"[M3SHD] e3 dbg failed: {_e4}", flush=True)
             if _dbg2:
                 _e_max[int(e)] = float(y.abs().max().item())
             w = topk_w[toks, sel[:, 1]].unsqueeze(-1)
@@ -222,6 +268,8 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
         if _dbg2 and _e_max:
             _top3 = sorted(_e_max.items(), key=lambda kv: -kv[1])[:3]
             print(f"[M3DBG2] routed ymax top3={[(e, round(v, 3)) for e, v in _top3]} over {len(_e_max)} experts", flush=True)
+        if _ys is not None:
+            self._shd_ys = _ys
         return acc
 
     def forward(self, hidden_states_ic):
@@ -281,8 +329,15 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
         routed = self._routed(x_t, topk_w, topk_i)
         # no extra TP reduce: each expert's RowParallel down self-reduces, so
         # `routed` (fp32, like the HF reference) is the full MoE output.
-        shared = self.shared_experts(hidden_states_ic).to_torch().to(
-            _torch.float32)
+        # P21 (2026-12-15): the shared expert MUST consume the same owned
+        # snapshot as the routed loop (HF passes the identical tensor to
+        # both branches). Passing the original facade here hands the bridge
+        # a tensor whose device storage the allocator can recycle during
+        # the ~109 expert crossings — the shared branch then computes on
+        # recycled bytes (observed: L1 shared read 1.77x the true mass
+        # with wrong values while its input fingerprint verified clean).
+        shared = self.shared_experts(
+            from_torch(x_t.contiguous())).to_torch().to(_torch.float32)
         if _dbg and getattr(self, "_dbg_n", 0) == 1:
             try:
                 _r = routed.detach().float().cpu()
@@ -293,6 +348,36 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
                       f"routed00={_r[0, :4].tolist()}", flush=True)
             except Exception:
                 pass
+            if _os.environ.get("M3SHD") == "1":
+                try:
+                    import torch.distributed as _td2
+                    _rk = _td2.get_rank() if _td2.is_initialized() else 0
+
+                    def _wm(m):
+                        _mw = m.weight
+                        _t = (_mw if isinstance(_mw, _torch.Tensor)
+                              else _mw.to_torch()).detach()
+                        return _t.float().cpu().clone()
+
+                    _pl = {"x": x_t.detach().float().cpu().clone(),
+                           "shared_out": _s.clone(),
+                           "routed_out": _r.clone(),
+                           "topk_i": topk_i.detach().cpu().clone(),
+                           "topk_w": topk_w.detach().float().cpu().clone(),
+                           "sh_g": _wm(self.shared_experts.gate_proj),
+                           "sh_u": _wm(self.shared_experts.up_proj),
+                           "sh_d": _wm(self.shared_experts.down_proj),
+                           "e3_g": _wm(self.experts[3].gate_proj),
+                           "e3_u": _wm(self.experts[3].up_proj),
+                           "e3_d": _wm(self.experts[3].down_proj),
+                           "e3_y": getattr(self, "_shd_e3_y", None),
+                           "ys": getattr(self, "_shd_ys", None),
+                           "rank": _rk}
+                    _torch.save(_pl, f"/tmp/m3shd_r{_rk}.pt")
+                    print(f"[M3SHD] rank {_rk} saved sh_g={tuple(_pl['sh_g'].shape)} "
+                          f"e3_g={tuple(_pl['e3_g'].shape)}", flush=True)
+                except Exception as _e2:
+                    print(f"[M3SHD] save failed: {_e2}", flush=True)
         out = (routed + shared).to(x_t.dtype)
         out = from_torch(out.contiguous())
         return out.view(-1) if is_1d else out
