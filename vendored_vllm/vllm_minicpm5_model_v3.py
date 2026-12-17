@@ -199,7 +199,9 @@ class MiniCPM5MoESparseMoeBlockShim(nn.Module):
         self.hidden_size = hidden
 
         self.gate = RouterGate(hidden, self.n_routed_experts, prefix=f"{prefix}.gate")
-        self._dbg_on = "layers.1." in (prefix or "")
+        import os as _os_d
+        self._dbg_on = (_os_d.environ.get("M3DBG2") == "1"
+                        and "layers.1." in (prefix or ""))
         self.experts = nn.ModuleList([
             ExpertMLPShim(hidden, inter_full)
             for _ in range(self.n_routed_experts)

@@ -487,12 +487,11 @@ class InferenceServer:
         thinking = data.get("thinking")
         if isinstance(thinking, dict) and "type" in thinking:
             kwargs["enable_thinking"] = thinking["type"] != "disabled"
-        # MetaX showroom: Qwen3.8 defaults thinking=xhigh which makes decode
-        # runs exceed smoke budgets; default off unless request/env enables.
-        if "enable_thinking" not in kwargs:
-            import os
-            env = os.getenv("INFINI_ENABLE_THINKING", "0").strip().lower()
-            kwargs["enable_thinking"] = env in ("1", "true", "yes", "on")
+        # C610 port (P14, 2026-12-14): leave enable_thinking UNDEFINED unless
+        # the request explicitly provides it. The minicpm5 chat template's
+        # default branch lets the model GENERATE <think> itself (verified
+        # coherent on the stock stack); a fed think block (defined
+        # enable_thinking) degrades this checkpoint to noise.
         return kwargs
 
     def _build_sampling_params(self, data: dict) -> SamplingParams:

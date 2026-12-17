@@ -29,6 +29,11 @@ from ..memory.cache_schema import cache_schema_from_config  # torch-free
 _TEMPLATES = {
     "qwen3": ("infinitorch.hf.models.qwen3", "vllm_qwen3_model_v3"),
     "qwen3_moe": ("infinitorch.hf.models.qwen3_moe", "vllm_qwen3_moe_model_v3"),
+    # M3P.1 (C610, 2026-12-15): minicpm5_moe on the adapter plan - the
+    # vendored file is the campaign-proven MiniCPM5MoEForCausalLM (P22/P23
+    # coherent); the plan template rides the qwen3 modeling row (the
+    # vllm-instance serving path never imports it).
+    "minicpm5_moe": ("infinitorch.hf.models.qwen3", "vllm_minicpm5_model_v3"),
 }
 
 
@@ -116,7 +121,10 @@ def resolve(model_dir):
                  detail=model_dir)
     mt = str(cfg.get("model_type", ""))
     moe = _is_moe(cfg)
-    kind = "qwen3_moe" if moe else ("qwen3" if mt == "qwen3" else None)
+    if mt == "minicpm5_moe":
+        kind = "minicpm5_moe"   # M3P.1: the registered MiniCPM5-16A3 kind
+    else:
+        kind = "qwen3_moe" if moe else ("qwen3" if mt == "qwen3" else None)
     if kind is None:
         if mt == "deepseek_v4":
             # DEC-M4 phase (checkpoint staged, grammar audited —

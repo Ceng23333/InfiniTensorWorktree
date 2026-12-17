@@ -70,6 +70,9 @@ class CCL:
         argc = ctypes.c_int(len(sys.argv))
         argv = (ctypes.c_char_p * len(sys.argv))(
             *[a.encode() for a in sys.argv])
+        if not hasattr(self.lib, "infinicclInit"):
+            self._inited = False
+            return  # HCCL build: no global init symbol at all
         rc = self.lib.infinicclInit(ctypes.byref(argc),
                                     ctypes.cast(argv, ctypes.POINTER(
                                         ctypes.POINTER(ctypes.c_char_p))))
@@ -90,6 +93,7 @@ class CCL:
 
     def _setup(self):
         L = self.lib
+        self._optional = set()
         U = ctypes.POINTER(UniqueId)
         for name, args, res in [
             ("infinicclInit", [ctypes.POINTER(ctypes.c_int),
@@ -107,6 +111,9 @@ class CCL:
              ctypes.c_int),
             ("infinicclCommDestroy", [ctypes.c_void_p], ctypes.c_int),
         ]:
+            if not hasattr(L, name):
+                self._optional.add(name)  # HCCL build omits MPI-style init
+                continue
             f = getattr(L, name)
             f.argtypes, f.restype = args, res
         for name, args in [
@@ -126,6 +133,9 @@ class CCL:
                                         ctypes.c_int, ctypes.c_void_p,
                                         ctypes.c_void_p]),
         ]:
+            if not hasattr(L, name):
+                self._optional.add(name)
+                continue
             f = getattr(L, name)
             f.argtypes, f.restype = args, ctypes.c_int
 

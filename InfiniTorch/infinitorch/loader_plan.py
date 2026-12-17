@@ -67,7 +67,16 @@ def _moe_rules():
         R(L + r"mlp\.experts\.(\d+)\.up_proj\.weight$",
           K.EXPERT_COL_TOTAL, 0),
         R(L + r"mlp\.experts\.(\d+)\.down_proj\.weight$", K.EXPERT_ROW, 1),
-        R(L + r"mlp\.e_score_correction_bias$", K.REPLICATED, None),
+        # M3P.1: the bias nests under gate/ on minicpm5_moe (and any
+        # sigmoid-bias router family) - cover both nestings.
+        R(L + r"mlp\.(gate\.)?e_score_correction_bias$", K.REPLICATED, None),
+        # M3P.1 (C610): the shared-expert family (MiniCPM5-16A3 carries
+        # mlp.shared_experts.{gate,up,down}_proj; DeepSeek-family naming -
+        # the shard semantics equal the dense mlp rows: col-total gate/up,
+        # row down).
+        R(L + r"mlp\.shared_experts\.gate_proj\.weight$", K.COL_TOTAL, 0),
+        R(L + r"mlp\.shared_experts\.up_proj\.weight$", K.COL_TOTAL, 0),
+        R(L + r"mlp\.shared_experts\.down_proj\.weight$", K.ROW, 1),
     )
 
 

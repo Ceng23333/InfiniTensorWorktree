@@ -233,13 +233,35 @@ class TorchDistCollective:
     together — bisected 2026-12-13), so processes-mode rides torch.distributed;
     the m9ccl CclCollective stays for threads-mode (same-process, proven)."""
 
+    _T = {"n": 0, "us": []}
+
     def __init__(self, rank=None):
         self.rank = rank
 
     def allreduce(self, t, op="sum"):
         import torch.distributed as _td
+        import os as _os
         if op != "sum":
             raise ValueError("TorchDistCollective: only op='sum' is wired")
+        if _os.environ.get("INFINITORCH_M15_AR_TIMING") == "1":
+            import torch as _t
+            e0 = _t.cuda.Event(enable_timing=True)
+            e1 = _t.cuda.Event(enable_timing=True)
+            e0.record()
+            _td.all_reduce(t)
+            e1.record()
+            TorchDistCollective._T["us"].append((e0, e1))
+            TorchDistCollective._T["n"] += 1
+            if TorchDistCollective._T["n"] >= 48:
+                _t.cuda.synchronize()
+                xs = [a.elapsed_time(b) * 1000.0
+                      for a, b in TorchDistCollective._T["us"]]
+                print(f"AR_TIMING rank={self.rank}: n={len(xs)} "
+                      f"avg={sum(xs)/len(xs):.1f}us min={min(xs):.1f} "
+                      f"max={max(xs):.1f}", flush=True)
+                TorchDistCollective._T["us"] = []
+                TorchDistCollective._T["n"] = 0
+            return t
         _td.all_reduce(t)
         return t
 
@@ -679,11 +701,11 @@ def serve_surface_decline(hf_cfg, model_dir, loader_rules=None):
     idxp = _os.path.join(model_dir, "model.safetensors.index.json")
     if not _os.path.exists(idxp):
         return []                       # single-file ckpt: dense Qwen3 sizes
-    if _os.environ.get("INFINITORCH_SURFACE_MINICPM5_MOE", "0") == "1":
-        _cfgp0 = _os.path.join(model_dir, "config.json")
-        if _os.path.exists(_cfgp0) and _json.load(open(_cfgp0)).get(
-                "model_type") == "minicpm5_moe":
-            return []  # M3 (P13): operator-asserted implemented minicpm5 surface
+    # M3P.1: the P13 operator flag RETIRED - minicpm5_moe serving goes
+    # through the registry path (INFINITORCH_DEC_REGISTRY=1), whose
+    # rule-driven classification replaces this env side channel (no
+    # second mechanism; the legacy path now declines minicpm5
+    # fail-closed, by design).
     if loader_rules is not None:
         from infinitorch.loader_plan import classify_keys as _classify
         idx0 = _json.load(open(idxp))

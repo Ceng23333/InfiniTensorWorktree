@@ -68,6 +68,22 @@ if(WITH_NVIDIA)
     )
 endif()
 
+# QY (Devices QY section)
+if(WITH_QY)
+    list(APPEND DEVICE_LIST "qy")
+
+    set(QY_PATTERNS
+        "devices/cuda/*.cc"
+        "devices/cuda/*.cpp"
+        "devices/qy/*.cc"
+        "devices/qy/*.cpp"
+    )
+    file(GLOB QY_SOURCES ${QY_PATTERNS})
+
+    target_sources(infiniccl PRIVATE ${QY_SOURCES})
+    target_link_libraries(infiniccl PRIVATE CUDA::cudart CUDA::cuda_driver)
+endif()
+
 # T-Head
 if(WITH_THEAD)
     list(APPEND DEVICE_LIST "thead")

@@ -16,6 +16,7 @@ option(WITH_CAMBRICON   "Enable Cambricon MLU support"  OFF)
 option(WITH_ASCEND      "Enable Ascend NPU support"     OFF)
 option(WITH_HYGON       "Enable Hygon DCU support"      OFF)
 option(WITH_THEAD       "Enable T-Head PPU support"     OFF)
+option(WITH_QY          "Enable QY GPU support"         OFF)
 
 set(WITH_CPU ON CACHE INTERNAL "CPU backend is always enabled")
 
@@ -47,6 +48,7 @@ include(cmake/devices/Cambricon.cmake)
 include(cmake/devices/Ascend.cmake)
 include(cmake/devices/Hygon.cmake)
 include(cmake/devices/THead.cmake)
+include(cmake/devices/Qy.cmake)
 
 # Backend modules provide backend probes and required dependency resolution.
 include(cmake/backends/MPI.cmake)
@@ -98,6 +100,10 @@ if(AUTO_DETECT_DEVICES)
     infiniccl_resolve_device_detection(
         WITH_THEAD "T-Head" infiniccl_detect_thead THEAD_FOUND)
 
+    # QY
+    infiniccl_resolve_device_detection(
+        WITH_QY "QY" infiniccl_detect_qy QY_FOUND)
+
     # NVIDIA Final Resolution: resolve conflicts.
     if(THEAD_FOUND AND NVIDIA_FOUND AND NOT NVIDIA_REQUESTED)
         set(NVIDIA_FOUND FALSE)
@@ -123,7 +129,7 @@ if(AUTO_DETECT_BACKENDS)
     endif()
 
     # Detect NCCL Dependencies
-    if(WITH_NVIDIA OR WITH_THEAD OR WITH_ILUVATAR OR WITH_HYGON)
+    if(WITH_NVIDIA OR WITH_THEAD OR WITH_ILUVATAR OR WITH_HYGON OR WITH_QY)
         infiniccl_probe_nccl(NCCL_FOUND)
         if(NCCL_FOUND)
             set(WITH_NCCL ON)
@@ -193,6 +199,12 @@ if(WITH_NVIDIA)
     find_package(CUDAToolkit REQUIRED)
 endif()
 
+if(WITH_QY)
+    set(CUDAToolkit_ROOT "/usr/local/dlgpu/sdk"
+        CACHE PATH "QY CUDA-compatible toolkit root" FORCE)
+    find_package(CUDAToolkit REQUIRED)
+endif()
+
 if(WITH_ILUVATAR)
     infiniccl_configure_iluvatar()
     message(STATUS
@@ -231,6 +243,7 @@ endif()
 if(WITH_NCCL)
     infiniccl_configure_nccl(NCCL_INC NCCL_LIB NCCL_COMPILE_DEFINITIONS)
     include_directories(${NCCL_INC})
+    message(STATUS "DEBUG NCCL_INC=${NCCL_INC} WITH_NCCL=${WITH_NCCL}")
 endif()
 
 if(WITH_MCCL)

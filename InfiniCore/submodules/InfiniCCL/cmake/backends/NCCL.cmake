@@ -20,6 +20,9 @@ function(_infiniccl_find_nccl prefix required include_output library_output defi
     elseif(WITH_ILUVATAR)
         set(_hints /usr/local/corex)
         message(STATUS "Iluvatar detected. Searching for NCCL in ${_hints}")
+    elseif(WITH_QY)
+        set(_hints $ENV{CCL_COMPAT_DIR})
+        message(STATUS "QY detected. Searching for NCCL shim in ${_hints}")
     elseif(WITH_HYGON)
         infiniccl_collect_hygon_hints(_hints)
         if(HYGON_DTK_ROOT)
@@ -74,10 +77,17 @@ function(infiniccl_probe_nccl output)
 endfunction()
 
 function(infiniccl_configure_nccl include_output library_output definitions_output)
-    if(NOT WITH_NVIDIA AND NOT WITH_THEAD AND NOT WITH_ILUVATAR AND NOT WITH_HYGON)
+    if(WITH_QY)
+        message(STATUS "QY shortcut: WITH_QY=${WITH_QY} setting nccl include/lib")
+        set(${include_output} "$ENV{CCL_COMPAT_DIR}/include" PARENT_SCOPE)
+        set(${library_output} "$ENV{CCL_COMPAT_DIR}/lib/libnccl.so" PARENT_SCOPE)
+        set(${definitions_output} "" PARENT_SCOPE)
+        return()
+    endif()
+    if(NOT WITH_NVIDIA AND NOT WITH_THEAD AND NOT WITH_ILUVATAR AND NOT WITH_HYGON AND NOT WITH_QY)
         message(FATAL_ERROR
-            "NCCL backend requires NVIDIA, T-Head, Iluvatar, or Hygon GPU support. "
-            "Please enable `WITH_NVIDIA`, `WITH_THEAD`, `WITH_ILUVATAR`, or `WITH_HYGON`.")
+            "NCCL backend requires NVIDIA, T-Head, Iluvatar, Hygon, or QY GPU support. "
+            "Please enable `WITH_NVIDIA`, `WITH_THEAD`, `WITH_ILUVATAR`, `WITH_HYGON`, or `WITH_QY`.")
     endif()
 
     _infiniccl_find_nccl(_INFINICCL_NCCL TRUE _include _library _definitions)
