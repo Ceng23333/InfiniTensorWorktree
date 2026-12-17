@@ -302,21 +302,39 @@ def _tp4_worker_main(args):
             _td.broadcast(_ti, src=0)
             _td.broadcast(_tw, src=0)
             topk_i, topk_w = _ti, _tw
+            if os.environ.get("INFINITORCH_M15_G1_DEBUG") == "1" \
+                    and hidden_t.shape[0] > 1:
+                print(f"MOEDBG choice_sum={float(choice.float().sum()):.6g} "
+                      f"ti0={int(topk_i[0, 0])} ti_sum={int(topk_i.sum())} "
+                      f"tw0={float(topk_w[0, 0]):.6g}", flush=True)
             ids_k = topk_i.reshape(-1)
             w_k = topk_w.reshape(-1).to(hidden_t.dtype)
-            wg = gate3.index_select(0, ids_k)
-            wu = up3.index_select(0, ids_k)
-            wd = down3.index_select(0, ids_k)
-            xs = hidden_t.expand(wg.shape[0], 1, hidden_t.shape[1])
-            g = _torch.bmm(xs, wg.transpose(1, 2))
-            u = _torch.bmm(xs, wu.transpose(1, 2))
-            h = _F.silu(g) * u
-            o = _torch.bmm(h, wd.transpose(1, 2))
-            # HF-exact fp32 accumulation over the top-k slots
-            o32 = (o.squeeze(1).to(_torch.float32)
-                   * w_k.reshape(-1, 1).to(_torch.float32))
-            routed = o32.view(hidden_t.shape[0], blk.top_k,
-                              hidden_t.shape[1]).sum(dim=1)
+            # iter10: CHUNKED gather+bmm — slot count scales with T, and a
+            # full index_select materializes (T*top_k, inter, H) (8.6 GB at
+            # T=128); chunks of 8 slots bound memory (67 MB) and the chunk
+            # loop has STATIC bounds (T*top_k fixed at capture) so it stays
+            # capture-safe. fp32 accumulation mirrors the HF reference.
+            H = hidden_t.shape[1]
+            nslots = ids_k.numel()
+            CH = 8
+            routed = _torch.zeros(hidden_t.shape[0], H,
+                                  dtype=_torch.float32, device=hidden_t.device)
+            for c0 in range(0, nslots, CH):
+                c1 = min(c0 + CH, nslots)
+                ids_c = ids_k[c0:c1]
+                wg = gate3.index_select(0, ids_c)
+                wu = up3.index_select(0, ids_c)
+                wd = down3.index_select(0, ids_c)
+                toks = (_torch.arange(c0, c1, device=hidden_t.device)
+                        // blk.top_k)
+                xs = hidden_t.index_select(0, toks).unsqueeze(1)
+                g = _torch.bmm(xs, wg.transpose(1, 2))
+                u = _torch.bmm(xs, wu.transpose(1, 2))
+                h = _F.silu(g) * u
+                o = _torch.bmm(h, wd.transpose(1, 2)).squeeze(1)
+                oc = (o.to(_torch.float32)
+                      * w_k[c0:c1].to(_torch.float32).unsqueeze(-1))
+                routed.index_add_(0, toks, oc)
             # shared expert (dense MLP) partial — same AR slot
             sh = blk.shared_experts
             if sh is not None:
@@ -360,7 +378,7 @@ def _tp4_worker_main(args):
                 hidden = layer.input_layernorm(hidden)
             else:
                 hidden, residual = layer.input_layernorm(hidden, residual)
-            T = 1
+            T = _tt(hidden).shape[0]
             # M3 gated attention port (vendored forward verbatim, graph-safe):
             q_gate = att.q_proj(hidden).to_torch().clone()
             q_gate = q_gate.view(T, att.num_heads, 2 * att.head_dim)
@@ -368,7 +386,19 @@ def _tp4_worker_main(args):
             gate = q_gate[:, :, att.head_dim:].reshape(T, att.q_size).contiguous()
             k = att.k_proj(hidden).to_torch().clone()
             v = att.v_proj(hidden).to_torch().clone()
-            q, k = att.rotary_emb(positions_t, q, k)
+            # iter10: table rope — the vendored rotary does int(pos.max())
+            # (device->host sync, illegal mid-capture); the g_COS/g_SIN table
+            # is bitwise-verified against it (G-A gate)
+            try:
+                idx = positions_t.to(_torch.long).reshape(-1)
+                _cos = g_COS.index_select(0, idx)[:, None, :]
+                _sin = g_SIN.index_select(0, idx)[:, None, :]
+                q, k = _g_apply(q, _cos, _sin), _g_apply(k, _cos, _sin)
+            except NameError:
+                # g_COS binds only after the GENERIC_ON block; the G1 gate
+                # runs before it — outside capture the vendored rotary's
+                # host sync is legal
+                q, k = att.rotary_emb(positions_t, q, k)
             attn_out = att.attn(q, k, v).to_torch()
             attn_out = attn_out * _torch.sigmoid(gate)
             if os.environ.get("M3_ZERO_ATTN") == "1":
@@ -508,7 +538,8 @@ def _tp4_worker_main(args):
             g_lanes = _torch.arange(GEN_W, dtype=_torch.int64, device=dev0)
             g_total = _torch.zeros(1, dtype=_torch.int64, device=dev0)
             g_slots = _torch.zeros(1, dtype=_torch.int64, device=dev0)
-            gen_st = {"ids": _torch.zeros(1, dtype=_torch.int64,
+            gen_st = {"slots": g_slots,
+                      "ids": _torch.zeros(1, dtype=_torch.int64,
                                           device=dev0),
                       "pos": _torch.zeros(1, dtype=_torch.int64,
                                           device=dev0),
@@ -560,7 +591,8 @@ def _tp4_worker_main(args):
                 _pv.zero_()
             _torch.cuda.synchronize(dev0)
 
-            def _segA_generic(li, hidden, residual):
+            def _segA_generic(li, hidden, residual, gs=None):
+                gs = gs or gen_st
                 layer = layers[li]
                 att = layer.self_attn
                 if residual is None:
@@ -568,22 +600,22 @@ def _tp4_worker_main(args):
                     hidden = layer.input_layernorm(hidden)
                 else:
                     hidden, residual = layer.input_layernorm(hidden, residual)
-                Tn = 1
+                Tn = gs["ids"].numel()
                 q_gate = att.q_proj(hidden).to_torch().clone()
                 q_gate = q_gate.view(Tn, att.num_heads, 2 * att.head_dim)
                 q = q_gate[:, :, :att.head_dim].reshape(Tn, att.q_size).contiguous()
                 gate = q_gate[:, :, att.head_dim:].reshape(Tn, att.q_size).contiguous()
                 k = att.k_proj(hidden).to_torch().clone()
                 v = att.v_proj(hidden).to_torch().clone()
-                idx = gen_st["pos"].to(_torch.long).reshape(-1)
+                idx = gs["pos"].to(_torch.long).reshape(-1)
                 cos = g_COS.index_select(0, idx)[:, None, :]
                 sin = g_SIN.index_select(0, idx)[:, None, :]
                 q, k = _g_apply(q, cos, sin), _g_apply(k, cos, sin)
                 pk, pv = svc.views[li]              # (NB, BS, KVH, D)
-                b_t = (g_slots // BS).to(_torch.int64)
-                o_t = (g_slots % BS).to(_torch.int64)
-                pk[b_t, o_t] = k.view(1, att.num_kv_heads, HD)   # roped k
-                pv[b_t, o_t] = v.view(1, att.num_kv_heads, HD)
+                b_t = (gs["slots"] // BS).to(_torch.int64)
+                o_t = (gs["slots"] % BS).to(_torch.int64)
+                pk[b_t, o_t] = k.view(Tn, att.num_kv_heads, HD)  # roped k
+                pv[b_t, o_t] = v.view(Tn, att.num_kv_heads, HD)
                 kh = pk[g_table].reshape(-1, att.num_kv_heads, HD)
                 vh = pv[g_table].reshape(-1, att.num_kv_heads, HD)
                 q4 = q.view(Tn, att.num_heads, HD).unsqueeze(2)
@@ -595,9 +627,10 @@ def _tp4_worker_main(args):
                     .reshape(b_, kvh * nr, tt_, d_)
                 v4 = v4[:, :, None, :, :].expand(b_, kvh, nr, tt_, d_) \
                     .reshape(b_, kvh * nr, tt_, d_)
-                keep = g_lanes < g_total            # device mask from the
-                m = _torch.where(keep.view(1, 1, 1, GEN_W),
-                                 g_zero, g_min)     # g_total static
+                # iter10: per-row causal mask — row i attends lanes <= pos_i
+                keep = g_lanes[None, :] <= gs["pos"][:, None]
+                m = _torch.where(keep[:, None, None, :],
+                                 g_zero, g_min)     # (T,1,1,W) vs aw 4-D
                 aw = (q4 @ k4.transpose(2, 3)) * att.scaling + m
                 aw = _F.softmax(aw, dim=-1, dtype=_torch.float32) \
                     .to(_torch.bfloat16)
@@ -737,6 +770,186 @@ def _tp4_worker_main(args):
                         [list(range((p + BS) // BS))], dtype=_torch.int32),
                     slot_mapping=_torch.tensor([p], dtype=_torch.int64))
 
+            _PF_BUCKETS = [int(x) for x in os.environ.get(
+                "INFINITORCH_M15_PF_BUCKETS", "").split(",") if x.strip()]
+            _PF = {}
+            def _capture_bucket(B):
+                """iter10: capture the layer chain at token count B (vLLM
+                piecewise policy). Own statics; same gates as generic."""
+                gs = {"ids": _torch.zeros(B, dtype=_torch.int64, device=dev0),
+                      "pos": _torch.zeros(B, dtype=_torch.int64, device=dev0),
+                      "slots": _torch.zeros(B, dtype=_torch.int64, device=dev0),
+                      "embed": _torch.empty(B, H_model, dtype=_torch.bfloat16,
+                                            device=dev0)}
+                _t0 = time.perf_counter()
+                P0 = 128
+                with _torch.cuda.stream(g_ws):
+                    gs["embed"].zero_()
+                    gs["pos"].copy_(_torch.arange(P0, P0 + B, device=dev0))
+                    gs["slots"].copy_(_torch.arange(P0, P0 + B, device=dev0))
+                    hidg, resg = gs["embed"], None
+                    for li in range(NL):
+                        pA, rA = _segA_generic(li, hidg, resg, gs=gs)
+                        _td.all_reduce(pA, group=_AR_GPG)
+                        pB, rB = _segB(li, pA, rA)
+                        _td.all_reduce(pB, group=_AR_GPG)
+                        hidg, resg = pB, rB
+                _torch.cuda.current_stream().wait_stream(g_ws)
+                _torch.cuda.synchronize(dev0)
+                vc_il.set_capture_mode(True)
+                vc_il.set_capture_position(P0)
+                graphs = []
+                hid, res = gs["embed"], None
+                for li in range(NL):
+                    g = _torch.cuda.CUDAGraph()
+                    with _torch.cuda.graph(g, pool=g_pool, stream=g_ws):
+                        pA, resA = _segA_generic(li, hid, res, gs=gs)
+                        _td.all_reduce(pA, group=_AR_GPG)
+                        pB, resB = _segB(li, pA, resA)
+                        _td.all_reduce(pB, group=_AR_GPG)
+                    graphs.append((g, pA, resA, pB, resB))
+                    hid, res = pB, resB
+                vc_il.set_capture_mode(False)
+                _torch.cuda.synchronize()
+                _log(f"TP_GENERIC rank={r}: bucket capture B={B} done "
+                     f"graphs={NL} wall={time.perf_counter() - _t0:.1f}s")
+                return gs, graphs
+
+            def _prefill_replay(past, bundle, T):
+                """Replay the captured bucket for a T-token prefill."""
+                B = None
+                for cand in _PF_BUCKETS:
+                    if cand >= T:
+                        B = cand
+                        break
+                if B is None or past + B > GEN_W:
+                    _log(f"TP_GENERIC rank={r}: prefill T={T} past={past} "
+                         f"beyond buckets -> eager")
+                    return face.step(**bundle)
+                gs, graphs = _PF[B]
+                n = bundle["input_ids"].numel()
+                gs["ids"].zero_()
+                gs["ids"][:n].copy_(bundle["input_ids"].to(dev0))
+                gs["pos"].copy_(_torch.arange(past, past + B, device=dev0))
+                gs["slots"].copy_(_torch.arange(past, past + B, device=dev0))
+                emb = model.model.embed_tokens(gs["ids"])
+                gs["embed"].copy_(emb if isinstance(emb, _torch.Tensor)
+                                  else emb.to_torch())
+                hidden = gs["embed"]
+                residual = None
+                _gcdbg = os.environ.get("INFINITORCH_M15_G1_DEBUG") == "1"
+                if _gcdbg:
+                    hid_e, res_e = _tt(hidden).clone(), None
+                for li in range(NL):
+                    g, pA, resA, pB, resB = graphs[li]
+                    g.replay()
+                    hidden, residual = pB, resB
+                    if _gcdbg:
+                        pA_e, rA_e = _segA_generic(li, hid_e, res_e, gs=gs)
+                        _td.all_reduce(pA_e, group=_AR_GPG)
+                        pB_e, rB_e = _segB(li, pA_e, rA_e)
+                        d = (_tt(pB).to(_torch.float32)
+                             - _tt(pB_e).to(_torch.float32)).abs().max()
+                        print(f"PFDBG rank={r} li={li} replay_vs_eager="
+                              f"{float(d):.6g}", flush=True)
+                        hid_e, res_e = pB_e, rB_e
+                final = vc_il.from_torch(_tt(residual)[-1:] + _tt(hidden)[-1:])
+                logits = model.compute_logits(final_norm(final))
+                _torch.cuda.synchronize()
+                tok = vc_il.greedy_argmax(logits)
+                _log(f"TP_GENERIC rank={r}: prefill T={T} B={B} past={past} "
+                     f"tok={int(tok)}")
+                return tok
+
+            _PFV2 = {}
+            def _pfv2_setup(B):
+                """iter10-v2: capture the F-M4 chain at token bucket B for
+                prefill (padded metadata; pad rows causally isolated)."""
+                past = 0
+                b = dict(
+                    input_ids=_torch.zeros(B, dtype=_torch.int64),
+                    position_ids=_torch.arange(past, past + B,
+                                               dtype=_torch.int64),
+                    past_kv_lengths=_torch.tensor([past], dtype=_torch.int32),
+                    total_kv_lengths=_torch.tensor([past + B],
+                                                   dtype=_torch.int32),
+                    input_offsets=_torch.tensor([0, B], dtype=_torch.int32),
+                    cu_seqlens=_torch.tensor([0, B], dtype=_torch.int32),
+                    block_tables=_torch.tensor(
+                        [list(range((past + B + BS - 1) // BS))],
+                        dtype=_torch.int32),
+                    slot_mapping=_torch.arange(past, past + B,
+                                               dtype=_torch.int64))
+                bd = {k: v.to(dev0) for k, v in b.items()}
+                pool = _torch.cuda.graph_pool_handle()
+                segs, stp = _capture_at(past, bd, pool=pool, cap_ws=g_ws, B=B)
+                _PFV2[B] = {"graphs": segs, "statics": stp}
+                _log(f"TP_GENERIC rank={r}: PFV2 bucket B={B} captured")
+
+            def _pfv2_replay(past, bundle, T):
+                """Replay the captured prefill bucket for a T-token prefill."""
+                B = None
+                for cand in sorted(_PFV2.keys()):
+                    if cand >= T and past + cand <= GEN_W:
+                        B = cand
+                        break
+                if B is None:
+                    _log(f"TP_GENERIC rank={r}: prefill T={T} past={past} "
+                         f"beyond buckets -> eager")
+                    return face.step(**bundle)
+                entry = _PFV2[B]
+                st = entry["statics"]
+                segs = entry["graphs"]
+                Tn = bundle["input_ids"].numel()
+                pad = B - Tn
+                ids = bundle["input_ids"].to(dev0)
+                pos = bundle["position_ids"].to(dev0)
+                sm = bundle["slot_mapping"].to(dev0)
+                if pad:
+                    ids = _torch.cat([ids, _torch.zeros(pad, dtype=ids.dtype,
+                                                        device=dev0)])
+                    pos = _torch.cat([pos, pos[-1:] +
+                                      _torch.arange(1, pad + 1,
+                                                    device=dev0)])
+                    sm = _torch.cat([sm, sm[-1:].repeat(pad)])
+                bd_dev = {
+                    "input_ids": ids,
+                    "position_ids": pos,
+                    "past_kv_lengths": _torch.tensor([past], dtype=_torch.int32,
+                                                     device=dev0),
+                    "total_kv_lengths": _torch.tensor([past + B],
+                                                      dtype=_torch.int32,
+                                                      device=dev0),
+                    "input_offsets": _torch.tensor([0, B], dtype=_torch.int32,
+                                                   device=dev0),
+                    "cu_seqlens": _torch.tensor([0, B], dtype=_torch.int32,
+                                                device=dev0),
+                    "block_tables": bundle["block_tables"].to(dev0),
+                    "slot_mapping": sm,
+                }
+                face.feed.feed(**bd_dev)
+                ctx = face.feed.ctx
+                st["table"].copy_(ctx["table_t"].to(st["table"].device))
+                st["slots_t"].copy_(sm.to(st["slots_t"].device))
+                st["ids"].copy_(ids)
+                st["pos"].copy_(pos)
+                emb = model.model.embed_tokens(st["ids"])
+                st["embed"].copy_(emb if isinstance(emb, _torch.Tensor)
+                                  else emb.to_torch())
+                for li in range(NL):
+                    g = segs[li][0]
+                    g.replay()   # captured chain: layer li+1 reads li outputs
+                hidden, residual = segs[-1][3], segs[-1][4]
+                # logits come from the last REAL row (pad rows are garbage)
+                final = vc_il.from_torch(_tt(residual)[Tn - 1:Tn]
+                                         + _tt(hidden)[Tn - 1:Tn])
+                logits = model.compute_logits(final_norm(final))
+                _torch.cuda.synchronize()
+                tok = vc_il.greedy_argmax(logits)
+                _log(f"TP_GENERIC rank={r}: PFV2 prefill T={T} B={B} "
+                     f"past={past} tok={int(tok)}")
+                return tok
+
             def _generic_parity_probe():
                 """G-C: generic vs ctx-fed piecewise-eager at p=8/96/128
                 (near-tie class per parent §8; <2/3 match per rank = STOP —
@@ -787,7 +1000,7 @@ def _tp4_worker_main(args):
                     f"(deterministic mismatch class; per-position rollback "
                     f"intact via GENERIC=0)")
 
-        def _capture_at(p, bd_dev, pool=None, cap_ws=None):
+        def _capture_at(p, bd_dev, pool=None, cap_ws=None, B=1):
             """Capture the 72 segment graphs for decode position p (bakes
             addresses + this position's gather shape/slot/rope rows). ARs are
             no-oped by capture mode; at replay the runner performs them
@@ -807,12 +1020,12 @@ def _tp4_worker_main(args):
             # cleanly). slots_t already had this fix; table_t gets the same:
             st["table"] = _torch.empty_like(ctx["table_t"]).copy_(ctx["table_t"])
             ctx["table_t"] = st["table"]  # graphs bake the RETAINED address
-            st["embed"] = _torch.empty(1, H_model, dtype=_torch.bfloat16,
+            st["embed"] = _torch.empty(B, H_model, dtype=_torch.bfloat16,
                                        device=bd_dev["input_ids"].device)
             # persistent slots buffer: the graphs' scatter reads THIS buffer at
             # replay (a feed-time temporary would be freed/reused — the illegal
             # address at replay #2; the FF-M1b root cause)
-            st["slots_t"] = _torch.zeros(1, dtype=_torch.int64,
+            st["slots_t"] = _torch.zeros(B, dtype=_torch.int64,
                                          device=bd_dev["input_ids"].device)
             ctx["slots_t"] = st["slots_t"]
             for _ in range(2):
@@ -827,7 +1040,7 @@ def _tp4_worker_main(args):
                 # the replay step's CUDA time + ~8.8ms CPU dispatch + 144
                 # syncs/step). The dedicated _AR_GPG keeps the default pg sane.
                 _ar_timing = os.environ.get("INFINITORCH_M15_AR_TIMING") == "1"
-                cap.setdefault("ar_ev", {})[p] = []
+                cap.setdefault("ar_ev", {})[("pf", B) if B > 1 else p] = []
                 for li in range(NL):
                     evA0 = _torch.cuda.Event(enable_timing=True) if _ar_timing else None
                     evA1 = _torch.cuda.Event(enable_timing=True) if _ar_timing else None
@@ -869,6 +1082,8 @@ def _tp4_worker_main(args):
             cap.setdefault("ar_stats", [])
             cap["graphs"][p] = segs
             cap["statics"][p] = st
+            if B > 1:
+                return segs, st
 
         def _captured_replay(p, bundle):
             """Replay the captured step at decode position p for one token."""
@@ -929,6 +1144,16 @@ def _tp4_worker_main(args):
             return tok
 
         dev0 = next(face.model.parameters()).device
+        if GENERIC_ON and _PF_BUCKETS:
+            for _B in _PF_BUCKETS:
+                try:
+                    _pfv2_setup(_B)
+                except Exception as _e:
+                    import traceback as _tb
+                    _tb.print_exc()
+                    _log(f"TP_GENERIC rank={r}: PFV2 bucket B={_B} capture "
+                         f"FAILED ({_e}) - prefill falls back to eager")
+                    _PFV2.pop(_B, None)
         while True:
             job = conn.recv()
             if job.get("cmd") == "close":
@@ -1014,6 +1239,10 @@ def _tp4_worker_main(args):
                     slot_mapping=_torch.arange(past, total,
                                                dtype=_torch.int64),
                 )
+                if cap is not None and T > 1 and GENERIC_ON and _PFV2:
+                    _tok_p = _pfv2_replay(past, bundle, T)
+                    conn.send(("ok", int(_tok_p)))
+                    continue
                 if cap is not None and T == 1:
                     p = past
                     if GENERIC_ON:
