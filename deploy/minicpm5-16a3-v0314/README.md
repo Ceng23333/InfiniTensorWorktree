@@ -4,7 +4,7 @@ Use the stock **vLLM 0.21.0 with the QY SDK** image and the InfiniStack wheel to
 
 ## Choose the checkpoint
 
-**`-st` means SafeTensors in this deployment.** It is a local directory suffix for the same MiniCPM5 16A3 v0314 weights. Use the indexed checkpoint for this [QY loader](https://github.com/Ceng23333/InfiniLM/blob/79ecc596e88bd1409c66863092f12ed37f029c42/python/infinilm/llm/model_runner/qy_minicpm.py).
+**`-st` means SafeTensors in this deployment.** It is a local directory suffix for the same MiniCPM5 16A3 v0314 weights. Use the indexed checkpoint for this [QY loader](https://github.com/Ceng23333/InfiniLM/blob/25cdd0605dfa3815b9cd8e6babb9520f0bb06fdf/python/infinilm/llm/model_runner/qy_minicpm.py).
 
 | Name on c610 | What it contains |
 |---|---|
@@ -119,7 +119,7 @@ curl --noproxy '*' -fsS --max-time 240 http://127.0.0.1:18193/v1/chat/completion
   }'
 ```
 
-For an optional concurrency check on an idle server, fetch only the pinned InfiniLM submodule on the host. The [test](https://github.com/Ceng23333/InfiniLM/blob/79ecc596e88bd1409c66863092f12ed37f029c42/backends/qy/check_concurrency.py) compares seven serial responses with seven staggered responses across four clients. Expect seven `exact True` lines and a zero exit status.
+For an optional concurrency check on an idle server, fetch only the pinned InfiniLM submodule on the host. The [test](https://github.com/Ceng23333/InfiniLM/blob/25cdd0605dfa3815b9cd8e6babb9520f0bb06fdf/backends/qy/check_concurrency.py) compares seven serial responses with seven staggered responses across four clients. Expect seven `exact True` lines and a zero exit status.
 
 ```bash
 git -C ../.. submodule update --init --depth 1 InfiniLM
