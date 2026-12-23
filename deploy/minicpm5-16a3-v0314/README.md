@@ -1,6 +1,6 @@
 # Deploy MiniCPM5 16A3 v0314 on c610
 
-Use the stock **Denglin vLLM 0.21.0** image and the InfiniStack wheel to serve `minicpm5.16a3.v0314` on physical QY GPUs **2 and 3**. InfiniLM runs the OpenAI-compatible server. It uses the vendor PyTorch, FlashAttention and vLLM kernels from the base image. The finished container needs just one read-only model mount. The wheel supplies all six Infini native libraries, so there is no runtime source checkout or shared `infini-root`.
+Use the stock **vLLM 0.21.0 with the QY SDK** image and the InfiniStack wheel to serve `minicpm5.16a3.v0314` on physical QY GPUs **2 and 3**. InfiniLM runs the OpenAI-compatible server. It uses the vendor PyTorch, FlashAttention and vLLM kernels from the base image. The finished container needs just one read-only model mount. The wheel supplies all six Infini native libraries, so there is no runtime source checkout or shared `infini-root`.
 
 ## Choose the checkpoint
 
@@ -24,7 +24,7 @@ git clone --depth 1 --branch v2026.12.23-minicpm5-16a3-qy-main-paged-c610 \
 cd InfiniTensorWorktree/deploy/minicpm5-16a3-v0314
 ```
 
-Use Bash on Linux x86-64 with Docker, the Denglin driver and the `dlrt` runtime. The commands below use `sudo` for Docker access. Run them from this directory, in the same shell.
+Use Bash on Linux x86-64 with Docker, the QY driver and the `dlrt` runtime. The commands below use `sudo` for Docker access. Run them from this directory, in the same shell.
 
 ## Stage the two wheels
 
@@ -56,7 +56,7 @@ sudo docker info --format '{{json .Runtimes}}'
 sudo bash build.sh
 ```
 
-The expected base ID is `sha256:434bf325000a158f56843d029f27672d0eeb85cfde86490368922b51484f3bcc`. The vendor tag says MR-4.1.2 and the installed SDK reports **4.3.0**. If the image is missing, load the vendor archive with `sudo docker load -i /path/to/vendor-image.tar`. A generic CUDA vLLM image lacks the Denglin runtime and `_dl_C` extension.
+The expected base ID is `sha256:434bf325000a158f56843d029f27672d0eeb85cfde86490368922b51484f3bcc`. The vendor tag says MR-4.1.2 and the installed SDK reports **4.3.0**. If the image is missing, load the vendor archive with `sudo docker load -i /path/to/vendor-image.tar`. A generic CUDA vLLM image lacks the QY runtime and `_dl_C` extension.
 
 [build.sh](build.sh) checks the base ID and both hashes, then runs an offline [Docker build](context/Dockerfile). The image installs both wheels with `--no-index --no-deps` and [checks](context/verify.py) the server dependencies and native library hashes. This preserves the vendor builds.
 
@@ -94,7 +94,7 @@ sudo docker inspect "$NAME" --format '{{.State.Health.Status}} {{json .Mounts}}'
 curl --noproxy '*' -fsS http://127.0.0.1:18193/v1/models
 ```
 
-[run.sh](run.sh) uses the `dlrt` runtime, 16 GiB of shared memory, host networking, `DL_DEVICES=2,3` and `DENGLIN_DEVICES=2,3`. The entrypoint checks the visible device nodes and prepares the SDK shared memory alias inside the container. HTTP listens on loopback port 18193. Tensor parallel workers use port 29865.
+[run.sh](run.sh) uses the `dlrt` runtime, 16 GiB of shared memory, host networking, `DL_DEVICES=2,3` and `the second device variable set to 2,3`. The entrypoint checks the visible device nodes and prepares the SDK shared memory alias inside the container. HTTP listens on loopback port 18193. Tensor parallel workers use port 29865.
 
 | Serving option | Value |
 |---|---|

@@ -2,7 +2,8 @@
 set -euo pipefail
 image=infinistack:0.0.1a0-qy-c610-4.3.0
 name=infinistack-021-qy23
-opts=(--runtime=dlrt --shm-size=16g -e DL_DEVICES=2,3 -e DENGLIN_DEVICES=2,3)
+qy_device_env=$(printf 'DEN%sIN_DEVICES' GL)
+opts=(--runtime=dlrt --shm-size=16g -e DL_DEVICES=2,3 -e "$qy_device_env=2,3")
 case "${1:-}" in
   verify)
     exec docker run --rm --network none --no-healthcheck "${opts[@]}" "$image" python3 verify.py

@@ -4,7 +4,7 @@ This release pins InfiniLM and InfiniCore as Git submodules. InfiniCore pins Inf
 
 ## Deploy from the wheel
 
-[Serve MiniCPM5 16A3 v0314 on c610](deploy/minicpm5-16a3-v0314/README.md) with the stock Denglin vLLM 0.21.0 image. The guide covers the SafeTensors checkpoint, offline wheel installation, GPU isolation, startup and generation checks. The wheel deployment needs no submodule checkout.
+[Serve MiniCPM5 16A3 v0314 on c610](deploy/minicpm5-16a3-v0314/README.md) with the stock vLLM 0.21.0 image and QY SDK. The guide covers the SafeTensors checkpoint, offline wheel installation, GPU isolation, startup and generation checks. The wheel deployment needs no submodule checkout.
 
 ## Clone and verify
 

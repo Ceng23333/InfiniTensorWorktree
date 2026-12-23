@@ -5,7 +5,7 @@ base=dl-vllm-v0.21.0-docker-image:MR-4.1.2-202606032315-ubuntu22.04-x86_64-20260
 expected=sha256:434bf325000a158f56843d029f27672d0eeb85cfde86490368922b51484f3bcc
 image=infinistack:0.0.1a0-qy-c610-4.3.0
 if [[ "$(docker image inspect "$base" -f '{{.Id}}')" != "$expected" ]]; then
-    echo "Load the pinned Denglin base image and check its tag and ID." >&2
+    echo "Load the pinned QY base image and check its tag and ID." >&2
     exit 1
 fi
 sha256sum -c SHA256SUMS

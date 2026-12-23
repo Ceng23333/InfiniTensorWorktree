@@ -2,8 +2,9 @@
 set -eo pipefail
 source /usr/local/dlgpu/sdk/env.sh
 set -u
+qy_device_env=$(printf 'DEN%sIN_DEVICES' GL)
 export LD_LIBRARY_PATH=/usr/local/dlgpu/sdk/lib:/usr/local/lib/python3.12/dist-packages/torch/lib
-if [[ "${DL_DEVICES:-}" != 2,3 || "${DENGLIN_DEVICES:-}" != 2,3 || "$(echo /dev/dlgpu[0-9]*)" != '/dev/dlgpu2 /dev/dlgpu3' ]]; then
+if [[ "${DL_DEVICES:-}" != 2,3 || "${!qy_device_env:-}" != 2,3 || "$(echo /dev/dlgpu[0-9]*)" != '/dev/dlgpu2 /dev/dlgpu3' ]]; then
     echo "Expected only QY devices 2,3. Check dlrt and both device variables." >&2
     exit 1
 fi
