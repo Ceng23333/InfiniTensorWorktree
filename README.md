@@ -2,6 +2,10 @@
 
 This release pins InfiniLM and InfiniCore as Git submodules. InfiniCore pins InfiniRT, InfiniOps and InfiniCCL. InfiniLM's nested InfiniCore points to the same commit as the sibling checkout. The [manifest](MANIFEST) records the component commits and trees, the base image and the wheel checksum.
 
+## Deploy from the wheel
+
+[Serve MiniCPM5 16A3 v0314 on c610](deploy/minicpm5-16a3-v0314/README.md) with the stock Denglin vLLM 0.21.0 image. The guide covers the SafeTensors checkpoint, offline wheel installation, GPU isolation, startup and generation checks. The wheel deployment needs no submodule checkout.
+
 ## Clone and verify
 
 ```bash
