@@ -1,51 +1,33 @@
 #pragma once
+#include "../../layers/normalization/rmsnorm.hpp"
+#include "../../layers/rotary_embedding/rope.hpp"
+#include "../../weights/weights.hpp"
 
-#include "../../global_state/piecewise_prefill_state.hpp"
 #include "../../layers/common_modules.hpp"
 #include "qwen3_5_fused_qkv_linear.hpp"
 
 namespace infinilm::models::qwen3_5 {
-class Qwen35Attention : public infinicore::nn::Module {
+class Qwen35Attention : public infinilm::weights::ModelWeights {
+protected:
+    infinilm::runtime::Device device_;
+
 public:
-    Qwen35Attention(std::shared_ptr<infinilm::config::ModelConfig> model_config,
-                    size_t layer_idx,
-                    const infinicore::Device &device);
+    Qwen35Attention(infinilm::runtime::Runtime &runtime,
+                    std::shared_ptr<infinilm::config::ModelConfig> model_config,
+                    size_t layer_idx, const engine::distributed::RankInfo &rank_info,
+                    ::infinilm::backends::AttentionBackend attention_backend);
 
-    infinicore::Tensor forward(const infinicore::Tensor &positions,
-                               const infinicore::Tensor &hidden_states) const;
+    infinilm::runtime::Tensor forward(const infinilm::runtime::Tensor &positions,
+                                      const infinilm::runtime::Tensor &hidden_states,
+                                      infinilm::global_state::ForwardContext &forward_context) const;
 
-    void forward_pre_attn_piecewise(const infinicore::Tensor &positions,
-                                    const infinicore::Tensor &hidden_states,
-                                    global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_pre_attn_qkv_piecewise(const infinicore::Tensor &positions,
-                                        const infinicore::Tensor &hidden_states,
-                                        global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_pre_attn_rope_piecewise(const infinicore::Tensor &positions,
-                                         global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_eager_attn_piecewise(const infinicore::Tensor &positions,
-                                      global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_post_attn_piecewise_into(infinicore::Tensor &hidden_states,
-                                          global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_post_attn_piecewise_graph_into(infinicore::Tensor &hidden_states,
-                                                global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_post_attn_piecewise_cg_into(infinicore::Tensor &hidden_states,
-                                             global_state::PiecewiseLayerStaging &staging) const;
-
-    void forward_post_attn_piecewise_allreduce_into(infinicore::Tensor &hidden_states,
-                                                    global_state::PiecewiseLayerStaging &staging) const;
-
-    void process_weights_after_loading() override {
-        qkv_proj_->process_weights_after_loading();
-    }
-
-    void reset_runtime_state() const override {
-        qkv_proj_->reset_runtime_state();
+    using infinilm::weights::ModelWeights::process_weights_after_loading;
+    std::vector<std::shared_ptr<infinilm::weights::ModelWeights>> loading_children() const override {
+        auto result = ModelWeights::loading_children();
+        if (qkv_proj_) {
+            result.push_back(qkv_proj_);
+        }
+        return result;
     }
 
     size_t layer_idx() const { return layer_idx_; }
@@ -55,18 +37,20 @@ public:
     size_t hidden_size() const { return hidden_size_; }
 
 private:
-    infinicore::Tensor forward_static_(const infinicore::Tensor &positions,
-                                       const infinicore::Tensor &hidden_states) const;
+    infinilm::runtime::Tensor forward_static_(const infinilm::runtime::Tensor &positions,
+                                              const infinilm::runtime::Tensor &hidden_states,
+                                              infinilm::global_state::ForwardContext &forward_context) const;
 
-    infinicore::Tensor forward_paged_(const infinicore::Tensor &positions,
-                                      const infinicore::Tensor &hidden_states) const;
+    infinilm::runtime::Tensor forward_paged_(const infinilm::runtime::Tensor &positions,
+                                             const infinilm::runtime::Tensor &hidden_states,
+                                             infinilm::global_state::ForwardContext &forward_context) const;
 
 protected:
     std::shared_ptr<Qwen35FusedQKVLinear> qkv_proj_;
     std::shared_ptr<infinilm::layers::linear::RowParallelLinear> o_proj_;
-    INFINICORE_NN_MODULE(infinicore::nn::RMSNorm, q_norm);
-    INFINICORE_NN_MODULE(infinicore::nn::RMSNorm, k_norm);
-    std::shared_ptr<infinicore::nn::RoPE> mrope_;
+    std::shared_ptr<infinilm::layers::RMSNorm> q_norm_;
+    std::shared_ptr<infinilm::layers::RMSNorm> k_norm_;
+    std::shared_ptr<infinilm::layers::RoPE> mrope_;
 
     std::shared_ptr<infinilm::layers::attention::AttentionLayer> attn_;
     ::infinilm::backends::AttentionBackend attention_backend_;
@@ -76,13 +60,9 @@ protected:
     size_t hidden_size_;
     size_t head_dim_;
     size_t rotary_dim_;
+    infinilm::runtime::Runtime *construction_owner_ = nullptr; // Borrowed worker lifetime, not a new Runtime/cache.
 
-    INFINICORE_NN_PARAMETER(kv_cache_k_scale);
-    INFINICORE_NN_PARAMETER(kv_cache_v_scale);
-
-    // Gate caches allocated outside graph recording (MetaX-safe); see MiniCPM5.
-    mutable infinicore::Tensor gate_score_cache_;
-    mutable infinicore::Tensor gate_score_write_view_;
-    mutable infinicore::Tensor gate_sigmoid_buf_;
+    infinilm::weights::Weight kv_cache_k_scale_;
+    infinilm::weights::Weight kv_cache_v_scale_;
 };
 } // namespace infinilm::models::qwen3_5

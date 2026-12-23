@@ -138,13 +138,17 @@ __forceinline__ __device__ void CopyRowContiguous(T* __restrict__ dst,
     bool aligned_16 = IsAligned(src, 16) && IsAligned(dst, 16);
     if (aligned_16 && embedding_dim >= 4 && embedding_dim % 4 == 0) {
       CopyVectorizedFloat4<T>(dst, src, embedding_dim);
-    } else if (embedding_dim >= 2 && embedding_dim % 2 == 0) {
+    } else if (embedding_dim >= 2 && embedding_dim % 2 == 0 &&
+               IsAligned(src, alignof(float2)) &&
+               IsAligned(dst, alignof(float2))) {
       CopyVectorizedFloat2<T>(dst, src, embedding_dim);
     } else {
       CopyScalar<kDev, T>(dst, src, embedding_dim);
     }
   } else if constexpr (IsFP16<kDev, T> || IsBFloat16<kDev, T>) {
-    if (embedding_dim >= 2 && embedding_dim % 2 == 0) {
+    if (embedding_dim >= 2 && embedding_dim % 2 == 0 &&
+        IsAligned(src, alignof(uint32_t)) &&
+        IsAligned(dst, alignof(uint32_t))) {
       CopyVectorized16<kDev, T>(dst, src, embedding_dim);
     } else {
       CopyScalar<kDev, T>(dst, src, embedding_dim);
@@ -176,6 +180,34 @@ __global__ void ClearEmbeddingVisitedKernel(int* visited, size_t vocab_size) {
 
   if (index < vocab_size) {
     visited[index] = 0;
+  }
+}
+
+template <Device::Type kDev, typename T, typename IndexT>
+__global__ void EmbeddingContiguousKernel(
+    T* __restrict__ output, const IndexT* __restrict__ indices,
+    const T* __restrict__ weight, size_t num_indices,
+    ptrdiff_t weight_row_stride, size_t embedding_dim, size_t vocab_size) {
+  const size_t row = blockIdx.x;
+  if (row >= num_indices) {
+    return;
+  }
+
+  __shared__ IndexT index;
+  if (threadIdx.x == 0) {
+    index = __ldg(&indices[row]);
+  }
+  __syncthreads();
+
+  if (index < 0 || static_cast<size_t>(index) >= vocab_size) {
+    return;
+  }
+
+  const T* src = weight + static_cast<size_t>(index) * weight_row_stride;
+  T* dst = output + row * embedding_dim;
+  for (size_t column = threadIdx.x; column < embedding_dim;
+       column += blockDim.x) {
+    dst[column] = embedding_detail::LoadGlobal<kDev, T>(&src[column]);
   }
 }
 

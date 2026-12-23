@@ -41,8 +41,7 @@ inline AttentionBackend parse_attention_backend(const std::string &backend) {
         return AttentionBackend::STATIC_ATTN;
     }
     if (backend == "paged-attn") {
-        throw std::invalid_argument(
-            "`paged-attn` is unsupported because PagedAttention was removed in the modern Infini stack.");
+        return AttentionBackend::PAGED_ATTN;
     }
     if (backend == "flash-attn") {
         return AttentionBackend::FLASH_ATTN;
@@ -54,7 +53,7 @@ inline AttentionBackend parse_attention_backend(const std::string &backend) {
 
     throw std::invalid_argument(
         "Invalid attention_backend: " + backend
-        + ". Valid options are: default, static-attn, flash-attn");
+        + ". Valid options are: default, static-attn, paged-attn, flash-attn");
 }
 
 } // namespace infinilm::backends

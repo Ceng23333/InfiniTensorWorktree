@@ -1,9 +1,9 @@
-[submodule "InfiniCore"]
-	path = InfiniCore
-	url = https://github.com/Ceng23333/InfiniCore.git
-[submodule "InfiniLM"]
-	path = InfiniLM
-	url = https://github.com/Ceng23333/InfiniLM.git
-[submodule "InfiniTorch"]
-	path = InfiniTorch
-	url = https://github.com/Ceng23333/InfiniTorch.git
+[submodule "InfiniLM/third_party/spdlog"]
+	path = InfiniLM/third_party/spdlog
+	url = https://github.com/gabime/spdlog.git
+[submodule "InfiniLM/third_party/json"]
+	path = InfiniLM/third_party/json
+	url = https://github.com/nlohmann/json.git
+[submodule "InfiniLM/third_party/InfiniCore"]
+	path = InfiniLM/third_party/InfiniCore
+	url = https://github.com/InfiniTensor/InfiniCore.git

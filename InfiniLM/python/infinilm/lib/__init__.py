@@ -1,5 +1,8 @@
-import infinicore  # noqa: F401 - register shared pybind types first
+# Compatibility facade for the one top-level private native module.
+import sys
 
-from . import _infinilm
+import _infinilm
+
+sys.modules[__name__ + "._infinilm"] = _infinilm
 
 __all__ = ["_infinilm"]

@@ -25,6 +25,7 @@ def run_worker(cfg: BaseConfig) -> None:
         master_port=cfg.master_port,
         cache_type="paged" if cfg.enable_paged_attn else "static",
         max_batch_size=cfg.max_batch_size,
+        static_cache_capacity=cfg.static_cache_capacity,
         max_tokens=cfg.max_new_tokens,
         num_blocks=cfg.num_blocks,
         block_size=cfg.block_size,
@@ -37,7 +38,6 @@ def run_worker(cfg: BaseConfig) -> None:
         use_mla=cfg.use_mla,
         weight_load_mode=cfg.weight_load_mode,
         skip_load=cfg.skip_load,
-        use_legacy_moe=cfg.use_legacy_moe,
     )
 
     runner = ModelRunner(config, initialize_processor=False)

@@ -3,7 +3,7 @@ import json
 import statistics
 import time
 
-import infinicore
+from infinilm import _core as infinicore
 
 
 def measure_get_stream(iterations):

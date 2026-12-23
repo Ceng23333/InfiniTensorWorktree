@@ -1,9 +1,10 @@
 """Paged KV cache allocation and source-agnostic prefix lookup."""
 
-from collections import deque
+from collections import OrderedDict, deque
 from collections.abc import Sequence
 from typing import Dict, List, Set
 
+from infinilm.llm.nsa_paged_owner import allocation_before_reset
 from infinilm.llm.prefix_cache import (
     EMPTY_BLOCK_HASH,
     BlockHash,
@@ -17,6 +18,7 @@ class Block:
         self.block_id = block_id
         self.ref_count = 0
         self.hash: BlockHash = EMPTY_BLOCK_HASH
+        self.allocation_generation: int = 0
 
     def __repr__(self) -> str:
         return f"Block(id={self.block_id}, ref={self.ref_count}, hash={self.hash})"
@@ -30,57 +32,25 @@ class Block:
         self.hash = EMPTY_BLOCK_HASH
 
 
-class MambaCacheManager:
-    """Manage request ownership of Mamba state cache rows.
-
-    Row 0 is reserved as the permanent zero state. Request-owned rows are
-    allocated from [1, num_blocks).
-    """
-
-    ZERO_STATE_INDEX = 0
-
-    def __init__(self, num_blocks: int):
-        if num_blocks < 2:
-            raise ValueError("mamba cache pool size must be at least 2")
-        self.num_blocks = num_blocks
-        self.free_block_ids: deque[int] = deque(range(1, num_blocks))
-        self.used_block_ids: Set[int] = set()
-
-    def can_allocate(self) -> bool:
-        return bool(self.free_block_ids)
-
-    def allocate(self) -> int | None:
-        if not self.free_block_ids:
-            return None
-        block_id = self.free_block_ids.popleft()
-        self.used_block_ids.add(block_id)
-        return block_id
-
-    def free(self, block_id: int | None) -> None:
-        if block_id is None or block_id == self.ZERO_STATE_INDEX:
-            return
-        if block_id not in self.used_block_ids:
-            return
-        self.used_block_ids.remove(block_id)
-        self.free_block_ids.append(block_id)
-
-    def get_num_free_blocks(self) -> int:
-        return len(self.free_block_ids)
-
-
 class BlockManager:
     """Manage physical paged-cache blocks and published prefix hashes."""
 
-    def __init__(self, num_blocks: int, block_size: int):
+    def __init__(self, num_blocks: int, block_size: int, *, nsa_owner_clock=None):
         if num_blocks <= 0 or block_size <= 0:
             raise ValueError("num_blocks and block_size must be positive")
         self.num_blocks = num_blocks
         self.block_size = block_size
+        self._nsa_owner_clock = nsa_owner_clock
 
         self.blocks: List[Block] = [Block(i) for i in range(num_blocks)]
         self.hash_to_block_ids: Dict[BlockHash, Set[int]] = {}
         self.free_block_ids: deque[int] = deque(range(num_blocks))
         self.used_block_ids: Set[int] = set()
+        # Track zero-reference blocks in the order of their last release.
+        self._evictable: OrderedDict[int, None] = OrderedDict()
+        # Set by the scheduler when mamba snapshots are active: called with
+        # a block hash whose last KV block was just evicted.
+        self.snapshot_evict_hook = None
 
     def __repr__(self) -> str:
         return (
@@ -89,9 +59,12 @@ class BlockManager:
         )
 
     def _allocate_block(self) -> Block:
-        block_id = self.free_block_ids.popleft()
+        block_id = self.free_block_ids[0]
         block = self.blocks[block_id]
         assert block.ref_count == 0, f"Block {block_id} ref_count not zero"
+        if self._nsa_owner_clock is not None:
+            allocation_before_reset(self._nsa_owner_clock, block)
+        self.free_block_ids.popleft()
         block.reset()
         self.used_block_ids.add(block_id)
         return block
@@ -107,6 +80,10 @@ class BlockManager:
         block_ids.remove(block.block_id)
         if not block_ids:
             del self.hash_to_block_ids[block.hash]
+            # The last KV block carrying this prefix boundary is gone, so a
+            # state snapshot pinned to it is unreachable: drop it too.
+            if self.snapshot_evict_hook is not None:
+                self.snapshot_evict_hook(block.hash)
         block.hash = EMPTY_BLOCK_HASH
 
     def _deallocate_block(self, block_id: int) -> None:
@@ -117,6 +94,7 @@ class BlockManager:
         self._remove_block_hash(block)
         block.free()
         self.used_block_ids.remove(block_id)
+        self._evictable.pop(block_id, None)
         self.free_block_ids.append(block_id)
 
     def can_allocate(self, num_required_blocks: int) -> bool:
@@ -126,12 +104,7 @@ class BlockManager:
         return len(self.free_block_ids)
 
     def get_total_usable_blocks(self) -> int:
-        freeable_used_blocks = sum(
-            1
-            for block_id in self.used_block_ids
-            if self.blocks[block_id].ref_count == 0
-        )
-        return len(self.free_block_ids) + freeable_used_blocks
+        return len(self.free_block_ids) + len(self._evictable)
 
     def get_computed_blocks(
         self,
@@ -152,29 +125,9 @@ class BlockManager:
             block = self.blocks[block_id]
             assert block.hash == block_hash and block_id in self.used_block_ids
             block.ref_count += 1
+            self._evictable.pop(block_id, None)
             cached_block_table.append(block_id)
         return cached_block_table, len(cached_block_table) * self.block_size
-
-    def allocate_blocks(
-        self,
-        tokens: Sequence[int],
-        block_table: List[int] | None = None,
-    ) -> tuple[List[int], List[int], int]:
-        """Compat helper for tests / CB admit: allocate a fresh full sequence.
-
-        Returns ``(block_table, slot_mapping, num_cached_tokens)`` with
-        ``num_cached_tokens=0`` (no prefix hit in this helper).
-        """
-        del block_table  # fresh allocation; callers pass [] / None
-        allocation = self.allocate_slots(len(tokens), num_computed_tokens=0)
-        if allocation is None:
-            raise RuntimeError("No available cache blocks")
-        req_blocks, slot_mapping = allocation
-        return req_blocks, slot_mapping, 0
-
-    def reset_req_blocks(self) -> None:
-        """No-op on POST BlockManager (no Aug-style req_block_ids split)."""
-        return
 
     def allocate_slots(
         self,
@@ -235,23 +188,32 @@ class BlockManager:
         ):
             raise RuntimeError("No available cache blocks")
 
-        for _ in range(additional_blocks):
-            block_table.append(self._allocate_block().block_id)
+        original_size = len(block_table)
+        try:
+            for _ in range(additional_blocks):
+                block = self._allocate_block()
+                try:
+                    block_table.append(block.block_id)
+                except BaseException:
+                    block.ref_count = 0
+                    self._deallocate_block(block.block_id)
+                    raise
 
-        slots = []
-        for num_tokens in range(start_num_tokens, start_num_tokens + num_slots):
-            token_idx = num_tokens - 1
-            block_idx, block_offset = divmod(token_idx, self.block_size)
-            slots.append(block_table[block_idx] * self.block_size + block_offset)
+            slots = []
+            for num_tokens in range(start_num_tokens, start_num_tokens + num_slots):
+                token_idx = num_tokens - 1
+                block_idx, block_offset = divmod(token_idx, self.block_size)
+                slots.append(block_table[block_idx] * self.block_size + block_offset)
+        except BaseException:
+            # No device submission has happened: retire only this reservation.
+            for block_id in block_table[original_size:]:
+                self.blocks[block_id].ref_count = 0
+                self._deallocate_block(block_id)
+            del block_table[original_size:]
+            raise
         return block_table, slots
 
-    def truncate_blocks(
-        self, block_table: List[int], keep_num_tokens: int
-    ) -> List[int]:
-        """Release private, unpublished speculative pages past an accepted length.
-
-        The caller must pass a manager-produced block table with unique page IDs.
-        """
+    def _validate_truncate_blocks(self, block_table, keep_num_tokens):
         if keep_num_tokens <= 0:
             raise ValueError("keep_num_tokens must be greater than 0")
         capacity = len(block_table) * self.block_size
@@ -295,12 +257,26 @@ class BlockManager:
                     f"retained partial block {retained_block_id} must not be published"
                 )
 
-        for block_id in discarded_block_ids:
-            block = self.blocks[block_id]
-            block.ref_count = 0
-            self._deallocate_block(block_id)
+        return list(block_table[:keep_blocks]), discarded_block_ids
 
-        return block_table[:keep_blocks]
+    def truncate_blocks_many(self, block_tables, keep_lengths):
+        """Validate the whole verification batch before releasing any page."""
+        if len(block_tables) != len(keep_lengths):
+            raise ValueError("one retained length is required per block table")
+        plans = [
+            self._validate_truncate_blocks(table, length)
+            for table, length in zip(block_tables, keep_lengths)
+        ]
+        discarded = [page for _, pages in plans for page in pages]
+        if len(discarded) != len(set(discarded)):
+            raise RuntimeError("verification reservations overlap discarded pages")
+        retained = {page for table, _ in plans for page in table}
+        if retained.intersection(discarded):
+            raise RuntimeError("verification would release another row's retained page")
+        for block_id in discarded:
+            self.blocks[block_id].ref_count = 0
+            self._deallocate_block(block_id)
+        return [table for table, _ in plans]
 
     def publish_computed_blocks(
         self,
@@ -335,10 +311,84 @@ class BlockManager:
             self.hash_to_block_ids.setdefault(block_hash, set()).add(block_id)
         return end_block
 
+    def validate_nsa_request_writes(self, requests, *, decode: bool) -> None:
+        """NSA-only initial domain: private unpublished write pages, no batch sharing.
+
+        Complete immutable prefix hits remain pinned; never implement COW by
+        changing a refcount/hash. Decode batch sharing is excluded because
+        physical compression writers do not deduplicate shared pages.
+        """
+        if self._nsa_owner_clock is None:
+            return
+        active_pages = set()
+        raw_slots = set()
+        for request in requests:
+            if len(request.block_table) != len(set(request.block_table)):
+                raise RuntimeError("NSA request contains duplicate physical pages")
+            for page_id in request.block_table:
+                if not 0 <= page_id < self.num_blocks:
+                    raise RuntimeError("NSA request contains invalid physical page")
+                page = self.blocks[page_id]
+                if (
+                    page_id not in self.used_block_ids
+                    or page.ref_count <= 0
+                    or not page.allocation_generation
+                ):
+                    raise RuntimeError("NSA request page lacks live owner generation")
+                if decode and page_id in active_pages:
+                    raise RuntimeError(
+                        "NSA initial decode domain excludes shared physical prefix pages"
+                    )
+                active_pages.add(page_id)
+            if not request.slot_mapping:
+                raise RuntimeError("NSA owner requires actual scheduler slots")
+            for slot in request.slot_mapping:
+                if (
+                    type(slot) is not int
+                    or not 0 <= slot < self.num_blocks * self.block_size
+                ):
+                    raise RuntimeError("NSA owner slot out of range")
+                page_id, _ = divmod(slot, self.block_size)
+                if page_id not in request.block_table or slot in raw_slots:
+                    raise RuntimeError(
+                        "NSA owner slot/table mismatch or overlapping raw writers"
+                    )
+                page = self.blocks[page_id]
+                if page.ref_count != 1 or page.hash != EMPTY_BLOCK_HASH:
+                    raise RuntimeError(
+                        "NSA raw write requires a private unpublished tail; COW absent"
+                    )
+                raw_slots.add(slot)
+
     def append_slot(
         self, block_table: List[int], num_tokens: int
     ) -> tuple[List[int], int]:
         """Allocate the slot used to compute the latest logical token."""
+        if self._nsa_owner_clock is not None:
+            expected = (
+                (num_tokens + self.block_size - 2) // self.block_size
+                if num_tokens > 0
+                else -1
+            )
+            if (
+                num_tokens <= 0
+                or len(block_table) != expected
+                or len(block_table) != len(set(block_table))
+            ):
+                raise RuntimeError("NSA append requires exact preceding logical table")
+            if (num_tokens - 1) % self.block_size != 0:
+                page_id = block_table[-1]
+                if not 0 <= page_id < self.num_blocks:
+                    raise RuntimeError("NSA append tail out of range")
+                page = self.blocks[page_id]
+                if (
+                    page_id not in self.used_block_ids
+                    or page.ref_count != 1
+                    or page.hash != EMPTY_BLOCK_HASH
+                ):
+                    raise RuntimeError(
+                        "NSA append requires private unpublished tail; COW absent"
+                    )
         if (num_tokens - 1) % self.block_size == 0:
             if not self.free_block_ids and not self.try_free_blocks(1):
                 raise RuntimeError("No available cache blocks")
@@ -354,18 +404,13 @@ class BlockManager:
             block = self.blocks[block_id]
             assert block.ref_count > 0, "block ref_count must be greater than 0"
             block.ref_count -= 1
+            if block.ref_count == 0:
+                self._evictable[block_id] = None
 
     def try_free_blocks(self, num_required: int) -> bool:
-        """Evict unreferenced blocks until the requested capacity is available."""
-        to_free = [
-            block_id
-            for block_id in self.used_block_ids
-            if self.blocks[block_id].ref_count == 0
-        ]
-        for block_id in to_free:
-            self._deallocate_block(block_id)
-            if self.can_allocate(num_required):
-                return True
+        """Evict unreferenced blocks, least recently released first."""
+        while self._evictable and not self.can_allocate(num_required):
+            self._deallocate_block(next(iter(self._evictable)))
         return self.can_allocate(num_required)
 
     def update_blocks_slot(

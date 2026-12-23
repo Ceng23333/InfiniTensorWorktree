@@ -15,12 +15,13 @@
 namespace infini::ccl {
 
 template <>
-struct Runtime<Device::Type::kQy>
-    : CudaRuntime<Runtime<Device::Type::kQy>> {
+struct Runtime<Device::Type::kQy> : CudaRuntime<Runtime<Device::Type::kQy>> {
   using Stream = cudaStream_t;
 
   static constexpr Device::Type kDeviceType = Device::Type::kQy;
 
+  // Denglin overloads several cuda* entry points; wrap in forwarding lambdas
+  // so a single candidate is selected (same pattern as InfiniRT QY).
   static constexpr auto Check =
       [](auto status, ReturnStatus err_code = ReturnStatus::kSystemError) {
         if (status != cudaSuccess) {
@@ -34,15 +35,37 @@ struct Runtime<Device::Type::kQy>
     return cudaMalloc(std::forward<decltype(args)>(args)...);
   };
 
-  static constexpr auto Memcpy = cudaMemcpy;
-  static constexpr auto Free = cudaFree;
+  static constexpr auto Memcpy = [](auto &&...args) {
+    return cudaMemcpy(std::forward<decltype(args)>(args)...);
+  };
+
+  static constexpr auto Free = [](auto &&...args) {
+    return cudaFree(std::forward<decltype(args)>(args)...);
+  };
+
   static constexpr auto MemcpyHostToDevice = cudaMemcpyHostToDevice;
+
   static constexpr auto MemcpyDeviceToHost = cudaMemcpyDeviceToHost;
-  static constexpr auto Memset = cudaMemset;
-  static constexpr auto GetDevice = cudaGetDevice;
-  static constexpr auto SetDevice = cudaSetDevice;
-  static constexpr auto DeviceSynchronize = cudaDeviceSynchronize;
-  static constexpr auto StreamSynchronize = cudaStreamSynchronize;
+
+  static constexpr auto Memset = [](auto &&...args) {
+    return cudaMemset(std::forward<decltype(args)>(args)...);
+  };
+
+  static constexpr auto GetDevice = [](auto &&...args) {
+    return cudaGetDevice(std::forward<decltype(args)>(args)...);
+  };
+
+  static constexpr auto SetDevice = [](auto &&...args) {
+    return cudaSetDevice(std::forward<decltype(args)>(args)...);
+  };
+
+  static constexpr auto DeviceSynchronize = [](auto &&...args) {
+    return cudaDeviceSynchronize(std::forward<decltype(args)>(args)...);
+  };
+
+  static constexpr auto StreamSynchronize = [](auto &&...args) {
+    return cudaStreamSynchronize(std::forward<decltype(args)>(args)...);
+  };
 };
 
 static_assert(Runtime<Device::Type::kQy>::Validate());

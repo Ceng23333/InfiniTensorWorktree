@@ -1,6 +1,5 @@
 #pragma once
 
-#include "../../layers/causal_lm_templates/piecewise_text_causal_lm.hpp"
 #include "../../layers/common_modules.hpp"
 #include <memory>
 
@@ -12,9 +11,9 @@ using LlamaAttention = infinilm::layers::attention::Attention;
 
 using LlamaDecoderLayer = infinilm::layers::causal_lm_templates::TextDecoderLayer<LlamaAttention, LlamaMLP>;
 
-using LlamaModel = infinilm::layers::causal_lm_templates::TextModel<LlamaDecoderLayer>;
+using LlamaModel = infinilm::layers::causal_lm_templates::TextModel<LlamaDecoderLayer, true>;
 
-using LlamaForCausalLM = infinilm::layers::causal_lm_templates::PiecewiseTextCausalLM<LlamaModel>;
+using LlamaForCausalLM = infinilm::layers::causal_lm_templates::TextCausalLM<LlamaModel>;
 
 } // namespace infinilm::models::llama
 

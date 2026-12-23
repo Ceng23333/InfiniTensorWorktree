@@ -2,10 +2,6 @@
 .xmake/
 build/
 python/infinilm/lib/*.so
-python/infinicore/lib/*.so
-artifacts/
-.autohelix/
-runtime_backup_rebuilt_20261120/
 
 # MacOS Cache
 .DS_Store
@@ -14,8 +10,6 @@ runtime_backup_rebuilt_20261120/
 .vscode/
 
 *.sh
-!scripts/promo/*.sh
-!test/native/run_tests.sh
 model_weight/
 
 # Python
@@ -40,3 +34,8 @@ __pycache__/
 *.http
 
 *.nsys-rep
+
+# Pip editable-install artifacts (copied native libs & generated licenses)
+python/_infinilm.cpython-*.so
+python/infinilm/_lib/*.so
+python/infinilm/licenses/InfiniOps/

@@ -6,6 +6,7 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 
 // clang-format off
 #include "acl/acl.h"
@@ -27,6 +28,8 @@ struct Runtime<Device::Type::kAscend>
 
   using GraphExec = void*;
 
+  using GraphTaskGroup = void*;
+
   using Event = void*;
 
   using StreamCaptureMode = int;
@@ -35,12 +38,17 @@ struct Runtime<Device::Type::kAscend>
 
   static constexpr Error kSuccess = ACL_SUCCESS;
 
-  static constexpr auto SetDevice = aclrtSetDevice;
+  static Error SetDevice(int device) {
+    const auto status = EnsureInitialized();
+    return status == kSuccess ? aclrtSetDevice(device) : status;
+  }
 
   static constexpr auto GetDevice = aclrtGetDevice;
 
   static auto GetDeviceCount(int* count) {
     assert(count != nullptr);
+    const auto initialized = EnsureInitialized();
+    if (initialized != kSuccess) return initialized;
     std::uint32_t device_count = 0;
     auto status = aclrtGetDeviceCount(&device_count);
     *count = static_cast<int>(device_count);
@@ -181,24 +189,76 @@ struct Runtime<Device::Type::kAscend>
     return api.ExecuteAsync(graph_exec, stream);
   }
 
+  // Task updates are optional even when whole-graph capture is available.
+  static bool SupportsGraphTaskUpdate() {
+    return GraphApi().TaskUpdateAvailable();
+  }
+
+  static Error GraphTaskGroupBegin(Stream stream) {
+    const auto& api = GraphApi();
+    return api.TaskUpdateAvailable() ? api.TaskGroupBegin(stream)
+                                     : UnsupportedGraphApi();
+  }
+
+  static Error GraphTaskGroupEnd(Stream stream, GraphTaskGroup* group) {
+    assert(group != nullptr);
+    const auto& api = GraphApi();
+    return api.TaskUpdateAvailable() ? api.TaskGroupEnd(stream, group)
+                                     : UnsupportedGraphApi();
+  }
+
+  static Error GraphTaskUpdateBegin(Stream stream, GraphTaskGroup group) {
+    const auto& api = GraphApi();
+    return api.TaskUpdateAvailable() ? api.TaskUpdateBegin(stream, group)
+                                     : UnsupportedGraphApi();
+  }
+
+  static Error GraphTaskUpdateEnd(Stream stream) {
+    const auto& api = GraphApi();
+    return api.TaskUpdateAvailable() ? api.TaskUpdateEnd(stream)
+                                     : UnsupportedGraphApi();
+  }
+
  private:
+  static Error EnsureInitialized() {
+    // Cache one live epoch; external owners must not finalize while RT is live.
+    // No static destructor finalization or post-finalize reinitialization.
+    static const Error status = [] {
+      const auto result = aclInit(nullptr);
+      return result == ACL_ERROR_REPEAT_INITIALIZE ? kSuccess : result;
+    }();
+    return status;
+  }
+
   struct RiApi {
     using CaptureBeginFn = Error (*)(Stream, int);
     using CaptureGetInfoFn = Error (*)(Stream, int*, void**);
     using CaptureEndFn = Error (*)(Stream, void**);
     using RiExecuteAsyncFn = Error (*)(void*, Stream);
     using RiDestroyFn = Error (*)(void*);
+    using StreamTaskFn = Error (*)(Stream);
+    using TaskGroupEndFn = Error (*)(Stream, GraphTaskGroup*);
+    using TaskUpdateBeginFn = Error (*)(Stream, GraphTaskGroup);
 
     CaptureBeginFn CaptureBegin = nullptr;
     CaptureGetInfoFn CaptureGetInfo = nullptr;
     CaptureEndFn CaptureEnd = nullptr;
     RiExecuteAsyncFn ExecuteAsync = nullptr;
     RiDestroyFn Destroy = nullptr;
+    StreamTaskFn TaskGroupBegin = nullptr;
+    TaskGroupEndFn TaskGroupEnd = nullptr;
+    TaskUpdateBeginFn TaskUpdateBegin = nullptr;
+    StreamTaskFn TaskUpdateEnd = nullptr;
 
     bool Available() const {
       return CaptureBegin != nullptr && CaptureGetInfo != nullptr &&
              CaptureEnd != nullptr && ExecuteAsync != nullptr &&
              Destroy != nullptr;
+    }
+
+    bool TaskUpdateAvailable() const {
+      return TaskGroupBegin != nullptr && TaskGroupEnd != nullptr &&
+             TaskUpdateBegin != nullptr && TaskUpdateEnd != nullptr;
     }
   };
 
@@ -209,20 +269,25 @@ struct Runtime<Device::Type::kAscend>
       // headers or shared objects. Probe them at runtime so non-RI
       // environments can still build and report graph capture as unsupported.
       auto load_symbols = [](void* lib, RiApi* api) {
-        api->CaptureBegin = reinterpret_cast<RiApi::CaptureBeginFn>(
-            dlsym(lib, "aclmdlRICaptureBegin"));
-        api->CaptureGetInfo = reinterpret_cast<RiApi::CaptureGetInfoFn>(
-            dlsym(lib, "aclmdlRICaptureGetInfo"));
-        api->CaptureEnd = reinterpret_cast<RiApi::CaptureEndFn>(
-            dlsym(lib, "aclmdlRICaptureEnd"));
-        api->ExecuteAsync = reinterpret_cast<RiApi::RiExecuteAsyncFn>(
-            dlsym(lib, "aclmdlRIExecuteAsync"));
-        api->Destroy =
-            reinterpret_cast<RiApi::RiDestroyFn>(dlsym(lib, "aclmdlRIDestroy"));
+        auto load = [lib](auto* fn, const char* symbol) {
+          if (*fn == nullptr) {
+            using Fn = std::remove_reference_t<decltype(*fn)>;
+            *fn = reinterpret_cast<Fn>(dlsym(lib, symbol));
+          }
+        };
+        load(&api->CaptureBegin, "aclmdlRICaptureBegin");
+        load(&api->CaptureGetInfo, "aclmdlRICaptureGetInfo");
+        load(&api->CaptureEnd, "aclmdlRICaptureEnd");
+        load(&api->ExecuteAsync, "aclmdlRIExecuteAsync");
+        load(&api->Destroy, "aclmdlRIDestroy");
+        load(&api->TaskGroupBegin, "aclmdlRICaptureTaskGrpBegin");
+        load(&api->TaskGroupEnd, "aclmdlRICaptureTaskGrpEnd");
+        load(&api->TaskUpdateBegin, "aclmdlRICaptureTaskUpdateBegin");
+        load(&api->TaskUpdateEnd, "aclmdlRICaptureTaskUpdateEnd");
       };
 
       load_symbols(RTLD_DEFAULT, &loaded);
-      if (loaded.Available()) {
+      if (loaded.Available() && loaded.TaskUpdateAvailable()) {
         return loaded;
       }
 

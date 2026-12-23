@@ -4,16 +4,168 @@
 #include <cassert>
 #include <cstdint>
 #include <optional>
+#include <stdexcept>
+#include <type_traits>
 #include <vector>
 
 #include "operator.h"
 
 namespace infini::ops {
 
+class FlashAttnWithKvcacheConfig : public Config {
+ public:
+  explicit FlashAttnWithKvcacheConfig(int64_t logical_kv_upper_bound = 0)
+      : logical_kv_upper_bound_{logical_kv_upper_bound} {
+    if (logical_kv_upper_bound < 0) {
+      throw std::invalid_argument("negative logical KV upper bound");
+    }
+  }
+
+  std::unique_ptr<Config> Clone() const override {
+    return std::make_unique<FlashAttnWithKvcacheConfig>(*this);
+  }
+
+  int64_t logical_kv_upper_bound() const { return logical_kv_upper_bound_; }
+
+  static int64_t BoundFrom(const Config& config) {
+    const auto* typed =
+        dynamic_cast<const FlashAttnWithKvcacheConfig*>(&config);
+    return typed ? typed->logical_kv_upper_bound() : 0;
+  }
+
+ private:
+  int64_t logical_kv_upper_bound_;
+};
+
 // Inference attention with an optional in-place KV-cache update, aligned with
 // Dao-AILab FlashAttention's `flash_attn_with_kvcache` public interface.
 class FlashAttnWithKvcache : public Operator<FlashAttnWithKvcache> {
  public:
+  static constexpr bool kAutomaticDefault = true;
+
+  // Common metadata contract only; each provider retains its own qualification.
+  // Null storage is legal for planning, but never for a nonempty invocation.
+  template <typename Lengths>
+  static bool supports(const Tensor q, Tensor k_cache, Tensor v_cache,
+                       const std::optional<Tensor> k,
+                       const std::optional<Tensor> v,
+                       const std::optional<Tensor> rotary_cos,
+                       const std::optional<Tensor> rotary_sin,
+                       const Lengths cache_seqlens,
+                       const std::optional<Tensor> cache_batch_idx,
+                       const std::optional<Tensor> cache_leftpad,
+                       const std::optional<Tensor> block_table,
+                       const std::optional<Tensor> alibi_slopes,
+                       const std::optional<double> softmax_scale,
+                       const bool causal,
+                       const std::vector<int64_t> window_size,
+                       const double softcap, const bool rotary_interleaved,
+                       const int64_t num_splits, const bool return_softmax_lse,
+                       Tensor out, std::optional<Tensor> softmax_lse) {
+    const auto lengths = [&] {
+      if constexpr (std::is_convertible_v<Lengths, int64_t>)
+        return std::optional<Tensor>{};
+      else
+        return std::optional<Tensor>{cache_seqlens};
+    }();
+    if constexpr (std::is_convertible_v<Lengths, int64_t>)
+      if (static_cast<int64_t>(cache_seqlens) < 0) return false;
+    const auto metadata = [&](const Tensor& tensor) {
+      return tensor.device().type() == q.device().type() &&
+             tensor.device().index() == q.device().index();
+    };
+    for (const auto& tensor : {q, k_cache, v_cache, out})
+      if (!metadata(tensor)) return false;
+    for (const auto& tensor :
+         {k, v, rotary_cos, rotary_sin, lengths, cache_batch_idx, cache_leftpad,
+          block_table, alibi_slopes, softmax_lse})
+      if (tensor && !metadata(*tensor)) return false;
+    if (q.ndim() != 4 || k_cache.ndim() != 4 || v_cache.ndim() != 4 ||
+        out.ndim() != 4 ||
+        !(out.size(0) == q.size(0) && out.size(1) == q.size(1) &&
+          out.size(2) == q.size(2) && out.size(3) == v_cache.size(3)) ||
+        (!(k_cache.shape() == v_cache.shape()) &&
+         !(k_cache.size(3) == q.size(3) && q.size(3) != v_cache.size(3) &&
+           k_cache.size(0) == v_cache.size(0) &&
+           k_cache.size(1) == v_cache.size(1) &&
+           k_cache.size(2) == v_cache.size(2))) ||
+        (q.dtype() != DataType::kFloat16 && q.dtype() != DataType::kBFloat16) ||
+        k_cache.dtype() != q.dtype() || v_cache.dtype() != q.dtype() ||
+        out.dtype() != q.dtype() || q.size(0) == 0 || q.size(1) == 0 ||
+        q.size(2) == 0 || k_cache.size(0) == 0 || k_cache.size(1) == 0 ||
+        k_cache.size(2) == 0 || q.size(2) % k_cache.size(2) != 0 ||
+        q.size(3) == 0 || q.size(3) != k_cache.size(3) ||
+        // The 256 caps cover the pinned kernels; the MLA layout is exactly
+        // the packed latent pair the MLA provider serves (576/512 for 021),
+        // since every provider here reads K, V, and O through one head
+        // dimension and any other differing k/v head dims stay rejected.
+        (q.size(3) == v_cache.size(3) && q.size(3) > 256) ||
+        v_cache.size(3) == 0 ||
+        (q.size(3) != v_cache.size(3) &&
+         (q.size(3) != 576 || v_cache.size(3) != 512)) ||
+        v_cache.size(3) % 8 != 0 || q.stride(-1) != 1 ||
+        k_cache.stride(-1) != 1 || v_cache.stride(-1) != 1 ||
+        out.stride(-1) != 1 || k.has_value() != v.has_value() ||
+        rotary_cos.has_value() != rotary_sin.has_value() ||
+        return_softmax_lse != softmax_lse.has_value() ||
+        window_size.size() != 2 || window_size[0] < -1 || window_size[1] < -1 ||
+        !(softcap >= 0.0) || num_splits < 0)
+      return false;
+    if (k &&
+        ((!(k->shape() == v->shape()) ||
+          !(k_cache.shape() == v_cache.shape())) ||
+         k->size(0) != q.size(0) || k->size(2) != k_cache.size(2) ||
+         k->size(3) != q.size(3) || k->dtype() != q.dtype() ||
+         v->dtype() != q.dtype() || k->stride(-1) != 1 || v->stride(-1) != 1))
+      return false;
+    if (rotary_cos &&
+        (!k || rotary_cos->ndim() != 2 ||
+         rotary_cos->shape() != rotary_sin->shape() ||
+         rotary_cos->dtype() != q.dtype() || rotary_sin->dtype() != q.dtype() ||
+         rotary_cos->size(1) == 0 || rotary_cos->size(1) > q.size(3) / 2 ||
+         rotary_cos->size(1) % 8 != 0))
+      return false;
+    const auto index_vector = [&](const std::optional<Tensor>& tensor) {
+      return !tensor ||
+             (tensor->ndim() == 1 && tensor->size(0) == q.size(0) &&
+              tensor->dtype() == DataType::kInt32 && tensor->IsContiguous());
+    };
+    if (!index_vector(lengths) || !index_vector(cache_batch_idx) ||
+        !index_vector(cache_leftpad))
+      return false;
+    if (block_table) {
+      if (block_table->ndim() != 2 || block_table->size(0) != q.size(0) ||
+          block_table->dtype() != DataType::kInt32 ||
+          !block_table->IsContiguous() || k_cache.size(1) % 256 != 0)
+        return false;
+    } else if (!cache_batch_idx && k_cache.size(0) < q.size(0))
+      return false;
+    if (alibi_slopes &&
+        (alibi_slopes->dtype() != DataType::kFloat32 ||
+         !alibi_slopes->IsContiguous() ||
+         !((alibi_slopes->ndim() == 1 && alibi_slopes->size(0) == q.size(2)) ||
+           (alibi_slopes->ndim() == 2 && alibi_slopes->size(0) == q.size(0) &&
+            alibi_slopes->size(1) == q.size(2)))))
+      return false;
+    if (softmax_lse && (softmax_lse->dtype() != DataType::kFloat32 ||
+                        softmax_lse->shape() !=
+                            Tensor::Shape{q.size(0), q.size(2), q.size(1)}))
+      return false;
+    (void)softmax_scale;
+    (void)causal;
+    (void)rotary_interleaved;
+    return true;
+  }
+
+  static bool supports(const Tensor q, Tensor k_cache, Tensor v_cache,
+                       Tensor out) {
+    return supports(q, k_cache, v_cache, std::nullopt, std::nullopt,
+                    std::nullopt, std::nullopt, std::optional<Tensor>{},
+                    std::nullopt, std::nullopt, std::nullopt, std::nullopt,
+                    std::nullopt, false, {-1, -1}, 0.0, true, 0, false, out,
+                    std::nullopt);
+  }
+
   FlashAttnWithKvcache(const Tensor q, Tensor k_cache, Tensor v_cache,
                        Tensor out)
       : FlashAttnWithKvcache{q,
@@ -196,8 +348,13 @@ class FlashAttnWithKvcache : public Operator<FlashAttnWithKvcache> {
     assert(q.ndim() == 4 && k_cache.ndim() == 4 && v_cache.ndim() == 4 &&
            "`FlashAttnWithKvcache` requires 4D `q`, `k_cache`, and "
            "`v_cache`");
-    assert(k_cache.shape() == v_cache.shape() &&
-           "`FlashAttnWithKvcache` requires matching K/V cache shapes");
+    assert((k_cache.shape() == v_cache.shape() ||
+            (k_cache.size(3) == q.size(3) && q.size(3) != v_cache.size(3) &&
+             k_cache.size(0) == v_cache.size(0) &&
+             k_cache.size(1) == v_cache.size(1) &&
+             k_cache.size(2) == v_cache.size(2))) &&
+           "`FlashAttnWithKvcache` requires matching K/V cache shapes, or "
+           "MLA caches at differing key/value head dims");
     assert(
         (q_dtype_ == DataType::kFloat16 || q_dtype_ == DataType::kBFloat16) &&
         q_dtype_ == k_cache_dtype_ && q_dtype_ == v_cache_dtype_ &&
@@ -210,11 +367,18 @@ class FlashAttnWithKvcache : public Operator<FlashAttnWithKvcache> {
            "dimensions");
     assert(q.size(2) % k_cache.size(2) == 0 && q.size(3) == k_cache.size(3) &&
            "`FlashAttnWithKvcache` requires compatible Q and KV heads");
-    assert(head_size_ > 0 && head_size_ <= 256 &&
+    assert(head_size_ > 0 &&
+           (q.size(3) == v_cache.size(3)
+                ? head_size_ <= 256
+                : (head_size_ == 576 && v_cache.size(3) == 512)) &&
            "`FlashAttnWithKvcache` requires a head dimension no greater than "
-           "256");
-    assert(out.shape() == q.shape() &&
-           "`FlashAttnWithKvcache` output must have the same shape as Q");
+           "256, or the exact packed latent pair (576/512)");
+    assert(v_cache.size(3) > 0 &&
+           "`FlashAttnWithKvcache` requires a non-empty value head dimension");
+    assert((out.shape() ==
+            Tensor::Shape{q.size(0), q.size(1), q.size(2), v_cache.size(3)}) &&
+           "`FlashAttnWithKvcache` output must match Q at the value head "
+           "dim");
     assert(return_softmax_lse == has_softmax_lse_ &&
            "`FlashAttnWithKvcache` requires `softmax_lse` exactly when "
            "`return_softmax_lse` is true");
@@ -232,8 +396,8 @@ class FlashAttnWithKvcache : public Operator<FlashAttnWithKvcache> {
            "`FlashAttnWithKvcache` requires `k` and `v` together");
     if (has_k_) {
       assert(k->ndim() == 4 && k->shape() == v->shape() &&
-             k->size(0) == batch_size_ && k->size(2) == k_cache.size(2) &&
-             k->size(3) == head_size_ &&
+             k_cache.shape() == v_cache.shape() && k->size(0) == batch_size_ &&
+             k->size(2) == k_cache.size(2) && k->size(3) == head_size_ &&
              "`FlashAttnWithKvcache` received incompatible new K/V shapes");
       assert(k_dtype_ == q_dtype_ && v_dtype_ == q_dtype_ &&
              "`FlashAttnWithKvcache` requires matching new K/V dtypes");
@@ -465,6 +629,19 @@ class FlashAttnWithKvcache : public Operator<FlashAttnWithKvcache> {
   Tensor::Size head_size_{0};
 
   int device_index_{0};
+};
+
+template <>
+struct CacheKeyBuilder<FlashAttnWithKvcache> {
+  template <typename... Args>
+  detail::CacheKey operator()(const Config& config, const Args&... args) const {
+    const auto bound = FlashAttnWithKvcacheConfig::BoundFrom(config);
+    if (bound == 0) {
+      return detail::CacheKey::Build(config.implementation_index(), args...);
+    }
+    return detail::CacheKey::Build(config.implementation_index(), bound,
+                                   args...);
+  }
 };
 
 }  // namespace infini::ops

@@ -1,5 +1,24 @@
 cmake_minimum_required(VERSION 3.18)
-project(InfiniOps LANGUAGES CXX)
+if(SKBUILD_STATE STREQUAL "sdist")
+    # Source packaging must not probe compilers, GPUs or installed SDKs.
+    project(InfiniOps LANGUAGES NONE)
+    include(cmake/MarlinSource.cmake)
+    foreach(_marlin_file IN LISTS _marlin_source_files)
+        configure_file("${vllm_marlin_SOURCE_DIR}/${_marlin_file}"
+            "${CMAKE_BINARY_DIR}/marlin-source/${_marlin_file}" COPYONLY)
+    endforeach()
+    include(cmake/FlashAttentionSource.cmake)
+    foreach(_flash_file IN LISTS _flash_source_files)
+        configure_file("${flash_attention_SOURCE_DIR}/${_flash_file}"
+            "${CMAKE_BINARY_DIR}/flash-attention-source/${_flash_file}" COPYONLY)
+    endforeach()
+    configure_file("${flash_attention_cutlass_SOURCE_DIR}/LICENSE.txt"
+        "${CMAKE_BINARY_DIR}/flash-attention-cutlass-source/LICENSE.txt" COPYONLY)
+    file(COPY "${flash_attention_cutlass_SOURCE_DIR}/include"
+        DESTINATION "${CMAKE_BINARY_DIR}/flash-attention-cutlass-source")
+    return()
+endif()
+project(InfiniOps LANGUAGES NONE)
 
 if(POLICY CMP0116)
     cmake_policy(SET CMP0116 NEW)
@@ -22,10 +41,14 @@ option(WITH_MARS "Enable Mars backend" OFF)
 option(WITH_CAMBRICON "Enable Cambricon backend" OFF)
 option(WITH_MOORE "Enable Moore backend" OFF)
 option(WITH_ASCEND "Enable Ascend backend" OFF)
+option(WITH_KUNLUN "Enable Kunlun XPU backend" OFF)
 option(WITH_QY "Enable Denglin QY GPU backend" OFF)
 
 option(WITH_TORCH "Enable PyTorch C++ backend" OFF)
 option(WITH_LINKED "Enable linked third-party operator backends" OFF)
+
+option(BUILD_NVIDIA_FLASH_INFERENCE "Build pinned Torch-free NVIDIA inference Attention" OFF)
+option(BUILD_NVIDIA_W4_MARLIN "Build NVIDIA AWQ/GPTQ Marlin providers (CUDA >= 12.3)" OFF)
 
 option(WITH_NINETOOTHED "Enable NineToothed-generated kernels" OFF)
 
@@ -174,6 +197,12 @@ if(AUTO_DETECT_DEVICES)
         message(STATUS "Auto-detected Ascend environment.")
     endif()
 
+    file(GLOB KUNLUN_DEV_FILES "/dev/xpu[0-9]*")
+    if(KUNLUN_DEV_FILES AND NOT DEFINED ENV{WITH_KUNLUN_DISABLE_AUTODETECT})
+        set(WITH_KUNLUN ON)
+        message(STATUS "Auto-detected Kunlun environment.")
+    endif()
+
     set(_qy_root_detect "")
     foreach(_qy_env QY_ROOT QY_HOME QY_PATH)
         if(NOT _qy_root_detect AND DEFINED ENV{${_qy_env}} AND
@@ -184,6 +213,9 @@ if(AUTO_DETECT_DEVICES)
     if(NOT _qy_root_detect AND EXISTS "/usr/local/denglin/sdk/bin/dlcc")
         set(_qy_root_detect "/usr/local/denglin")
     endif()
+    if(NOT _qy_root_detect AND EXISTS "/usr/local/dlgpu/sdk/bin/dlcc")
+        set(_qy_root_detect "/usr/local/dlgpu")
+    endif()
     if(_qy_root_detect AND EXISTS "${_qy_root_detect}/sdk/bin/dlcc")
         set(WITH_QY ON)
         message(STATUS "Auto-detected Denglin QY environment from ${_qy_root_detect}.")
@@ -191,7 +223,7 @@ if(AUTO_DETECT_DEVICES)
 
     if(WITH_NVIDIA)
         set(_non_nvidia_gpu_detected FALSE)
-        foreach(_gpu_backend WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_CAMBRICON WITH_MOORE WITH_ASCEND WITH_QY)
+        foreach(_gpu_backend WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_CAMBRICON WITH_MOORE WITH_ASCEND WITH_KUNLUN)
             if(${_gpu_backend})
                 set(_non_nvidia_gpu_detected TRUE)
             endif()
@@ -202,6 +234,24 @@ if(AUTO_DETECT_DEVICES)
             message(STATUS "Skipping auto-detected NVIDIA environment because another GPU backend was detected.")
         endif()
     endif()
+endif()
+
+# Select backend compilers before CMake initializes CXX and its cache.
+if(WITH_METAX)
+    set(CMAKE_C_COMPILER "${CMAKE_CURRENT_SOURCE_DIR}/scripts/mxcc_wrapper.sh")
+    set(CMAKE_CXX_COMPILER "${CMAKE_CURRENT_SOURCE_DIR}/scripts/mxcc_wrapper.sh")
+endif()
+if(WITH_MOORE)
+    set(CMAKE_C_COMPILER "${CMAKE_CURRENT_SOURCE_DIR}/scripts/mcc_wrapper.sh")
+    set(CMAKE_CXX_COMPILER "${CMAKE_CURRENT_SOURCE_DIR}/scripts/mcc_wrapper.sh")
+endif()
+enable_language(CXX)
+
+if(BUILD_NVIDIA_FLASH_INFERENCE AND NOT WITH_NVIDIA)
+    message(FATAL_ERROR "Native FlashAttention requires WITH_NVIDIA")
+endif()
+if(BUILD_NVIDIA_W4_MARLIN AND NOT WITH_NVIDIA)
+    message(FATAL_ERROR "Marlin requires WITH_NVIDIA")
 endif()
 
 if(AUTO_DETECT_BACKENDS)
@@ -255,7 +305,10 @@ if(AUTO_DETECT_BACKENDS)
     endif()
 endif()
 
-if(WITH_TORCH OR WITH_LINKED)
+ # A linked backend is not necessarily a Torch backend: TVM-FFI transports
+ # consume DLPack views and their own runtime. Discover Torch lazily only when
+ # native Torch wrappers or a selected linked Torch transport need it.
+macro(infiniops_find_torch)
     if(WITH_MARS AND WITH_TORCH AND WITH_LINKED)
         find_package(Python COMPONENTS Interpreter Development.Embed REQUIRED)
     else()
@@ -274,37 +327,29 @@ if(WITH_TORCH OR WITH_LINKED)
     # Query `torch` paths directly instead of using `find_package(Torch)`,
     # which pulls in Caffe2's CMake config and may fail on platforms with
     # non-standard CUDA toolchains.
-    # Denglin/torch may emit extra stdout lines during import; keep only the
-    # first line of each query so find_library HINTS stay valid.
     execute_process(
-        COMMAND ${_TORCH_PYTHON} -c "from torch.utils.cpp_extension import include_paths; print(';'.join(include_paths()), flush=True)"
+        COMMAND ${_TORCH_PYTHON} -c "from torch.utils.cpp_extension import include_paths; print(';'.join(include_paths()))"
         OUTPUT_VARIABLE TORCH_INCLUDE_DIRS
         OUTPUT_STRIP_TRAILING_WHITESPACE
         RESULT_VARIABLE _torch_result
-        ERROR_QUIET
     )
 
     if(NOT _torch_result EQUAL 0)
         message(FATAL_ERROR
-            "`WITH_TORCH=ON` or `WITH_LINKED=ON` requires an installed `torch` package.")
+            "The selected Torch backend/transport requires an installed `torch` package.")
     endif()
-    string(REGEX REPLACE "[\r\n].*" "" TORCH_INCLUDE_DIRS "${TORCH_INCLUDE_DIRS}")
 
     execute_process(
-        COMMAND ${_TORCH_PYTHON} -c "from torch.utils.cpp_extension import library_paths; print(';'.join(library_paths()), flush=True)"
+        COMMAND ${_TORCH_PYTHON} -c "from torch.utils.cpp_extension import library_paths; print(';'.join(library_paths()))"
         OUTPUT_VARIABLE _torch_lib_dirs
         OUTPUT_STRIP_TRAILING_WHITESPACE
-        ERROR_QUIET
     )
-    string(REGEX REPLACE "[\r\n].*" "" _torch_lib_dirs "${_torch_lib_dirs}")
 
     execute_process(
-        COMMAND ${_TORCH_PYTHON} -c "import pathlib, torch; p = pathlib.Path(torch.__file__).resolve().parent.parent / 'torch.libs'; print(str(p) if p.exists() else '', flush=True)"
+        COMMAND ${_TORCH_PYTHON} -c "import pathlib, torch; p = pathlib.Path(torch.__file__).resolve().parent.parent / 'torch.libs'; print(str(p) if p.exists() else '')"
         OUTPUT_VARIABLE _torch_private_lib_dir
         OUTPUT_STRIP_TRAILING_WHITESPACE
-        ERROR_QUIET
     )
-    string(REGEX REPLACE "[\r\n].*" "" _torch_private_lib_dir "${_torch_private_lib_dir}")
 
     set(TORCH_RUNTIME_DIRS ${_torch_lib_dirs})
     if(_torch_private_lib_dir)
@@ -384,18 +429,22 @@ if(WITH_TORCH OR WITH_LINKED)
     endif()
 
     message(STATUS "Found PyTorch: ${TORCH_INCLUDE_DIRS}")
+endmacro()
+
+if(WITH_TORCH)
+    infiniops_find_torch()
 endif()
 
 # Only one CUDA-like GPU backend can be enabled at a time.
 set(_gpu_backend_count 0)
-foreach(_gpu_backend WITH_NVIDIA WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_MOORE WITH_ASCEND WITH_QY)
+foreach(_gpu_backend WITH_NVIDIA WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_MOORE WITH_ASCEND WITH_KUNLUN WITH_QY)
     if(${_gpu_backend})
         math(EXPR _gpu_backend_count "${_gpu_backend_count} + 1")
     endif()
 endforeach()
 
 if(_gpu_backend_count GREATER 1)
-    message(FATAL_ERROR "`WITH_NVIDIA`, `WITH_ILUVATAR`, `WITH_HYGON`, `WITH_THEAD`, `WITH_METAX`, `WITH_MARS`, `WITH_MOORE`, `WITH_ASCEND`, and `WITH_QY` are mutually exclusive. Build one GPU backend at a time.")
+    message(FATAL_ERROR "GPU backends are mutually exclusive. Build one GPU backend at a time.")
 endif()
 
 if(WITH_NINETOOTHED AND NOT WITH_NVIDIA)
@@ -407,10 +456,10 @@ if(WITH_NINETOOTHED)
 endif()
 
 if(WITH_TRITON)
-    if(NOT WITH_NVIDIA)
+    if(NOT WITH_NVIDIA AND NOT WITH_HYGON)
         message(
             FATAL_ERROR
-            "`WITH_TRITON` requires `WITH_NVIDIA=ON` because NVIDIA is the only implemented Triton JIT backend."
+            "`WITH_TRITON` requires `WITH_NVIDIA=ON` or `WITH_HYGON=ON`."
         )
     endif()
     if(NOT GENERATE_PYTHON_BINDINGS)
@@ -555,8 +604,6 @@ if(WITH_METAX)
 
     # Normally can be found at: `/opt/maca/`.
     set(MACA_PATH $ENV{MACA_PATH})
-    set(CMAKE_C_COMPILER   ${CMAKE_CURRENT_SOURCE_DIR}/scripts/mxcc_wrapper.sh)
-    set(CMAKE_CXX_COMPILER ${CMAKE_CURRENT_SOURCE_DIR}/scripts/mxcc_wrapper.sh)
 
     include_directories("${MACA_PATH}/include")
     link_directories("${MACA_PATH}/lib")
@@ -615,9 +662,6 @@ if(WITH_MOORE)
 
     message(STATUS "Using Moore from `${MUSA_ROOT}`.")
 
-    set(CMAKE_C_COMPILER   ${CMAKE_CURRENT_SOURCE_DIR}/scripts/mcc_wrapper.sh)
-    set(CMAKE_CXX_COMPILER ${CMAKE_CURRENT_SOURCE_DIR}/scripts/mcc_wrapper.sh)
-
     include_directories("${MUSA_ROOT}/include")
     link_directories("${MUSA_ROOT}/lib")
 
@@ -657,69 +701,106 @@ if(WITH_ASCEND)
     message(STATUS "Using Ascend from `${ASCEND_HOME}`.")
 endif()
 
+if(WITH_KUNLUN)
+    add_compile_definitions(WITH_KUNLUN=1)
+    if(NOT DEFINED KUNLUN_HOME)
+        if(DEFINED ENV{KUNLUN_HOME} AND NOT "$ENV{KUNLUN_HOME}" STREQUAL "")
+            set(KUNLUN_HOME "$ENV{KUNLUN_HOME}" CACHE PATH "Kunlun XPU SDK root")
+        else()
+            # The XRE runtime alone (/usr/local/xpu) does NOT carry the XTDK
+            # device compiler on standard installs -- the full SDK root is
+            # usually the torch_xmlir package (xre/ + xtdk/ + libxpu_blas.so).
+            # Probe it through the interpreter instead of guessing a path.
+            find_package(Python3 COMPONENTS Interpreter QUIET)
+            if(Python3_EXECUTABLE)
+                execute_process(
+                    COMMAND ${Python3_EXECUTABLE} -c
+                            "import os,torch_xmlir;print(os.path.dirname(torch_xmlir.__file__))"
+                    OUTPUT_VARIABLE _kln_xmlir
+                    OUTPUT_STRIP_TRAILING_WHITESPACE
+                    ERROR_QUIET RESULT_VARIABLE _kln_rc)
+                if(_kln_rc EQUAL 0 AND EXISTS "${_kln_xmlir}/xtdk/bin/clang++")
+                    set(KUNLUN_HOME "${_kln_xmlir}" CACHE PATH "Kunlun XPU SDK root")
+                endif()
+            endif()
+            if(NOT DEFINED KUNLUN_HOME)
+                set(KUNLUN_HOME "/usr/local/xpu" CACHE PATH "Kunlun XPU SDK root")
+            endif()
+        endif()
+    endif()
+    # XRE runtime tree either directly under KUNLUN_HOME or under xre/.
+    if(NOT EXISTS "${KUNLUN_HOME}/include/xpu/runtime.h" AND EXISTS "${KUNLUN_HOME}/xre/include/xpu/runtime.h")
+        set(KUNLUN_XRE_ROOT "${KUNLUN_HOME}/xre")
+    else()
+        set(KUNLUN_XRE_ROOT "${KUNLUN_HOME}")
+    endif()
+    if(NOT EXISTS "${KUNLUN_XRE_ROOT}/include/xpu/runtime.h")
+        message(FATAL_ERROR "WITH_KUNLUN is ON but XRE runtime headers were not found under `${KUNLUN_XRE_ROOT}`. Set KUNLUN_HOME.")
+    endif()
+    # XTDK: device-code compiler (clang++ with --xpu-arch). Prefer the
+    # KUNLUN_HOME/xtdk tree, fall back to <xre>/../xtdk.
+    if(EXISTS "${KUNLUN_HOME}/xtdk/bin/clang++")
+        set(KUNLUN_XTDK_ROOT "${KUNLUN_HOME}/xtdk")
+    elseif(EXISTS "${KUNLUN_XRE_ROOT}/../xtdk/bin/clang++")
+        set(KUNLUN_XTDK_ROOT "${KUNLUN_XRE_ROOT}/../xtdk")
+    else()
+        message(FATAL_ERROR "WITH_KUNLUN is ON but the XTDK clang++ was not found. Set KUNLUN_HOME to the SDK root containing xtdk/.")
+    endif()
+    set(KUNLUN_XPU_ARCH "xpu3" CACHE STRING "Kunlun device architecture")
+    message(STATUS "Using Kunlun XRE from `${KUNLUN_XRE_ROOT}`, XTDK from `${KUNLUN_XTDK_ROOT}` (arch ${KUNLUN_XPU_ARCH}).")
+endif()
+
 if(WITH_QY)
     add_compile_definitions(WITH_QY=1)
-
-    set(QY_ROOT "")
-    foreach(_qy_env QY_ROOT QY_HOME QY_PATH)
-        if(NOT QY_ROOT AND DEFINED ENV{${_qy_env}} AND NOT "$ENV{${_qy_env}}" STREQUAL "")
-            set(QY_ROOT "$ENV{${_qy_env}}")
+    if(NOT QY_ROOT)
+        foreach(_qy_env QY_ROOT QY_HOME QY_PATH)
+            if(NOT QY_ROOT AND DEFINED ENV{${_qy_env}} AND NOT "$ENV{${_qy_env}}" STREQUAL "")
+                set(QY_ROOT "$ENV{${_qy_env}}")
+            endif()
+        endforeach()
+        if(NOT QY_ROOT AND EXISTS "/usr/local/denglin/sdk/bin/dlcc")
+            set(QY_ROOT "/usr/local/denglin")
         endif()
-    endforeach()
-    if(NOT QY_ROOT AND EXISTS "/usr/local/denglin/sdk/bin/dlcc")
-        set(QY_ROOT "/usr/local/denglin")
+        if(NOT QY_ROOT AND EXISTS "/usr/local/dlgpu/sdk/bin/dlcc")
+            set(QY_ROOT "/usr/local/dlgpu")
+        endif()
+        if(QY_ROOT)
+            set(QY_ROOT "${QY_ROOT}" CACHE PATH "Denglin QY SDK root")
+        endif()
     endif()
     if(NOT QY_ROOT OR NOT EXISTS "${QY_ROOT}/sdk/bin/dlcc")
-        message(FATAL_ERROR
-            "`WITH_QY` is `ON` but Denglin QY SDK was not found. "
-            "Set `QY_ROOT` (expected `sdk/bin/dlcc`).")
+        message(FATAL_ERROR "`WITH_QY` is `ON` but Denglin QY SDK was not found. Set `QY_ROOT`.")
     endif()
-    set(QY_ROOT "${QY_ROOT}" CACHE PATH "Denglin QY SDK root" FORCE)
     set(QY_SDK "${QY_ROOT}/sdk")
     set(ENV{QY_ROOT} "${QY_ROOT}")
     set(ENV{CUDA_HOME} "${QY_SDK}")
     set(ENV{CUDA_PATH} "${QY_SDK}")
     set(ENV{PATH} "${QY_SDK}/bin:$ENV{PATH}")
-
     set(CMAKE_CUDA_COMPILER
         "${CMAKE_CURRENT_SOURCE_DIR}/scripts/dlcc_wrapper.sh"
         CACHE FILEPATH "Denglin QY CUDA compiler (dlcc wrapper)" FORCE)
-    # Keep CMAKE_CUDA_FLAGS free of --cuda-gpu-arch; the wrapper always injects
-    # dlgput64 and strips CMake's sm_* detection probes.
     set(CMAKE_CUDA_FLAGS "--cuda-path=${QY_SDK} -std=c++17 -fPIC -O2"
         CACHE STRING "QY CUDA flags" FORCE)
     set(CMAKE_CUDA_SEPARABLE_COMPILATION OFF CACHE BOOL "Disable RDC for QY" FORCE)
-    # Skip CMake's sm_20/30/52 Clang probes; wrapper maps all arches to dlgput64.
     set(CMAKE_CUDA_ARCHITECTURES "80" CACHE STRING "QY placeholder arch" FORCE)
-
     include_directories("${QY_SDK}/include")
     link_directories("${QY_SDK}/lib")
     find_library(QY_CURT_LIB NAMES curt HINTS "${QY_SDK}/lib" REQUIRED)
     find_library(QY_CUBLAS_LIB NAMES cublas HINTS "${QY_SDK}/lib" REQUIRED)
     find_library(QY_CUBLASLT_LIB NAMES cublasLt HINTS "${QY_SDK}/lib" REQUIRED)
     find_library(QY_CUDNN_LIB NAMES cudnn HINTS "${QY_SDK}/lib" REQUIRED)
-
-    # Ensure CMake Clang CUDA toolkit discovery finds nvvm/libdevice.
     file(MAKE_DIRECTORY "${QY_SDK}/nvvm/libdevice")
-    set(CMAKE_CUDA_COMPILER_TOOLKIT_ROOT "${QY_SDK}" CACHE PATH
-        "QY CUDA toolkit root" FORCE)
-    set(CMAKE_CUDA_COMPILER_LIBRARY_ROOT "${QY_SDK}" CACHE PATH
-        "QY CUDA library root" FORCE)
+    set(CMAKE_CUDA_COMPILER_TOOLKIT_ROOT "${QY_SDK}" CACHE PATH "QY CUDA toolkit root" FORCE)
+    set(CMAKE_CUDA_COMPILER_LIBRARY_ROOT "${QY_SDK}" CACHE PATH "QY CUDA library root" FORCE)
     set(CUDAToolkit_ROOT "${QY_SDK}" CACHE PATH "QY CUDA toolkit root" FORCE)
-
-    # Final link goes through the host C++ driver, which would otherwise pull
-    # CMake's implicit -lcudadevrt/-lcudart_static (absent on Denglin).
-    set(CMAKE_CUDA_RUNTIME_LIBRARY "None" CACHE STRING
-        "QY links curt explicitly; do not inject CUDA runtime" FORCE)
-
-    message(STATUS "QY: SDK ${QY_SDK}, compiler ${CMAKE_CUDA_COMPILER}")
+    set(CMAKE_CUDA_RUNTIME_LIBRARY "None" CACHE STRING "QY links curt explicitly" FORCE)
     enable_language(CUDA)
     set(CMAKE_CUDA_IMPLICIT_LINK_LIBRARIES "")
     set(CMAKE_CUDA_IMPLICIT_LINK_DIRECTORIES "")
 endif()
 
 # If all other platforms are not enabled, CPU is enabled by default.
-if(NOT WITH_NVIDIA AND NOT WITH_ILUVATAR AND NOT WITH_HYGON AND NOT WITH_THEAD AND NOT WITH_METAX AND NOT WITH_MARS AND NOT WITH_MOORE AND NOT WITH_CAMBRICON AND NOT WITH_ASCEND AND NOT WITH_QY)
+if(NOT WITH_NVIDIA AND NOT WITH_ILUVATAR AND NOT WITH_HYGON AND NOT WITH_THEAD AND NOT WITH_METAX AND NOT WITH_MARS AND NOT WITH_MOORE AND NOT WITH_CAMBRICON AND NOT WITH_ASCEND AND NOT WITH_KUNLUN AND NOT WITH_QY)
     set(WITH_CPU ON)
 endif()
 

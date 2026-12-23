@@ -68,22 +68,6 @@ if(WITH_NVIDIA)
     )
 endif()
 
-# QY (Devices QY section)
-if(WITH_QY)
-    list(APPEND DEVICE_LIST "qy")
-
-    set(QY_PATTERNS
-        "devices/cuda/*.cc"
-        "devices/cuda/*.cpp"
-        "devices/qy/*.cc"
-        "devices/qy/*.cpp"
-    )
-    file(GLOB QY_SOURCES ${QY_PATTERNS})
-
-    target_sources(infiniccl PRIVATE ${QY_SOURCES})
-    target_link_libraries(infiniccl PRIVATE CUDA::cudart CUDA::cuda_driver)
-endif()
-
 # T-Head
 if(WITH_THEAD)
     list(APPEND DEVICE_LIST "thead")
@@ -152,12 +136,6 @@ if(WITH_METAX)
     target_include_directories(infiniccl PRIVATE "${MACA_PATH}/include")
     target_link_libraries(infiniccl PRIVATE ${MACA_RUNTIME_LIB})
     target_compile_options(infiniccl PRIVATE $<$<COMPILE_LANGUAGE:CXX>:-x maca>)
-endif()
-
-# Mars
-if(WITH_MARS)
-    list(APPEND DEVICE_LIST "mars")
-    target_link_libraries(infiniccl PRIVATE ${HPCC_RUNTIME_LIB})
 endif()
 
 # Mthreads (Moore)
@@ -289,6 +267,22 @@ if(WITH_HYGON)
     target_link_libraries(infiniccl PRIVATE ${HYGON_HIP_RUNTIME_LIB})
 endif()
 
+if(WITH_QY)
+    list(APPEND DEVICE_LIST "qy")
+
+    set(QY_PATTERNS
+        "devices/cuda/*.cc"
+        "devices/cuda/*.cpp"
+        "devices/qy/*.cc"
+        "devices/qy/*.cpp"
+    )
+    file(GLOB QY_SOURCES ${QY_PATTERNS})
+    target_sources(infiniccl PRIVATE ${QY_SOURCES})
+    target_include_directories(infiniccl PRIVATE "${QY_SDK}/include")
+    target_compile_definitions(infiniccl PRIVATE WITH_QY=1)
+    target_link_libraries(infiniccl PRIVATE ${QY_CURT_LIB})
+endif()
+
 # =========================================================
 # --- BACKEND SECTIONS (Communication Protocols) ---
 # =========================================================
@@ -353,9 +347,6 @@ endif()
 if(WITH_HCCL)
     list(APPEND BACKEND_LIST "hccl")
     file(GLOB_RECURSE HCCL_SRCS "backends/ccl/hccl/*.cc" "backends/ccl/hccl/*.cpp")
-    if(NOT WITH_ASCEND)
-        list(FILTER HCCL_SRCS EXCLUDE REGEX "/ascend/")
-    endif()
     
     target_sources(infiniccl PRIVATE ${HCCL_SRCS})
     target_include_directories(infiniccl PRIVATE ${HCCL_INC} ${HCCL_ACLNN_INC})
@@ -396,7 +387,7 @@ add_custom_command(
             "${DEV_STR}"
             "${BACK_STR}"
     DEPENDS "${PROJECT_SOURCE_DIR}/scripts/gen_bridge.py"
-            "${PROJECT_SOURCE_DIR}/include/comm.h"
+            ${PUBLIC_HEADERS}
             "${BRIDGE_DEPENDENCY_MANIFEST}"
             ${BASE_IMPL_SRCS}
             ${BRIDGE_DEP_HEADERS}

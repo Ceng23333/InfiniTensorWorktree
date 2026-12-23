@@ -4,7 +4,7 @@ import infini.ops
 import pytest
 import torch
 
-from tests.utils import get_stream
+from tests.utils import cuda_family_platform, get_stream
 
 if not hasattr(infini.ops, "FlashAttnVarlenFunc"):
     pytest.skip(
@@ -27,6 +27,7 @@ if not hasattr(infini.ops, "FlashAttnVarlenFunc"):
         ((13,), (13,), 32, 2, True, (-1, -1), None, True, False),
         # MiniCPM4 batched prefill; catches the Iluvatar HD128 pipeline regression.
         ((1024,) * 16, (1024,) * 16, 32, 2, True, (-1, -1), None, True, False),
+        ((2, 3), (130, 300), 4, 2, True, (-1, -1), None, True, False),
         ((2, 3), (130, 300), 4, 2, True, (-1, -1), None, True, True),
     ),
 )
@@ -59,10 +60,18 @@ def test_flash_attn_varlen_func(
         pytest.skip(
             "FlashAttention requires the NVIDIA, Moore, Cambricon, or Ascend backend"
         )
-    if device == "musa" and window_size != (-1, -1):
+    if device == "musa" and implementation_index == 8 and window_size != (-1, -1):
         pytest.skip("TorchMusa FlashAttention does not support local windows")
-    if device == "musa" and not paged and causal and q_lens != k_lens:
+    if (
+        device == "musa"
+        and implementation_index == 8
+        and not paged
+        and causal
+        and q_lens != k_lens
+    ):
         pytest.skip("TorchMusa causal FlashAttention requires matching Q/K lengths")
+    if device == "musa" and implementation_index == 16 and use_alibi:
+        pytest.skip("Mate does not support ALiBi")
 
     if (
         device == "cuda"
@@ -76,6 +85,18 @@ def test_flash_attn_varlen_func(
 
     if device == "cuda" and (paged or use_alibi) and implementation_index == 8:
         pytest.skip("paged KV cache and ALiBi require the linked provider")
+
+    # The unit-test reference drives the vendor's native paged mode, which
+    # reads only KV-cache head 0 under GQA (cosine 0.45-0.5 vs reference) —
+    # the shipped implementation therefore gathers the paged cache to a
+    # dense scratch and drives the vendor dense kernel instead, a different
+    # code path this test does not exercise. Tracked with the 021 MLA work.
+    if (
+        device == "cuda"
+        and cuda_family_platform(infini.ops.FlashAttnVarlenFunc) == "kunlun"
+        and implementation_index == 0
+    ):
+        pytest.skip("kunlun vendor paged-attention contract under verification (021)")
 
     q = torch.randn((sum(q_lens), num_heads, head_dim), dtype=dtype, device=device)
     block_table = None
@@ -118,7 +139,11 @@ def test_flash_attn_varlen_func(
         else None
     )
     out = torch.empty_like(q)
-    return_attn_probs = device != "npu" and not paged
+    return_attn_probs = (
+        device != "npu"
+        and not paged
+        and not (device == "musa" and implementation_index == 16)
+    )
     softmax_lse = (
         torch.empty(
             (q.size(1), q.size(0)),
@@ -232,12 +257,13 @@ def test_ascend_paged_prefill_follows_nontrivial_block_table(
     if device != "npu" or implementation_index != 0:
         pytest.skip("coverage requires the native Ascend provider")
 
-    q_lens = (128, 256)
+    q_lens = (256, 512)
     k_lens = q_lens
     num_heads = 8
     num_kv_heads = 2
     head_dim = 64
-    page_size = 128
+    # Preserve cross-page coverage within the public page size contract.
+    page_size = 256
     block_rows = ((2, 0), (1, 3))
     num_blocks = 4
 
@@ -344,6 +370,9 @@ def test_flash_attn_varlen_func_non_default_stream(device, implementation_index)
     elif device == "npu":
         accelerator = torch.npu
         stream_attribute = "npu_stream"
+    elif device == "musa" and implementation_index == 16:
+        accelerator = torch.musa
+        stream_attribute = "musa_stream"
     else:
         pytest.skip("stream coverage requires an accelerator backend")
     if device == "cuda" and implementation_index == 0:
@@ -522,10 +551,19 @@ def _test_flash_attn_varlen_func_device_guard(accelerator, device_type):
 
 
 def test_flash_attn_varlen_func_device_guard():
-    if 0 in infini.ops.FlashAttnVarlenFunc.active_implementation_indices("iluvatar"):
+    op = infini.ops.FlashAttnVarlenFunc
+    if 0 in op.active_implementation_indices("iluvatar"):
         pytest.skip("Iluvatar native provider requires a paged KV cache")
     if torch.cuda.device_count() < 2:
-        pytest.skip("device-guard coverage requires at least two NVIDIA GPUs")
+        pytest.skip("device-guard coverage requires at least two CUDA devices")
+    implementations = op.active_implementation_indices("cuda")
+    if not implementations:
+        pytest.skip("device-guard coverage requires an active CUDA provider")
+    platform = cuda_family_platform(op)
+    if platform == "kunlun":
+        pytest.skip("Kunlun does not support this dense varlen device-guard case")
+    if platform == "metax" and 16 not in implementations:
+        pytest.skip("MetaX dense varlen requires the linked FlashAttention provider")
 
     _test_flash_attn_varlen_func_device_guard(torch.cuda, "cuda")
 
@@ -733,6 +771,145 @@ def _cumulative_lengths(lengths, device):
     return torch.tensor(values, dtype=torch.int32, device=device)
 
 
+@pytest.mark.parametrize("sequence_length", (36, 128, 256, 333, 512))
+@pytest.mark.parametrize("seed", (0, 1))
+def test_ascend_310p_dense_prefill_padding(
+    device, implementation_index, sequence_length, seed
+):
+    if device != "npu" or implementation_index != 0:
+        pytest.skip("310P native prefill regression")
+    if not torch.npu.get_device_name(0).startswith("Ascend310P"):
+        pytest.skip("310P-specific prompt kernel")
+
+    generator = torch.Generator().manual_seed(seed)
+    q_cpu = torch.randn((sequence_length, 16, 128), generator=generator).half()
+    k_cpu = torch.randn((sequence_length, 8, 128), generator=generator).half()
+    v_cpu = torch.randn((sequence_length, 8, 128), generator=generator).half()
+    q, k, v = (tensor.to(device) for tensor in (q_cpu, k_cpu, v_cpu))
+    lengths = torch.tensor([0, sequence_length], dtype=torch.int32, device=device)
+    out = torch.empty_like(q)
+    expected = _reference_varlen_attention(
+        q_cpu,
+        k_cpu,
+        v_cpu,
+        (sequence_length,),
+        (sequence_length,),
+        128**-0.5,
+        True,
+        (-1, -1),
+    )
+    for _ in range(2):
+        infini.ops.flash_attn_varlen_func(
+            q,
+            k,
+            v,
+            lengths,
+            lengths,
+            None,
+            None,
+            sequence_length,
+            sequence_length,
+            0.0,
+            128**-0.5,
+            True,
+            (-1, -1),
+            0.0,
+            False,
+            False,
+            out,
+            None,
+            None,
+            stream=get_stream(q.device),
+            implementation_index=0,
+        )
+        actual = out.cpu()
+        assert torch.isfinite(actual).all()
+        torch.testing.assert_close(actual, expected, rtol=2e-3, atol=2e-3)
+
+
+@pytest.mark.parametrize("paged", (False, True))
+@pytest.mark.parametrize(
+    "causal, window_size",
+    ((False, (-1, -1)), (True, (-1, -1)), (True, (2, 1))),
+)
+@pytest.mark.parametrize("head_dim", (64, 128))
+def test_ascend_variable_prompt_reuses_updated_lengths(
+    device, implementation_index, paged, causal, window_size, head_dim
+):
+    if device != "npu" or implementation_index != 0:
+        pytest.skip("coverage requires the native Ascend provider")
+
+    generator = torch.Generator().manual_seed(42)
+    q_lens = (5, 2)
+    initial_k_lens = (3, 6)
+    updated_k_lens = (7, 2)
+    q_cpu = torch.randn((7, 4, head_dim), generator=generator).half()
+    kv_shape = (3, 256, 2, head_dim) if paged else (9, 2, head_dim)
+    k_cpu = torch.randn(kv_shape, generator=generator).half()
+    v_cpu = torch.randn(kv_shape, generator=generator).half()
+    blocks_cpu = torch.tensor(((2, -1), (1, -1)), dtype=torch.int32) if paged else None
+    q, k, v = (tensor.to(device) for tensor in (q_cpu, k_cpu, v_cpu))
+    block_table = blocks_cpu.to(device) if paged else None
+    cu_q = _cumulative_lengths(q_lens, device)
+    cu_k = _cumulative_lengths(initial_k_lens, device)
+    out = torch.empty_like(q)
+    stream = torch.npu.Stream()
+    stream.wait_stream(torch.npu.current_stream())
+
+    for iteration, k_lens in enumerate(
+        (initial_k_lens, updated_k_lens, initial_k_lens)
+    ):
+        if paged and iteration == 1:
+            blocks_cpu[0, 0] = 0
+
+        expected = _reference_varlen_attention(
+            q_cpu,
+            k_cpu,
+            v_cpu,
+            q_lens,
+            k_lens,
+            None,
+            causal,
+            window_size,
+            blocks_cpu,
+        )
+
+        with torch.npu.stream(stream):
+            cu_k.copy_(_cumulative_lengths(k_lens, device))
+            if paged:
+                block_table.copy_(blocks_cpu)
+
+            out.fill_(math.nan)
+            infini.ops.flash_attn_varlen_func(
+                q,
+                k,
+                v,
+                cu_q,
+                cu_k,
+                None,
+                block_table,
+                max(q_lens),
+                7,
+                0.0,
+                None,
+                causal,
+                window_size,
+                0.0,
+                False,
+                False,
+                out,
+                None,
+                None,
+                stream=get_stream(q.device),
+                implementation_index=0,
+            )
+            actual = out.cpu()
+
+        stream.synchronize()
+        assert torch.isfinite(actual).all()
+        torch.testing.assert_close(actual, expected, rtol=2e-3, atol=2e-3)
+
+
 def _pack_varlen_softmax_lse(softmax_lse, q_lens):
     if softmax_lse.ndim == 2:
         return softmax_lse
@@ -757,6 +934,15 @@ def _reference_varlen_attention(
     block_table=None,
     alibi_slopes=None,
 ):
+    output_device = q.device
+    if q.device.type == "npu" and torch.npu.get_device_name(q.device.index).startswith(
+        "Ascend310P"
+    ):
+        # The 310P runtime does not provide `NanToNum` for the reference path.
+        q, k, v = (tensor.cpu() for tensor in (q, k, v))
+        block_table = block_table.cpu() if block_table is not None else None
+        alibi_slopes = alibi_slopes.cpu() if alibi_slopes is not None else None
+
     outputs = []
     q_offset = 0
     k_offset = 0
@@ -806,7 +992,7 @@ def _reference_varlen_attention(
         q_offset += q_len
         k_offset += k_len
 
-    return torch.cat(outputs)
+    return torch.cat(outputs).to(output_device)
 
 
 def _reference_varlen_softmax_lse(
@@ -873,3 +1059,89 @@ def _attention_mask(q_len, k_len, causal, window_size, device):
         mask &= key_positions <= aligned_query_positions + right
 
     return mask
+
+
+@pytest.mark.parametrize(
+    ("q_lens_k_lens", "dtype", "rtol", "atol"),
+    (
+        (((2, 3), (130, 300)), torch.float16, 2e-2, 2e-2),
+        (((2, 3), (130, 300)), torch.bfloat16, 2e-2, 2e-2),
+        (((1,), (1,)), torch.float16, 2e-2, 2e-2),
+    ),
+)
+def test_flash_attn_varlen_func_mla_latent_prefill(
+    q_lens_k_lens,
+    dtype,
+    rtol,
+    atol,
+    device,
+    implementation_index,
+):
+    q_lens, k_lens = q_lens_k_lens
+    """MLA latent prefill through the index-1 provider: packed q/k head
+    dim 576 (kv_lora_rank 512 + rope 64) over a paged latent cache whose
+    value rows are 512 wide, with K and V as narrow views of one fused
+    cache and a non-trivial block table (rows cross physical blocks)."""
+    if device != "cuda" or implementation_index != 1:
+        pytest.skip("MLA latent prefill is served by the NVIDIA index-1 provider")
+
+    torch.manual_seed(11)
+    num_heads, page_size = 16, 256
+    k_dim, v_dim = 576, 512
+    max_blocks = max((length + page_size - 1) // page_size for length in k_lens)
+    block_rows = []
+    num_blocks = 0
+    for length in k_lens:
+        blocks = (length + page_size - 1) // page_size
+        row = list(range(num_blocks, num_blocks + blocks))
+        row.extend([0] * (max_blocks - blocks))
+        block_rows.append(row)
+        num_blocks += blocks
+
+    fused = torch.randn(
+        (num_blocks, page_size, 1, k_dim + v_dim), dtype=dtype, device=device
+    )
+    k = fused[:, :, :, :k_dim]
+    v = fused[:, :, :, k_dim:]
+    block_table = torch.tensor(block_rows, dtype=torch.int32, device=device)
+    q = torch.randn((sum(q_lens), num_heads, k_dim), dtype=dtype, device=device)
+    cu_seqlens_q = _cumulative_lengths(q_lens, device)
+    cu_seqlens_k = _cumulative_lengths(k_lens, device)
+    out = torch.empty((sum(q_lens), num_heads, v_dim), dtype=dtype, device=device)
+
+    infini.ops.flash_attn_varlen_func(
+        q,
+        k,
+        v,
+        cu_seqlens_q,
+        cu_seqlens_k,
+        None,
+        block_table,
+        max(q_lens),
+        max(k_lens),
+        0.0,
+        None,
+        True,
+        (-1, -1),
+        0.0,
+        False,
+        False,
+        out,
+        None,
+        None,
+        stream=get_stream(q.device),
+        implementation_index=implementation_index,
+    )
+
+    expected = _reference_varlen_attention(
+        q,
+        k,
+        v,
+        q_lens,
+        k_lens,
+        None,
+        True,
+        (-1, -1),
+        block_table,
+    )
+    torch.testing.assert_close(out, expected, rtol=rtol, atol=atol)

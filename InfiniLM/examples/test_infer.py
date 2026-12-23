@@ -5,7 +5,6 @@ import time
 from infinilm.base_config import BaseConfig
 from infinilm.llm.llm import LLM
 from infinilm.moe_config import configure_moe_ep_backend
-from infinilm.processors.videonsa_processor import decode_video_frames
 
 DEFAULT_VIDEO_NUM_FRAMES = 8
 
@@ -28,7 +27,6 @@ def test(
     enable_graph=False,
     num_blocks=512,
     block_size=256,
-    max_cache_len=4096,
     top_k=1,
     top_p=1.0,
     temperature=1.0,
@@ -39,14 +37,21 @@ def test(
     video_num_frames=None,
     skip_load=False,
     weight_load_mode="async",
-    use_legacy_moe=False,
     enable_prefix_caching=True,
     pre_transpose=False,
+    chunked_prefill_size=0,
+    enable_mixed_batching=False,
 ):
+    if video_path is not None:
+        from infinilm.processors.videonsa_processor import decode_video_frames
+
     model_path = os.path.expanduser(model_path)
     # ---------------------------------------------------------------------------- #
     #                        Create Model
     # ---------------------------------------------------------------------------- #
+    if enable_paged_attn and attn_backend == "default":
+        attn_backend = "paged-attn"
+
     model = LLM(
         model_path=model_path,
         draft_model_path=draft_model_path,
@@ -64,16 +69,16 @@ def test(
         max_tokens=max_new_tokens,
         num_blocks=num_blocks,
         block_size=block_size,
-        max_cache_len=max_cache_len,
         temperature=temperature,
         top_k=top_k,
         top_p=top_p,
         enable_graph=enable_graph,
+        chunked_prefill_size=chunked_prefill_size,
+        enable_mixed_batching=enable_mixed_batching,
         attn_backend=attn_backend,
         use_mla=use_mla,
         skip_load=skip_load,
         weight_load_mode=weight_load_mode,
-        use_legacy_moe=use_legacy_moe,
         enable_prefix_caching=enable_prefix_caching,
         pre_transpose=pre_transpose,
     )
@@ -146,12 +151,9 @@ if __name__ == "__main__":
 
     enable_graph = cfg.enable_graph
 
-    if cfg.use_legacy_moe:
-        moe_ep_backend, ep = "disabled", 1
-    else:
-        moe_ep_backend, ep = configure_moe_ep_backend(
-            cfg.tp, cfg.dp, cfg.ep, cfg.moe_ep_backend, cfg.model
-        )
+    moe_ep_backend, ep = configure_moe_ep_backend(
+        cfg.tp, cfg.dp, cfg.ep, cfg.moe_ep_backend, cfg.model
+    )
 
     test(
         prompts,
@@ -169,9 +171,10 @@ if __name__ == "__main__":
         ep=ep,
         enable_paged_attn=enable_paged_attn,
         enable_graph=enable_graph,
+        chunked_prefill_size=cfg.chunked_prefill_size,
+        enable_mixed_batching=cfg.enable_mixed_batching,
         num_blocks=cfg.num_blocks,
         block_size=cfg.block_size,
-        max_cache_len=cfg.max_cache_len,
         top_k=cfg.top_k,
         top_p=cfg.top_p,
         temperature=cfg.temperature,
@@ -182,7 +185,6 @@ if __name__ == "__main__":
         video_num_frames=cfg.video_num_frames,
         skip_load=cfg.skip_load,
         weight_load_mode=cfg.weight_load_mode,
-        use_legacy_moe=cfg.use_legacy_moe,
         enable_prefix_caching=cfg.enable_prefix_caching,
         pre_transpose=cfg.pre_transpose,
     )

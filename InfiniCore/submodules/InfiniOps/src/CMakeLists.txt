@@ -53,15 +53,27 @@ include(GNUInstallDirs)
 
 find_package(nlohmann_json 3.12.0 CONFIG QUIET)
 if(NOT TARGET nlohmann_json::nlohmann_json)
-    if(POLICY CMP0135)
-        cmake_policy(SET CMP0135 NEW)
+    find_path(NLOHMANN_JSON_INCLUDE_DIR nlohmann/json.hpp
+        HINTS
+            "${PROJECT_SOURCE_DIR}/../InfiniLM/third_party/json/include"
+            "${PROJECT_SOURCE_DIR}/../InfiniLM/third_party/json/single_include"
+            "${PROJECT_SOURCE_DIR}/../../../InfiniLM/third_party/json/include"
+            "${PROJECT_SOURCE_DIR}/../../../InfiniLM/third_party/json/single_include")
+    if(NLOHMANN_JSON_INCLUDE_DIR)
+        add_library(nlohmann_json::nlohmann_json INTERFACE IMPORTED)
+        set_target_properties(nlohmann_json::nlohmann_json PROPERTIES
+            INTERFACE_INCLUDE_DIRECTORIES "${NLOHMANN_JSON_INCLUDE_DIR}")
+    else()
+        if(POLICY CMP0135)
+            cmake_policy(SET CMP0135 NEW)
+        endif()
+        include(FetchContent)
+        FetchContent_Declare(nlohmann_json
+            URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+            URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+        )
+        FetchContent_MakeAvailable(nlohmann_json)
     endif()
-    include(FetchContent)
-    FetchContent_Declare(nlohmann_json
-        URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
-        URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
-    )
-    FetchContent_MakeAvailable(nlohmann_json)
 endif()
 
 file(GLOB BASE_SRCS CONFIGURE_DEPENDS "*.cc")
@@ -95,8 +107,136 @@ if(WITH_CPU)
 
     find_package(OpenMP REQUIRED COMPONENTS CXX)
     target_link_libraries(infiniops PRIVATE OpenMP::OpenMP_CXX)
+    # Generated Call/dispatch translation units use CUDA when NVIDIA is
+    # enabled, but also instantiate CPU kernels. OpenMP::OpenMP_CXX only adds
+    # compile flags to CXX sources; forward them to NVCC's host compiler too.
+    if(CMAKE_CUDA_COMPILER_ID STREQUAL "NVIDIA")
+        separate_arguments(_cpu_openmp_flags NATIVE_COMMAND "${OpenMP_CXX_FLAGS}")
+        foreach(_flag IN LISTS _cpu_openmp_flags)
+            target_compile_options(infiniops PRIVATE
+                "$<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=${_flag}>")
+        endforeach()
+    endif()
 
     list(APPEND DEVICE_LIST "cpu")
+endif()
+
+if(WITH_KUNLUN)
+    file(GLOB_RECURSE KUNLUN_SOURCES CONFIGURE_DEPENDS
+        "native/kunlun/*.cc"
+        "native/kunlun/*.cpp"
+    )
+    target_compile_definitions(infiniops PUBLIC WITH_KUNLUN=1)
+    target_sources(infiniops PRIVATE ${KUNLUN_SOURCES})
+
+    # XRE runtime (host side) and xBLAS.
+    if(NOT DEFINED KUNLUN_XBLAS_ROOT)
+        if(EXISTS "${KUNLUN_HOME}/xhpc/xblas/include/cublas_v2.h")
+            set(KUNLUN_XBLAS_ROOT "${KUNLUN_HOME}/xhpc/xblas")
+        else()
+            set(KUNLUN_XBLAS_ROOT "")
+        endif()
+    endif()
+    find_library(KUNLUN_RUNTIME_LIB NAMES xpurt
+        HINTS "${KUNLUN_XRE_ROOT}/so" "${KUNLUN_XRE_ROOT}/lib" "${KUNLUN_XRE_ROOT}/lib64"
+        REQUIRED)
+    find_library(KUNLUN_BLAS_LIB NAMES xpu_blas
+        HINTS "${KUNLUN_HOME}" "${KUNLUN_HOME}/lib" "${KUNLUN_HOME}/so"
+              "${KUNLUN_XBLAS_ROOT}/so" "${KUNLUN_XBLAS_ROOT}/cmake"
+        REQUIRED)
+    # Vendor attention/KV-cache kernel libraries. `libapiinfer.so` (paged
+    # KV-cache scatter) ships in the vLLM-XPU wheel (`vllm_xpu/so/`); the
+    # flash-attention kernels live in `libxpu_flash_attention.so` and the
+    # vendor runtime context in `libxpuapi.so`, both in the torch_xmlir
+    # package. The kunlun attention wrappers include their headers and
+    # reference their symbols unconditionally, so all three are required:
+    # a missing library surfaces as undefined symbols at link time, and
+    # find_library(... REQUIRED) fails here with a targeted message.
+    # `xpu/refactor/context/context.h` (baidu::xpu::api::Context) ships under
+    # the XHPC subtree, one level above `xre/include`. PUBLIC: the
+    # Python-extension `ops` target (generated dispatch/bindings) also
+    # compiles these wrapper headers and inherits includes only through the
+    # `infiniops` link.
+    target_include_directories(infiniops PUBLIC "${KUNLUN_HOME}/include"
+                                                "${KUNLUN_HOME}/xhpc/xdnn/include")
+    # vLLM-XPU wheel root (sibling of torch_xmlir) for `libapiinfer.so`.
+    get_filename_component(KUNLUN_SITE_PKGS "${KUNLUN_HOME}" DIRECTORY)
+    find_library(KUNLUN_APIINFER_LIB NAMES apiinfer
+        HINTS "${KUNLUN_HOME}" "${KUNLUN_HOME}/so" "${KUNLUN_HOME}/lib"
+              "${KUNLUN_HOME}/xre/so" "${KUNLUN_SITE_PKGS}/vllm_xpu/so"
+        REQUIRED)
+    find_library(KUNLUN_FLASHATTN_LIB NAMES xpu_flash_attention
+        HINTS "${KUNLUN_HOME}" "${KUNLUN_HOME}/lib" "${KUNLUN_HOME}/so"
+        REQUIRED)
+    find_library(KUNLUN_XPUAPI_LIB NAMES xpuapi
+        HINTS "${KUNLUN_HOME}" "${KUNLUN_HOME}/lib" "${KUNLUN_HOME}/so"
+        REQUIRED)
+    target_link_libraries(infiniops PUBLIC
+        "${KUNLUN_RUNTIME_LIB}"
+        "${KUNLUN_BLAS_LIB}")
+    if(KUNLUN_APIINFER_LIB)
+        target_link_libraries(infiniops PUBLIC "${KUNLUN_APIINFER_LIB}")
+    endif()
+    if(KUNLUN_FLASHATTN_LIB)
+        target_link_libraries(infiniops PUBLIC "${KUNLUN_FLASHATTN_LIB}")
+    endif()
+    if(KUNLUN_XPUAPI_LIB)
+        target_link_libraries(infiniops PUBLIC "${KUNLUN_XPUAPI_LIB}")
+    endif()
+
+    # Device code: `native/kunlun/kernels.cu` is compiled with the XTDK
+    # clang++ (`--xpu-arch=xpu3`, driver mode via the `.xpu` extension) into
+    # a static library linked into `infiniops`. The generated dispatch TUs
+    # for kunlun are plain C++ because the kunlun `Operator` specializations
+    # only launch the pre-compiled kernels through host launchers.
+    # The XTDK driver enables XPU mode based on the source-file extension,
+    # so stage the kernel source as `kernels.xpu` before compiling.
+    # Per-op kernel translation units (same layout as the CUDA backend's
+    # `ops/<op>/kernel.cuh` + per-op compile model, but as separate XTDK TUs
+    # because the kunlun dispatch TUs are host C++ only). Shared device-wide
+    # pieces live in `native/kunlun/kernel_commons.h`; the flash-attention
+    # family shares `ops/flash_common.xpu` (mirroring `flash_common.cc`).
+    file(GLOB_RECURSE KUNLUN_KERNEL_SOURCES CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/native/kunlun/ops/*.xpu")
+    list(SORT KUNLUN_KERNEL_SOURCES)
+    foreach(_kl_kernel_src IN LISTS KUNLUN_KERNEL_SOURCES)
+        file(RELATIVE_PATH _kl_rel "${CMAKE_CURRENT_SOURCE_DIR}" "${_kl_kernel_src}")
+        string(REPLACE "/" "_" _kl_name "${_kl_rel}")
+        string(REGEX REPLACE "\.xpu$" "" _kl_name "${_kl_name}")
+        set(_kl_xpu "${CMAKE_CURRENT_BINARY_DIR}/${_kl_name}.xpu")
+        set(_kl_obj "${CMAKE_CURRENT_BINARY_DIR}/${_kl_name}.o")
+        add_custom_command(
+            OUTPUT "${_kl_obj}"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${_kl_kernel_src}" "${_kl_xpu}"
+            COMMAND "${KUNLUN_XTDK_ROOT}/bin/clang++"
+                --sysroot=/
+                --target=${CMAKE_SYSTEM_PROCESSOR}-linux-gnu
+                -fPIC
+                --xpu-arch=${KUNLUN_XPU_ARCH}
+                # XTDK's own numeric_limits<__half> uses narrowing brace init that
+                # trips -Wc++11-narrowing as an error under -O2; silence it - the
+                # constants are correct _Float16 bit patterns.
+                -Wno-narrowing -Wno-c++11-narrowing
+                -std=c++17 -O2 -fno-builtin
+                -I${PROJECT_SOURCE_DIR}
+                -I${PROJECT_SOURCE_DIR}/src
+                -I${KUNLUN_XRE_ROOT}/include
+                -c "${_kl_xpu}"
+                -o "${_kl_obj}"
+            DEPENDS "${_kl_kernel_src}"
+            COMMENT "Compiling Kunlun XPU kernels: ${_kl_name} (${KUNLUN_XPU_ARCH})"
+            VERBATIM
+        )
+        set_source_files_properties("${_kl_obj}" PROPERTIES
+            EXTERNAL_OBJECT TRUE GENERATED TRUE)
+        target_sources(infiniops PRIVATE "${_kl_obj}")
+    endforeach()
+    target_include_directories(infiniops PUBLIC
+        "${KUNLUN_XRE_ROOT}/include"
+        ${KUNLUN_XBLAS_ROOT}/include)
+
+    list(APPEND DEVICE_LIST "kunlun")
 endif()
 
 if(WITH_NVIDIA)
@@ -148,6 +288,15 @@ if(WITH_NVIDIA)
     )
 
     file(GLOB_RECURSE NVIDIA_SOURCES CONFIGURE_DEPENDS ${NVIDIA_PATTERNS})
+    # The recursive top-level `native/cuda/*.cu` pattern also matches sibling
+    # vendor subtrees (hygon/iluvatar/metax/moore); drop them so their symbols
+    # are not defined twice when those backends are also enabled.
+    list(FILTER NVIDIA_SOURCES EXCLUDE REGEX
+        ".*/native/cuda/(hygon|iluvatar|metax|moore|thead|cambricon|ascend)/.*")
+    # Optional pinned kernels have their own include closure and CUDA TUs.
+    list(FILTER NVIDIA_SOURCES EXCLUDE REGEX "/ops/flash_attn_with_kvcache/")
+    list(FILTER NVIDIA_SOURCES EXCLUDE REGEX "/ops/flash_attn_varlen_func/")
+    list(FILTER NVIDIA_SOURCES EXCLUDE REGEX "/ops/flash_common\\.cc$")
 
     # The CUTLASS INT8 Tensor Core kernel needs SM75 device compilation. Scope
     # the extra code objects to this provider source so other CUDA operators
@@ -158,7 +307,17 @@ if(WITH_NVIDIA)
         COMPILE_OPTIONS
             "--generate-code=arch=compute_75,code=sm_75;--generate-code=arch=compute_75,code=compute_75")
 
+    list(FILTER NVIDIA_SOURCES EXCLUDE REGEX "/ops/w4_marlin/")
     enable_language(CUDA)
+    if(BUILD_NVIDIA_W4_MARLIN)
+        include("${PROJECT_SOURCE_DIR}/cmake/NativeW4Marlin.cmake")
+    endif()
+
+    if(BUILD_NVIDIA_FLASH_INFERENCE)
+        include("${PROJECT_SOURCE_DIR}/cmake/NativeFlashAttention.cmake")
+        infiniops_add_native_flash(infiniops_native_flash)
+        target_link_libraries(infiniops PRIVATE infiniops_native_flash)
+    endif()
 
     target_compile_definitions(infiniops PUBLIC WITH_NVIDIA=1)
     target_sources(infiniops PRIVATE ${NVIDIA_SOURCES})
@@ -225,7 +384,13 @@ if(WITH_TRITON OR GENERATE_PYTHON_BINDINGS)
     find_package(pybind11 CONFIG REQUIRED)
 endif()
 
+if(WITH_TRITON AND WITH_HYGON)
+    target_link_directories(infiniops PRIVATE "${HYGON_CUDA_ROOT}/lib64")
+    target_link_libraries(infiniops PRIVATE cuda)
+endif()
+
 if(WITH_TRITON)
+    target_compile_definitions(infiniops PUBLIC WITH_TRITON=1)
     target_link_libraries(infiniops PRIVATE
         Python::Python
         pybind11::headers)
@@ -245,6 +410,8 @@ if(WITH_ILUVATAR)
     )
 
     file(GLOB_RECURSE ILUVATAR_SOURCES CONFIGURE_DEPENDS ${ILUVATAR_PATTERNS})
+    list(FILTER ILUVATAR_SOURCES EXCLUDE REGEX
+        ".*/native/cuda/(hygon|mars|metax|moore|nvidia|thead)/.*")
 
     target_compile_definitions(infiniops PUBLIC WITH_ILUVATAR=1)
     target_sources(infiniops PRIVATE ${ILUVATAR_SOURCES})
@@ -274,6 +441,10 @@ if(WITH_HYGON)
     enable_language(CUDA)
 
     target_compile_definitions(infiniops PUBLIC WITH_HYGON=1)
+    if(HYGON_ARCH STREQUAL "gfx936")
+        # The native fused-MoE expert kernels use the matrix instructions of gfx936.
+        target_compile_definitions(infiniops PRIVATE INFINI_OPS_HYGON_MMAC=1)
+    endif()
     target_sources(infiniops PRIVATE ${HYGON_SOURCES})
 
     find_package(CUDAToolkit REQUIRED)
@@ -354,6 +525,8 @@ if(WITH_METAX)
     )
 
     file(GLOB_RECURSE METAX_SOURCES CONFIGURE_DEPENDS ${METAX_PATTERNS})
+    list(FILTER METAX_SOURCES EXCLUDE REGEX
+        ".*/native/cuda/(hygon|iluvatar|mars|moore|nvidia|thead)/.*")
 
     set_source_files_properties(${METAX_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -380,6 +553,8 @@ if(WITH_MARS)
     )
 
     file(GLOB_RECURSE MARS_SOURCES CONFIGURE_DEPENDS ${MARS_PATTERNS})
+    list(FILTER MARS_SOURCES EXCLUDE REGEX
+        ".*/native/cuda/(hygon|iluvatar|metax|moore|nvidia|thead)/.*")
 
     set_source_files_properties(${MARS_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -413,6 +588,8 @@ if(WITH_MOORE)
     )
 
     file(GLOB_RECURSE MOORE_SOURCES CONFIGURE_DEPENDS ${MOORE_PATTERNS})
+    list(FILTER MOORE_SOURCES EXCLUDE REGEX
+        ".*/native/cuda/(hygon|iluvatar|mars|metax|nvidia|thead)/.*")
 
     set_source_files_properties(${MOORE_SOURCES} PROPERTIES LANGUAGE CXX)
 
@@ -431,10 +608,12 @@ if(WITH_CAMBRICON)
     find_program(CNCC_COMPILER cncc HINTS "${NEUWARE_HOME}/bin" "$ENV{NEUWARE_HOME}/bin" /usr/local/neuware/bin)
     if(CNCC_COMPILER)
         message(STATUS "Found cncc: ${CNCC_COMPILER}")
+        separate_arguments(INFINI_MLU_HOST_ABI_FLAGS NATIVE_COMMAND "${CMAKE_CXX_FLAGS}")
         set(MLU_COMPILE_OPTS
             -c --bang-mlu-arch=mtp_592 -O3 -fPIC -Wall -Werror -std=c++17 -pthread
             -I${CMAKE_CURRENT_SOURCE_DIR} -I${NEUWARE_HOME}/include
             ${INFINI_RT_INCLUDE_FLAGS}
+            ${INFINI_MLU_HOST_ABI_FLAGS}
             -idirafter /usr/local/neuware/lib/clang/11.1.0/include
         )
         function(compile_mlu_file src_file)
@@ -547,6 +726,51 @@ if(WITH_ASCEND)
 
     # Custom `AscendC` kernels (PyTorch extension, requires `torch_npu`).
     if(BUILD_ASCEND_CUSTOM)
+        set(_ops_transformer_root
+            "${PROJECT_SOURCE_DIR}/third_party/ops-transformer")
+        option(INFINIOPS_FETCH_OPS_TRANSFORMER
+               "Fetch and pin the official Ascend ops-transformer submodule" ON)
+        if(INFINIOPS_FETCH_OPS_TRANSFORMER)
+            execute_process(
+                COMMAND bash "${PROJECT_SOURCE_DIR}/scripts/fetch-ops-transformer.sh"
+                RESULT_VARIABLE _ops_transformer_fetch_result)
+            if(NOT _ops_transformer_fetch_result EQUAL 0)
+                message(FATAL_ERROR "Failed to fetch the pinned ops-transformer submodule")
+            endif()
+        endif()
+
+        if(NOT EXISTS "${_ops_transformer_root}/CMakeLists.txt")
+            message(FATAL_ERROR
+                "ops-transformer is missing; run scripts/fetch-ops-transformer.sh")
+        endif()
+
+        # Keep the submodule pinned to an official commit and apply only the
+        # small FM9G70 decode ABI patch after checkout.
+        find_package(Git REQUIRED)
+        set(_ops_transformer_patch
+            "${PROJECT_SOURCE_DIR}/third_party/ops-transformer-fm9g70.patch")
+        execute_process(
+            COMMAND ${GIT_EXECUTABLE} -c safe.directory=* -C "${_ops_transformer_root}" apply
+                    --check -p1 "${_ops_transformer_patch}"
+            RESULT_VARIABLE _ops_transformer_patch_status)
+        if(_ops_transformer_patch_status EQUAL 0)
+            execute_process(
+                COMMAND ${GIT_EXECUTABLE} -c safe.directory=* -C "${_ops_transformer_root}" apply
+                        -p1 "${_ops_transformer_patch}"
+                RESULT_VARIABLE _ops_transformer_patch_result)
+            if(NOT _ops_transformer_patch_result EQUAL 0)
+                message(FATAL_ERROR "Failed to patch ops-transformer for FM9G70")
+            endif()
+        else()
+            execute_process(
+                COMMAND ${GIT_EXECUTABLE} -c safe.directory=* -C "${_ops_transformer_root}" apply
+                        --check --reverse -p1 "${_ops_transformer_patch}"
+                RESULT_VARIABLE _ops_transformer_reverse_status)
+            if(NOT _ops_transformer_reverse_status EQUAL 0)
+                message(FATAL_ERROR
+                    "ops-transformer has incompatible local changes")
+            endif()
+        endif()
         # In-tree `ascendc_library()` trips the `CANN` `extract_host_stub.py`
         # path-handling bug under `scikit-build-core`'s temp-dir builds
         # (`KeyError` on `/./workspace/...` paths in `$<TARGET_OBJECTS>`).
@@ -575,6 +799,12 @@ if(WITH_ASCEND)
             "${CMAKE_CURRENT_SOURCE_DIR}/native/ascend/custom/*.cmake"
             "${CMAKE_CURRENT_SOURCE_DIR}/native/ascend/custom/CMakeLists.txt"
             "${CMAKE_CURRENT_SOURCE_DIR}/native/ascend/custom/build.sh")
+        set(_ops_transformer_fai_dir
+            "${_ops_transformer_root}/attention/fused_infer_attention_score/op_kernel")
+        file(GLOB_RECURSE _ops_transformer_fai_srcs CONFIGURE_DEPENDS
+            "${_ops_transformer_fai_dir}/*.h"
+            "${_ops_transformer_fai_dir}/*.hpp"
+            "${_ops_transformer_fai_dir}/*.cpp")
 
         # Scrub env inherited from the outer `scikit-build-core` invocation
         # before handing control to `build.sh`: `CMAKE_GENERATOR` /
@@ -600,9 +830,10 @@ if(WITH_ASCEND)
                     --unset=CMAKE_BUILD_PARALLEL_LEVEL
                     "BUILD_DIR=${_custom_build_dir}"
                     "MAIN_SRC_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+                    "OPS_TRANSFORMER_ROOT=${_ops_transformer_root}"
                     bash ${_custom_source_dir}/build.sh ${SOC_VERSION}
             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/native/ascend/custom
-            DEPENDS ${_custom_srcs}
+            DEPENDS ${_custom_srcs} ${_ops_transformer_fai_srcs}
             COMMENT "Building custom AscendC kernels (SOC_VERSION=${SOC_VERSION})"
             VERBATIM)
 
@@ -617,6 +848,11 @@ if(WITH_ASCEND)
         # custom kernel implementations (e.g. `RmsNorm` index 1) can call
         # them via the generated launch functions.
         target_compile_definitions(infiniops PUBLIC INFINI_HAS_CUSTOM_KERNELS=1)
+        option(INFINIOPS_ASCEND_CUSTOM_PAGED_ATTENTION
+               "Use custom paged attention instead of CANN attention when supported" ON)
+        if(INFINIOPS_ASCEND_CUSTOM_PAGED_ATTENTION)
+            target_compile_definitions(infiniops PRIVATE INFINIOPS_ASCEND_CUSTOM_PAGED_ATTENTION=1)
+        endif()
         target_include_directories(infiniops PRIVATE
             "${_custom_build_dir}/include/no_workspace_kernel")
         target_link_libraries(infiniops PRIVATE
@@ -634,8 +870,16 @@ set(_infini_ops_smoke_ops
     causal_softmax causal_softmax_infinilm abs clamp exp)
 set(_infini_ops_smoke_torch_ops abs clamp exp relu)
 
+if(WITH_TORCH)
+    list(APPEND _infini_ops_smoke_ops reshape_and_cache scaled_dot_product_attention)
+endif()
+
 if(WITH_NVIDIA)
     list(APPEND _infini_ops_smoke_ops cutlass_scaled_mm moe_sum)
+endif()
+
+if(WITH_NVIDIA AND WITH_NINETOOTHED)
+    list(APPEND _infini_ops_smoke_ops fused_add_rms_norm)
 endif()
 
 if(((WITH_NVIDIA OR WITH_MOORE) AND WITH_TORCH) OR WITH_ILUVATAR)
@@ -700,6 +944,12 @@ set(_infini_ops_linked_uses_torch FALSE)
 set(_infini_ops_linked_uses_tvm_ffi FALSE)
 
 if(WITH_LINKED)
+    find_package(Python COMPONENTS Interpreter REQUIRED)
+    if(_TORCH_PYTHON)
+        set(_linked_python "${_TORCH_PYTHON}")
+    else()
+        set(_linked_python "${Python_EXECUTABLE}")
+    endif()
     if(NOT DEVICE_LIST)
         message(FATAL_ERROR
             "`WITH_LINKED=ON` requires an enabled device backend.")
@@ -746,7 +996,7 @@ if(WITH_LINKED)
     endif()
 
     execute_process(
-        COMMAND "${_TORCH_PYTHON}" ${_linked_resolver_args}
+        COMMAND "${_linked_python}" ${_linked_resolver_args}
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
         RESULT_VARIABLE _linked_resolution_result
     )
@@ -768,6 +1018,10 @@ if(WITH_LINKED)
                 "Unsupported linked operator transport `${_linked_transport}`.")
         endif()
     endforeach()
+
+    if(_infini_ops_linked_uses_torch AND NOT WITH_TORCH)
+        infiniops_find_torch()
+    endif()
 
     list(REMOVE_DUPLICATES INFINI_OPS_LINKED_LIBRARIES)
     set(_linked_library_basenames)
@@ -826,6 +1080,11 @@ if(WITH_TORCH)
     # The script writes into `${PROJECT_SOURCE_DIR}/generated/` (gitignored),
     # which we then glob below alongside any hand-written torch sources.
     find_package(Python COMPONENTS Interpreter REQUIRED)
+    if(WITH_ASCEND)
+        find_package(Python COMPONENTS Interpreter Development.Embed REQUIRED)
+        list(APPEND TORCH_INCLUDE_DIRS ${Python_INCLUDE_DIRS})
+        list(APPEND TORCH_LIBRARIES Python::Python)
+    endif()
 
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
         "${PROJECT_SOURCE_DIR}/scripts/generate_torch_ops.py"
@@ -889,8 +1148,49 @@ endif()
 
 if(_infini_ops_linked_uses_torch)
     list(APPEND TORCH_SOURCES ${INFINI_OPS_LINKED_TORCH_SOURCES})
+    if(WITH_HYGON)
+        # Hygon FlashAttention is a Python extension. Standalone consumers
+        # do not have an interpreter providing its Python C API symbols.
+        find_package(Python COMPONENTS Interpreter Development.Embed REQUIRED)
+        find_library(TORCH_PYTHON_LIB torch_python
+            HINTS ${_torch_lib_dirs} REQUIRED)
+        # Keep both direct dependencies so our RUNPATH finds torch_python.
+        target_link_libraries(infiniops PRIVATE
+            "-Wl,--push-state,--no-as-needed"
+            ${TORCH_PYTHON_LIB} Python::Python
+            "-Wl,--pop-state")
+    endif()
 endif()
 
+if(WITH_MOORE AND WITH_LINKED)
+    set(_moore_mate_linked_ops
+        flash_attn_varlen_func
+        flash_attn_with_kvcache)
+    set(_moore_mate_linked_enabled FALSE)
+    set(_moore_mate_sources "")
+    foreach(_op IN LISTS _moore_mate_linked_ops)
+        set(_moore_mate_source
+            "${CMAKE_CURRENT_SOURCE_DIR}/linked/tvm_ffi/moore/ops/${_op}/mate.cc")
+        list(FIND INFINI_OPS_LINKED_SOURCES "${_moore_mate_source}"
+            _moore_mate_source_index)
+        if(NOT _moore_mate_source_index EQUAL -1)
+            list(APPEND _moore_mate_sources "${_moore_mate_source}")
+            set(_moore_mate_linked_enabled TRUE)
+        endif()
+    endforeach()
+
+    if(_moore_mate_linked_enabled)
+        find_package(Python COMPONENTS Interpreter Development REQUIRED)
+        find_library(TORCH_PYTHON_LIB torch_python
+            HINTS ${_torch_lib_dirs} REQUIRED)
+        list(APPEND TORCH_INCLUDE_DIRS ${Python_INCLUDE_DIRS})
+        list(APPEND TORCH_LIBRARIES
+            ${TORCH_PYTHON_LIB} Python::Python ${CMAKE_DL_LIBS})
+        set(_infini_ops_linked_uses_torch TRUE)
+        list(APPEND TORCH_SOURCES ${_moore_mate_sources})
+        list(REMOVE_ITEM INFINI_OPS_LINKED_TVM_FFI_SOURCES ${_moore_mate_sources})
+    endif()
+endif()
 
 if(_infini_ops_linked_uses_tvm_ffi)
     target_sources(infiniops PRIVATE ${INFINI_OPS_LINKED_TVM_FFI_SOURCES})
@@ -977,7 +1277,13 @@ endif()
 if(TORCH_SOURCES)
     set(INFINI_OPS_TORCH_UNITY_BATCH_SIZE "8" CACHE STRING
         "Number of torch sources to include in each generated unity translation unit; set to 1 to disable")
-    set(TORCH_COMPILE_SOURCES ${TORCH_SOURCES})
+    set(_torch_batchable_sources ${TORCH_SOURCES})
+    set(_torch_unbatched_sources "")
+    if(_moore_mate_linked_enabled)
+        list(REMOVE_ITEM _torch_batchable_sources ${_moore_mate_sources})
+        list(APPEND _torch_unbatched_sources ${_moore_mate_sources})
+    endif()
+    set(TORCH_COMPILE_SOURCES ${_torch_batchable_sources})
     if(INFINI_OPS_TORCH_UNITY_BATCH_SIZE GREATER 1)
         set(_torch_unity_dir "${CMAKE_CURRENT_BINARY_DIR}/torch_unity")
         file(MAKE_DIRECTORY "${_torch_unity_dir}")
@@ -987,7 +1293,7 @@ if(TORCH_SOURCES)
         set(_torch_unity_index 0)
         set(_torch_unity_count 0)
         set(_torch_unity_content "")
-        foreach(_src IN LISTS TORCH_SOURCES)
+        foreach(_src IN LISTS _torch_batchable_sources)
             if(_torch_unity_count EQUAL 0)
                 set(_torch_unity_src
                     "${_torch_unity_dir}/torch_unity_${_torch_unity_index}.cc")
@@ -1020,6 +1326,10 @@ if(TORCH_SOURCES)
         message(STATUS
             "Torch unity build: ${_torch_source_count} sources batched into "
             "${_torch_unity_source_count} translation units")
+    endif()
+
+    if(_torch_unbatched_sources)
+        list(APPEND TORCH_COMPILE_SOURCES ${_torch_unbatched_sources})
     endif()
 
     if(WITH_TORCH)
@@ -1058,7 +1368,7 @@ if(TORCH_SOURCES)
         endif()
 
         set(_torch_include_flags "")
-        foreach(_dir ${TORCH_INCLUDE_DIRS})
+        foreach(_dir ${TORCH_INCLUDE_DIRS} ${INFINI_OPS_LINKED_INCLUDE_DIRS})
             list(APPEND _torch_include_flags "-isystem" "${_dir}")
         endforeach()
 
@@ -1250,6 +1560,12 @@ if(GENERATE_OPERATOR_CALL_INSTANTIATIONS OR GENERATE_PYTHON_BINDINGS)
     if(WITH_LINKED)
         list(APPEND GENERATOR_ARGS --with-linked)
     endif()
+    if(BUILD_NVIDIA_FLASH_INFERENCE)
+        list(APPEND GENERATOR_ARGS --with-native-flash)
+    endif()
+    if(BUILD_NVIDIA_W4_MARLIN)
+        list(APPEND GENERATOR_ARGS --with-native-w4)
+    endif()
     if(WITH_NINETOOTHED)
         list(APPEND GENERATOR_ARGS --with-ninetoothed)
     endif()
@@ -1375,6 +1691,8 @@ if(GENERATE_OPERATOR_CALL_INSTANTIATIONS)
         "${PROJECT_SOURCE_DIR}/generated/bindings/generated_dispatch_*.cc")
 
     if(OPERATOR_DISPATCH_SOURCES)
+        configure_file("${CMAKE_CURRENT_SOURCE_DIR}/operator.h"
+            "${PROJECT_SOURCE_DIR}/generated/bindings/operator.h" COPYONLY)
         target_include_directories(infiniops PRIVATE "${PROJECT_SOURCE_DIR}")
         if(WITH_NVIDIA OR WITH_HYGON OR WITH_THEAD OR WITH_QY)
             set_source_files_properties(${OPERATOR_DISPATCH_SOURCES}
@@ -1490,7 +1808,9 @@ if(GENERATE_PYTHON_BINDINGS)
         set(_iluvatar_dispatch_include_flags
             "-I${CMAKE_CURRENT_SOURCE_DIR}"
             "-I${PROJECT_SOURCE_DIR}"
+            "-I${PROJECT_SOURCE_DIR}/include"
             "-I${PROJECT_SOURCE_DIR}/generated"
+            "-I${PROJECT_SOURCE_DIR}/generated/include"
             ${INFINI_RT_INCLUDE_FLAGS})
         foreach(_dir IN LISTS TORCH_INCLUDE_DIRS CUDAToolkit_INCLUDE_DIRS)
             list(APPEND _iluvatar_dispatch_include_flags "-I${_dir}")
@@ -1678,6 +1998,39 @@ install(TARGETS infiniops
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+install(FILES "${PROJECT_SOURCE_DIR}/LICENSE" "${PROJECT_SOURCE_DIR}/THIRD_PARTY.txt"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps")
+install(FILES "${PROJECT_SOURCE_DIR}/LICENSES/InfiniCore-MIT.txt"
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps")
+if(BUILD_NVIDIA_W4_MARLIN)
+    install(FILES
+        "${PROJECT_SOURCE_DIR}/LICENSES/FasterTransformer-BSD-3-Clause.txt"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps")
+endif()
+if(WITH_NVIDIA)
+    install(FILES "${PROJECT_SOURCE_DIR}/LICENSES/CUTLASS-BSD-3-Clause.txt"
+        DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps")
+endif()
+if(WITH_LINKED)
+    if(_infini_ops_linked_uses_tvm_ffi)
+        # Fixed native sampling/runtime recipe; not the complete Python wheels.
+        install(FILES "${PROJECT_SOURCE_DIR}/LICENSES/Apache-2.0-components.txt"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps")
+        install(FILES "${PROJECT_SOURCE_DIR}/LICENSES/FlashInfer-0.6.7/NOTICE.txt"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps/FlashInfer-0.6.7")
+        install(FILES "${PROJECT_SOURCE_DIR}/LICENSES/TVM-FFI-0.1.10/NOTICE.txt"
+            "${PROJECT_SOURCE_DIR}/LICENSES/TVM-FFI-0.1.10/LICENSE.libbacktrace.txt"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps/TVM-FFI-0.1.10")
+    endif()
+    # Keep the real inventory for resolved packages, including unknown versions.
+    foreach(_notice IN LISTS INFINI_OPS_LINKED_NOTICE_FILES)
+        get_filename_component(_notice_dir "${_notice}" DIRECTORY)
+        string(SHA256 _notice_group "${_notice_dir}")
+        install(FILES "${_notice}"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/InfiniOps/resolved/${_notice_group}")
+    endforeach()
+endif()
 
 set(INFINI_OPS_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/InfiniOps")
 

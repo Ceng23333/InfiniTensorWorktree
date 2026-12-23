@@ -104,10 +104,6 @@ std::unordered_map<std::string, Device::Type> BuildTorchNameMap(
 }  // namespace detail
 
 inline DataType DataTypeFromString(std::string_view name) {
-  // InfiniRT has no bool dtype; carry bool tensor storage as byte data and
-  // restore bool semantics in operators that accept bool tensors.
-  if (name == "bool") return DataType::kUInt8;
-
   return kStringToDataType.at(name);
 }
 
@@ -208,7 +204,7 @@ inline std::optional<Device::Type> TryDeviceTypeFromString(
       {"iluvatar", Device::Type::kIluvatar},
       {"hygon", Device::Type::kHygon},
       {"thead", Device::Type::kThead},
-      {"qy", Device::Type::kQy},
+      {"kunlun", Device::Type::kKunlun},
   };
 
   auto platform_it{
@@ -284,6 +280,7 @@ inline std::optional<Tensor> OptionalTensorFromPybind11Handle(
     const std::optional<py::object>& obj) {
   [[maybe_unused]] HostRangeScope host_range_tensor_conversion{
       HostRangeLayer::kTensorConversion};
+
   if (!obj.has_value() || obj->is_none()) return std::nullopt;
   return detail::TensorFromPybind11HandleImpl(*obj);
 }

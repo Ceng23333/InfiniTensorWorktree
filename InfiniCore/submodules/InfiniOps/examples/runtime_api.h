@@ -11,6 +11,9 @@
 #elif WITH_ILUVATAR
 #include "native/cuda/iluvatar/ops/gemm/cublas.h"
 #include "native/cuda/iluvatar/runtime_.h"
+#elif WITH_HYGON
+#include "native/cuda/hygon/ops/gemm/cublas.h"
+#include "native/cuda/hygon/runtime_.h"
 #elif WITH_METAX
 #include "native/cuda/metax/ops/gemm/mcblas.h"
 #include "native/cuda/metax/runtime_.h"
@@ -26,6 +29,9 @@
 #elif WITH_ASCEND
 #include "native/ascend/ops/gemm/kernel.h"
 #include "native/ascend/runtime_.h"
+#elif WITH_QY
+#include "native/cuda/qy/ops/gemm/cublas.h"
+#include "native/cuda/qy/runtime_.h"
 #elif WITH_CPU
 #include <infini/rt/cpu/runtime_.h>
 
@@ -40,6 +46,8 @@ namespace infini::ops {
 using DefaultRuntimeUtils = Runtime<Device::Type::kNvidia>;
 #elif WITH_ILUVATAR
 using DefaultRuntimeUtils = Runtime<Device::Type::kIluvatar>;
+#elif WITH_HYGON
+using DefaultRuntimeUtils = Runtime<Device::Type::kHygon>;
 #elif WITH_METAX
 using DefaultRuntimeUtils = Runtime<Device::Type::kMetax>;
 #elif WITH_MARS
@@ -50,6 +58,8 @@ using DefaultRuntimeUtils = Runtime<Device::Type::kCambricon>;
 using DefaultRuntimeUtils = Runtime<Device::Type::kMoore>;
 #elif WITH_ASCEND
 using DefaultRuntimeUtils = Runtime<Device::Type::kAscend>;
+#elif WITH_QY
+using DefaultRuntimeUtils = Runtime<Device::Type::kQy>;
 #elif WITH_CPU
 using DefaultRuntimeUtils = Runtime<Device::Type::kCpu>;
 #endif

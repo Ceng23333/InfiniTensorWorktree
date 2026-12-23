@@ -4,10 +4,12 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <stdexcept>
 #include <vector>
 
 #include "base/silu_and_mul.h"
 #include "common/generic_utils.h"
+#include "native/cuda/device_buffer.h"
 #include "native/cuda/ops/silu_and_mul/kernel.cuh"
 #include "native/cuda/runtime_utils.h"
 
@@ -17,13 +19,16 @@ template <typename Backend>
 class CudaSiluAndMul : public SiluAndMul {
  public:
   CudaSiluAndMul(const Tensor input, Tensor out) : SiluAndMul{input, out} {
+    if (output_size_ == 0 || (is_input_contiguous_ && is_out_contiguous_))
+      return;
+
     size_t shape_size = ndim_ * sizeof(*d_input_shape_);
     size_t strides_size = ndim_ * sizeof(*d_input_strides_);
 
     const size_t metadata_size = 2 * (shape_size + strides_size);
     std::vector<std::byte> metadata(metadata_size);
 
-    Backend::Malloc((void**)&d_metadata_, metadata_size);
+    auto* d_metadata_ = metadata_.Allocate(metadata_size);
 
     size_t offset = 0;
     d_input_shape_ = reinterpret_cast<Tensor::Size*>(d_metadata_ + offset);
@@ -41,16 +46,45 @@ class CudaSiluAndMul : public SiluAndMul {
     d_out_strides_ = reinterpret_cast<Tensor::Stride*>(d_metadata_ + offset);
     std::memcpy(metadata.data() + offset, out_strides_.data(), strides_size);
 
-    Backend::Memcpy(d_metadata_, metadata.data(), metadata_size,
-                    Backend::kMemcpyHostToDevice);
+    if (Backend::Memcpy(d_metadata_, metadata.data(), metadata_size,
+                        Backend::kMemcpyHostToDevice) != Backend::kSuccess)
+      throw std::runtime_error("CudaSiluAndMul metadata copy failed");
   }
 
-  ~CudaSiluAndMul() { Backend::Free(d_metadata_); }
-
   void operator()(const Tensor input, Tensor out) const override {
-    int block_size = RuntimeUtils<Backend::kDeviceType>::GetOptimalBlockSize();
+    if (output_size_ == 0) {
+      return;
+    }
+
+    using BFloat16 = TypeMapType<Backend::kDeviceType, DataType::kBFloat16>;
+    using Pack = detail::SiluBf16Pack<BFloat16>;
+    if (out_type_ == DataType::kBFloat16 && is_input_contiguous_ &&
+        is_out_contiguous_ && hidden_size_ >= 1024 && hidden_size_ % 8 == 0 &&
+        reinterpret_cast<uintptr_t>(input.data()) % alignof(Pack) == 0 &&
+        reinterpret_cast<uintptr_t>(out.data()) % alignof(Pack) == 0) {
+      const size_t rows = output_size_ / hidden_size_;
+      // The flat kernel wins on small outputs on A100 and PPU-ZW810E.
+      // Other backends benefit from packing even at 16 x 1024.
+      constexpr size_t kFlatLimit =
+          Backend::kDeviceType == Device::Type::kNvidia  ? 108 * 1024
+          : Backend::kDeviceType == Device::Type::kThead ? 120 * 1024
+                                                         : 0;
+      // Keep small decode batches flat. grid.y is 16-bit.
+      if (rows >= 16 && rows <= 65535 && output_size_ > kFlatLimit) {
+        constexpr unsigned int kThreads = 128;
+        const size_t row_packs = hidden_size_ / 8;
+        const dim3 grid(utils::CeilDiv(row_packs, size_t{kThreads}), rows);
+        detail::SiluAndMulPackedBf16<Backend::kDeviceType, BFloat16, kThreads>
+            <<<grid, kThreads, 0,
+               static_cast<typename Backend::Stream>(stream_ ? stream_ : 0)>>>(
+                reinterpret_cast<const Pack*>(input.data()),
+                reinterpret_cast<Pack*>(out.data()), row_packs);
+        return;
+      }
+    }
+
     DispatchFunc<AllFloatTypes, AllCudaBlockSizes>(
-        {static_cast<int64_t>(out_type_), block_size},
+        {static_cast<int64_t>(out_type_), block_size_},
         [&](auto list_tag) {
           using T = TypeMapType<Backend::kDeviceType, ListGet<0>(list_tag)>;
           constexpr int kBlockSize = ListGet<1>(list_tag);
@@ -58,7 +92,7 @@ class CudaSiluAndMul : public SiluAndMul {
           auto cuda_stream =
               static_cast<typename Backend::Stream>(stream_ ? stream_ : 0);
           dim3 blockDims(
-              std::min(static_cast<Tensor::Size>(block_size), output_size_));
+              std::min(static_cast<Tensor::Size>(block_size_), output_size_));
           dim3 gridDims(utils::CeilDiv(output_size_, blockDims.x));
 
           T* d_out = reinterpret_cast<T*>(out.data());
@@ -73,7 +107,9 @@ class CudaSiluAndMul : public SiluAndMul {
   }
 
  private:
-  std::byte* d_metadata_{nullptr};
+  const int block_size_ =
+      RuntimeUtils<Backend::kDeviceType>::GetOptimalBlockSize();
+  CudaDeviceBuffer<Backend> metadata_;
 
   Tensor::Size* d_input_shape_{nullptr};
 

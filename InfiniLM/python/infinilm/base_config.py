@@ -3,10 +3,8 @@ import importlib
 import json
 import os
 import shutil
-import subprocess
 import warnings
 
-from infinilm.config.attention import resolve_attention_backend
 from infinilm.moe_config import MOE_EP_BACKEND_HELP
 
 
@@ -52,9 +50,6 @@ class BaseConfig:
 
         self.parser = argparse.ArgumentParser(description="InfiniLM Unified Config")
         self._add_common_args()
-        # M15 W3': the model_backend seam knob (additive; the M4-S1 shim slot is the designed consumer —
-        # model_runner duck-typed InferEngine position).
-        self.parser.add_argument("--model-backend", default="native")
         self.args, self.extra = self.parser.parse_known_args()
 
         if self.extra:
@@ -75,7 +70,6 @@ class BaseConfig:
         self.dp = self.args.dp
         self.ep = self.args.ep
         self.moe_ep_backend = self.args.moe_ep_backend
-        self.use_legacy_moe = self.args.use_legacy_moe
 
         self.attn = self.args.attn
         self.enable_graph = self.args.enable_graph
@@ -84,8 +78,9 @@ class BaseConfig:
         self.use_mla = self.args.use_mla
         self.pre_transpose = self.args.pre_transpose
         self.num_blocks = self.args.num_blocks
+        self.chunked_prefill_size = self.args.chunked_prefill_size
+        self.enable_mixed_batching = self.args.enable_mixed_batching
         self.block_size = self.args.block_size
-        self.model_backend = self.args.model_backend
         self.max_cache_len = self.args.max_cache_len
         self.kv_cache_dtype = self.args.kv_cache_dtype
         self.skip_load = self.args.skip_load
@@ -93,6 +88,7 @@ class BaseConfig:
 
         self.batch_size = self.args.batch_size
         self.max_batch_size = self.args.max_batch_size
+        self.static_cache_capacity = self.args.static_cache_capacity
         self.input_len = self.args.input_len
         self.output_len = self.args.output_len
         self.max_new_tokens = self.args.max_new_tokens
@@ -108,6 +104,7 @@ class BaseConfig:
         # Evaluation parameters
         self.bench = self.args.bench
         self.backend = self.args.backend
+        self._auto_detected_device = None
         self.subject = self.args.subject
         self.split = self.args.split
         self.num_samples = self.args.num_samples
@@ -124,6 +121,7 @@ class BaseConfig:
         self.port = self.args.port
         self.endpoint = self.args.endpoint
         self.ignore_eos = self.args.ignore_eos
+        self.tool_call_parser = self.args.tool_call_parser
         # PD separation (KV transfer)
         self.kv_transfer_config = self.args.kv_transfer_config
 
@@ -158,31 +156,8 @@ class BaseConfig:
                 self.video_min_pixels
             )
 
-        self.attn = resolve_attention_backend(
-            self.attn, "paged" if self.enable_paged_attn else "static"
-        )
-
-        # Force sync weight loading for Metax/Mars devices
-        self._force_sync_for_metax()
-
-    def _force_sync_for_metax(self):
-        """Force weight_load_mode to 'sync' for Metax/Mars devices."""
-        if self.device.lower() in ("metax", "mars"):
-            self.weight_load_mode = "sync"
-            warnings.warn(
-                f"{self.device} device detected: forcing weight_load_mode to 'sync'",
-                UserWarning,
-            )
-            return
-
-        if self.device.lower() == "auto":
-            detected_device = self.detect_device()
-            if detected_device.lower() in ("metax", "mars"):
-                self.weight_load_mode = "sync"
-                warnings.warn(
-                    f"Auto-detected {detected_device} device: forcing weight_load_mode to 'sync'",
-                    UserWarning,
-                )
+        if self.enable_paged_attn and self.attn == "default":
+            self.attn = "paged-attn"
 
     def _add_common_args(self):
         # --- base configuration ---
@@ -204,8 +179,8 @@ class BaseConfig:
             type=str,
             default="auto",
             help=(
-                "device platform: auto, cpu, nvidia, qy, metax, mars, moore, iluvatar, "
-                "cambricon, ascend, hygon, thead, or backend name "
+                "device platform: auto, cpu, nvidia, metax, moore, iluvatar, "
+                "cambricon, ascend, hygon, qy, or backend name "
                 "(cuda/mlu/musa/npu)"
             ),
         )
@@ -243,19 +218,13 @@ class BaseConfig:
             default="auto",
             help=MOE_EP_BACKEND_HELP,
         )
-        self.parser.add_argument(
-            "--use-legacy-moe",
-            action="store_true",
-            help="use the legacy Qwen3 MoE MLP instead of the EP MoE backend",
-        )
 
         # --- Infer backend optimization ---
         self.parser.add_argument(
             "--attn",
             type=str,
             default="default",
-            choices=["default", "static-attn", "flash-attn"],
-            help="select attention; default follows the selected KV cache layout",
+            choices=["default", "paged-attn", "flash-attn"],
         )
         self.parser.add_argument("--enable-graph", action="store_true")
         self.parser.add_argument(
@@ -284,6 +253,18 @@ class BaseConfig:
             "--num-blocks", type=int, default=512, help="number of KV cache blocks"
         )
         self.parser.add_argument(
+            "--enable-mixed-batching",
+            action="store_true",
+            help="batch running decode tokens with whole or chunked prefills in paged text inference",
+        )
+        self.parser.add_argument(
+            "--chunked-prefill-size",
+            type=int,
+            default=0,
+            help="cap one prefill step at this many tokens "
+            "(0 disables chunked prefill)",
+        )
+        self.parser.add_argument(
             "--block-size", type=int, default=256, help="size of each KV cache block"
         )
         self.parser.add_argument(
@@ -300,7 +281,7 @@ class BaseConfig:
             "--skip-load", action="store_true", help="skip loading model weights"
         )
         self.parser.add_argument(
-            "--weight-load",
+            "--weight-load-mode",
             dest="weight_load_mode",
             type=str,
             default="async",
@@ -310,6 +291,12 @@ class BaseConfig:
 
         # --- Length and infer parameters ---
         self.parser.add_argument("--batch-size", type=int, default=1)
+        self.parser.add_argument(
+            "--static-cache-capacity",
+            type=int,
+            default=1,
+            help="Number of independent KV rows for static-cache continuous decoding",
+        )
         self.parser.add_argument(
             "--max-batch-size",
             type=int,
@@ -411,6 +398,22 @@ class BaseConfig:
             "--host", type=str, default="0.0.0.0", help="server host"
         )
         self.parser.add_argument("--port", type=int, default=8000, help="server port")
+        self.parser.add_argument(
+            "--tool-call-parser",
+            choices=[
+                "none",
+                "qwen3_coder",
+                "hermes",
+                "llama3_json",
+                "mistral",
+                "minicpm5",
+                "glm5",
+                "deepseek_v4",
+                "kimi_k3",
+            ],
+            default="none",
+            help="Select the model's native tool-call format",
+        )
         self.parser.add_argument(
             "--endpoint", type=str, default="/completions", help="API endpoint"
         )
@@ -515,6 +518,25 @@ class BaseConfig:
 
     def detect_device(self):
         """Detect the local accelerator platform, falling back to CPU."""
+        if self.backend in {"cpp", "infinilm", "python"}:
+            # The native backend must not infer availability from a vendor CLI
+            # or require an optional Torch provider to be installed.
+            infinicore = importlib.import_module("infinilm._core")
+            for device_name in (
+                "cambricon",
+                "ascend",
+                "moore",
+                "metax",
+                "hygon",
+                "iluvatar",
+                "qy",
+                "nvidia",
+            ):
+                if infinicore.get_device_count(device_name) > 0:
+                    return device_name
+            return "cpu"
+
+        # Reference backends retain their original Torch/provider detection.
         torch_checks = [
             ("cambricon", "mlu"),
             ("ascend", "npu"),
@@ -525,39 +547,19 @@ class BaseConfig:
                 return device_name
 
         env_checks = [
-            ("mars", ["HPCC_PATH"]),
             ("metax", ["MACA_PATH", "MACA_HOME", "MACA_ROOT"]),
             ("hygon", ["DTK_HOME", "DTK_PATH"]),
-            ("qy", ["QY_ROOT", "QY_HOME", "QY_PATH"]),
         ]
         for device_name, env_names in env_checks:
             if any(os.getenv(env_name) for env_name in env_names):
                 return device_name
 
-        # QY exposes inventory via dlsmi; require a successful probe.
-        dlsmi = shutil.which("dlsmi")
-        if dlsmi:
-            try:
-                subprocess.run(
-                    [dlsmi],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    check=True,
-                    timeout=2,
-                )
-            except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
-                pass
-            else:
-                return "qy"
-
         command_checks = [
             ("cambricon", ["cnmon"]),
             ("ascend", ["npu-smi"]),
             ("moore", ["mthreads-gmi"]),
-            ("mars", ["ht-smi"]),
-            ("metax", ["mx-smi"]),
+            ("metax", ["mx-smi", "ht-smi"]),
             ("hygon", ["hy-smi"]),
-            ("thead", ["ppu-smi"]),
             ("iluvatar", ["ixsmi"]),
             ("nvidia", ["nvidia-smi"]),
         ]
@@ -579,20 +581,19 @@ class BaseConfig:
             "musa": "musa",
             "npu": "npu",
             "nvidia": "cuda",
-            # Keep InfiniCore device as `qy` (kQy); torch tensors still use CUDA.
-            "qy": "qy",
             "cambricon": "mlu",
             "ascend": "npu",
             "metax": "metax",
-            "mars": "mars",
             "moore": "musa",
             "iluvatar": "iluvatar",
             "hygon": "hygon",
-            "thead": "thead",
+            "qy": "qy",
         }
         device = device.lower()
         if device == "auto":
-            device = self.detect_device()
+            if self._auto_detected_device is None:
+                self._auto_detected_device = self.detect_device()
+            device = self._auto_detected_device
             print(f"Auto-detected device platform: {device}")
         try:
             return DEVICE_STR_MAP[device]

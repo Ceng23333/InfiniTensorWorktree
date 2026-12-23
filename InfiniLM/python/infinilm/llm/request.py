@@ -4,6 +4,8 @@ Request and Output - Data structures for inference requests and outputs.
 
 import asyncio
 import logging
+import random
+import threading
 import time
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
@@ -20,6 +22,14 @@ from infinilm.llm.prefix_cache import (
 from infinilm.llm.sampling_params import SamplingParams
 
 logger = logging.getLogger(__name__)
+
+
+class RequestBudgetError(ValueError):
+    """The request's worst case (prompt + generated tokens) exceeds the
+    engine's request admission budget (the KV-cache pool and the model's
+    context length). Named separately from AgentProtocolError so the
+    server layer maps budget rejections to 400 and model-output protocol
+    errors to 502 by type, without isinstance guessing."""
 
 
 class _SequenceView(Sequence):
@@ -177,7 +187,10 @@ class InferenceRequest:
         self.priority: int = 0
 
         # Sampling & stopping criteria
-        self.sampling_params: SamplingParams = sampling_params or SamplingParams()
+        self.sampling_params: SamplingParams = (
+            sampling_params.clone() if sampling_params is not None else SamplingParams()
+        )
+        self._sampling_rng = random.Random(self.sampling_params.seed)
         self.eos_token_ids: List[int] = (
             eos_token_ids if eos_token_ids is not None else []
         )
@@ -186,17 +199,32 @@ class InferenceRequest:
         self._generated_token_ids: List[int] = []
         self._generated_token_ids_view = _SequenceView(self._generated_token_ids)
         self.generated_text: str = ""  # generated_text == tokenizer.decode(generated_token_ids[:_token_decode_offset])
-        self.is_prefill: bool = True
         self.status: RequestStatus = RequestStatus.WAITING
         self.finish_reason: Optional[FinishReason] = None
 
         # KV cache state
         self.block_table: List[int] = []  # Logical block to physical page ID
         self.slot_mapping: List[int] = []
+        # Private static-cache row lease token; only the scheduler may update it.
+        self._static_cache_lease_generation: Optional[int] = None
+        # Paged scheduler ownership is single-use, including after completion.
+        self._paged_submitted: bool = False
+        self._paged_completion_state: Optional[str] = None
+        # NSA paged-owner tokens; issued only by Scheduler.
+        self._nsa_incarnation: int = 0
+        self._nsa_prefix_revision: int = 0
         self.num_local_cached_tokens: int = (
             0  # Number of cached tokens visible to the current model step
         )
         self.num_computed_tokens: int = 0  # Total tokens computed (local + remote)
+        # Chunked prefill state. chunked_prefill_pending is True while
+        # prompt tokens remain to be scheduled in later chunks; the
+        # scheduler re-queues such requests instead of decoding, and no
+        # sampled token is consumed for them. num_scheduled_tokens is
+        # the prompt slice this prefill step computes (None = all
+        # remaining tokens, the historical whole-prompt prefill).
+        self.chunked_prefill_pending: bool = False
+        self.num_scheduled_tokens: Optional[int] = None
         self.num_blocks: int = 0
         # Incremental hashes for complete logical token blocks.
         self._block_hashes: List[BlockHash] = []
@@ -206,13 +234,6 @@ class InferenceRequest:
         self._hash_tail_token_ids: List[int] = []
         # Number of leading full blocks published to the prefix-cache index.
         self.num_cache_indexed_blocks: int = 0
-
-        # Chunked-prefill state (0 = disabled, otherwise tokens per chunk / step budget)
-        self.chunk_size: int = 0
-        # Prompt(+recompute) tokens already fed through forward as chunked-prefill
-        self.chunk_prefill_offset: int = 0
-        # RECOMPUTE preemption count; stream/generated state is kept.
-        self.num_preemptions: int = 0
 
         # Mamba cache management. None means no mamba cache row is currently owned.
         self.mamba_cache_index: Optional[int] = None
@@ -231,8 +252,21 @@ class InferenceRequest:
         # Async output & streaming
         self._output_queue: Optional[janus.Queue] = None
         self._aborted: bool = False
+        self._abort_enqueued: bool = False
+        self._terminal_lock = threading.RLock()
         self._text_output_offset: int = 0
         self._token_decode_offset: int = 0
+
+    def next_sampling_random_value(self) -> float:
+        params = self.sampling_params
+        if params.top_p == 0.0 or params.top_k == 1 or params.temperature == 0.0:
+            return 0.0
+        # Keep the interval open after pybind converts to native float: the
+        # largest half-step would otherwise round to 1. Zero means greedy.
+        # Preserve all other draws and the request-owned RNG's advancement.
+        return min(
+            (self._sampling_rng.getrandbits(24) + 0.5) / (1 << 24), 1.0 - 2.0**-24
+        )
 
     @property
     def output_queue(self) -> janus.Queue:
@@ -249,94 +283,15 @@ class InferenceRequest:
     def generated_token_ids(self) -> Sequence[int]:
         return self._generated_token_ids_view
 
-    @generated_token_ids.setter
-    def generated_token_ids(self, token_ids: Sequence[int]) -> None:
-        """Replace generated tokens (tests / helpers). Prefer append_generated_token_id."""
-        self._generated_token_ids.clear()
-        self._generated_token_ids.extend(int(t) for t in token_ids)
-
     @property
     def block_hashes(self) -> Sequence[BlockHash]:
         return self._block_hashes_view
-
-    @property
-    def num_cached_tokens(self) -> int:
-        """Alias of ``num_local_cached_tokens`` (Aug CB / pack helpers)."""
-        return self.num_local_cached_tokens
-
-    @num_cached_tokens.setter
-    def num_cached_tokens(self, value: int) -> None:
-        self.num_local_cached_tokens = int(value)
 
     def get_prompt_length(self) -> int:
         return self.prompt_length
 
     def get_input_tokens(self) -> Sequence[int]:
         return self._prompt_token_ids
-
-    def tokens_for_kv_recompute(self) -> List[int]:
-        """Full token sequence needed to rebuild KV after RECOMPUTE preemption."""
-        return list(self._prompt_token_ids) + list(self._generated_token_ids)
-
-    def get_prefill_tokens(self) -> List[int]:
-        """Tokens to feed during the current prefill (prompt+generated after RECOMPUTE)."""
-        if self.is_prefill and self.num_preemptions > 0:
-            return self.tokens_for_kv_recompute()
-        return list(self._prompt_token_ids)
-
-    def prefill_seq_len(self) -> int:
-        """Sequence length that must be computed during the current prefill."""
-        if self.is_prefill and self.num_preemptions > 0:
-            return self.prompt_length + len(self._generated_token_ids)
-        return self.prompt_length
-
-    def prepare_for_recompute(self, chunk_size: int) -> None:
-        """Reset compute/KV state for RECOMPUTE while keeping streamed output.
-
-        Does **not** call ``mark_canceled`` (that would close client streams).
-        Keeps generated tokens/text and ``_text_output_offset`` so resume does
-        not re-emit prefixes. Preserves WAITING (not WAITING_FOR_REMOTE_KVS).
-        """
-        self.is_prefill = True
-        self.status = RequestStatus.WAITING
-        self.finish_reason = None
-        self.finished_time = None
-
-        self.block_table = []
-        self.slot_mapping = []
-        self.num_local_cached_tokens = 0
-        self.num_computed_tokens = 0
-        self.num_blocks = 0
-        self.num_cache_indexed_blocks = 0
-
-        self.chunk_prefill_offset = 0
-        self.chunk_size = chunk_size
-        self.num_preemptions += 1
-
-    def prefill_debt(self) -> int:
-        """Prefill tokens still to compute (0 when decoding).
-
-        Uses ``num_computed_tokens`` / ``chunk_prefill_offset`` as the progress
-        cursor (POST field), not Aug's property overlay.
-        """
-        if not self.is_prefill:
-            return 0
-        seq_len = self.prefill_seq_len()
-        if self.chunk_size > 0 and self.chunk_prefill_offset > 0:
-            return max(0, seq_len - self.chunk_prefill_offset)
-        return max(0, seq_len - self.num_computed_tokens)
-
-    def is_chunking(self) -> bool:
-        """Return True if this request uses multi-step chunked prefill."""
-        if self.chunk_size <= 0 or not self.is_prefill:
-            return False
-        remaining = self.prefill_seq_len() - self.num_computed_tokens
-        return remaining > self.chunk_size
-
-    def chunk_is_last(self) -> bool:
-        """Return True if the next chunk would finish the prefill sequence."""
-        remaining = self.prefill_seq_len() - self.chunk_prefill_offset
-        return remaining <= self.chunk_size
 
     def get_num_generated_tokens(self) -> int:
         return len(self._generated_token_ids)
@@ -415,7 +370,8 @@ class InferenceRequest:
 
     def abort(self):
         """Signal that the request has been aborted and should stop generation."""
-        self._aborted = True
+        with self._terminal_lock:
+            self._aborted = True
 
     def is_aborted(self) -> bool:
         """Check if the request has been aborted."""

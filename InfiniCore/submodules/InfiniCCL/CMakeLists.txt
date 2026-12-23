@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.18)
-project(InfiniCCL VERSION 0.1.0 LANGUAGES C CXX)
+project(InfiniCCL VERSION 0.2.0 LANGUAGES C CXX)
+
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/cmake/version.h.in"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/version.h"
+    @ONLY
+)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,12 +17,11 @@ option(WITH_NVIDIA      "Enable NVIDIA GPU support"     OFF)
 option(WITH_ILUVATAR    "Enable ILUVATAR GPU support"   OFF)
 option(WITH_METAX       "Enable MetaX GPU support"      OFF)
 option(WITH_MOORE       "Enable Moore GPU support"      OFF)
-option(WITH_MARS        "Enable Mars GPU support"       OFF)
 option(WITH_CAMBRICON   "Enable Cambricon MLU support"  OFF)
 option(WITH_ASCEND      "Enable Ascend NPU support"     OFF)
 option(WITH_HYGON       "Enable Hygon DCU support"      OFF)
 option(WITH_THEAD       "Enable T-Head PPU support"     OFF)
-option(WITH_QY          "Enable QY GPU support"         OFF)
+option(WITH_QY          "Enable Denglin QY GPU support" OFF)
 
 set(WITH_CPU ON CACHE INTERNAL "CPU backend is always enabled")
 
@@ -43,7 +48,6 @@ include(cmake/devices/Nvidia.cmake)
 include(cmake/devices/Iluvatar.cmake)
 include(cmake/devices/MetaX.cmake)
 include(cmake/devices/Moore.cmake)
-include(cmake/devices/Mars.cmake)
 include(cmake/devices/Cambricon.cmake)
 include(cmake/devices/Ascend.cmake)
 include(cmake/devices/Hygon.cmake)
@@ -51,6 +55,7 @@ include(cmake/devices/THead.cmake)
 include(cmake/devices/Qy.cmake)
 
 # Backend modules provide backend probes and required dependency resolution.
+include(cmake/CCLCapabilities.cmake)
 include(cmake/backends/MPI.cmake)
 include(cmake/backends/NCCL.cmake)
 include(cmake/backends/MCCL.cmake)
@@ -71,10 +76,6 @@ if(AUTO_DETECT_DEVICES)
     # Iluvatar
     infiniccl_resolve_device_detection(
         WITH_ILUVATAR "Iluvatar" infiniccl_detect_iluvatar ILUVATAR_FOUND)
-
-    # Mars
-    infiniccl_resolve_device_detection(
-        WITH_MARS "Mars" infiniccl_detect_mars MARS_FOUND)
 
     # MetaX
     infiniccl_resolve_device_detection(
@@ -100,7 +101,6 @@ if(AUTO_DETECT_DEVICES)
     infiniccl_resolve_device_detection(
         WITH_THEAD "T-Head" infiniccl_detect_thead THEAD_FOUND)
 
-    # QY
     infiniccl_resolve_device_detection(
         WITH_QY "QY" infiniccl_detect_qy QY_FOUND)
 
@@ -166,13 +166,13 @@ if(AUTO_DETECT_BACKENDS)
     endif()
 
     # Detect HCCL Dependencies
-    if(WITH_ASCEND OR WITH_MARS)
+    if(WITH_ASCEND)
         infiniccl_probe_hccl(HCCL_FOUND)
         if(HCCL_FOUND)
             set(WITH_HCCL ON)
             message(STATUS "Auto-detected HCCL backend.")
         else()
-            message(STATUS "HCCL library/headers not found in the selected SDK paths.")
+            message(STATUS "HCCL library/headers not found in Ascend paths.")
         endif()
     endif()
 endif()
@@ -199,12 +199,6 @@ if(WITH_NVIDIA)
     find_package(CUDAToolkit REQUIRED)
 endif()
 
-if(WITH_QY)
-    set(CUDAToolkit_ROOT "/usr/local/dlgpu/sdk"
-        CACHE PATH "QY CUDA-compatible toolkit root" FORCE)
-    find_package(CUDAToolkit REQUIRED)
-endif()
-
 if(WITH_ILUVATAR)
     infiniccl_configure_iluvatar()
     message(STATUS
@@ -214,10 +208,6 @@ endif()
 
 if(WITH_METAX)
     infiniccl_configure_metax()
-endif()
-
-if(WITH_MARS)
-    infiniccl_configure_mars()
 endif()
 
 if(WITH_MOORE)
@@ -236,6 +226,10 @@ if(WITH_HYGON)
     infiniccl_configure_hygon()
 endif()
 
+if(WITH_QY)
+    infiniccl_configure_qy()
+endif()
+
 if(WITH_OMPI OR WITH_MPICH)
     find_package(MPI REQUIRED)
 endif()
@@ -243,7 +237,6 @@ endif()
 if(WITH_NCCL)
     infiniccl_configure_nccl(NCCL_INC NCCL_LIB NCCL_COMPILE_DEFINITIONS)
     include_directories(${NCCL_INC})
-    message(STATUS "DEBUG NCCL_INC=${NCCL_INC} WITH_NCCL=${WITH_NCCL}")
 endif()
 
 if(WITH_MCCL)

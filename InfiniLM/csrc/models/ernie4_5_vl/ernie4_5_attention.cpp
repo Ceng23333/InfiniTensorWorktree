@@ -1,8 +1,12 @@
 #include "ernie4_5_attention.hpp"
+#include "../../weights/weights.hpp"
+#include "../models_registry.hpp"
+#include "runtime/runtime.hpp"
+#include <exception>
 
-#include "../../global_state/global_state.hpp"
+#include "../../execution/submit.hpp"
+#include "../../global_state/forward_context.hpp"
 #include "../../utils.hpp"
-#include "infinicore/ops.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -14,14 +18,58 @@
 namespace infinilm::models::ernie4_5_vl {
 namespace {
 
-infinicore::Tensor build_group_rope_cache(size_t max_seq_len,
-                                          size_t rotary_dim,
-                                          size_t group_pairs,
-                                          size_t first_pair_idx,
-                                          size_t pair_stride,
-                                          double theta,
-                                          const infinicore::DataType &dtype,
-                                          const infinicore::Device &device) {
+void validate_grouped_mrope_section(const std::vector<int> &section, size_t rotary_dim) {
+    if (section.size() != 3 || rotary_dim % 2 != 0) {
+        throw std::invalid_argument("Ernie MRoPE requires three sections covering rotary pairs");
+    }
+    std::vector<bool> assigned(rotary_dim / 2, false);
+    for (size_t axis = 0; axis < section.size(); ++axis) {
+        if (section[axis] < 0 || static_cast<size_t>(section[axis]) > assigned.size()) {
+            throw std::invalid_argument("Ernie MRoPE section is outside the rotary dimension");
+        }
+        const size_t first = axis < 2 ? axis : static_cast<size_t>(section[0]) + section[1];
+        const size_t stride = axis < 2 ? 2 : 1;
+        for (size_t i = 0; i < static_cast<size_t>(section[axis]); ++i) {
+            const size_t pair = first + i * stride;
+            if (pair >= assigned.size() || assigned[pair]) {
+                throw std::invalid_argument("Ernie grouped MRoPE sections overlap or exceed the rotary dimension");
+            }
+            assigned[pair] = true;
+        }
+    }
+    if (std::find(assigned.begin(), assigned.end(), false) != assigned.end()) {
+        throw std::invalid_argument("Ernie grouped MRoPE sections leave unassigned rotary pairs");
+    }
+}
+
+// Source vectors remain alive through completion or fail-stop in this local upload.
+void upload_custom_rope_cache(infinilm::runtime::Runtime &runtime, infinilm::runtime::Tensor table, const infinilm::runtime::Tensor &host) {
+    try {
+        table->copy_from(runtime, host);
+        runtime.syncStream(); // cache creation only; never forward
+    } catch (...) {
+        const auto failure = std::current_exception();
+        if (runtime.device().type() != infinilm::runtime::Device::Type::kCpu) {
+            try {
+                runtime.syncStream();
+            } catch (...) { std::terminate(); }
+        }
+        std::rethrow_exception(failure);
+    }
+}
+
+infinilm::runtime::Tensor build_group_rope_cache(infinilm::runtime::Runtime &runtime, size_t max_seq_len,
+                                                 size_t rotary_dim,
+                                                 size_t group_pairs,
+                                                 size_t first_pair_idx,
+                                                 size_t pair_stride,
+                                                 double theta,
+                                                 const infinilm::runtime::DataType &dtype,
+                                                 const infinilm::runtime::Device &device) {
+    runtime.assertOwnerThread();
+    if (runtime.device() != device) {
+        throw std::invalid_argument("Ernie grouped RoPE cache Runtime and device must agree");
+    }
     const size_t cache_dim = group_pairs * 2;
     const size_t numel = max_seq_len * cache_dim;
     std::vector<float> cache_data(numel);
@@ -36,56 +84,56 @@ infinicore::Tensor build_group_rope_cache(size_t max_seq_len,
         }
     }
 
-    const auto cpu = infinicore::Device{infinicore::Device::Type::kCpu};
-    auto cache = infinicore::Tensor::empty({max_seq_len, cache_dim}, dtype, device);
-    if (dtype == infinicore::DataType::kFloat32) {
-        auto cache_cpu = infinicore::Tensor::from_blob(cache_data.data(), {max_seq_len, cache_dim}, infinicore::DataType::kFloat32, cpu);
-        cache->copy_from(cache_cpu);
+    const auto cpu = infinilm::runtime::Device{infinilm::runtime::Device::Type::kCpu};
+    auto cache = infinilm::runtime::Tensor::empty(runtime, {max_seq_len, cache_dim}, dtype);
+    if (dtype == infinilm::runtime::DataType::kFloat32) {
+        auto cache_cpu = infinilm::runtime::Tensor::from_blob(cache_data.data(), {max_seq_len, cache_dim}, infinilm::runtime::DataType::kFloat32, cpu);
+        upload_custom_rope_cache(runtime, cache, cache_cpu);
         return cache;
     }
-    if (dtype == infinicore::DataType::kBFloat16) {
+    if (dtype == infinilm::runtime::DataType::kBFloat16) {
         std::vector<uint16_t> cache_bf16(numel);
         for (size_t i = 0; i < numel; ++i) {
             cache_bf16[i] = f32_to_bf16(cache_data[i]);
         }
-        auto cache_cpu = infinicore::Tensor::from_blob(cache_bf16.data(), {max_seq_len, cache_dim}, infinicore::DataType::kBFloat16, cpu);
-        cache->copy_from(cache_cpu);
+        auto cache_cpu = infinilm::runtime::Tensor::from_blob(cache_bf16.data(), {max_seq_len, cache_dim}, infinilm::runtime::DataType::kBFloat16, cpu);
+        upload_custom_rope_cache(runtime, cache, cache_cpu);
         return cache;
     }
-    if (dtype == infinicore::DataType::kFloat16) {
+    if (dtype == infinilm::runtime::DataType::kFloat16) {
         std::vector<uint16_t> cache_f16(numel);
         for (size_t i = 0; i < numel; ++i) {
             cache_f16[i] = f32_to_f16(cache_data[i]);
         }
-        auto cache_cpu = infinicore::Tensor::from_blob(cache_f16.data(), {max_seq_len, cache_dim}, infinicore::DataType::kFloat16, cpu);
-        cache->copy_from(cache_cpu);
+        auto cache_cpu = infinilm::runtime::Tensor::from_blob(cache_f16.data(), {max_seq_len, cache_dim}, infinilm::runtime::DataType::kFloat16, cpu);
+        upload_custom_rope_cache(runtime, cache, cache_cpu);
         return cache;
     }
     throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: unsupported RoPE cache dtype");
 }
 
-infinicore::Tensor axis_positions_for_rope(const infinicore::Tensor &position_ids, size_t axis, bool has_batch_dim) {
+infinilm::runtime::Tensor axis_positions_for_rope(infinilm::runtime::Runtime &runtime, const infinilm::runtime::Tensor &position_ids, size_t axis, bool has_batch_dim) {
     const auto pos_shape = position_ids->shape();
     if (pos_shape.size() != 3 || pos_shape[2] < 3) {
         throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: ERNIE MRoPE expects [batch, seq, 3] position_ids");
     }
     if (has_batch_dim) {
         return position_ids->narrow({{2, axis, 1}})
-            ->contiguous()
+            ->contiguous(runtime)
             ->view({pos_shape[0], pos_shape[1]});
     }
     return position_ids->narrow({{0, 0, 1}, {2, axis, 1}})
-        ->contiguous()
+        ->contiguous(runtime)
         ->view({pos_shape[1]});
 }
 
-void apply_grouped_rope_one(infinicore::Tensor &x,
-                            const infinicore::Tensor &position_ids,
+void apply_grouped_rope_one(infinilm::runtime::Runtime &runtime, infinilm::runtime::Tensor &x,
+                            const infinilm::runtime::Tensor &position_ids,
                             size_t axis,
                             size_t group_pairs,
                             size_t first_pair_idx,
                             size_t pair_stride,
-                            const infinicore::Tensor &cos_sin_cache) {
+                            const infinilm::runtime::Tensor &cos_sin_cache) {
     const size_t ndim = x->ndim();
     if (ndim != 3 && ndim != 4) {
         throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: ERNIE grouped RoPE expects 3D or 4D q/k");
@@ -93,53 +141,64 @@ void apply_grouped_rope_one(infinicore::Tensor &x,
     const size_t last_dim = ndim - 1;
     auto group_shape = x->shape();
     group_shape[last_dim] = group_pairs * 2;
-    auto group = infinicore::Tensor::empty(group_shape, x->dtype(), x->device());
+    auto group = infinilm::runtime::Tensor::empty(runtime, group_shape, x->dtype());
 
     for (size_t group_idx = 0; group_idx < group_pairs; ++group_idx) {
         const size_t src_pair_idx = first_pair_idx + group_idx * pair_stride;
-        group->narrow({{last_dim, 2 * group_idx, 2}})->copy_from(x->narrow({{last_dim, 2 * src_pair_idx, 2}}));
+        group->narrow({{last_dim, 2 * group_idx, 2}})->copy_from(runtime, x->narrow({{last_dim, 2 * src_pair_idx, 2}}));
     }
 
-    auto positions = axis_positions_for_rope(position_ids, axis, ndim == 4);
-    infinicore::op::rotary_embedding_(
-        positions,
-        group,
-        std::nullopt,
-        cos_sin_cache,
-        static_cast<int64_t>(group_pairs * 2),
-        false);
+    auto positions = axis_positions_for_rope(runtime, position_ids, axis, ndim == 4);
+    execution::submit<infini::ops::RotaryEmbedding>(
+        runtime, execution::RecordingPolicy::AllowHostReplay,
+        infini::ops::RotaryEmbedding::DefaultConfig(runtime.device().type()),
+        positions, group, std::optional<infinilm::runtime::Tensor>{}, cos_sin_cache,
+        static_cast<int64_t>(group_pairs * 2), false, int64_t{0}, false);
+    INFINILM_TRACE_OP(RotaryEmbedding, group);
 
     for (size_t group_idx = 0; group_idx < group_pairs; ++group_idx) {
         const size_t dst_pair_idx = first_pair_idx + group_idx * pair_stride;
-        x->narrow({{last_dim, 2 * dst_pair_idx, 2}})->copy_from(group->narrow({{last_dim, 2 * group_idx, 2}}));
+        x->narrow({{last_dim, 2 * dst_pair_idx, 2}})->copy_from(runtime, group->narrow({{last_dim, 2 * group_idx, 2}}));
     }
 }
 
-void apply_ernie_grouped_mrope(infinicore::Tensor &q,
-                               infinicore::Tensor &k,
-                               const infinicore::Tensor &position_ids,
+void apply_ernie_grouped_mrope(infinilm::runtime::Runtime &runtime, infinilm::runtime::Tensor &q,
+                               infinilm::runtime::Tensor &k,
+                               const infinilm::runtime::Tensor &position_ids,
                                const std::vector<int> &section,
-                               const infinicore::Tensor &cos_sin_h,
-                               const infinicore::Tensor &cos_sin_w,
-                               const infinicore::Tensor &cos_sin_t) {
+                               const infinilm::runtime::Tensor &cos_sin_h,
+                               const infinilm::runtime::Tensor &cos_sin_w,
+                               const infinilm::runtime::Tensor &cos_sin_t) {
     const size_t h_pairs = static_cast<size_t>(section[0]);
     const size_t w_pairs = static_cast<size_t>(section[1]);
     const size_t t_pairs = static_cast<size_t>(section[2]);
     const size_t t_first_pair = h_pairs + w_pairs;
 
-    apply_grouped_rope_one(q, position_ids, 1, h_pairs, 0, 2, cos_sin_h);
-    apply_grouped_rope_one(q, position_ids, 2, w_pairs, 1, 2, cos_sin_w);
-    apply_grouped_rope_one(q, position_ids, 0, t_pairs, t_first_pair, 1, cos_sin_t);
-    apply_grouped_rope_one(k, position_ids, 1, h_pairs, 0, 2, cos_sin_h);
-    apply_grouped_rope_one(k, position_ids, 2, w_pairs, 1, 2, cos_sin_w);
-    apply_grouped_rope_one(k, position_ids, 0, t_pairs, t_first_pair, 1, cos_sin_t);
+    apply_grouped_rope_one(runtime, q, position_ids, 1, h_pairs, 0, 2, cos_sin_h);
+    apply_grouped_rope_one(runtime, q, position_ids, 2, w_pairs, 1, 2, cos_sin_w);
+    apply_grouped_rope_one(runtime, q, position_ids, 0, t_pairs, t_first_pair, 1, cos_sin_t);
+    apply_grouped_rope_one(runtime, k, position_ids, 1, h_pairs, 0, 2, cos_sin_h);
+    apply_grouped_rope_one(runtime, k, position_ids, 2, w_pairs, 1, 2, cos_sin_w);
+    apply_grouped_rope_one(runtime, k, position_ids, 0, t_pairs, t_first_pair, 1, cos_sin_t);
 }
 
 } // namespace
 
-std::shared_ptr<const Ernie45MropeCache> build_ernie45_mrope_cache(std::shared_ptr<infinilm::config::ModelConfig> model_config,
-                                                                   const infinicore::Device &device) {
+void Ernie45MropeCache::require_owner(infinilm::runtime::Runtime &runtime) const {
+    runtime.assertOwnerThread();
+    if (runtime_owner.get() != &runtime) {
+        throw std::invalid_argument("Ernie grouped RoPE cache belongs to another Runtime owner");
+    }
+}
+
+std::shared_ptr<const Ernie45MropeCache> build_ernie45_mrope_cache(infinilm::runtime::Runtime &runtime, std::shared_ptr<infinilm::config::ModelConfig> model_config,
+                                                                   const infinilm::runtime::Device &device) {
+    runtime.assertOwnerThread();
+    if (runtime.device() != device) {
+        throw std::invalid_argument("Ernie grouped RoPE cache Runtime and device must agree");
+    }
     auto cache = std::make_shared<Ernie45MropeCache>();
+    cache->runtime_owner = runtime.shared_from_this();
     const size_t rotary_dim = model_config->get_rotary_dim();
     const double rope_theta = model_config->get<double>("rope_theta");
     const auto &config_json = model_config->get_config_json();
@@ -148,15 +207,13 @@ std::shared_ptr<const Ernie45MropeCache> build_ernie45_mrope_cache(std::shared_p
     } else if (config_json.contains("rope_scaling") && config_json["rope_scaling"].contains("mrope_section")) {
         cache->section = config_json["rope_scaling"]["mrope_section"].get<std::vector<int>>();
     }
-    if (cache->section.size() != 3 || static_cast<size_t>(cache->section[0] + cache->section[1] + cache->section[2]) * 2 != rotary_dim) {
-        throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: invalid mrope_section");
-    }
+    validate_grouped_mrope_section(cache->section, rotary_dim);
 
     const auto &dtype = model_config->get_dtype();
     const size_t max_position_embeddings = model_config->get<size_t>("max_position_embeddings");
-    auto h_cache = build_group_rope_cache(max_position_embeddings, rotary_dim, static_cast<size_t>(cache->section[0]), 0, 2, rope_theta, dtype, device);
-    auto w_cache = build_group_rope_cache(max_position_embeddings, rotary_dim, static_cast<size_t>(cache->section[1]), 1, 2, rope_theta, dtype, device);
-    auto t_cache = build_group_rope_cache(max_position_embeddings,
+    auto h_cache = build_group_rope_cache(runtime, max_position_embeddings, rotary_dim, static_cast<size_t>(cache->section[0]), 0, 2, rope_theta, dtype, device);
+    auto w_cache = build_group_rope_cache(runtime, max_position_embeddings, rotary_dim, static_cast<size_t>(cache->section[1]), 1, 2, rope_theta, dtype, device);
+    auto t_cache = build_group_rope_cache(runtime, max_position_embeddings,
                                           rotary_dim,
                                           static_cast<size_t>(cache->section[2]),
                                           static_cast<size_t>(cache->section[0] + cache->section[1]),
@@ -170,81 +227,116 @@ std::shared_ptr<const Ernie45MropeCache> build_ernie45_mrope_cache(std::shared_p
     return cache;
 }
 
-Ernie45Attention::Ernie45Attention(std::shared_ptr<infinilm::config::ModelConfig> model_config,
+Ernie45Attention::Ernie45Attention(infinilm::runtime::Runtime &runtime,
+                                   std::shared_ptr<infinilm::config::ModelConfig> model_config,
                                    size_t layer_idx,
                                    std::shared_ptr<const Ernie45MropeCache> mrope_cache,
-                                   const infinicore::Device &device)
+                                   const engine::distributed::RankInfo &rank_info,
+                                   backends::AttentionBackend attention_backend)
     : layer_idx_(layer_idx),
       mrope_cache_(std::move(mrope_cache)) {
-    hidden_size_ = model_config->get<size_t>("hidden_size");
-    head_dim_ = model_config->get_head_dim();
-    rotary_dim_ = model_config->get_rotary_dim();
-    if (!mrope_cache_) {
-        throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: mrope_cache is required");
+    runtime.assertOwnerThread();
+    if (runtime.isGraphRecording()) {
+        throw std::logic_error("Ernie45 construction requires eager Runtime");
     }
-
-    const auto &dtype = model_config->get_dtype();
-    const size_t total_num_heads = model_config->get<size_t>("num_attention_heads");
-    const size_t total_num_kv_heads = model_config->get<size_t>("num_key_value_heads");
-    const bool use_bias = model_config->get_or<bool>("use_bias", false);
-
-    attention_backend_ = infinilm::global_state::get_infinilm_config().attention_backend;
-    const engine::distributed::RankInfo &rank_info = infinilm::global_state::get_tensor_model_parallel_rank_info();
-    const int tp_rank = rank_info.tp_rank;
-    const int tp_size = rank_info.tp_size;
-    if ((total_num_kv_heads < static_cast<size_t>(tp_size)) || (0 != (total_num_kv_heads % static_cast<size_t>(tp_size)))) {
-        throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: num_key_value_heads must be divisible by tp_size");
+    if (!model_config) {
+        throw std::invalid_argument("Ernie45 construction requires configuration");
     }
+    if (rank_info.device != runtime.device() || rank_info.tp_size <= 0 || rank_info.tp_rank < 0
+        || rank_info.tp_rank >= rank_info.tp_size || (rank_info.tp_size > 1 && !rank_info.comm)) {
+        throw std::invalid_argument("Invalid explicit Ernie45 construction resources");
+    }
+    try {
+        hidden_size_ = model_config->get<size_t>("hidden_size");
+        head_dim_ = model_config->get_head_dim();
+        rotary_dim_ = model_config->get_rotary_dim();
+        if (!mrope_cache_) {
+            throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: mrope_cache is required");
+        }
 
-    num_attention_heads_ = total_num_heads / static_cast<size_t>(tp_size);
-    num_key_value_heads_ = total_num_kv_heads / static_cast<size_t>(tp_size);
+        mrope_cache_->require_owner(runtime);
+        const auto &dtype = model_config->get_dtype();
+        const size_t total_num_heads = model_config->get<size_t>("num_attention_heads");
+        const size_t total_num_kv_heads = model_config->get<size_t>("num_key_value_heads");
+        const bool use_bias = model_config->get_or<bool>("use_bias", false);
 
-    auto quantization_method = model_config->get_quantization_method();
-    INFINICORE_NN_MODULE_INIT(q_proj, hidden_size_, total_num_heads * head_dim_, quantization_method, use_bias, dtype, device, tp_rank, tp_size);
-    INFINICORE_NN_MODULE_INIT(k_proj, hidden_size_, total_num_kv_heads * head_dim_, quantization_method, use_bias, dtype, device, tp_rank, tp_size);
-    INFINICORE_NN_MODULE_INIT(v_proj, hidden_size_, total_num_kv_heads * head_dim_, quantization_method, use_bias, dtype, device, tp_rank, tp_size);
-    INFINICORE_NN_MODULE_INIT(o_proj, total_num_heads * head_dim_, hidden_size_, quantization_method, use_bias, dtype, device, tp_rank, tp_size, rank_info.comm);
+        attention_backend_ = attention_backend;
+        const int tp_rank = rank_info.tp_rank;
+        const int tp_size = rank_info.tp_size;
+        if (head_dim_ == 0 || total_num_heads == 0) {
+            throw std::invalid_argument("Ernie45Attention requires positive head geometry");
+        }
+        if ((total_num_kv_heads < static_cast<size_t>(tp_size)) || (0 != (total_num_kv_heads % static_cast<size_t>(tp_size)))) {
+            throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: num_key_value_heads must be divisible by tp_size");
+        }
 
-    rotary_emb_ = infinilm::layers::rotary_embedding::get_rope(model_config, device);
-    const float scaling = 1.0f / std::sqrt(static_cast<float>(head_dim_));
-    attn_ = std::make_shared<infinilm::layers::attention::AttentionLayer>(num_attention_heads_, head_dim_, scaling, num_key_value_heads_, layer_idx_,
-                                                                          kv_cache_k_scale_, kv_cache_v_scale_, attention_backend_);
+        num_attention_heads_ = total_num_heads / static_cast<size_t>(tp_size);
+        num_key_value_heads_ = total_num_kv_heads / static_cast<size_t>(tp_size);
 
-    auto register_fn = [this](const std::string &n, infinicore::nn::Parameter p) { this->register_parameter(n, std::move(p)); };
-    infinilm::layers::attention::init_kv_cache_quant_params(register_fn, device, kv_cache_k_scale_, kv_cache_v_scale_);
+        auto quantization_method = model_config->get_quantization_method();
+        q_proj_ = std::make_shared<std::remove_reference_t<decltype(*q_proj_)>>(runtime, hidden_size_, total_num_heads * head_dim_, quantization_method, use_bias, dtype, tp_rank, tp_size);
+        this->bind_child("q_proj", q_proj_);
+        k_proj_ = std::make_shared<std::remove_reference_t<decltype(*k_proj_)>>(runtime, hidden_size_, total_num_kv_heads * head_dim_, quantization_method, use_bias, dtype, tp_rank, tp_size);
+        this->bind_child("k_proj", k_proj_);
+        v_proj_ = std::make_shared<std::remove_reference_t<decltype(*v_proj_)>>(runtime, hidden_size_, total_num_kv_heads * head_dim_, quantization_method, use_bias, dtype, tp_rank, tp_size);
+        this->bind_child("v_proj", v_proj_);
+        o_proj_ = std::make_shared<std::remove_reference_t<decltype(*o_proj_)>>(runtime, total_num_heads * head_dim_, hidden_size_, quantization_method, use_bias, dtype, tp_rank, tp_size, rank_info.comm);
+        this->bind_child("o_proj", o_proj_);
+
+        rotary_emb_ = infinilm::layers::rotary_embedding::get_rope(runtime, model_config, runtime.device());
+        auto register_fn = [this](const std::string &n, infinilm::weights::Weight p) { this->bind_weight(n, std::move(p)); };
+        infinilm::layers::attention::init_kv_cache_quant_params(runtime, register_fn, kv_cache_k_scale_, kv_cache_v_scale_,
+                                                                model_config->get_kv_quant_scheme());
+
+        const float scaling = 1.0f / std::sqrt(static_cast<float>(head_dim_));
+        attn_ = std::make_shared<infinilm::layers::attention::AttentionLayer>(num_attention_heads_, head_dim_, scaling, num_key_value_heads_, layer_idx_,
+                                                                              kv_cache_k_scale_, kv_cache_v_scale_, attention_backend_,
+                                                                              model_config->get_kv_quant_scheme());
+    } catch (...) {
+        try {
+            runtime.syncStream();
+        } catch (...) { std::terminate(); }
+        throw;
+    }
 }
 
-infinicore::Tensor Ernie45Attention::forward(const infinicore::Tensor &positions,
-                                             const infinicore::Tensor &hidden_states) const {
+infinilm::runtime::Tensor Ernie45Attention::forward(const infinilm::runtime::Tensor &positions,
+                                                    const infinilm::runtime::Tensor &hidden_states,
+                                                    global_state::ForwardContext &forward_context) const {
+    auto &runtime = forward_context.require_runtime();
+    runtime.assertOwnerThread();
+    mrope_cache_->require_owner(runtime);
     if (infinilm::backends::AttentionBackend::STATIC_ATTN == attention_backend_) {
-        return forward_static_(positions, hidden_states);
+        return forward_static_(positions, hidden_states, forward_context);
     }
-    return forward_paged_(positions, hidden_states);
+    return forward_paged_(positions, hidden_states, forward_context);
 }
 
-infinicore::Tensor Ernie45Attention::forward_static_(const infinicore::Tensor &position_ids,
-                                                     const infinicore::Tensor &hidden_states) const {
+infinilm::runtime::Tensor Ernie45Attention::forward_static_(const infinilm::runtime::Tensor &position_ids,
+                                                            const infinilm::runtime::Tensor &hidden_states,
+                                                            global_state::ForwardContext &forward_context) const {
+    auto &runtime = forward_context.require_runtime();
     auto hidden_states_mutable = hidden_states;
     const auto shape = hidden_states->shape();
     const size_t batch_size = shape[0];
     const size_t seq_len = shape[1];
 
-    auto q = q_proj_->forward(hidden_states_mutable)->view({batch_size, seq_len, num_attention_heads_, head_dim_});
-    auto k = k_proj_->forward(hidden_states_mutable)->view({batch_size, seq_len, num_key_value_heads_, head_dim_});
-    auto v = v_proj_->forward(hidden_states_mutable)->view({batch_size, seq_len, num_key_value_heads_, head_dim_});
+    auto q = q_proj_->forward(runtime, hidden_states_mutable)->view({batch_size, seq_len, num_attention_heads_, head_dim_});
+    auto k = k_proj_->forward(runtime, hidden_states_mutable)->view({batch_size, seq_len, num_key_value_heads_, head_dim_});
+    auto v = v_proj_->forward(runtime, hidden_states_mutable)->view({batch_size, seq_len, num_key_value_heads_, head_dim_});
 
-    infinicore::Tensor pos_ids_for_rope = position_ids;
+    infinilm::runtime::Tensor pos_ids_for_rope = position_ids;
     const auto pos_shape = position_ids->shape();
     if (pos_shape.size() == 2) {
         ASSERT_EQ(pos_shape[0], batch_size);
         ASSERT_EQ(pos_shape[1], seq_len);
-        pos_ids_for_rope = position_ids->contiguous();
+        pos_ids_for_rope = position_ids->contiguous(runtime);
     } else if (pos_shape.size() == 3) {
         pos_ids_for_rope = position_ids->narrow({{0, 0, 1}, {2, 0, 1}})->view({pos_shape[1]});
     } else if (pos_shape.size() == 1) {
         ASSERT_EQ(batch_size, 1);
         ASSERT_EQ(pos_shape[0], seq_len);
-        pos_ids_for_rope = position_ids->contiguous()->view({1, seq_len});
+        pos_ids_for_rope = position_ids->contiguous(runtime)->view({1, seq_len});
     } else {
         throw std::runtime_error("infinilm::models::ernie4_5_vl::Ernie45Attention: unsupported position_ids shape");
     }
@@ -252,18 +344,20 @@ infinicore::Tensor Ernie45Attention::forward_static_(const infinicore::Tensor &p
     auto q_rotary = q->narrow({{3, 0, rotary_dim_}});
     auto k_rotary = k->narrow({{3, 0, rotary_dim_}});
     if (pos_shape.size() == 3) {
-        apply_ernie_grouped_mrope(q, k, position_ids, mrope_cache_->section, mrope_cache_->cos_sin_h, mrope_cache_->cos_sin_w, mrope_cache_->cos_sin_t);
+        apply_ernie_grouped_mrope(runtime, q, k, position_ids, mrope_cache_->section, mrope_cache_->cos_sin_h, mrope_cache_->cos_sin_w, mrope_cache_->cos_sin_t);
     } else {
-        rotary_emb_->forward(q_rotary, pos_ids_for_rope, true);
-        rotary_emb_->forward(k_rotary, pos_ids_for_rope, true);
+        rotary_emb_->forward(runtime, q_rotary, pos_ids_for_rope, true);
+        rotary_emb_->forward(runtime, k_rotary, pos_ids_for_rope, true);
     }
 
-    auto attn_output = attn_->forward(q, k, v);
-    return o_proj_->forward(attn_output);
+    auto attn_output = attn_->forward(q, k, v, forward_context);
+    return o_proj_->forward(runtime, attn_output);
 }
 
-infinicore::Tensor Ernie45Attention::forward_paged_(const infinicore::Tensor &position_ids,
-                                                    const infinicore::Tensor &hidden_states) const {
+infinilm::runtime::Tensor Ernie45Attention::forward_paged_(const infinilm::runtime::Tensor &position_ids,
+                                                           const infinilm::runtime::Tensor &hidden_states,
+                                                           global_state::ForwardContext &forward_context) const {
+    auto &runtime = forward_context.require_runtime();
     auto hidden_states_mutable = hidden_states;
     const auto shape = hidden_states->shape();
     const size_t batch_size = shape[0];
@@ -271,11 +365,11 @@ infinicore::Tensor Ernie45Attention::forward_paged_(const infinicore::Tensor &po
 
     ASSERT_EQ(batch_size, 1);
 
-    auto q = q_proj_->forward(hidden_states_mutable)->view({seq_len, num_attention_heads_, head_dim_});
-    auto k = k_proj_->forward(hidden_states_mutable)->view({seq_len, num_key_value_heads_, head_dim_});
-    auto v = v_proj_->forward(hidden_states_mutable)->view({seq_len, num_key_value_heads_, head_dim_});
+    auto q = q_proj_->forward(runtime, hidden_states_mutable)->view({seq_len, num_attention_heads_, head_dim_});
+    auto k = k_proj_->forward(runtime, hidden_states_mutable)->view({seq_len, num_key_value_heads_, head_dim_});
+    auto v = v_proj_->forward(runtime, hidden_states_mutable)->view({seq_len, num_key_value_heads_, head_dim_});
 
-    infinicore::Tensor pos_ids_for_rope = position_ids;
+    infinilm::runtime::Tensor pos_ids_for_rope = position_ids;
     const auto pos_shape = position_ids->shape();
     if (pos_shape.size() == 2) {
         pos_ids_for_rope = position_ids->narrow({{0, 0, 1}})->view({pos_shape[1]});
@@ -288,14 +382,14 @@ infinicore::Tensor Ernie45Attention::forward_paged_(const infinicore::Tensor &po
     auto q_rotary = q->narrow({{2, 0, rotary_dim_}});
     auto k_rotary = k->narrow({{2, 0, rotary_dim_}});
     if (pos_shape.size() == 3) {
-        apply_ernie_grouped_mrope(q, k, position_ids, mrope_cache_->section, mrope_cache_->cos_sin_h, mrope_cache_->cos_sin_w, mrope_cache_->cos_sin_t);
+        apply_ernie_grouped_mrope(runtime, q, k, position_ids, mrope_cache_->section, mrope_cache_->cos_sin_h, mrope_cache_->cos_sin_w, mrope_cache_->cos_sin_t);
     } else {
-        rotary_emb_->forward(q_rotary, pos_ids_for_rope, true);
-        rotary_emb_->forward(k_rotary, pos_ids_for_rope, true);
+        rotary_emb_->forward(runtime, q_rotary, pos_ids_for_rope, true);
+        rotary_emb_->forward(runtime, k_rotary, pos_ids_for_rope, true);
     }
 
-    auto attn_output = attn_->forward(q, k, v);
-    return o_proj_->forward(attn_output);
+    auto attn_output = attn_->forward(q, k, v, forward_context);
+    return o_proj_->forward(runtime, attn_output);
 }
 
 } // namespace infinilm::models::ernie4_5_vl

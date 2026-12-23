@@ -12,6 +12,7 @@ from infinilm.cache import PagedKVCacheConfig, StaticKVCacheConfig
 from infinilm.distributed import DistConfig
 from infinilm.infer_engine import GenerationConfig, InferEngine
 from infinilm.llm.llm import LLM
+from infinilm.llm.request import InferenceRequest
 from infinilm.llm.sampling_params import SamplingParams
 from infinilm.modeling_utils import load_model_state_dict_by_file
 from infinilm.moe_config import configure_moe_ep_backend
@@ -412,7 +413,7 @@ def convert_multimodal_inputs(model, processor, processed_inputs):
 
 
 class TestModel:
-    model: infinicore.nn.Module
+    model: InferEngine
     input_ids_list: list[int]
 
     def __init__(
@@ -443,8 +444,8 @@ class TestModel:
         temperature=1.0,
         top_p=1.0,
         top_k=1,
-        use_legacy_moe=False,
         enable_prefix_caching=False,
+        chunked_prefill_size=0,
         processor=None,
         tokenizer=None,
         prompt_token_segments=None,
@@ -464,6 +465,7 @@ class TestModel:
         self.weight_load_mode = weight_load_mode
         self.skip_load = skip_load
         self.enable_prefix_caching = enable_prefix_caching
+        self.chunked_prefill_size = chunked_prefill_size
         self.processor = processor
         self.tokenizer = tokenizer
         self.prompt_token_segments = prompt_token_segments
@@ -473,6 +475,12 @@ class TestModel:
 
         if pp > 1 and draft_model_path is not None:
             raise ValueError("pipeline-parallel speculative decoding is not supported")
+
+        if draft_model_path is not None and chunked_prefill_size > 0:
+            raise ValueError(
+                "--chunked-prefill-size with speculative decoding is "
+                "untested; drop --chunked-prefill-size for --draft-model"
+            )
 
         if draft_model_path is not None:
             if processed_multimodal_inputs is not None:
@@ -490,7 +498,9 @@ class TestModel:
             self.model = None
             return
 
-        if pp > 1:
+        if pp > 1 or chunked_prefill_size > 0:
+            # Chunked prefill lives in the LLMEngine scheduler;
+            # the raw InferEngine path cannot chunk prefills.
             self.model = LLM(
                 model_path=model_path,
                 device=self.device_str,
@@ -516,8 +526,8 @@ class TestModel:
                 use_mla=use_mla,
                 weight_load_mode=weight_load_mode,
                 skip_load=skip_load,
-                use_legacy_moe=use_legacy_moe,
                 enable_prefix_caching=enable_prefix_caching,
+                chunked_prefill_size=chunked_prefill_size,
             )
             self.processor = self.model.engine.processor
             self.tokenizer = self.processor.get_tokenizer()
@@ -641,8 +651,15 @@ class TestModel:
     def uses_pipeline_parallel(self) -> bool:
         return self.pp > 1
 
+    @property
+    def uses_llm_engine(self) -> bool:
+        # The LLM engine (Python scheduler) is required for
+        # pipeline parallelism and for chunked prefill; the raw
+        # InferEngine generate loop cannot chunk prefills.
+        return self.pp > 1 or self.chunked_prefill_size > 0
+
     def close(self) -> None:
-        if self.uses_pipeline_parallel:
+        if self.uses_pipeline_parallel or self.uses_llm_engine:
             self.model.close()
 
     def run(
@@ -662,8 +679,11 @@ class TestModel:
         # ---------------------------------------------------------------------------- #
         #                        自回归生成
         # ---------------------------------------------------------------------------- #
-        if self.draft_model_path is not None or self.uses_pipeline_parallel:
-            prompt_text = self.tokenizer.decode(input_ids, skip_special_tokens=False)
+        if self.draft_model_path is not None or self.uses_llm_engine:
+            # Submit the exact pre-tokenized IDs: a decode ->
+            # re-tokenize round-trip changes the prompt length
+            # (tokenizer is not bijective), so the benchmarked
+            # workload would differ from the requested input_len.
             llm = self.model
             if self.draft_model_path is not None:
                 llm = LLM(
@@ -684,20 +704,34 @@ class TestModel:
                     weight_load_mode=self.weight_load_mode,
                     skip_load=self.skip_load,
                     enable_prefix_caching=self.enable_prefix_caching,
+                    chunked_prefill_size=self.chunked_prefill_size,
                 )
             t1 = time.time()
             print("=================== start generate ====================")
-            outputs = llm.generate(
-                prompts=[prompt_text] * batch_size,
-                sampling_params=SamplingParams(
-                    max_tokens=output_len,
-                    temperature=temperature,
-                    top_p=top_p,
-                    top_k=top_k,
-                    ignore_eos=True,
-                ),
-                use_tqdm=False,
+            engine = llm.engine
+            sampling = SamplingParams(
+                max_tokens=output_len,
+                temperature=temperature,
+                top_p=top_p,
+                top_k=top_k,
+                ignore_eos=True,
             )
+            requests = [
+                InferenceRequest(
+                    request_id=f"bench-{i}",
+                    prompt_token_ids=list(input_ids),
+                    sampling_params=sampling,
+                    eos_token_ids=engine.eos_token_ids,
+                )
+                for i in range(batch_size)
+            ]
+            for req in requests:
+                engine.add_request(req)
+            finished = 0
+            while finished < len(requests):
+                engine.step()
+                finished = sum(1 for req in requests if req.is_finished())
+            outputs = [req.to_request_output() for req in requests]
             t2 = time.time()
             if cfg.verbose and not skip_load:
                 if output_len <= 256:
@@ -789,6 +823,12 @@ if __name__ == "__main__":
     enable_paged_attn = cfg.enable_paged_attn
     enable_graph = cfg.enable_graph
     attn_backend = cfg.attn
+
+    if cfg.chunked_prefill_size and not enable_paged_attn:
+        raise ValueError(
+            "--chunked-prefill-size requires --enable-paged-attn; "
+            "the static cache path silently ignores chunking"
+        )
 
     if isinstance(batch_size, int):
         batch_size = [batch_size]
@@ -892,6 +932,9 @@ if __name__ == "__main__":
     else:
         cache_config = None
 
+    if enable_paged_attn and attn_backend == "default":
+        attn_backend = "paged-attn"
+
     if cfg.pp > 1:
         cfg.max_batch_size = max_benchmark_batch_size
         cfg.max_new_tokens = max(
@@ -949,13 +992,13 @@ if __name__ == "__main__":
         temperature=cfg.temperature,
         top_p=cfg.top_p,
         top_k=cfg.top_k,
-        use_legacy_moe=cfg.use_legacy_moe,
         enable_prefix_caching=False,
         processor=processor,
         tokenizer=tokenizer,
         prompt_token_segments=prompt_token_segments,
         processed_multimodal_inputs=processed_multimodal_inputs,
         prompt_text=benchmark_prompt,
+        chunked_prefill_size=cfg.chunked_prefill_size,
     )
 
     # ---------------------------------------------------------------------------- #
@@ -972,11 +1015,11 @@ if __name__ == "__main__":
 
         print(
             f"\033[93m[warmup] batch={warmup_batch}, input_len={warmup_input_len}, "
-            f"will generate {warmup_decode_len} tokens per warmup round\033[0m"
+            f"will prefill + {warmup_decode_len} decode steps\033[0m"
         )
         print("=================== warmup start ===================")
 
-        if test.uses_pipeline_parallel:
+        if test.uses_llm_engine:
             for _ in range(warmup_steps):
                 test.run(
                     batch_size=warmup_batch,

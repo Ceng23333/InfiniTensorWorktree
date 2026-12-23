@@ -2,6 +2,7 @@
 #define INFINI_OPS_TORCH_DEVICE__H_
 
 #include <string_view>
+#include <type_traits>
 
 #include "device.h"
 
@@ -61,7 +62,7 @@ struct TorchDeviceName<Device::Type::kThead> {
 };
 
 template <>
-struct TorchDeviceName<Device::Type::kQy> {
+struct TorchDeviceName<Device::Type::kKunlun> {
   static constexpr std::string_view kValue{"cuda"};
 };
 

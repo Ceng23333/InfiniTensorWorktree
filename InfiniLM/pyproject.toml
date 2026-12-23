@@ -8,12 +8,12 @@ version = "0.1.0"
 description = "InfiniLM model implementations"
 readme = "README.md"
 dependencies = [
-    "janus",
+    "janus>=2.0",
+    "jinja2>=3.1.0",
     "numpy",
     "Pillow",
     "safetensors",
     "tokenizers",
-    "torch",
     "tqdm",
     "transformers",
     "typing-extensions",
@@ -25,6 +25,10 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
+
+[project.optional-dependencies]
+torch-compat = ["torch"]
+server = ["fastapi", "uvicorn", "jsonschema>=4.18"]
 
 [project.urls]
 Homepage = "https://github.com/InfiniTensor/InfiniLM"

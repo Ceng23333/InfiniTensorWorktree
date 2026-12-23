@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from infinilm.config.attention import resolve_attention_backend
 from infinilm.config.kv_transfer import KVTransferConfig
 
 
@@ -24,6 +23,7 @@ class EngineConfig:
         moe_ep_size: MoE expert-parallel size.
         cache_type: Cache type ('paged' or 'static').
         max_batch_size: Maximum batch size for inference (only for paged cache).
+        static_cache_capacity: Physical static KV rows; prefills are separate and decode can batch active rows.
         max_tokens: Default maximum tokens to generate.
         num_blocks: Number of KV cache blocks (only for paged cache).
         block_size: Size of each KV cache block (only for paged cache).
@@ -33,11 +33,10 @@ class EngineConfig:
         top_p: Default top-p sampling parameter.
         top_k: Default top-k sampling parameter.
         enable_graph: Whether to enable graph compiling.
-        attn_backend: Attention backend ('default', 'static-attn', 'flash-attn').
+        attn_backend: Attention backend to use ('default', 'flash-attn').
         use_mla: Whether to use DeepSeek V2 MLA attention when supported.
         weight_load_mode: Weight loading mode across tensor-parallel workers.
         skip_load: Whether to skip loading model weights (for testing).
-        use_legacy_moe: Whether to use the legacy Qwen3 MoE implementation.
     """
 
     model_path: str
@@ -67,15 +66,18 @@ class EngineConfig:
     pre_transpose: bool = False
     weight_load_mode: str = "async"
     skip_load: bool = False
-    use_legacy_moe: bool = False
     kv_transfer_config: Optional[KVTransferConfig] = None
     enable_prefix_caching: bool = True
-    model_backend: str = "native"  # "native" (C++ InferEngine) or "shim" (M4-S1 ShimInferEngine)
+    static_cache_capacity: int = 1
+    chunked_prefill_size: int = 0
+    enable_mixed_batching: bool = False
 
     def __post_init__(self) -> None:
-        self.attn_backend = resolve_attention_backend(
-            self.attn_backend, self.cache_type
-        )
+        if (
+            type(self.static_cache_capacity) is not int
+            or self.static_cache_capacity < 1
+        ):
+            raise ValueError("static_cache_capacity must be a positive integer")
         if self.num_draft_tokens < 1:
             raise ValueError("num_draft_tokens must be >= 1")
         if self.pipeline_parallel_size < 1:
@@ -89,8 +91,6 @@ class EngineConfig:
 
         if self.weight_load_mode not in {"async", "sync"}:
             raise ValueError("weight_load_mode must be either 'async' or 'sync'")
-        if self.model_backend not in {"native", "shim"}:
-            raise ValueError("model_backend must be either 'native' or 'shim'")
 
         if (
             self.kv_transfer_config is not None
@@ -98,3 +98,9 @@ class EngineConfig:
             and self.cache_type != "paged"
         ):
             raise ValueError("kv_transfer_config requires cache_type='paged'")
+        if self.enable_mixed_batching and self.cache_type != "paged":
+            raise ValueError("mixed batching requires paged attention")
+        if type(self.chunked_prefill_size) is not int or (
+            self.chunked_prefill_size < 0
+        ):
+            raise ValueError("chunked_prefill_size must be a non-negative integer")

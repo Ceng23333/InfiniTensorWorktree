@@ -32,11 +32,26 @@ struct Runtime<Device::Type::kHygon>
 
   static constexpr Error kSuccess = cudaSuccess;
 
+  static constexpr Error kEventNotReady = cudaErrorNotReady;
+
   static constexpr auto SetDevice = cudaSetDevice;
 
   static constexpr auto GetDevice = cudaGetDevice;
 
   static constexpr auto GetDeviceCount = cudaGetDeviceCount;
+
+  static constexpr auto DeviceGetAttribute = cudaDeviceGetAttribute;
+
+  static constexpr auto kDevAttrWarpSize = cudaDevAttrWarpSize;
+
+  static constexpr auto kDevAttrComputeCapabilityMajor =
+      cudaDevAttrComputeCapabilityMajor;
+
+  static constexpr auto kDevAttrComputeCapabilityMinor =
+      cudaDevAttrComputeCapabilityMinor;
+
+  static constexpr auto kDevAttrMaxSharedMemoryPerBlockOptin =
+      cudaDevAttrMaxSharedMemoryPerBlockOptin;
 
   static constexpr auto DeviceSynchronize = cudaDeviceSynchronize;
 

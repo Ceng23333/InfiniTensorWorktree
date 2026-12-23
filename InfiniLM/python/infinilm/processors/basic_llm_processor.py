@@ -1,14 +1,14 @@
-from transformers import AutoTokenizer
 from typing_extensions import override
 
-from ..llm.scheduler import ScheduledRow, SchedulerOutput
+from ..llm.scheduler import SchedulerOutput
 from ..llm.static_scheduler import StaticSchedulerOutput
-from .processor import InfinilmProcessor, register_processor
+from .processor import InfinilmProcessor
 
 
-@register_processor("default")
 class BasicLLMProcessor(InfinilmProcessor):
     def __init__(self, model_dir_path: str):
+        from transformers import AutoTokenizer
+
         self.tokenizer = AutoTokenizer.from_pretrained(
             model_dir_path, trust_remote_code=True
         )
@@ -24,16 +24,18 @@ class BasicLLMProcessor(InfinilmProcessor):
         # to diverge significantly from HuggingFace. We must explicitly disable it.
         if return_tensors is None:
             return self.tokenizer(prompt, add_special_tokens=False)
-        elif return_tensors == "infini":
-            result = {}
-            for key, tensor in self.tokenizer(
-                prompt, return_tensors="pt", add_special_tokens=False
-            ).items():
-                result[key] = tensor.from_torch(tensor)
-            return result
+        if return_tensors == "infini":
+            from .. import _core as infinicore
 
-        # "pt" or "np" or "tf".
-        return self.tokenizer(prompt, return_tensors="pt", add_special_tokens=False)
+            arrays = self.tokenizer(
+                prompt, return_tensors="np", add_special_tokens=False
+            )
+            return {key: infinicore.from_numpy(array) for key, array in arrays.items()}
+
+        # Delegate native tokenizer formats (and their unsupported-mode errors).
+        return self.tokenizer(
+            prompt, return_tensors=return_tensors, add_special_tokens=False
+        )
 
     @override
     def apply_chat_template(
@@ -43,6 +45,16 @@ class BasicLLMProcessor(InfinilmProcessor):
         tokenize: bool = True,
         **kwargs,
     ):
+        normalized_conversation = self._normalize_text_messages(conversation)
+        return self.tokenizer.apply_chat_template(
+            conversation=normalized_conversation,
+            add_generation_prompt=add_generation_prompt,
+            tokenize=tokenize,
+            **kwargs,
+        )
+
+    @staticmethod
+    def _normalize_text_messages(conversation):
         normalized_conversation = []
         for message in conversation:
             if isinstance(message["content"], list):
@@ -54,16 +66,11 @@ class BasicLLMProcessor(InfinilmProcessor):
                     "Content dict must have 'type' and 'text' keys"
                 )
                 normalized_conversation.append(
-                    {"role": message["role"], "content": content_item["text"]}
+                    {**message, "content": content_item["text"]}
                 )
             else:
                 normalized_conversation.append(message)
-        return self.tokenizer.apply_chat_template(
-            conversation=normalized_conversation,
-            add_generation_prompt=add_generation_prompt,
-            tokenize=tokenize,
-            **kwargs,
-        )
+        return normalized_conversation
 
     @override
     def build_model_inputs(
@@ -107,9 +114,83 @@ class BasicLLMProcessor(InfinilmProcessor):
             - past_kv_lengths: [num_local_cached_tokens]
             - total_kv_lengths: [total_tokens]
         """
-        import infinicore
+        from .. import _core as infinicore
 
         """Build model input from static scheduler output."""
+        if scheduler_output.num_requests > 1:
+            if scheduler_output.is_prefill:
+                raise ValueError("static multi-row forward only supports decode")
+            rows = scheduler_output.physical_rows
+            count = scheduler_output.num_requests
+            if (
+                len(scheduler_output.scheduled_requests) != count
+                or len(rows) != count
+                or len(set(rows)) != count
+                or any(
+                    row < 0 or row >= scheduler_output.cache_capacity for row in rows
+                )
+                or scheduler_output.cache_row_length <= 0
+            ):
+                raise ValueError("static decode requires two distinct physical rows")
+            input_ids = []
+            position_ids = []
+            past_lengths = []
+            total_lengths = []
+            slots = []
+            for req, row in zip(scheduler_output.scheduled_requests, rows):
+                total = req.get_total_length()
+                past = total - 1
+                if (
+                    past < 0
+                    or total > scheduler_output.cache_row_length
+                    or total > 2**31 - 1
+                    or (not req.generated_token_ids and not req.prompt_token_ids)
+                ):
+                    raise ValueError(
+                        "static decode length or token exceeds its cache row"
+                    )
+                last_token = (
+                    req.generated_token_ids[-1]
+                    if req.generated_token_ids
+                    else req.prompt_token_ids[-1]
+                )
+                input_ids.append([last_token])
+                position_ids.append([past])
+                past_lengths.append(past)
+                total_lengths.append(total)
+                slots.append(row * scheduler_output.cache_row_length + past)
+            if sum(total_lengths) > 2**31 - 1:
+                raise ValueError(
+                    "static decode cumulative sequence length overflows int32"
+                )
+            return {
+                "input_ids": infinicore.from_list(input_ids, dtype=infinicore.int64),
+                "position_ids": infinicore.from_list(
+                    position_ids, dtype=infinicore.int64
+                ),
+                "past_kv_lengths": infinicore.from_list(
+                    past_lengths, dtype=infinicore.int32
+                ),
+                "total_kv_lengths": infinicore.from_list(
+                    total_lengths, dtype=infinicore.int32
+                ),
+                "input_offsets": infinicore.from_list(
+                    list(range(count + 1)), dtype=infinicore.int32
+                ),
+                "cu_seqlens": infinicore.from_list(
+                    [0] + [sum(total_lengths[:i]) for i in range(1, count + 1)],
+                    dtype=infinicore.int32,
+                ),
+                "block_tables": infinicore.from_list(
+                    [[row] for row in rows], dtype=infinicore.int32
+                ),
+                "slot_mapping": infinicore.from_list(slots, dtype=infinicore.int64),
+                "temperature": temperature,
+                "top_k": top_k,
+                "top_p": top_p,
+            }
+        if scheduler_output.num_requests != 1:
+            raise ValueError("static scheduler output requires one or two requests")
         req = scheduler_output.scheduled_requests[0]
 
         if scheduler_output.is_prefill:
@@ -136,26 +217,21 @@ class BasicLLMProcessor(InfinilmProcessor):
             total_kv_len = req.get_total_length()
             input_offsets = [0, 1]
 
-        import os
-
-        if os.environ.get("INFINILM_SHIM_BACKEND") == "1":
-            # M4-S1: shim backend consumes plain Python inputs — ZERO
-            # infinicore allocations in the step path (the facade executes on
-            # real-torch(mars); keeping the infinicore runtime out of the loop
-            # is a standing rule of the shim integration, probes 2026-12-06).
-            return {
-                "input_ids": input_ids,
-                "position_ids": position_ids,
-                "past_kv_lengths": [past_kv_len],
-                "total_kv_lengths": [total_kv_len],
-                "input_offsets": input_offsets,
-                "cu_seqlens": [0, total_kv_len],
-                "block_tables": None,
-                "slot_mapping": None,
-                "temperature": temperature,
-                "top_k": top_k,
-                "top_p": top_p,
-            }
+        row = scheduler_output.physical_row
+        if (
+            row < 0
+            or row >= scheduler_output.cache_capacity
+            or scheduler_output.cache_row_length <= 0
+            or past_kv_len < 0
+            or not input_ids[0]
+            or total_kv_len != past_kv_len + len(input_ids[0])
+            or total_kv_len > scheduler_output.cache_row_length
+        ):
+            raise ValueError("static scheduler supplied an invalid cache row")
+        slot_mapping = [
+            row * scheduler_output.cache_row_length + past_kv_len + token
+            for token in range(len(input_ids[0]))
+        ]
 
         return {
             "input_ids": infinicore.from_list(input_ids, dtype=infinicore.int64),
@@ -172,166 +248,25 @@ class BasicLLMProcessor(InfinilmProcessor):
             "cu_seqlens": infinicore.from_list(
                 [0, total_kv_len], dtype=infinicore.int32
             ),
-            "block_tables": None,
-            "slot_mapping": None,
-            "temperature": temperature,
-            "top_k": top_k,
-            "top_p": top_p,
-        }
-
-    @staticmethod
-    def _append_prefill_row_metadata(
-        row: ScheduledRow,
-        *,
-        tokens: list,
-        seq_lens: list,
-        seq_offsets: list,
-        slot_mapping: list,
-        cached_lens: list,
-        position_ids: list,
-        cu_seqlens: list,
-        is_final_prefill_chunk: list,
-    ) -> None:
-        req = row.request
-        num_cached = req.num_local_cached_tokens
-        req_tokens = req.get_prefill_tokens()
-        q = row.num_scheduled_tokens
-        start = (
-            req.chunk_prefill_offset
-            if req.chunk_prefill_offset > 0
-            else num_cached
-        )
-        end = min(start + q, len(req_tokens))
-        tokens_to_compute = req_tokens[start:end]
-        tokens.extend(tokens_to_compute)
-        total_kv_len = end
-        seq_lens.append(total_kv_len)
-        current_offset = seq_offsets[-1] + len(tokens_to_compute)
-        seq_offsets.append(current_offset)
-        # The allocation covers the full uncached prefill suffix. Its origin
-        # stays fixed while num_local_cached_tokens advances after each chunk.
-        # Subtracting that moving counter would write every chunk into the
-        # first chunk's KV slots, discarding the earlier prompt context.
-        slot_origin = len(req_tokens) - len(req.slot_mapping)
-        slot_start = start - slot_origin
-        slot_end = end - slot_origin
-        if req.slot_mapping and not (0 <= slot_start <= slot_end <= len(req.slot_mapping)):
-            raise ValueError("Prefill chunk is outside its allocated KV slot mapping")
-        if req.slot_mapping and slot_end > slot_start:
-            slot_mapping.extend(req.slot_mapping[slot_start:slot_end])
-        else:
-            slot_mapping.extend(req.slot_mapping)
-        cached_lens.append(start)
-        position_ids.extend(range(start, end))
-        cu_seqlens.append(cu_seqlens[-1] + total_kv_len)
-        is_final_prefill_chunk.append(row.is_final_prefill_chunk)
-
-    @staticmethod
-    def _append_decode_row_metadata(
-        req,
-        *,
-        tokens: list,
-        seq_lens: list,
-        seq_offsets: list,
-        slot_mapping: list,
-        cached_lens: list,
-        position_ids: list,
-        cu_seqlens: list,
-        is_final_prefill_chunk: list,
-    ) -> None:
-        num_cached = req.num_local_cached_tokens
-        seq_len = req.get_total_length()
-        last_token = (
-            req.generated_token_ids[-1]
-            if req.generated_token_ids
-            else req.prompt_token_ids[-1]
-        )
-        tokens.append(last_token)
-        seq_lens.append(seq_len)
-        current_offset = seq_offsets[-1] + 1
-        seq_offsets.append(current_offset)
-        slot_mapping.extend(req.slot_mapping)
-        cached_lens.append(num_cached)
-        position_ids.append(seq_len - 1)
-        cu_seqlens.append(cu_seqlens[-1] + seq_len)
-        is_final_prefill_chunk.append(True)
-
-    def _build_model_input_from_rows(
-        self, scheduler_output: SchedulerOutput, temperature, top_p, top_k
-    ) -> dict:
-        """Per-row varlen metadata for v1 (and mixed) scheduling."""
-        import infinicore
-
-        tokens: list = []
-        seq_lens: list = []
-        seq_offsets: list = [0]
-        block_tables: list = []
-        slot_mapping: list = []
-        cached_lens: list = []
-        position_ids: list = []
-        cu_seqlens: list = [0]
-        is_final_prefill_chunk: list = []
-
-        max_block_table_len = max(
-            len(row.request.block_table) for row in scheduler_output.rows
-        )
-
-        for row in scheduler_output.rows:
-            req = row.request
-            if row.is_prefill_row:
-                self._append_prefill_row_metadata(
-                    row,
-                    tokens=tokens,
-                    seq_lens=seq_lens,
-                    seq_offsets=seq_offsets,
-                    slot_mapping=slot_mapping,
-                    cached_lens=cached_lens,
-                    position_ids=position_ids,
-                    cu_seqlens=cu_seqlens,
-                    is_final_prefill_chunk=is_final_prefill_chunk,
-                )
-            else:
-                self._append_decode_row_metadata(
-                    req,
-                    tokens=tokens,
-                    seq_lens=seq_lens,
-                    seq_offsets=seq_offsets,
-                    slot_mapping=slot_mapping,
-                    cached_lens=cached_lens,
-                    position_ids=position_ids,
-                    cu_seqlens=cu_seqlens,
-                    is_final_prefill_chunk=is_final_prefill_chunk,
-                )
-            padded_block_table = req.block_table + [-1] * (
-                max_block_table_len - len(req.block_table)
-            )
-            block_tables.append(padded_block_table)
-
-        return {
-            "input_ids": infinicore.from_list([tokens], dtype=infinicore.int64),
-            "position_ids": infinicore.from_list(position_ids, dtype=infinicore.int64),
-            "past_kv_lengths": infinicore.from_list(
-                cached_lens, dtype=infinicore.int32
+            "block_tables": (
+                infinicore.from_list([[row]], dtype=infinicore.int32)
+                if scheduler_output.cache_capacity > 1
+                else None
             ),
-            "total_kv_lengths": infinicore.from_list(seq_lens, dtype=infinicore.int32),
-            "input_offsets": infinicore.from_list(seq_offsets, dtype=infinicore.int32),
-            "cu_seqlens": infinicore.from_list(cu_seqlens, dtype=infinicore.int32),
-            "block_tables": infinicore.from_list(block_tables, dtype=infinicore.int32),
-            "slot_mapping": infinicore.from_list(slot_mapping, dtype=infinicore.int64),
+            "slot_mapping": (
+                infinicore.from_list(slot_mapping, dtype=infinicore.int64)
+                if scheduler_output.cache_capacity > 1
+                else None
+            ),
             "temperature": temperature,
             "top_k": top_k,
             "top_p": top_p,
-            "is_final_prefill_chunk": is_final_prefill_chunk,
-            "scheduling_mode": scheduler_output.scheduling_mode,
         }
 
     def _build_model_input_from_batch_scheduler_output(
         self, scheduler_output: SchedulerOutput, temperature, top_p, top_k
     ) -> dict:
         """Construct model inputs for prefill or decode phase.
-
-        When ``scheduler_output.rows`` is present (v1), use row-aware slicing via
-        ``chunk_prefill_offset`` / ``ScheduledRow.num_scheduled_tokens``.
 
         Prefill phase:
             - input_ids: Flattened token list (excluding cached tokens)
@@ -351,16 +286,11 @@ class BasicLLMProcessor(InfinilmProcessor):
             - block_tables: Padded block_table for each request
             - slot_mapping: Single slot per request
         """
-        import infinicore
+        from .. import _core as infinicore
 
         if not scheduler_output.scheduled_requests:
             raise RuntimeError(
                 "build_model_inputs called with empty scheduled_requests"
-            )
-
-        if getattr(scheduler_output, "rows", None):
-            return self._build_model_input_from_rows(
-                scheduler_output, temperature, top_p, top_k
             )
 
         tokens = []
@@ -371,57 +301,39 @@ class BasicLLMProcessor(InfinilmProcessor):
         cached_lens = []
         position_ids = []
         cu_seqlens = [0]
-        is_final_prefill_chunk: list = []
 
         max_block_table_len = max(
             len(req.block_table) for req in scheduler_output.scheduled_requests
         )
         current_offset = 0
 
-        for req in scheduler_output.scheduled_requests:
+        for row, req in enumerate(scheduler_output.scheduled_requests):
             num_cached = req.num_local_cached_tokens
-            if scheduler_output.is_prefill:
-                req_tokens = req.get_prefill_tokens()
-                if (
-                    req.chunk_size > 0
-                    and req.is_prefill
-                    and (
-                        req.is_chunking()
-                        or req.chunk_prefill_offset > 0
-                    )
-                ):
-                    start = req.chunk_prefill_offset
-                    end = min(start + req.chunk_size, len(req_tokens))
-                    tokens_to_compute = req_tokens[start:end]
-                    compute_len = len(tokens_to_compute)
-                    tokens.extend(tokens_to_compute)
-                    total_kv_len = start + compute_len
-                    seq_lens.append(total_kv_len)
-                    current_offset += compute_len
-                    seq_offsets.append(current_offset)
-                    slot_start = start - num_cached
-                    slot_end = end - num_cached
-                    slot_mapping.extend(req.slot_mapping[slot_start:slot_end])
-                    cached_lens.append(start)
-                    position_ids.extend(range(start, end))
-                    cu_seqlens.append(cu_seqlens[-1] + total_kv_len)
-                    is_final_prefill_chunk.append(req.chunk_is_last())
-                else:
-                    tokens_to_compute = req_tokens[num_cached:]
-                    tokens.extend(tokens_to_compute)
+            if row >= scheduler_output.num_decode_requests:
+                # Prefill phase
+                req_tokens = req.get_input_tokens()
+                # A chunked prefill schedules only part of the
+                # remaining prompt; past KV covers num_cached.
+                compute_end = num_cached + (
+                    req.num_scheduled_tokens
+                    if req.num_scheduled_tokens is not None
+                    else len(req_tokens) - num_cached
+                )
+                tokens_to_compute = req_tokens[num_cached:compute_end]
+                tokens.extend(tokens_to_compute)
 
-                    compute_len = len(tokens_to_compute)
-                    seq_len = len(req_tokens)
-                    seq_lens.append(seq_len)
+                compute_len = len(tokens_to_compute)
+                # KV total length: cached prefix plus this step's
+                # tokens (equals the full prompt for whole prefills).
+                seq_len = num_cached + compute_len
+                seq_lens.append(seq_len)
 
-                    current_offset += compute_len
-                    seq_offsets.append(current_offset)
+                current_offset += compute_len
+                seq_offsets.append(current_offset)
 
-                    slot_mapping.extend(req.slot_mapping)
-                    cached_lens.append(num_cached)
-                    position_ids.extend(range(num_cached, num_cached + compute_len))
-                    cu_seqlens.append(cu_seqlens[-1] + seq_len)
-                    is_final_prefill_chunk.append(True)
+                slot_mapping.extend(req.slot_mapping)
+                cached_lens.append(num_cached)
+                position_ids.extend(range(num_cached, num_cached + compute_len))
 
             else:
                 # Decode phase
@@ -440,15 +352,15 @@ class BasicLLMProcessor(InfinilmProcessor):
                 slot_mapping.extend(req.slot_mapping)
                 cached_lens.append(num_cached)
                 position_ids.append(seq_len - 1)
-                cu_seqlens.append(cu_seqlens[-1] + seq_len)
 
             # Pad block_table to same length
             padded_block_table = req.block_table + [-1] * (
                 max_block_table_len - len(req.block_table)
             )
             block_tables.append(padded_block_table)
+            cu_seqlens.append(cu_seqlens[-1] + seq_len)
 
-        model_input = {
+        return {
             "input_ids": infinicore.from_list([tokens], dtype=infinicore.int64),
             "position_ids": infinicore.from_list(position_ids, dtype=infinicore.int64),
             "past_kv_lengths": infinicore.from_list(
@@ -463,12 +375,6 @@ class BasicLLMProcessor(InfinilmProcessor):
             "top_k": top_k,
             "top_p": top_p,
         }
-        if is_final_prefill_chunk:
-            model_input["is_final_prefill_chunk"] = is_final_prefill_chunk
-            model_input["scheduling_mode"] = (
-                "PREFILL" if scheduler_output.is_prefill else "DECODE"
-            )
-        return model_input
 
     @override
     def get_tokenizer(self):

@@ -3,15 +3,13 @@ import os
 import time
 from dataclasses import dataclass
 
-import infinicore
-
 from infinilm.cache import PagedKVCacheConfig
-from infinilm.config.attention import resolve_attention_backend
 from infinilm.distributed import DistConfig
 from infinilm.lib import _infinilm
 
+from . import _core as infinicore
 from .exception_utils import handle_oom_and_exit
-from .modeling_utils import parse_dtype
+from .modeling_utils import _declares_tied_embeddings, parse_dtype
 
 _MODEL_DEFAULTS = {
     "gpt2": {"torch_dtype": "float32"},
@@ -158,6 +156,10 @@ def read_hf_config(model_path):
         config_dict.setdefault("attention_output_bias", False)
 
     config_dict = _apply_torch_dtype_defaults(config_dict)
+    if config_dict.get("model_type") == "gpt2":
+        config_dict["tie_word_embeddings"] = _declares_tied_embeddings(config_dict)
+    elif config_dict.get("model_type") == "mamba":
+        config_dict.setdefault("tie_word_embeddings", True)
     config_dict = _normalize_videonsa_config(config_dict)
 
     return config_dict
@@ -226,12 +228,10 @@ class InferEngine(_infinilm.InferEngine):
         weight_load_mode="async",
         moe_ep_backend="disabled",
         moe_ep_size=1,
-        use_legacy_moe=False,
         pre_transpose=False,
     ):
         self.hf_config = read_hf_config(model_path)
         self.hf_generation_config = read_hf_generation_config(model_path)
-        self.hf_config["use_legacy_moe"] = bool(use_legacy_moe)
         self.position_id_axes = _infer_position_id_axes(self.hf_config)
         self.hf_config["position_id_axes"] = self.position_id_axes
         text_config = self.hf_config.get("text_config")
@@ -254,10 +254,6 @@ class InferEngine(_infinilm.InferEngine):
             distributed_config.moe_ep_backend = moe_ep_backend
             distributed_config.moe_ep_size = moe_ep_size
 
-        attention_backend = resolve_attention_backend(
-            attention_backend,
-            "paged" if isinstance(cache_config, PagedKVCacheConfig) else "static",
-        )
         hf_config_str = json.dumps(self.hf_config)
         super().__init__(
             hf_config_str,
@@ -342,9 +338,14 @@ class InferEngine(_infinilm.InferEngine):
         visual_token_ranges=None,
         target_hidden_states=None,
         sample_all_positions=False,
+        diffusion_preview=False,
+        diffusion_expert_budget=False,
         temperature=None,
         top_k=None,
         top_p=None,
+        random_values=None,
+        sampling_rows=None,
+        nsa_owner_snapshot=None,
     ):
         def unwrap_tensor(tensor):
             return (
@@ -400,9 +401,14 @@ class InferEngine(_infinilm.InferEngine):
             visual_token_ranges=visual_token_ranges,
             target_hidden_states=target_hidden_states,
             sample_all_positions=sample_all_positions,
+            diffusion_preview=diffusion_preview,
+            diffusion_expert_budget=diffusion_expert_budget,
             temperature=temperature,
             top_k=top_k,
             top_p=top_p,
+            random_values=random_values,
+            sampling_rows=sampling_rows,
+            nsa_owner_snapshot=nsa_owner_snapshot,
         )
 
     def forward(
@@ -428,6 +434,9 @@ class InferEngine(_infinilm.InferEngine):
         temperature=None,
         top_k=None,
         top_p=None,
+        random_values=None,
+        sampling_rows=None,
+        nsa_owner_snapshot=None,
     ):
         try:
             # TODO: Remove `_underlying` and simplify the corresponding code.
@@ -500,6 +509,9 @@ class InferEngine(_infinilm.InferEngine):
                         temperature=temperature,
                         top_k=top_k,
                         top_p=top_p,
+                        random_values=random_values,
+                        sampling_rows=sampling_rows,
+                        nsa_owner_snapshot=nsa_owner_snapshot,
                     )
                 )
                 .output_ids
@@ -526,9 +538,14 @@ class InferEngine(_infinilm.InferEngine):
         visual_token_ranges=None,
         target_hidden_states=None,
         sample_all_positions=True,
+        diffusion_preview=False,
+        diffusion_expert_budget=False,
+        mamba_init_state_indices=None,
+        mamba_final_state_indices=None,
         temperature=None,
         top_k=None,
         top_p=None,
+        nsa_owner_snapshot=None,
     ):
         try:
             output = super().forward(
@@ -548,15 +565,21 @@ class InferEngine(_infinilm.InferEngine):
                     visual_token_ranges=visual_token_ranges,
                     target_hidden_states=target_hidden_states,
                     sample_all_positions=sample_all_positions,
+                    diffusion_preview=diffusion_preview,
+                    diffusion_expert_budget=diffusion_expert_budget,
+                    mamba_init_state_indices=mamba_init_state_indices,
+                    mamba_final_state_indices=mamba_final_state_indices,
                     temperature=temperature,
                     top_k=top_k,
                     top_p=top_p,
+                    nsa_owner_snapshot=nsa_owner_snapshot,
                 )
             )
             return {
                 "output_ids": infinicore.Tensor(output.output_ids),
                 "logits": infinicore.Tensor(output.logits),
                 "hidden_states": infinicore.Tensor(output.hidden_states),
+                "execution_report": output.execution_report,
             }
         except BaseException as e:
             handle_oom_and_exit(e)
@@ -613,6 +636,9 @@ class InferEngine(_infinilm.InferEngine):
                 raise RuntimeError(
                     "Low-level generate for mamba-cache models currently requires paged attention"
                 )
+            # Each static Mamba generate call starts a fresh recurrent request.
+            # Explicit forward calls keep their continuation semantics.
+            super().reset_cache(self.get_cache_config())
         elif self.has_mamba_cache:
             mamba_pool_size = max(2, self.get_cache_config().num_blocks() // 4)
             if batch_size > mamba_pool_size - 1:
@@ -824,7 +850,9 @@ class InferEngine(_infinilm.InferEngine):
         return output_ids
 
     def reset_cache(self, cache_config):
-        infinicore.sync_device()
+        if self.model_type != "kimi_k3":
+            infinicore.sync_device()
+        # K3 native RESET_CACHE drains each existing worker-owned stream.
         self.enable_paged_attn = isinstance(cache_config, PagedKVCacheConfig)
         super().reset_cache(cache_config)
 

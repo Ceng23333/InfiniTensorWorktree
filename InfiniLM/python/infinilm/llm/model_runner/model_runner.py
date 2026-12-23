@@ -1,59 +1,25 @@
 import logging
-import os
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any, Generator
-
-import infinicore
 
 from infinilm.cache.cache import PagedKVCacheConfig, StaticKVCacheConfig
 from infinilm.config.engine_config import EngineConfig
 from infinilm.distributed import DistConfig
 from infinilm.distributed.pipeline_transport import PipelineControlServer
-from infinilm.infer_engine import InferEngine
+from infinilm.infer_engine import InferEngine, read_hf_config
 from infinilm.kv_connector import (
     KVConnectorFactory,
     KVConnectorRole,
 )
 from infinilm.llm.model_runner.speculative_runner import SpeculativeRunner
+from infinilm.llm.nsa_paged_owner import freeze_model_input
 from infinilm.modeling_utils import load_model_state_dict_by_file
 from infinilm.processors import AutoInfinilmProcessor
 
+from ... import _core as infinicore
+
 logger = logging.getLogger(__name__)
-
-
-def _normalize_sampled_token_ids(raw) -> list[int | list[int]]:
-    """Flatten model sample tensors to per-request int or list[int].
-
-    Batched eager/F&P forwards may return shapes like (B,), (B,1), or (B,1,1).
-    Nested lists must not reach tokenizer.decode (OverflowError on list ids).
-    """
-
-    def _as_int(value) -> int:
-        if isinstance(value, (list, tuple)):
-            if not value:
-                raise ValueError("empty sampled token nested list")
-            return _as_int(value[0])
-        return int(value)
-
-    if raw is None:
-        return []
-    if not isinstance(raw, list):
-        return [_as_int(raw)]
-    if not raw:
-        return []
-    if all(isinstance(item, (list, tuple)) for item in raw):
-        # (B, K) speculative / multi-token → list[list[int]]
-        if any(
-            isinstance(sub, (list, tuple)) and sub and isinstance(sub[0], (list, tuple))
-            for sub in raw
-        ):
-            return [_as_int(item) for item in raw]
-        # (B, 1) common sample layout → list[int]
-        if all(len(item) == 1 for item in raw):
-            return [_as_int(item) for item in raw]
-        return [[_as_int(tok) for tok in item] for item in raw]
-    return [_as_int(item) for item in raw]
 
 
 @dataclass
@@ -82,36 +48,49 @@ class ModelRunner:
     def __init__(self, config: EngineConfig, initialize_processor: bool = True):
         self.config = config
         self._closed = False
+        self._nsa_scheduler = None
         self.kv_transfer_config = config.kv_transfer_config
         logger.info(f"kv_transfer_config: {self.kv_transfer_config}")
 
-        self._init_mars_kernel_bridge()
-        if config.model_backend == "shim":
-            # M4-S1: keep infinicore runtime objects OUT of the shim process.
-            # The facade executes on real-torch(mars); initializing infinicore
-            # (device objects, pybind cache configs) in the same process
-            # perturbs kernel numerics (E0-class shared-runtime coupling;
-            # probes 2026-12-06: identical op streams, corrupted values).
-            self.device = None
-            if self.config.dtype not in {"float32", "float16", "bfloat16"}:
-                raise ValueError(f"Unsupported dtype: '{self.config.dtype}'")
-            self.dtype = self.config.dtype
-        else:
-            self._init_device()
+        self._nsa_paged_owner = (
+            config.cache_type == "paged"
+            and read_hf_config(config.model_path).get("model_type") == "videonsa"
+        )
+        if self._nsa_paged_owner and (
+            config.draft_model_path is not None
+            or (
+                self.kv_transfer_config is not None
+                and self.kv_transfer_config.kv_connector
+            )
+        ):
+            raise ValueError(
+                "NSA request ownership does not support speculative decoding or KV transfer"
+            )
+        self._init_device()
+        self._qy_minicpm = (
+            config.device == "qy"
+            and read_hf_config(config.model_path).get("model_type") == "minicpm5_moe"
+        )
+        if self._qy_minicpm:
+            from .qy_minicpm import QyMiniCPM
+            from ...processors.minicpm5_processor import MiniCPM5Processor
+
+            if self.kv_transfer_config and self.kv_transfer_config.kv_connector:
+                raise ValueError("QY MiniCPM5 does not support KV transfer")
+            self.pipeline_control = self.kv_connector = self.speculative_runner = None
+            self.processor = MiniCPM5Processor(config.model_path) if initialize_processor else None
+            self.model_engine = QyMiniCPM(config)
+            return
 
         # Initialize KV cache based on cache type
         if config.cache_type == "static":
-            cache_config = (
-                None
-                if config.model_backend == "shim"
-                else StaticKVCacheConfig(
-                    max_batch_size=1, max_cache_len=config.max_cache_len
-                )
+            cache_config = StaticKVCacheConfig(
+                max_batch_size=config.static_cache_capacity,
+                max_cache_len=config.max_cache_len,
             )
-            if cache_config is not None:
-                logger.info(
-                    f"Using Static KV Cache with max_cache_len={config.max_cache_len}"
-                )
+            logger.info(
+                f"Using Static KV Cache with max_cache_len={config.max_cache_len}"
+            )
         elif config.cache_type == "paged":
             cache_config = PagedKVCacheConfig(
                 num_blocks=config.num_blocks,
@@ -125,40 +104,25 @@ class ModelRunner:
         # InferEngine creates the per-node TP communicator first. For PP it then
         # uses the short-lived C++ TCP rendezvous to bootstrap one global
         # InfiniCCL communicator spanning every (PP stage, TP rank) pair.
-        if config.model_backend == "shim":
-            # M4-S1 (W13): the shim-executed HF model slots into the InferEngine
-            # position (duck-typed; C++ path below stays the default/fallback).
-            import sys as _sys
-
-            _shim_root = os.environ.get(
-                "INFINITORCH_SHIM_ROOT", "/private/zenghua/projects/infini-torch-shim"
-            )
-            if _shim_root not in _sys.path:
-                _sys.path.insert(0, _shim_root)
-            from shim_engine import ShimInferEngine
-
-            self.model_engine = ShimInferEngine(config, cache_config)
-        else:
-            self.model_engine = InferEngine(
-                model_path=config.model_path,
-                device=self.device,
-                distributed_config=DistConfig(
-                    config.tensor_parallel_size,
-                    moe_ep_backend=config.moe_ep_backend,
-                    moe_ep_size=config.moe_ep_size,
-                    pp_size=config.pipeline_parallel_size,
-                    pp_stage=config.pipeline_parallel_stage,
-                    master_addr=config.master_addr,
-                    master_port=config.master_port,
-                ),
-                cache_config=cache_config,
-                enable_graph_compiling=config.enable_graph,
-                attention_backend=config.attn_backend,
-                use_mla=config.use_mla,
-                weight_load_mode=config.weight_load_mode,
-                use_legacy_moe=config.use_legacy_moe,
-                pre_transpose=config.pre_transpose,
-            )
+        self.model_engine = InferEngine(
+            model_path=config.model_path,
+            device=self.device,
+            distributed_config=DistConfig(
+                config.tensor_parallel_size,
+                moe_ep_backend=config.moe_ep_backend,
+                moe_ep_size=config.moe_ep_size,
+                pp_size=config.pipeline_parallel_size,
+                pp_stage=config.pipeline_parallel_stage,
+                master_addr=config.master_addr,
+                master_port=config.master_port,
+            ),
+            cache_config=cache_config,
+            enable_graph_compiling=config.enable_graph,
+            attention_backend=config.attn_backend,
+            use_mla=config.use_mla,
+            weight_load_mode=config.weight_load_mode,
+            pre_transpose=config.pre_transpose,
+        )
 
         if self.model_engine.model_type == "minicpm_eagle":
             raise RuntimeError(
@@ -167,9 +131,8 @@ class ModelRunner:
                 "this checkpoint through --draft-model for Eagle speculative decoding."
             )
 
-        # Load model weights (the shim backend loads its own weights via the
-        # infinitorch parallel loader inside ShimInferEngine)
-        if not self.config.skip_load and self.config.model_backend != "shim":
+        # Load model weights
+        if not self.config.skip_load:
             load_model_state_dict_by_file(
                 self.model_engine, config.model_path, dtype=self.model_engine.dtype
             )
@@ -220,6 +183,25 @@ class ModelRunner:
 
             self.kv_connector.register_kv_caches(kv_caches)
 
+    def bind_nsa_scheduler(self, scheduler) -> None:
+        """Bind the actual LLM-owned producer for the managed NSA route only."""
+        if not self._nsa_paged_owner or self._nsa_scheduler is not None:
+            raise RuntimeError("NSA Scheduler binding requires one fresh NSA runner")
+        from infinilm.llm.scheduler import Scheduler
+
+        if not isinstance(scheduler, Scheduler) or scheduler._nsa_owner_clock is None:
+            raise TypeError("NSA runner requires the actual paged Scheduler")
+        manager = scheduler.cache_manager
+        if (
+            manager._nsa_owner_clock is not scheduler._nsa_owner_clock
+            or scheduler._nsa_owner_clock.pool_epoch
+            != self.model_engine.get_nsa_pool_epoch()
+            or manager.num_blocks != self.config.num_blocks
+            or manager.block_size != self.config.block_size
+        ):
+            raise ValueError("NSA Scheduler/engine pool or geometry binding differs")
+        self._nsa_scheduler = scheduler
+
     @property
     def model_type(self):
         return self.model_engine.model_type
@@ -228,82 +210,15 @@ class ModelRunner:
     def eos_token_id(self):
         return self.model_engine.eos_token_id
 
-    def _init_mars_kernel_bridge(self):
-        if self.config.device != "mars":
-            return
-
-        import json
-        import os
-        from importlib.util import find_spec
-        from pathlib import Path
-
-        config_path = Path(self.config.model_path) / "config.json"
-        hidden_size = 4096
-        if config_path.exists():
-            with config_path.open("r", encoding="utf-8") as f:
-                hidden_size = int(json.load(f).get("hidden_size", hidden_size))
-        mars_spec = find_spec("vllm_mars")
-        if mars_spec is not None and mars_spec.origin:
-            tuned_config_dir = (
-                Path(mars_spec.origin).parent
-                / "model_executor"
-                / "layers"
-                / "fused_moe"
-                / "configs"
-                / f"H={hidden_size}"
-            )
-            if tuned_config_dir.exists():
-                os.environ.setdefault("VLLM_TUNED_CONFIG_FOLDER", str(tuned_config_dir))
-
-        import torch
-        import vllm._custom_ops
-        import vllm_mars.model_executor.layers.fused_moe.fused_moe as mars_fused_moe
-
-        if not hasattr(torch.ops.vllm, "hpcc_outplace_fused_experts"):
-            raise RuntimeError(
-                "Mars fused MoE bridge requires torch.ops.vllm.hpcc_outplace_fused_experts"
-            )
-        if not hasattr(torch.ops._moe_C, "topk_softmax"):
-            raise RuntimeError(
-                "Mars MoeTopkSoftmax requires torch.ops._moe_C.topk_softmax"
-            )
-        logger.info("Mars fused MoE bridge: %s", mars_fused_moe.__file__)
-
-    def _reserve_mars_aten_workspace(self):
-        if self.config.device != "mars":
-            return
-
-        import torch
-
-        reserve_bytes = int(
-            os.getenv("INFINILM_MARS_ATEN_RESERVE_BYTES", "0")
-        )
-        if reserve_bytes <= 0:
-            return
-        with torch.no_grad():
-            for device_index in range(torch.cuda.device_count()):
-                # Freeing through the caching allocator retains segmented HBM
-                # for ATen workspaces after InfiniCore allocates parameters.
-                reserve = torch.empty(
-                    reserve_bytes, dtype=torch.uint8, device=device_index
-                )
-                del reserve
-        logger.info(
-            "Reserved and released %d bytes per Mars card for ATen workspaces",
-            reserve_bytes,
-        )
-
     def _init_device(self):
         """Initialize infinicore device and dtype."""
         supported_devices = [
             "cpu",
             "cuda",
-            "qy",
             "hygon",
-            "thead",
+            "qy",
             "iluvatar",
             "metax",
-            "mars",
             "mlu",
             "musa",
             "npu",
@@ -331,6 +246,8 @@ class ModelRunner:
         self.dtype = dtype_map[self.config.dtype]
 
     def execute_model(self, scheduler_output) -> ModelRunnerOutput:
+        requests = tuple(scheduler_output.scheduled_requests)
+        req_ids = [req.request_id for req in requests]
         sampled_tokens_list = []
         kv_connector_output = None
 
@@ -344,9 +261,6 @@ class ModelRunner:
                     sampled_tokens_list = self._model_forward(scheduler_output)
 
         #  model_runner_output
-        req_ids = []
-        for i in range(scheduler_output.num_requests):
-            req_ids.append(scheduler_output.scheduled_requests[i].request_id)
 
         return ModelRunnerOutput(
             req_ids=req_ids,
@@ -355,28 +269,82 @@ class ModelRunner:
         )
 
     def _model_forward(self, scheduler_output):
+        if self._qy_minicpm:
+            requests = scheduler_output.scheduled_requests
+            if any(
+                req.sampling_params.temperature != 0 and req.sampling_params.top_k != 1
+                for req in requests
+            ):
+                raise ValueError("QY MiniCPM5 only supports greedy sampling")
+            if self.model_engine.paged:
+                return self.model_engine.predict_paged(scheduler_output)
+            if scheduler_output.is_prefill:
+                (req,) = requests
+                start = scheduler_output.prefix_hit_len
+                starts = [start]
+                ids = list(req.get_input_tokens()[start:])
+            else:
+                starts = [req.get_total_length() - 1 for req in requests]
+                ids = [req.generated_token_ids[-1] for req in requests]
+            return self.model_engine.predict_batch(
+                ids, starts, scheduler_output.physical_rows,
+                prefill=scheduler_output.is_prefill,
+            )
+        nsa_owner = None
+        if self._nsa_paged_owner:
+            if self._nsa_scheduler is None:
+                raise RuntimeError(
+                    "NSA managed forward requires the actual bound Scheduler"
+                )
+            nsa_owner = self._nsa_scheduler.take_nsa_owner_batch(scheduler_output)
         # Build model inputs
+        requests = scheduler_output.scheduled_requests
+        first_params = requests[0].sampling_params if requests else self.config
+        temperature, top_p, top_k = (
+            first_params.temperature,
+            first_params.top_p,
+            first_params.top_k,
+        )
         model_input = self.processor.build_model_inputs(
             scheduler_output,
-            self.config.temperature,
-            self.config.top_p,
-            self.config.top_k,
+            temperature,
+            top_p,
+            top_k,
         )
 
-        if self.speculative_runner is not None:
+        if self._nsa_paged_owner:
+            freeze_model_input(self.model_engine, nsa_owner, model_input, infinicore)
+
+        if (
+            self.speculative_runner is not None
+            and not any(request.chunked_prefill_pending for request in requests)
+            and all(
+                request.sampling_params.top_k == 1
+                or request.sampling_params.top_p == 0.0
+                or request.sampling_params.temperature == 0.0
+                for request in requests
+            )
+        ):
             return self._model_forward_with_speculative(scheduler_output, model_input)
 
-        # Scheduler/processor may attach Python-only metadata (chunk finality /
-        # scheduling mode). Drop keys InferEngine.forward does not accept yet.
-        for _meta_key in ("is_final_prefill_chunk", "scheduling_mode"):
-            model_input.pop(_meta_key, None)
+        model_input["sampling_rows"] = [
+            (
+                request.sampling_params.temperature,
+                request.sampling_params.top_p,
+                request.sampling_params.top_k,
+            )
+            for request in requests
+        ]
+        model_input["random_values"] = [
+            request.next_sampling_random_value() for request in requests
+        ]
 
         # Wake every stage before stage 0 enters forward. Each worker receives
         # the same metadata and then blocks in its model on the activation from
         # the preceding stage. Stage 0 waits for all acknowledgements afterward.
-        if self.pipeline_control is not None:
-            self.pipeline_control.dispatch_forward(model_input)
         try:
+            if self.pipeline_control is not None:
+                self.pipeline_control.dispatch_forward(model_input)
             sampled_tokens = self.model_engine.forward(**model_input)
         except BaseException:
             if self.pipeline_control is not None:
@@ -388,7 +356,8 @@ class ModelRunner:
         if self.pipeline_control is not None:
             self.pipeline_control.wait_forward()
         sampled_tokens_list = sampled_tokens.to_numpy().tolist()
-        return _normalize_sampled_token_ids(sampled_tokens_list)
+
+        return sampled_tokens_list
 
     def _model_forward_with_speculative(self, scheduler_output, model_input):
         return self.speculative_runner.forward(scheduler_output, model_input)
@@ -400,31 +369,77 @@ class ModelRunner:
         """Context manager for KV connector operations around model forward."""
 
         output = KVConnectorOutput()
-        assert scheduler_output.kv_connector_metadata is not None
+        if scheduler_output.kv_connector_metadata is None:
+            raise ValueError("KV connector step requires scheduler metadata")
 
-        self.kv_connector.bind_connector_metadata(
-            scheduler_output.kv_connector_metadata
-        )
-
-        self.kv_connector.start_load_kv()
-
+        connector = self.kv_connector
+        load_started = False
+        first_error = None
         try:
+            connector.bind_connector_metadata(scheduler_output.kv_connector_metadata)
+            connector.start_load_kv()
+            load_started = True
             yield output
+        except BaseException as error:
+            first_error = error
+            raise
         finally:
-            output.finished_sending, output.failed_recving, output.finished_recving = (
-                self.kv_connector.get_finished("finished_req_ids")
-            )
-            output.invalid_block_ids = (
-                self.kv_connector.get_block_ids_with_load_errors()
-            )
-            output.kv_connector_stats = self.kv_connector.get_kv_connector_stats()
+            try:
+                if load_started:
+                    (
+                        output.finished_sending,
+                        output.failed_recving,
+                        output.finished_recving,
+                    ) = connector.get_finished()
+                    output.invalid_block_ids = (
+                        connector.get_block_ids_with_load_errors()
+                    )
+                    output.kv_connector_stats = connector.get_kv_connector_stats()
+            except BaseException as error:
+                if first_error is None:
+                    first_error = error
+                    raise
+                logger.exception(
+                    "KV completion polling failed after an earlier step error"
+                )
+            finally:
+                try:
+                    connector.clear_connector_metadata()
+                except BaseException:
+                    if first_error is None:
+                        raise
+                    logger.exception(
+                        "KV metadata cleanup failed after an earlier step error"
+                    )
 
     def close(self) -> None:
-        """Release resources held by the KV connector."""
+        """Stop external resources and deterministically release native engines."""
         if self._closed:
             return
-        if self.pipeline_control is not None:
-            self.pipeline_control.close()
-        if self.kv_connector is not None:
-            self.kv_connector.shutdown()
         self._closed = True
+
+        first_error: BaseException | None = None
+        if self.pipeline_control is not None:
+            try:
+                self.pipeline_control.close()
+            except BaseException as error:
+                first_error = error
+        if self.kv_connector is not None:
+            try:
+                self.kv_connector.shutdown()
+            except BaseException as error:
+                if first_error is None:
+                    first_error = error
+
+        # SpeculativeRunner retains the target engine as well as its draft
+        # engine, so release it first.  Do not defer native teardown to Python
+        # interpreter shutdown, where module and CUDA destruction order is no
+        # longer deterministic.
+        self.speculative_runner = None
+        if self._qy_minicpm:
+            self.model_engine.close()
+        self.model_engine = None
+        self._nsa_scheduler = None
+
+        if first_error is not None:
+            raise first_error

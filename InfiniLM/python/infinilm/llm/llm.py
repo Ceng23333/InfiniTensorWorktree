@@ -7,23 +7,29 @@ This module provides:
 """
 
 import asyncio
+import ctypes
 import logging
 import os
+import queue
 import threading
 import time
 import uuid
 from typing import AsyncIterator, List, Optional, Union
 
 import janus
+import numpy as np
 
+from infinilm import _core as infinicore
 from infinilm.config.engine_config import EngineConfig
 from infinilm.config.kv_transfer import KVTransferConfig
 from infinilm.infer_engine import model_uses_mamba_cache, read_hf_config
 from infinilm.kv_connector import KVConnectorFactory, KVConnectorRole
+from infinilm.llm.mamba_snapshot_pool import model_supports_state_snapshots
 from infinilm.llm.model_runner.model_runner import ModelRunner
 from infinilm.llm.request import (
     FinishReason,
     InferenceRequest,
+    RequestBudgetError,
     RequestOutput,
     TokenOutput,
 )
@@ -31,8 +37,81 @@ from infinilm.llm.sampling_params import SamplingParams
 from infinilm.llm.scheduler import Scheduler
 from infinilm.llm.static_scheduler import StaticScheduler
 from infinilm.multimodal.multimodal import resolve_multimodal_inputs
+from infinilm.processors.basic_llm_processor import BasicLLMProcessor
 
 logger = logging.getLogger(__name__)
+
+
+def _chat_tensor_mode(processor, has_multimodal_inputs: bool) -> str:
+    """Use NumPy only for the built-in text processor's media-free inputs."""
+    if (
+        not has_multimodal_inputs
+        and isinstance(processor, BasicLLMProcessor)
+        and type(processor).__call__ is BasicLLMProcessor.__call__
+    ):
+        return "np"
+    return "pt"
+
+
+def _resolve_sampling_params(sampling_params, config):
+    if sampling_params is None:
+        return SamplingParams(
+            temperature=config.temperature,
+            top_p=config.top_p,
+            top_k=config.top_k,
+            max_tokens=config.max_tokens,
+        )
+    if sampling_params.max_tokens is None:
+        sampling_params = sampling_params.clone()
+        sampling_params.max_tokens = config.max_tokens
+    return sampling_params
+
+
+def _finalize_aborted_request(
+    req: InferenceRequest, reason: FinishReason, notification_errors=None
+) -> bool:
+    """Commit an abort reason and its final notification exactly once."""
+    with req._terminal_lock:
+        if req.is_finished():
+            return False
+        if reason == FinishReason.CANCELED:
+            req.mark_canceled()
+        elif reason == FinishReason.TIMEOUT:
+            req.mark_timeout()
+        else:
+            req.mark_failed(reason)
+        if req._output_queue is not None:
+            final = TokenOutput(
+                request_id=req.request_id,
+                token_id=-1,
+                token_text="",
+                finished=True,
+                finish_reason=req.finish_reason,
+                generated_text=req.generated_text,
+            )
+            try:
+                req.output_queue.sync_q.put_nowait(final)
+            except getattr(janus, "SyncQueueShutDown", RuntimeError):
+                # SyncQueueShutDown is the janus 2.x public name for the
+                # closed-queue error on every Python version; janus 1.x
+                # raises RuntimeError instead.
+                # request.close() on the consumer side (client cancel /
+                # generator exit) already closed the queue, so there is no
+                # receiver left for the final notification. Dropping it is
+                # the expected outcome, not a lost abort reason: the reason
+                # is committed on the request before this put.
+                return True
+            except Exception as error:
+                if notification_errors is not None:
+                    if len(notification_errors) < 4:
+                        notification_errors.append((req.request_id, error))
+                else:
+                    logger.warning(
+                        "Final abort output could not be delivered for %s: %s",
+                        req.request_id,
+                        error,
+                    )
+    return True
 
 
 class LLMEngine:
@@ -40,15 +119,33 @@ class LLMEngine:
 
     def __init__(self, config: EngineConfig):
         self.config = config
+        self._async_abort_owner = False
+        self._model_lock = threading.RLock()
         hf_config = read_hf_config(config.model_path)
         has_mamba_cache = model_uses_mamba_cache(hf_config)
-        if has_mamba_cache and config.enable_prefix_caching:
-            model_type = hf_config["model_type"]
-            raise RuntimeError(
-                "Prefix caching is not supported for Mamba-cache model "
-                f"{model_type!r} yet. Restart with "
-                "--disable-prefix-caching."
+        if (
+            has_mamba_cache
+            and config.enable_prefix_caching
+            and not model_supports_state_snapshots(hf_config)
+        ):
+            # Pure mamba (or another recurrent model whose state the engine
+            # cannot copy) runs with prefix caching requested but unable to
+            # reuse anything: hits are dropped rather than restored from a
+            # zero state. Warn so the operator can disable the flag instead
+            # of paying hashing work for nothing.
+            logger.warning(
+                "Model %r uses a mamba-style cache without copyable "
+                "linear-attention state; prefix caching will not reuse "
+                "any blocks. Restart with --disable-prefix-caching to "
+                "skip the hashing overhead.",
+                hf_config.get("model_type"),
             )
+        if has_mamba_cache and config.draft_model_path is not None:
+            # Speculative verify commits several accepted tokens in one
+            # output step; the scheduler's mamba snapshots assume the state
+            # row advances one aligned block boundary at a time, and the
+            # draft head has no recurrent-state path of its own.
+            raise ValueError("mamba-cache models do not support speculative decoding")
 
         if config.pipeline_parallel_size > 1 and config.pipeline_parallel_stage != 0:
             raise ValueError(
@@ -64,16 +161,19 @@ class LLMEngine:
         # Initialize processor
         self.processor = self.model_runner.processor
         self.tokenizer = self.processor.get_tokenizer()
-        # The serving tokenizer is fixed after processor initialization. Some
-        # tokenizers rebuild vocabulary metadata in __len__; keep that work
-        # off the per-token path while including all added tokens.
-        self._tokenizer_vocab_size = len(self.tokenizer)
 
         # Initialize KV cache based on cache type
         if config.cache_type == "static":
+            if config.chunked_prefill_size:
+                logger.warning(
+                    "chunked_prefill_size requires paged attention; "
+                    "ignoring it with cache_type='static'"
+                )
             self.scheduler = StaticScheduler(
                 max_cache_len=config.max_cache_len,
                 enable_prefix_caching=config.enable_prefix_caching,
+                cache_capacity=config.static_cache_capacity,
+                on_aborted_request=self._on_static_scheduler_abort,
             )
             logger.info(
                 f"Using Static KV Cache with max_cache_len={config.max_cache_len}"
@@ -98,18 +198,34 @@ class LLMEngine:
             max_position_embeddings = llm_config.get(
                 "max_position_embeddings", config.max_cache_len
             )
+            # Worst-case request budget for admission checks: the paged
+            # pool holds num_blocks * block_size tokens (matches the
+            # scheduler's block accounting), and the model itself caps at
+            # max_position_embeddings. AddRequest rejects early over both.
+            self._max_request_tokens = min(
+                config.num_blocks * config.block_size,
+                int(max_position_embeddings),
+            )
             num_mamba_cache_blocks = max(2, config.num_blocks // 4)
 
-            # Prefer INFINI_MAX_NUM_BATCHED_TOKENS; fall back to legacy INFINILM_*.
-            batched_env = os.getenv("INFINI_MAX_NUM_BATCHED_TOKENS") or os.getenv(
-                "INFINILM_MAX_NUM_BATCHED_TOKENS"
-            )
             max_num_batched_tokens = int(
-                batched_env if batched_env is not None else max_position_embeddings
+                os.getenv("INFINILM_MAX_NUM_BATCHED_TOKENS", max_position_embeddings)
             )
-            # Floor 256: QY F&P often sets step budget = capture bucket (e.g. 512).
-            assert 256 <= max_num_batched_tokens <= max_position_embeddings
+            assert 1024 <= max_num_batched_tokens <= max_position_embeddings
 
+            if (
+                config.enable_mixed_batching
+                and connector is None
+                and (
+                    type(self.processor).build_model_inputs
+                    is not BasicLLMProcessor.build_model_inputs
+                    or self.model_runner.speculative_runner is not None
+                    or config.use_mla
+                )
+            ):
+                raise ValueError(
+                    "mixed batching requires the standard paged text processor and attention path"
+                )
             self.scheduler = Scheduler(
                 max_batch_size=config.max_batch_size,
                 num_blocks=config.num_blocks,
@@ -117,38 +233,30 @@ class LLMEngine:
                 max_num_batched_tokens=max_num_batched_tokens,
                 connector=connector,
                 has_mamba_cache=has_mamba_cache,
+                has_linear_attention_layers=(model_supports_state_snapshots(hf_config)),
                 num_mamba_cache_blocks=num_mamba_cache_blocks,
                 enable_prefix_caching=config.enable_prefix_caching,
+                nsa_owner_pool_epoch=(
+                    model_engine.get_nsa_pool_epoch()
+                    if model_engine.model_type == "videonsa"
+                    else None
+                ),
+                chunked_prefill_size=config.chunked_prefill_size,
+                enable_mixed_batching=config.enable_mixed_batching,
             )
+            if model_engine.model_type == "videonsa":
+                self.model_runner.bind_nsa_scheduler(self.scheduler)
             logger.info(f"Using Paged KV Cache with num_blocks={config.num_blocks}")
             if has_mamba_cache:
                 logger.info(
                     "Using Mamba cache with num_blocks=%s, zero_state_index=0",
                     num_mamba_cache_blocks,
                 )
+                self._bind_mamba_state_copier()
         else:
             raise ValueError(f"Unsupported cache_type: {config.cache_type}")
 
         self.cache_type = config.cache_type
-
-        # Chunked prefill step budget (shared with v1 scheduler / F&P capture max).
-        self.chunk_size = 0
-        try:
-            from infinilm.compile.env import (
-                prefill_chunk_size,
-                prefill_chunked_enabled,
-            )
-
-            if prefill_chunked_enabled():
-                self.chunk_size = prefill_chunk_size()
-                logger.info(
-                    "chunked prefill enabled chunk_size=%s (INFINI_PREFILL_CHUNKED=1)",
-                    self.chunk_size,
-                )
-        except ImportError:
-            pass
-        if self.cache_type == "paged" and hasattr(self.scheduler, "chunk_size"):
-            self.scheduler.chunk_size = self.chunk_size
 
         # Get EOS token IDs from model config
         self.eos_token_ids = self.model_runner.eos_token_id or []
@@ -161,38 +269,175 @@ class LLMEngine:
             f"enable_graph={config.enable_graph}"
         )
 
+    def _bind_mamba_state_copier(self):
+        """Give the scheduler the engine row-copy callback.
+
+        Snapshots save/restore one state pool row per layer through the
+        engine: each TP rank holds a shard of the state heads on its own
+        device and copies the same row pair locally. Row indexing (the
+        snapshot tail-row conversion) lives in the scheduler's snapshot
+        manager; the callback is copy_mamba_state(src_row, dst_row)."""
+        self.scheduler.mamba_state_copier = (
+            self.model_runner.model_engine.copy_mamba_state
+        )
+
     def add_request(self, request: InferenceRequest):
         """Add a request to the scheduler."""
-        if self.cache_type == "paged" and self.chunk_size > 0:
-            request.chunk_size = self.chunk_size
-        if hasattr(self.scheduler, "chunk_size"):
-            self.scheduler.chunk_size = self.chunk_size
         self.scheduler.add_request(request)
+
+    def check_request_budget(self, prompt_len: int, max_tokens: int) -> None:
+        """Reject requests whose worst case can never be admitted (the
+        paged cache has no preemption). Shared by the offline path so
+        LLM.generate fails fast with the same vLLM-style error."""
+        max_request_tokens = getattr(self, "_max_request_tokens", None)
+        if (
+            max_request_tokens is not None
+            and prompt_len + max_tokens > max_request_tokens
+        ):
+            raise RequestBudgetError(
+                f"This model's maximum context length is "
+                f"{max_request_tokens} tokens. However, you requested "
+                f"{prompt_len} input tokens plus "
+                f"{max_tokens} output tokens "
+                f"({prompt_len + max_tokens} in total), which exceeds the limit. "
+                f"Please reduce the length of the input prompt or max_tokens."
+            )
 
     def close(self):
         self.model_runner.close()
 
-    def step(self) -> tuple[bool, list[tuple]]:
+    def prompt_logprobs(self, prompt: str) -> dict:
+        """Return teacher-forced log probabilities for a prompt.
+
+        The first token has no conditioning context and is reported as None,
+        matching the OpenAI completions ``token_logprobs`` convention.
+        """
+        token_ids = self.tokenizer.encode(prompt, add_special_tokens=False)
+        if len(token_ids) < 2:
+            raise ValueError("prompt must tokenize to at least two tokens")
+        if len(token_ids) > self.config.max_cache_len:
+            raise ValueError("prompt exceeds the engine maximum cache length")
+
+        input_ids = infinicore.from_list([token_ids], dtype=infinicore.int64)
+        position_ids = infinicore.from_list(
+            [list(range(len(token_ids)))], dtype=infinicore.int64
+        )
+        past_lengths = infinicore.from_list([0], dtype=infinicore.int32)
+        total_lengths = infinicore.from_list([len(token_ids)], dtype=infinicore.int32)
+        cu_seqlens = infinicore.from_list([0, len(token_ids)], dtype=infinicore.int32)
+        input_offsets = infinicore.from_list(
+            [0, len(token_ids)], dtype=infinicore.int32
+        )
+
+        with self._model_lock:
+            output = self.model_runner.model_engine.forward_raw(
+                input_ids,
+                position_ids=position_ids,
+                past_kv_lengths=past_lengths,
+                total_kv_lengths=total_lengths,
+                input_offsets=input_offsets,
+                cu_seqlens=cu_seqlens,
+                sample_all_positions=True,
+            )
+
+        logits = self._logits_to_numpy(output["logits"])
+        token_logprobs = self._prompt_logprobs(logits, token_ids)
+        return {
+            "token_ids": token_ids,
+            "token_logprobs": token_logprobs,
+            "prompt_tokens": len(token_ids),
+        }
+
+    def _logits_to_numpy(self, tensor) -> np.ndarray:
+        """Copy an InfiniCore logits tensor to a float32 NumPy array."""
+        cpu = tensor.to(infinicore.device("cpu", 0))
+        if cpu.dtype == infinicore.bfloat16:
+            raw = np.empty(cpu.shape, dtype=np.uint16)
+            if raw.nbytes:
+                ctypes.memmove(raw.ctypes.data, cpu.data_ptr(), raw.nbytes)
+            bits = raw.astype(np.uint32) << 16
+            return bits.view(np.float32)
+        return np.asarray(cpu.to_numpy(), dtype=np.float32)
+
+    @staticmethod
+    def _prompt_logprobs(logits: np.ndarray, token_ids: list[int]) -> list:
+        """Compute log probabilities for tokens 1..N from causal logits."""
+        rows = logits[0, :-1, :]
+        targets = np.asarray(token_ids[1:], dtype=np.int64)
+        max_logits = np.max(rows, axis=-1, keepdims=True)
+        shifted = np.exp(rows - max_logits)
+        log_z = max_logits + np.log(np.sum(shifted, axis=-1, keepdims=True))
+        target_logits = np.take_along_axis(rows, targets[:, None], axis=-1).squeeze(-1)
+        values = target_logits - log_z.squeeze(-1)
+        return [None] + values.tolist()
+
+    def _on_static_scheduler_abort(self, req: InferenceRequest) -> None:
+        # The async queue owns both the terminal reason and final output.
+        # A standalone synchronous engine has no such queue.
+        if not self._async_abort_owner:
+            _finalize_aborted_request(req, FinishReason.CANCELED)
+
+    def step(self) -> bool:
         """Run one inference step.
 
         Returns:
-            A tuple of:
-            - did_work
-            - pending: Pending streaming outputs as (async_queue, TokenOutput) pairs.
+            Whether work was scheduled or a KV transfer completed. Token
+            outputs are published to request queues before step() returns.
         """
         # Schedule the next unit of work, which may be model execution,
         # connector control metadata, or both.
         scheduler_output = self.scheduler.schedule()
         if scheduler_output is None:
-            return False, []
+            return False
 
-        runner_output = self.model_runner.execute_model(scheduler_output)
-        sampled_token_ids = runner_output.sampled_token_ids
-        self.scheduler.update_from_output(runner_output)
-        pending = self._update_requests(
-            scheduler_output,
-            sampled_token_ids,
+        requests = tuple(scheduler_output.scheduled_requests)
+        request_ids = tuple(req.request_id for req in requests)
+        computed_lengths = tuple(req.get_total_length() for req in requests)
+        generations = tuple(req._static_cache_lease_generation for req in requests)
+        physical_rows = (
+            tuple(scheduler_output.physical_rows)
+            if hasattr(scheduler_output, "physical_rows")
+            else None
         )
+        if (
+            len({id(req) for req in requests}) != len(requests)
+            or len(set(request_ids)) != len(request_ids)
+            or scheduler_output.num_requests != len(requests)
+        ):
+            raise RuntimeError("scheduled batch has conflicting request identity")
+        with self._model_lock:
+            runner_output = self.model_runner.execute_model(scheduler_output)
+        # Validate the entire returned batch before connector, KV, token or queue
+        # consumption. Native writes/SPEC reservation commits already happened.
+        if (
+            tuple(runner_output.req_ids) != request_ids
+            or (
+                tuple(scheduler_output.physical_rows)
+                if hasattr(scheduler_output, "physical_rows")
+                else None
+            )
+            != physical_rows
+            or len(scheduler_output.scheduled_requests) != len(requests)
+            or any(
+                actual is not expected
+                for actual, expected in zip(
+                    scheduler_output.scheduled_requests, requests
+                )
+            )
+            or any(
+                req.request_id != rid or req.get_total_length() != length
+                for req, rid, length in zip(requests, request_ids, computed_lengths)
+            )
+        ):
+            raise RuntimeError(
+                "model output does not match its scheduled request snapshot"
+            )
+        sampled_token_ids = self._validate_sampled_token_ids(
+            requests, runner_output.sampled_token_ids
+        )
+        self.scheduler.accept_model_output(requests, generations, physical_rows)
+        self.scheduler.update_from_output(runner_output)
+        self._update_requests(requests, sampled_token_ids)
 
         # Return False (no immediate work) only when no requests were scheduled
         # and no KV transfers completed in this step.
@@ -203,291 +448,154 @@ class LLMEngine:
                     runner_output.kv_connector_output, "finished_recving", None
                 )
             ):
-                return False, pending
+                return False
 
-        return True, pending
+        return True
 
-    def _update_requests(
-        self,
-        scheduler_output,
-        sampled_token_ids: list[int | list[int]],
-    ) -> List[tuple]:
-        """Apply sampled tokens (or mid-chunk progress) and publish KV boundaries."""
-        rows = getattr(scheduler_output, "rows", None) or []
-        if rows:
-            return self._update_requests_from_rows(scheduler_output, sampled_token_ids)
-        return self._update_requests_legacy(
-            scheduler_output.scheduled_requests, sampled_token_ids
-        )
-
-    def _advance_chunk_progress(self, req: InferenceRequest, num_tokens: int) -> None:
-        req.chunk_prefill_offset += num_tokens
-        req.num_computed_tokens = req.chunk_prefill_offset
-        req.num_local_cached_tokens = req.chunk_prefill_offset
-        self.scheduler.commit_computed_tokens(req, req.num_computed_tokens)
-
-    def _update_requests_from_rows(
-        self,
-        scheduler_output,
-        sampled_token_ids: list[int | list[int]],
-    ) -> List[tuple]:
-        """V1 row-aware update: mid-chunk advances offset without sampling."""
-        rows = scheduler_output.rows
-        pending: List[tuple] = []
-
-        all_mid_chunk = bool(rows) and all(
-            r.is_prefill_row and not r.is_final_prefill_chunk for r in rows
-        )
-        if all_mid_chunk:
-            for row in rows:
-                req = row.request
-                self._advance_chunk_progress(req, row.num_scheduled_tokens)
-                if req.is_aborted():
-                    logger.info(
-                        f"Request {req.request_id} aborted by client during chunked-prefill"
-                    )
-                    continue
-            self.scheduler.complete_requests(scheduler_output.scheduled_requests)
-            return []
-
-        rows_needing_sample = [
-            row
-            for row in rows
-            if not (row.is_prefill_row and not row.is_final_prefill_chunk)
-        ]
-
-        # Model may return one sample per scheduled request (POST) or only for
-        # rows that need a sample (Aug). Support both.
-        if len(sampled_token_ids) == len(rows):
-            sample_by_row = list(zip(rows, sampled_token_ids))
-        elif len(sampled_token_ids) == len(rows_needing_sample):
-            sample_iter = iter(sampled_token_ids)
-            sample_by_row = []
-            for row in rows:
-                if row.is_prefill_row and not row.is_final_prefill_chunk:
-                    sample_by_row.append((row, None))
-                else:
-                    sample_by_row.append((row, next(sample_iter)))
-        else:
-            raise RuntimeError(
-                "model output count does not match scheduled rows: "
-                f"rows={len(rows)}, needing_sample={len(rows_needing_sample)}, "
-                f"outputs={len(sampled_token_ids)}"
-            )
-
-        for row, token_ids in sample_by_row:
-            req = row.request
-            if row.is_prefill_row and not row.is_final_prefill_chunk:
-                self._advance_chunk_progress(req, row.num_scheduled_tokens)
-                if req.is_aborted():
-                    logger.info(
-                        f"Request {req.request_id} aborted by client during chunked-prefill"
-                    )
-                continue
-
-            if token_ids is None:
-                raise RuntimeError(
-                    f"Missing sampled token for request_id={req.request_id}"
-                )
-
-            if row.is_prefill_row:
-                # Final prefill chunk: mark compute complete before sampling apply.
-                req.num_computed_tokens = req.prefill_seq_len()
-                req.num_local_cached_tokens = req.prefill_seq_len()
-                req.chunk_prefill_offset = 0
-                req.chunk_size = 0
-                req.is_prefill = False
-                self.scheduler.commit_computed_tokens(req, req.num_computed_tokens)
-
-            pending.extend(self._apply_sampled_token_ids(req, token_ids))
-
-        self.scheduler.complete_requests(scheduler_output.scheduled_requests)
-        return pending
-
-    def _update_requests_legacy(
-        self,
-        requests: List[InferenceRequest],
-        sampled_token_ids: list[int | list[int]],
-    ) -> List[tuple]:
-        """POST / non-row update path (optional legacy mid-chunk via request flags)."""
-        chunk_mid_step = (
-            len(requests) > 0
-            and all(
-                r.is_prefill and r.is_chunking() and not r.chunk_is_last()
-                for r in requests
-            )
-        )
-        if chunk_mid_step:
-            for req in requests:
-                chunk_len = min(
-                    req.chunk_size,
-                    req.prefill_seq_len() - req.chunk_prefill_offset,
-                )
-                self._advance_chunk_progress(req, chunk_len)
-                if req.is_aborted():
-                    logger.info(
-                        f"Request {req.request_id} aborted by client during chunked-prefill"
-                    )
-                    continue
-                if hasattr(self.scheduler, "requeue_chunking"):
-                    self.scheduler.requeue_chunking(req)
-            return []
-
+    @staticmethod
+    def _validate_sampled_token_ids(requests, sampled_token_ids):
+        """Freeze all rows before any returned-output consumer mutation."""
+        if not isinstance(sampled_token_ids, (list, tuple)):
+            raise RuntimeError("model output requires a token row sequence")
         if len(requests) != len(sampled_token_ids):
             raise RuntimeError(
                 "model output count does not match the scheduled request count: "
                 f"requests={len(requests)}, outputs={len(sampled_token_ids)}"
             )
-        pending = []
-        for req, token_ids in zip(requests, sampled_token_ids):
-            if req.is_prefill:
-                req.chunk_prefill_offset = 0
-                req.chunk_size = 0
-                req.is_prefill = False
-            pending.extend(self._apply_sampled_token_ids(req, token_ids))
-
-        self.scheduler.complete_requests(requests)
-        return pending
-
-    def _apply_sampled_token_ids(
-        self,
-        req: InferenceRequest,
-        token_ids: int | list[int],
-    ) -> List[tuple]:
-        """Apply sampled tokens and publish their target-model KV boundary."""
-        pending: List[tuple] = []
-        # The model successfully consumed the request's current logical tokens.
-        # Commit this boundary before observing a concurrent client abort.
-        pre_output_computed_tokens = req.get_total_length()
-        self.scheduler.commit_computed_tokens(req, pre_output_computed_tokens)
-
-        if req.is_aborted():
-            logger.info(
-                f"Request {req.request_id} aborted by client, skipping update"
-            )
-            # close() may have set _aborted=True without setting a terminal status
-            # (status still RUNNING).
-            if not req.is_finished():
-                req.mark_canceled()
-            return pending
-
-        # Flatten accidental nested sample layouts (e.g. (B,1,1) → [[id]]).
-        while isinstance(token_ids, list) and len(token_ids) == 1 and isinstance(
-            token_ids[0], list
-        ):
-            token_ids = token_ids[0]
-        if isinstance(token_ids, list):
-            flat: list[int] = []
-            for item in token_ids:
-                while isinstance(item, list):
-                    if not item:
-                        break
-                    item = item[0]
-                if isinstance(item, list):
-                    continue
-                flat.append(int(item))
-            token_ids = flat
-            num_computed_output_tokens = max(len(token_ids) - 1, 0)
-        else:
-            num_computed_output_tokens = 0
-            token_ids = [int(token_ids)]
-
-        # Prefer len(tokenizer): HF vocab_size often excludes added tokens
-        # (MiniCPM5: vocab_size=130072 vs len=130560 == model config).
-        vocab_size = self._tokenizer_vocab_size
-
-        num_appended_tokens = 0
-        for token_id in token_ids:
-            if req.is_finished():
-                break
-            if token_id < 0 or token_id >= vocab_size:
-                # Hard error: OOR samples must not be soft-mapped (% vocab);
-                # that kept the step loop alive but corrupted generation under
-                # wave packing. QY batch_greedy is disabled for n_out>1 so ids
-                # should stay in-range after the C++ fix.
-                raise ValueError(
-                    f"Out-of-range sampled token_id={token_id} for request "
-                    f"{req.request_id} (vocab={vocab_size})"
-                )
-            req.append_generated_token_id(token_id)
-            num_appended_tokens += 1
-            pending_tokens = req.generated_token_ids[req._token_decode_offset :]
-            try:
-                delta = self.tokenizer.decode(pending_tokens)
-            except OverflowError:
-                logger.error(
-                    "tokenizer.decode OverflowError for request %s tokens=%s; "
-                    "dropping delta",
-                    req.request_id,
-                    pending_tokens[-8:],
-                )
-                delta = ""
-                req._token_decode_offset = len(req.generated_token_ids)
-            holds_back = bool(delta) and delta.endswith("\ufffd")
-
-            last_committed_text = req.generated_text
-
-            if not holds_back:
-                req.generated_text = last_committed_text + delta
-                req._token_decode_offset = len(req.generated_token_ids)
-
-            is_finished = self._check_request_finished(req, token_id)
-
-            # vLLM-style replacement character handling is primarily relevant for streaming.
-            # For offline generation (no output queue), keep the fast incremental path.
-            if req._output_queue is None:
-                if is_finished:
-                    req.mark_finished(req.finish_reason)
-
+        rows = []
+        for row in sampled_token_ids:
+            if isinstance(row, (list, tuple)):
+                # Empty rows are legal on the existing speculative remaining path.
+                frozen = tuple(row)
+                if any(type(token) is not int or token < 0 for token in frozen):
+                    raise RuntimeError(
+                        "model output requires non-negative integer token IDs"
+                    )
+                rows.append(frozen)
+            elif type(row) is int and row >= 0:
+                rows.append(row)
             else:
-                if holds_back and not is_finished:
-                    token_text = ""
-                else:
-                    if is_finished and req.finish_reason in (
-                        FinishReason.EOS_TOKEN,
-                        FinishReason.LENGTH,
-                        FinishReason.STOP_STRING,
-                    ):
-                        token_text = ""
-                    else:
-                        token_text = req.generated_text[req._text_output_offset :]
-                        if token_text:
-                            req._text_output_offset = len(req.generated_text)
-
-                    if is_finished:
-                        req.mark_finished(req.finish_reason)
-
-                output = TokenOutput(
-                    request_id=req.request_id,
-                    token_id=token_id,
-                    token_text=token_text,
-                    finished=is_finished,
-                    finish_reason=req.finish_reason if is_finished else None,
-                    generated_text=req.generated_text,
+                raise RuntimeError(
+                    "model output requires non-negative integer token IDs"
                 )
+        return tuple(rows)
+
+    def _update_requests(
+        self,
+        requests: List[InferenceRequest],
+        sampled_token_ids: list[int | list[int]],
+    ) -> None:
+        """Apply sampled tokens and publish their target-model KV boundary."""
+        sampled_token_ids = self._validate_sampled_token_ids(
+            requests, sampled_token_ids
+        )
+        for req, token_ids in zip(requests, sampled_token_ids):
+            # A chunked prefill step computes prompt tokens only;
+            # its sampled row predicts a mid-prompt position and is
+            # discarded. Advance the computed boundary to the chunk
+            # end; the request resumes prefill from there.
+            if req.chunked_prefill_pending:
                 if req.is_aborted():
                     logger.info(
-                        f"Request {req.request_id} aborted before putting token"
+                        f"Request {req.request_id} aborted by client, skipping update"
                     )
+                    if not self._async_abort_owner:
+                        _finalize_aborted_request(req, FinishReason.CANCELED)
                     continue
-                pending.append((req.output_queue.async_q, output))
+                req.num_computed_tokens = (
+                    req.num_local_cached_tokens + req.num_scheduled_tokens
+                )
+                self.scheduler.commit_computed_tokens(req, req.num_computed_tokens)
+                continue
+            # The model successfully consumed the request's current logical tokens.
+            # Commit this boundary before observing a concurrent client abort.
+            pre_output_computed_tokens = req.get_total_length()
+            self.scheduler.commit_computed_tokens(req, pre_output_computed_tokens)
 
-        post_output_computed_tokens = pre_output_computed_tokens + min(
-            num_appended_tokens,
-            num_computed_output_tokens,
-        )
-        if post_output_computed_tokens > pre_output_computed_tokens:
-            self.scheduler.commit_computed_tokens(req, post_output_computed_tokens)
+            if req.is_aborted():
+                logger.info(
+                    f"Request {req.request_id} aborted by client, skipping update"
+                )
+                if not self._async_abort_owner:
+                    _finalize_aborted_request(req, FinishReason.CANCELED)
+                continue
 
-        return pending
+            if isinstance(token_ids, (list, tuple)):
+                num_computed_output_tokens = max(len(token_ids) - 1, 0)
+            else:
+                num_computed_output_tokens = 0
+                token_ids = [token_ids]
+
+            num_appended_tokens = 0
+            for token_id in token_ids:
+                # Decode a prospective token without changing request state.
+                # Abort finalization may run while tokenizer.decode executes.
+                with req._terminal_lock:
+                    if req.is_finished() or req.is_aborted():
+                        break
+                    pending_tokens = list(
+                        req.generated_token_ids[req._token_decode_offset :]
+                    ) + [token_id]
+                delta = self.tokenizer.decode(pending_tokens)
+                holds_back = bool(delta) and delta.endswith("\ufffd")
+
+                # Token, text, finish reason, and output form one commit.
+                # A concurrent abort wins if registered before this lock;
+                # otherwise the normal final output wins.
+                with req._terminal_lock:
+                    if req.is_finished() or req.is_aborted():
+                        logger.info(
+                            "Request %s aborted before publishing token", req.request_id
+                        )
+                        break
+                    req.append_generated_token_id(token_id)
+                    num_appended_tokens += 1
+                    last_committed_text = req.generated_text
+                    if not holds_back:
+                        req.generated_text = last_committed_text + delta
+                        req._token_decode_offset = len(req.generated_token_ids)
+                    is_finished = self._check_request_finished(req, token_id)
+                    if is_finished and req.finish_reason == FinishReason.EOS_TOKEN:
+                        req.generated_text = last_committed_text
+                    # vLLM-style replacement character handling is primarily
+                    # relevant for streaming. Offline requests have no queue.
+                    if req._output_queue is None:
+                        if is_finished:
+                            req.mark_finished(req.finish_reason)
+                    else:
+                        if holds_back and not is_finished:
+                            token_text = ""
+                        else:
+                            token_text = req.generated_text[req._text_output_offset :]
+                            if token_text:
+                                req._text_output_offset = len(req.generated_text)
+
+                        output = TokenOutput(
+                            request_id=req.request_id,
+                            token_id=token_id,
+                            token_text=token_text,
+                            finished=is_finished,
+                            finish_reason=req.finish_reason if is_finished else None,
+                            generated_text=req.generated_text,
+                        )
+                        # Queue delivery and terminal state share one commit
+                        # boundary. A failed put must stop this step, not leave
+                        # a FINISHED request without its final notification.
+                        req.output_queue.sync_q.put_nowait(output)
+                        if is_finished:
+                            req.mark_finished(req.finish_reason)
+
+            post_output_computed_tokens = pre_output_computed_tokens + min(
+                num_appended_tokens,
+                num_computed_output_tokens,
+            )
+            if post_output_computed_tokens > pre_output_computed_tokens:
+                self.scheduler.commit_computed_tokens(req, post_output_computed_tokens)
+
+        self.scheduler.complete_requests(requests)
 
     def _check_request_finished(self, req: InferenceRequest, token_id: int) -> bool:
         """Check if request generation is finished."""
-        max_tokens = req.sampling_params.max_tokens
-        if max_tokens and req.get_num_generated_tokens() >= max_tokens:
-            req.finish_reason = FinishReason.LENGTH
-            return True
-
         if not req.sampling_params.ignore_eos:
             # Check EOS token - only stop if ignore_eos is False
             eos_ids = req.eos_token_ids or self.eos_token_ids
@@ -505,6 +613,11 @@ class LLMEngine:
                     req.finish_reason = FinishReason.STOP_STRING
                     return True
 
+        max_tokens = req.sampling_params.max_tokens
+        if max_tokens and req.get_num_generated_tokens() >= max_tokens:
+            req.finish_reason = FinishReason.LENGTH
+            return True
+
         return False
 
     def tokenize(self, text: str) -> List[int]:
@@ -515,8 +628,31 @@ class LLMEngine:
         """Detokenize token IDs to text."""
         return self.tokenizer.decode(token_ids)
 
-    def process(self, prompt, images, videos, audios, **kwargs) -> dict:
+    def process(
+        self,
+        prompt,
+        images,
+        videos,
+        audios,
+        *,
+        chat_messages=None,
+        chat_template_kwargs=None,
+        add_generation_prompt=True,
+        **kwargs,
+    ) -> dict:
         """Process the input prompt and media into final model inputs."""
+        encode_chat = getattr(self.processor, "encode_chat_inputs", None)
+        if (
+            chat_messages is not None
+            and not (images or videos or audios)
+            and encode_chat
+        ):
+            return encode_chat(
+                chat_messages,
+                add_generation_prompt=add_generation_prompt,
+                **(chat_template_kwargs or {}),
+                **kwargs,
+            )
         return self.processor(
             prompt, images=images, videos=videos, audios=audios, **kwargs
         )
@@ -569,9 +705,10 @@ class LLM:
         pre_transpose: bool = False,
         weight_load_mode: str = "async",
         skip_load: bool = False,
-        use_legacy_moe: bool = False,
         enable_prefix_caching: bool = True,
-        model_backend: str = "native",
+        static_cache_capacity: int = 1,
+        chunked_prefill_size: int = 0,
+        enable_mixed_batching: bool = False,
     ):
         """Initialize LLM.
 
@@ -582,6 +719,7 @@ class LLM:
             tensor_parallel_size: Number of devices for tensor parallelism.
             cache_type: Cache type ('paged' or 'static').
             max_batch_size: Maximum batch size (only for paged cache).
+            static_cache_capacity: Static KV row capacity; separate prefills and batched decode.
             max_tokens: Default maximum tokens to generate.
             num_blocks: Number of KV cache blocks (only for paged cache).
             block_size: Size of each KV cache block (only for paged cache).
@@ -609,6 +747,9 @@ class LLM:
             moe_ep_size=moe_ep_size,
             cache_type=cache_type,
             max_batch_size=max_batch_size,
+            static_cache_capacity=static_cache_capacity,
+            chunked_prefill_size=chunked_prefill_size,
+            enable_mixed_batching=enable_mixed_batching,
             max_tokens=max_tokens,
             num_blocks=num_blocks,
             block_size=block_size,
@@ -622,9 +763,7 @@ class LLM:
             pre_transpose=pre_transpose,
             weight_load_mode=weight_load_mode,
             skip_load=skip_load,
-            use_legacy_moe=use_legacy_moe,
             enable_prefix_caching=enable_prefix_caching,
-            model_backend=model_backend,
         )
         self.engine = LLMEngine(config)
         self.config = config
@@ -660,13 +799,10 @@ class LLM:
             contents = messages
             apply_chat_template = True
 
-        if sampling_params is None:
-            sampling_params = SamplingParams(max_tokens=self.config.max_tokens)
-        elif sampling_params.max_tokens is None:
-            sampling_params = sampling_params.clone()
-            sampling_params.max_tokens = self.config.max_tokens
+        sampling_params = _resolve_sampling_params(sampling_params, self.config)
 
         requests = []
+        pending_budgets = []
         for content in contents:
             request_id = f"cmpl-{uuid.uuid4().hex}"
             processed_inputs = None
@@ -687,7 +823,10 @@ class LLM:
                     mm_inputs["images"],
                     mm_inputs["videos"],
                     mm_inputs["audios"],
-                    return_tensors="pt",
+                    chat_messages=content,
+                    return_tensors=_chat_tensor_mode(
+                        self.engine.processor, has_multimodal_inputs
+                    ),
                 )
 
                 prompt_token_ids = processed_inputs.get("input_ids").flatten().tolist()
@@ -711,7 +850,21 @@ class LLM:
                 sampling_params=sampling_params,
                 eos_token_ids=self.engine.eos_token_ids,
             )
+            # Offline path enforces the same admission budget as the
+            # server: a doomed request should fail fast, not hang the
+            # generate loop. Validate the whole batch BEFORE admitting
+            # anything - a mid-batch failure after add_request would
+            # leave earlier requests queued with no caller to drain them.
+            pending_budgets.append((len(prompt_token_ids), sampling_params.max_tokens))
             requests.append(req)
+
+        # Validation and admission are separate passes: every request is
+        # budget-checked BEFORE anything is queued, so a mid-batch
+        # failure cannot leave earlier requests in the waiting queue
+        # with no caller to drain them.
+        for prompt_len, max_tokens in pending_budgets:
+            self.engine.check_request_budget(prompt_len, max_tokens)
+        for req in requests:
             self.engine.add_request(req)
 
         # Run inference until all requests are finished
@@ -799,9 +952,10 @@ class AsyncLLMEngine:
         pre_transpose: bool = False,
         skip_load: bool = False,
         weight_load_mode: str = "async",
-        use_legacy_moe: bool = False,
         enable_prefix_caching: bool = True,
-        model_backend: str = "native",
+        static_cache_capacity: int = 1,
+        chunked_prefill_size: int = 0,
+        enable_mixed_batching: bool = False,
     ):
         """Initialize AsyncLLMEngine.
 
@@ -812,6 +966,7 @@ class AsyncLLMEngine:
             tensor_parallel_size: Number of devices for tensor parallelism.
             cache_type: Cache type ('paged' or 'static').
             max_batch_size: Maximum batch size (only for paged cache).
+            static_cache_capacity: Static KV row capacity; separate prefills and batched decode.
             max_tokens: Default maximum tokens to generate.
             num_blocks: Number of KV cache blocks (only for paged cache).
             block_size: Size of each KV cache block (only for paged cache).
@@ -829,7 +984,6 @@ class AsyncLLMEngine:
             weight_load_mode: Weight loading mode across tensor-parallel workers.
         """
         config = EngineConfig(
-            model_backend=model_backend,
             model_path=model_path,
             draft_model_path=draft_model_path,
             num_draft_tokens=num_draft_tokens,
@@ -844,6 +998,9 @@ class AsyncLLMEngine:
             moe_ep_size=moe_ep_size,
             cache_type=cache_type,
             max_batch_size=max_batch_size,
+            static_cache_capacity=static_cache_capacity,
+            chunked_prefill_size=chunked_prefill_size,
+            enable_mixed_batching=enable_mixed_batching,
             max_tokens=max_tokens,
             num_blocks=num_blocks,
             block_size=block_size,
@@ -858,10 +1015,10 @@ class AsyncLLMEngine:
             pre_transpose=pre_transpose,
             skip_load=skip_load,
             weight_load_mode=weight_load_mode,
-            use_legacy_moe=use_legacy_moe,
             enable_prefix_caching=enable_prefix_caching,
         )
         self.engine = LLMEngine(config)
+        self.engine._async_abort_owner = True
         self.config = config
 
         self._running = False
@@ -869,36 +1026,106 @@ class AsyncLLMEngine:
         self._loop: Optional[asyncio.AbstractEventLoop] = None
         self._healthy = True
         self._abort_queue: Optional[janus.Queue] = None
+        self._stopped = False
+        self._stop_lock = threading.Lock()
+        self._stop_requested = False
+        self._stop_drain_complete = False
+        self._stop_drain_error: Optional[str] = None
 
     def is_healthy(self) -> bool:
         return bool(self._healthy)
 
+    @property
+    def tokenizer(self):
+        """The inner engine's tokenizer, for callers that only hold the
+        async wrapper (e.g. template introspection in the API server)."""
+        return self.engine.tokenizer
+
+    async def prompt_logprobs(self, prompt: str) -> dict:
+        """Return prompt log probabilities without blocking the event loop."""
+        return await asyncio.to_thread(self.engine.prompt_logprobs, prompt)
+
     def start(self):
         """Start the background inference loop."""
-        if self._running:
-            logger.warning("AsyncLLMEngine is already running")
-            return
+        with self._stop_lock:
+            if self._stop_requested or self._stopped:
+                raise RuntimeError(
+                    "AsyncLLMEngine cannot restart after stop or during a pending stop"
+                )
+            if self._running:
+                logger.warning("AsyncLLMEngine is already running")
+                return
+            if self._step_thread is not None:
+                raise RuntimeError(
+                    "AsyncLLMEngine cannot restart after stop or during a pending stop"
+                )
 
-        self._loop = asyncio.get_running_loop()
-        self._abort_queue = janus.Queue()
-        self._running = True
-        self._step_thread = threading.Thread(
-            target=self._step_loop, daemon=True, name="AsyncLLMEngineStepThread"
-        )
-        self._step_thread.start()
+            self._loop = asyncio.get_running_loop()
+            self._abort_queue = janus.Queue()
+            self._running = True
+            self._step_thread = threading.Thread(
+                target=self._step_loop, daemon=True, name="AsyncLLMEngineStepThread"
+            )
+            self._step_thread.start()
         logger.info("AsyncLLMEngine started")
 
     def stop(self):
         """Stop the background inference loop."""
-        if not self._running:
-            logger.warning("AsyncLLMEngine is not running")
-            return
+        with self._stop_lock:
+            if self._stopped:
+                return
+            if not self._running and self._step_thread is None:
+                # Before start there cannot be accepted requests. Closing is
+                # safe without a consumer thread and must still release native.
+                self._stop_requested = True
+                self.engine.close()
+                self._stopped = True
+                logger.info("AsyncLLMEngine stopped before start")
+                return
+            # The step thread owns scheduler resources. Keep it running until
+            # it drains requests; stop() only requests that transition.
+            self._stop_requested = True
+            step_thread = self._step_thread
 
-        self._running = False
-        if self._step_thread:
-            self._step_thread.join(timeout=5)
-        self.engine.close()
+        if step_thread:
+            if step_thread is threading.current_thread():
+                raise RuntimeError(
+                    "AsyncLLMEngine stop cannot join its own step thread; "
+                    "native engine remains owned"
+                )
+            step_thread.join(timeout=5)
+            if step_thread.is_alive():
+                raise RuntimeError(
+                    "AsyncLLMEngine step thread is still running; native engine "
+                    "remains owned and stop() may be retried"
+                )
+        with self._stop_lock:
+            if self._stopped:
+                return
+            if not self._stop_drain_complete:
+                raise RuntimeError(
+                    "AsyncLLMEngine shutdown drain did not complete; native engine "
+                    f"remains owned: {self._stop_drain_error or 'step thread exited early'}"
+                )
+            self.engine.close()
+            self._step_thread = None
+            self._stopped = True
         logger.info("AsyncLLMEngine stopped")
+
+    def _submit_request(self, request: InferenceRequest) -> None:
+        """Linearize queue submission with stop, including tokenizer races."""
+        with self._stop_lock:
+            if (
+                not self._running
+                or self._step_thread is None
+                or self._stop_requested
+                or self._stopped
+                or not self._healthy
+            ):
+                raise RuntimeError(
+                    "AsyncLLMEngine is not running or stopping; request not submitted"
+                )
+            self.engine.add_request(request)
 
     def add_aborted_req(
         self,
@@ -909,8 +1136,22 @@ class AsyncLLMEngine:
 
         The step thread processes this in _drain_abort_queue() before each schedule().
         """
-        if self._abort_queue is not None:
-            self._abort_queue.sync_q.put((req, reason))
+        with self._stop_lock:
+            if self._abort_queue is None:
+                return
+            with req._terminal_lock:
+                if req.is_finished() or getattr(req, "_abort_enqueued", False):
+                    return
+                if not self._healthy:
+                    # No consumer remains after failure. Notification does not
+                    # retire any scheduler/native resource owned by this request.
+                    _finalize_aborted_request(req, FinishReason.ERROR)
+                    return
+                # close() may have set _aborted already. Only a successful queue
+                # insertion owns the terminal reason; the first insertion wins.
+                req.abort()
+                self._abort_queue.sync_q.put_nowait((req, reason))
+                req._abort_enqueued = True
 
     def _drain_abort_queue(self):
         """Process all pending abort requests before each schedule() call.
@@ -928,67 +1169,83 @@ class AsyncLLMEngine:
             except Exception:
                 break
 
-            if req.is_finished():
-                continue
-
-            if reason == FinishReason.CANCELED:
-                req.mark_canceled()
-            elif reason == FinishReason.TIMEOUT:
-                req.mark_timeout()
-            else:
-                req.mark_failed(reason)
-
-            # Put a final token to unblock stream_request.
-            # If Starlette already cancelled _stream_chat, aclose() may have closed
-            # the queue; put_nowait will raise and we silently ignore it.
-            if req._output_queue is not None:
-                final = TokenOutput(
-                    request_id=req.request_id,
-                    token_id=-1,
-                    token_text="",
-                    finished=True,
-                    finish_reason=req.finish_reason,
-                    generated_text=req.generated_text,
-                )
-                try:
-                    req.output_queue.sync_q.put_nowait(final)
-                except Exception:
-                    pass
+            _finalize_aborted_request(req, reason)
 
     def _step_loop(self):
         """Background loop that runs inference steps."""
         while self._running:
             try:
                 self._drain_abort_queue()
-                did_work, pending = self.engine.step()
+                if self._stop_requested:
+                    self.engine.scheduler.shutdown_drain(
+                        lambda req: _finalize_aborted_request(
+                            req, FinishReason.CANCELED
+                        )
+                    )
+                    self._stop_drain_complete = True
+                    self._running = False
+                    break
+                did_work = self.engine.step()
                 if not did_work:
                     time.sleep(0.003)
-                elif pending:
-                    self._loop.call_soon_threadsafe(self._batch_put, pending)
-            except OverflowError as e:
-                # Bad sample ids must not permanently kill the step loop under CB.
-                logger.error(
-                    "Recoverable step-loop OverflowError (continuing): %s",
-                    e,
-                    exc_info=True,
-                )
-                time.sleep(0.01)
             except Exception as e:
-                logger.error(f"Error in step loop: {e}", exc_info=True)
-                self._healthy = False
-                self._running = False
-                break
+                notification_errors = []
+                with self._stop_lock:
+                    self._healthy = False
+                    self._running = False
+                    if self._stop_drain_error is None:
+                        self._stop_drain_error = repr(e)
+                    seen = set()
 
-    @staticmethod
-    def _batch_put(pending):
-        for async_q, output in pending:
-            try:
-                async_q.put_nowait(output)
-            except Exception as e:
-                logger.warning(
-                    f"Failed to put token for request {output.request_id}: {e}. "
-                    f"Likely due to client disconnecting or request cancelation."
-                )
+                    def notify(req, reason=FinishReason.ERROR):
+                        if id(req) in seen:
+                            return
+                        seen.add(id(req))
+                        try:
+                            _finalize_aborted_request(
+                                req, reason, notification_errors=notification_errors
+                            )
+                        except Exception as notification_error:
+                            if len(notification_errors) < 4:
+                                notification_errors.append(
+                                    (req.request_id, notification_error)
+                                )
+
+                    # An abort accepted before failure owns its reason. Hold
+                    # stop -> terminal locks so late aborts cannot race this.
+                    try:
+                        if self._abort_queue is not None:
+                            while True:
+                                try:
+                                    req, reason = self._abort_queue.sync_q.get_nowait()
+                                except queue.Empty:
+                                    break
+                                notify(req, reason)
+                    except Exception as notification_error:
+                        if len(notification_errors) < 4:
+                            notification_errors.append(
+                                ("abort queue", notification_error)
+                            )
+                    try:
+                        self.engine.scheduler.notify_failed_requests(notify)
+                    except Exception as notification_error:
+                        if len(notification_errors) < 4:
+                            notification_errors.append(
+                                ("scheduler enumeration", notification_error)
+                            )
+                    # Unknown native completion remains owned: no drain, retry,
+                    # cache retirement, close, or successful-drain declaration.
+                try:
+                    logger.error(
+                        "Error in step loop: %s; notification errors (first four): %s",
+                        e,
+                        notification_errors,
+                        exc_info=True,
+                    )
+                except Exception:
+                    # Logging cannot undo the fault latch or request notifications.
+                    pass
+                break
 
     def add_request(
         self,
@@ -1035,6 +1292,20 @@ class AsyncLLMEngine:
         Returns:
             The created InferenceRequest object.
         """
+        # Reject the common pre-start/stopping case before constructing an
+        # output queue. _submit_request repeats this under the same lock after
+        # tokenization, closing a concurrent stop race.
+        with self._stop_lock:
+            if (
+                not self._running
+                or self._step_thread is None
+                or self._stop_requested
+                or self._stopped
+                or not self._healthy
+            ):
+                raise RuntimeError(
+                    "AsyncLLMEngine is not running or stopping; request not submitted"
+                )
         if request_id is None:
             request_id = f"cmpl-{uuid.uuid4().hex}"
 
@@ -1058,7 +1329,7 @@ class AsyncLLMEngine:
             prompt = self.engine.apply_chat_template(
                 messages,
                 add_generation_prompt=add_generation_prompt,
-                chat_template_kwargs=chat_template_kwargs or {},
+                chat_template_kwargs=chat_template_kwargs,
             )
 
             mm_inputs = resolve_multimodal_inputs(messages)
@@ -1071,7 +1342,12 @@ class AsyncLLMEngine:
                 mm_inputs["images"],
                 mm_inputs["videos"],
                 mm_inputs["audios"],
-                return_tensors="pt",
+                chat_messages=messages,
+                chat_template_kwargs=chat_template_kwargs,
+                add_generation_prompt=add_generation_prompt,
+                return_tensors=_chat_tensor_mode(
+                    self.engine.processor, has_multimodal_inputs
+                ),
             )
 
             prompt_token_ids = processed_inputs.get("input_ids").flatten().tolist()
@@ -1082,11 +1358,18 @@ class AsyncLLMEngine:
                 audio_ids=mm_inputs["audio_urls"],
             )
 
-        if sampling_params is None:
-            sampling_params = SamplingParams(max_tokens=self.config.max_tokens)
-        elif sampling_params.max_tokens is None:
-            sampling_params = sampling_params.clone()
-            sampling_params.max_tokens = self.config.max_tokens
+        sampling_params = _resolve_sampling_params(sampling_params, self.config)
+
+        # Reject early what the scheduler can never admit: with the paged
+        # cache there is no preemption, so a request whose worst case
+        # (prompt + max_tokens) exceeds the pool or the model context would
+        # either hang in the waiting queue forever or exhaust the cache
+        # mid-decode and take the engine down. vLLM-style client error: the
+        # server layer maps ValueError to HTTP 400. The budget lives on the
+        # inner engine (composition, not inheritance): read self.engine.
+        self.engine.check_request_budget(
+            len(prompt_token_ids), sampling_params.max_tokens
+        )
 
         request = InferenceRequest(
             request_id=request_id,
@@ -1107,7 +1390,13 @@ class AsyncLLMEngine:
         # Initialize output queue for streaming
         _ = request.output_queue
 
-        self.engine.add_request(request)
+        try:
+            self._submit_request(request)
+        except BaseException:
+            # A stop that wins during tokenization must not leave this newly
+            # constructed, never-submitted janus queue alive.
+            request.output_queue.close()
+            raise
         return request
 
     def add_chat_request(
@@ -1138,7 +1427,7 @@ class AsyncLLMEngine:
             sampling_params=sampling_params,
             request_id=request_id,
             request_data=request_data,
-            chat_template_kwargs=kwargs.get("chat_template_kwargs") or {},
+            chat_template_kwargs=kwargs.get("chat_template_kwargs"),
         )
 
     async def stream_request(
@@ -1159,14 +1448,21 @@ class AsyncLLMEngine:
         import asyncio
 
         start = time.time()
+        timeout_submitted = False
+        exit_reason = FinishReason.CANCELED
         try:
             while True:
                 try:
-                    if request_timeout and time.time() - start > float(request_timeout):
+                    if (
+                        request_timeout
+                        and not timeout_submitted
+                        and time.time() - start > float(request_timeout)
+                    ):
                         logger.warning(
                             f"Request {request.request_id} exceeded request timeout of {request_timeout} seconds"
                         )
                         self.add_aborted_req(request, FinishReason.TIMEOUT)
+                        timeout_submitted = True
 
                     token_output = await asyncio.wait_for(
                         request.output_queue.async_q.get(), timeout=timeout
@@ -1182,31 +1478,55 @@ class AsyncLLMEngine:
                     logger.warning(
                         f"Timeout while waiting for token from request {request.request_id}"
                     )
+                    if (
+                        request_timeout
+                        and not timeout_submitted
+                        and time.time() - start > float(request_timeout)
+                    ):
+                        self.add_aborted_req(request, FinishReason.TIMEOUT)
+                        timeout_submitted = True
+                    if not self._healthy or not self._running:
+                        # The step thread may have committed a final item to
+                        # Janus immediately before this timed get was canceled.
+                        # Consume that item directly before treating its exit
+                        # as a missing finalization; close() would discard it.
+                        try:
+                            pending = request.output_queue.async_q.get_nowait()
+                        except asyncio.QueueEmpty:
+                            _finalize_aborted_request(
+                                request,
+                                FinishReason.TIMEOUT
+                                if timeout_submitted
+                                else FinishReason.ERROR,
+                            )
+                            raise RuntimeError(
+                                "abort finalization unavailable: step thread stopped"
+                            )
+                        request.output_queue.async_q.task_done()
+                        yield pending
+                        if pending.finished:
+                            break
+                        continue
                     if request.is_aborted():
-                        while not request.output_queue.async_q.empty():
-                            try:
-                                token_output = request.output_queue.async_q.get_nowait()
-                                request.output_queue.async_q.task_done()
-                                yield token_output
-                            except asyncio.QueueEmpty:
-                                break
-
-                        yield TokenOutput(
-                            request_id=request.request_id,
-                            token_id=-1,
-                            token_text="",
-                            finished=True,
-                            finish_reason=request.finish_reason,
-                            generated_text=request.generated_text,
-                        )
-                        break
+                        # The step thread still owns the terminal reason and
+                        # final output. It may be inside a long native forward;
+                        # do not invent a final token with finish_reason=None.
+                        continue
                     continue
                 except Exception as e:
                     logger.error(
                         f"Error while streaming request {request.request_id}: {e}"
                     )
-                    break
+                    raise
+        except (GeneratorExit, asyncio.CancelledError):
+            raise
+        except BaseException:
+            exit_reason = FinishReason.ERROR
+            raise
         finally:
             # Unified cleanup point: runs whether the loop exits normally,
             # via exception, or via aclose() (GeneratorExit from Starlette).
+            # A direct API iterator has no HTTP wrapper to submit its abort.
+            if not request.is_finished() and not timeout_submitted:
+                self.add_aborted_req(request, exit_reason)
             await request.close()

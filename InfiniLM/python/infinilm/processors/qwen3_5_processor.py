@@ -1,17 +1,15 @@
 import json
 import os
 
-from transformers import AutoTokenizer
+from transformers import AutoProcessor, AutoTokenizer
 from typing_extensions import override
 
 from ..llm.scheduler import SchedulerOutput
 from ..llm.static_scheduler import StaticSchedulerOutput
 from .basic_llm_processor import BasicLLMProcessor
-from .processor import register_processor
+from .recurrent_inputs import append_recurrent_state_inputs
 
 
-@register_processor("qwen3_5_moe")
-@register_processor("qwen3_5")
 class Qwen35Processor(BasicLLMProcessor):
     def __init__(self, model_dir_path: str):
         self.pixel_values_dtype = None
@@ -35,8 +33,6 @@ class Qwen35Processor(BasicLLMProcessor):
         else:
             self.spatial_merge_size = 2
         try:
-            from transformers import AutoProcessor
-
             self.processor = AutoProcessor.from_pretrained(
                 model_dir_path, trust_remote_code=True
             )
@@ -137,16 +133,7 @@ class Qwen35Processor(BasicLLMProcessor):
     ):
         normalized_conversation = []
         for message in conversation:
-            content = message.get("content") if isinstance(message, dict) else None
-            if content is None:
-                # Preserve tool_calls / name / etc.; chat template tolerates empty content.
-                if isinstance(message, dict):
-                    fixed = dict(message)
-                    fixed["content"] = ""
-                    normalized_conversation.append(fixed)
-                else:
-                    normalized_conversation.append(message)
-                continue
+            content = message["content"]
             if not isinstance(content, list):
                 normalized_conversation.append(message)
                 continue
@@ -167,10 +154,13 @@ class Qwen35Processor(BasicLLMProcessor):
                         f"Unsupported Qwen3.5 content type: {item_type}"
                     )
 
-            fixed = dict(message) if isinstance(message, dict) else {}
-            fixed["role"] = message.get("role", "user") if isinstance(message, dict) else "user"
-            fixed["content"] = normalized_content
-            normalized_conversation.append(fixed)
+            normalized_conversation.append(
+                {
+                    **message,
+                    "role": message.get("role", "user"),
+                    "content": normalized_content,
+                }
+            )
 
         template_owner = (
             self.processor if self.processor is not None else self.tokenizer
@@ -207,28 +197,7 @@ class Qwen35Processor(BasicLLMProcessor):
                 "scheduler_output must be an instance of SchedulerOutput or StaticSchedulerOutput"
             )
 
-        init_indices = []
-        final_indices = []
-        rows = getattr(scheduler_output, "rows", None)
-        for row_idx, req in enumerate(scheduler_output.scheduled_requests):
-            if req.mamba_cache_index is None:
-                raise RuntimeError(
-                    f"Request {req.request_id} has no assigned mamba cache index"
-                )
-            is_prefill = rows[row_idx].is_prefill_row if rows else scheduler_output.is_prefill
-            # Continuing prefill consumes the state written by the prior chunk.
-            start = (getattr(req, "chunk_prefill_offset", 0) or req.num_local_cached_tokens)
-            init_indices.append(0 if is_prefill and start == 0 else req.mamba_cache_index)
-            final_indices.append(req.mamba_cache_index)
-
-        import infinicore
-
-        model_inputs["mamba_init_state_indices"] = infinicore.from_list(
-            init_indices, dtype=infinicore.int32
-        )
-        model_inputs["mamba_final_state_indices"] = infinicore.from_list(
-            final_indices, dtype=infinicore.int32
-        )
+        append_recurrent_state_inputs(model_inputs, scheduler_output)
         return model_inputs
 
     def _request_uses_mrope(self, req) -> bool:
@@ -404,29 +373,20 @@ class Qwen35Processor(BasicLLMProcessor):
         req.mrope_position_delta = self._compute_mrope_delta(req)
 
     def _append_qwen35_position_ids(self, model_inputs: dict, scheduler_output) -> None:
-        import infinicore
         import torch
 
+        from .. import _core as infinicore
+
         position_chunks = []
-        rows = getattr(scheduler_output, "rows", None)
-        # The v1 scheduler can split a prompt or mix decode and prefill rows.
-        # Position columns must match the exact token slice packed by the base
-        # processor, rather than the entire remaining request prompt.
-        scheduled = (
-            [(row.request, row.is_prefill_row, row.num_scheduled_tokens) for row in rows]
-            if rows else
-            [(req, scheduler_output.is_prefill, None)
-             for req in scheduler_output.scheduled_requests]
-        )
-        for req, is_prefill, budget in scheduled:
-            if is_prefill:
+        for req in scheduler_output.scheduled_requests:
+            if scheduler_output.is_prefill:
                 self._update_request_mrope_delta(req)
                 num_cached = req.num_local_cached_tokens
-                if budget is not None:
-                    num_cached = getattr(req, "chunk_prefill_offset", 0) or num_cached
-                    compute_len = min(budget, len(req.get_prefill_tokens()) - num_cached)
-                else:
-                    compute_len = len(req.get_input_tokens()) - num_cached
+                compute_len = (
+                    req.num_scheduled_tokens
+                    if req.num_scheduled_tokens is not None
+                    else len(req.get_input_tokens()) - num_cached
+                )
                 position_chunks.append(
                     self._build_mrope_position_ids(req, num_cached, compute_len)
                 )
@@ -443,28 +403,14 @@ class Qwen35Processor(BasicLLMProcessor):
     def _append_qwen35_mm_inputs(
         self, model_inputs: dict, scheduler_output: SchedulerOutput
     ) -> None:
-        import infinicore
         import torch
+
+        from .. import _core as infinicore
 
         pixel_values = []
         image_grid_thw = []
         image_bound = []
         image_req_ids = []
-
-        def as_grid_list(grid_thw):
-            if isinstance(grid_thw, list):
-                return [
-                    g if isinstance(g, torch.Tensor) else torch.as_tensor(g)
-                    for g in grid_thw
-                ]
-            grid_tensor = (
-                grid_thw
-                if isinstance(grid_thw, torch.Tensor)
-                else torch.as_tensor(grid_thw)
-            )
-            if grid_tensor.ndim == 1:
-                return [grid_tensor]
-            return [grid_tensor[i] for i in range(grid_tensor.shape[0])]
 
         def split_pixel_values(pixel_value, grids):
             if isinstance(pixel_value, list):
@@ -498,7 +444,7 @@ class Qwen35Processor(BasicLLMProcessor):
                     "Qwen3.5 image input requires image_grid_thw and image_bound"
                 )
 
-            grids = as_grid_list(grid_thw)
+            grids = self._as_grid_list(grid_thw)
             pixels = split_pixel_values(processed_inputs["pixel_values"], grids)
             bounds = (
                 bounds if isinstance(bounds, torch.Tensor) else torch.as_tensor(bounds)

@@ -14,7 +14,6 @@ std::shared_ptr<infinilm::config::ModelConfig> ConfigFactory::createConfig(const
     if (it == config_map.end()) {
         throw std::invalid_argument("infinilm::config::ConfigFactory::createConfig: Unsupported model config type: " + model_type);
     }
-
     it->second(model_config);
     return model_config;
 }

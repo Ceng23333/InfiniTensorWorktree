@@ -12,7 +12,7 @@ template <>
 struct DeviceEnabled<Device::Type::kQy> : std::true_type {};
 
 template <>
-MemorySpace GetMemorySpace<Device::Type::kQy>(const void* ptr) {
+MemorySpace GetMemorySpace<Device::Type::kQy>(const void *ptr) {
   if (!ptr) {
     return MemorySpace::kHost;
   }

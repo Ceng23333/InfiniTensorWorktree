@@ -39,6 +39,7 @@ option(WITH_MARS "Enable Mars backend" OFF)
 option(WITH_CAMBRICON "Enable Cambricon backend" OFF)
 option(WITH_MOORE "Enable Moore backend" OFF)
 option(WITH_ASCEND "Enable Ascend backend" OFF)
+option(WITH_KUNLUN "Enable Kunlun XPU backend" OFF)
 option(WITH_QY "Enable Denglin QY GPU backend" OFF)
 
 option(AUTO_DETECT_DEVICES "Automatically detect available devices" OFF)
@@ -122,24 +123,9 @@ if(AUTO_DETECT_DEVICES)
         message(STATUS "Auto-detected Ascend environment.")
     endif()
 
-    set(_qy_root_detect "")
-    foreach(_qy_env QY_ROOT QY_HOME QY_PATH)
-        if(NOT _qy_root_detect AND DEFINED ENV{${_qy_env}} AND
-           NOT "$ENV{${_qy_env}}" STREQUAL "")
-            set(_qy_root_detect "$ENV{${_qy_env}}")
-        endif()
-    endforeach()
-    if(NOT _qy_root_detect AND EXISTS "/usr/local/denglin/sdk/bin/dlcc")
-        set(_qy_root_detect "/usr/local/denglin")
-    endif()
-    if(_qy_root_detect AND EXISTS "${_qy_root_detect}/sdk/bin/dlcc")
-        set(WITH_QY ON)
-        message(STATUS "Auto-detected Denglin QY environment from ${_qy_root_detect}.")
-    endif()
-
     if(WITH_NVIDIA)
         set(_non_nvidia_gpu_detected FALSE)
-        foreach(_gpu_backend WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_CAMBRICON WITH_MOORE WITH_ASCEND WITH_QY)
+        foreach(_gpu_backend WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_CAMBRICON WITH_MOORE WITH_ASCEND WITH_KUNLUN WITH_QY)
             if(${_gpu_backend})
                 set(_non_nvidia_gpu_detected TRUE)
             endif()
@@ -156,7 +142,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 # Only one CUDA-like GPU backend can be enabled at a time.
 set(_gpu_backend_count 0)
-foreach(_gpu_backend WITH_NVIDIA WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_MOORE WITH_CAMBRICON WITH_ASCEND WITH_QY)
+foreach(_gpu_backend WITH_NVIDIA WITH_ILUVATAR WITH_HYGON WITH_THEAD WITH_METAX WITH_MARS WITH_MOORE WITH_CAMBRICON WITH_ASCEND WITH_KUNLUN WITH_QY)
     if(${_gpu_backend})
         math(EXPR _gpu_backend_count "${_gpu_backend_count} + 1")
     endif()
@@ -364,9 +350,49 @@ if(WITH_ASCEND)
     message(STATUS "Using Ascend from `${ASCEND_HOME}`.")
 endif()
 
+if(WITH_KUNLUN)
+    add_compile_definitions(WITH_KUNLUN=1)
+    if(NOT DEFINED KUNLUN_HOME)
+        if(DEFINED ENV{KUNLUN_HOME} AND NOT "$ENV{KUNLUN_HOME}" STREQUAL "")
+            set(KUNLUN_HOME "$ENV{KUNLUN_HOME}" CACHE PATH "Kunlun XPU SDK root")
+        else()
+            # /usr/local/xpu is the XRE runtime only on standard installs and
+            # carries no XTDK device compiler; probe the torch_xmlir package
+            # (full SDK root: xre/ + xtdk/) through the interpreter instead.
+            find_package(Python3 COMPONENTS Interpreter QUIET)
+            if(Python3_EXECUTABLE)
+                execute_process(
+                    COMMAND ${Python3_EXECUTABLE} -c
+                            "import os,torch_xmlir;print(os.path.dirname(torch_xmlir.__file__))"
+                    OUTPUT_VARIABLE _kln_xmlir
+                    OUTPUT_STRIP_TRAILING_WHITESPACE
+                    ERROR_QUIET RESULT_VARIABLE _kln_rc)
+                if(_kln_rc EQUAL 0 AND EXISTS "${_kln_xmlir}/xtdk/bin/clang++")
+                    set(KUNLUN_HOME "${_kln_xmlir}" CACHE PATH "Kunlun XPU SDK root")
+                endif()
+            endif()
+            if(NOT DEFINED KUNLUN_HOME)
+                set(KUNLUN_HOME "/usr/local/xpu" CACHE PATH "Kunlun XPU SDK root")
+            endif()
+        endif()
+    endif()
+    # The SDK root must contain an XRE runtime tree: either directly
+    # (`<root>/include/xpu/runtime.h`, `<root>/so/libxpurt.so` as in
+    # `/usr/local/xpu`) or under an `xre/` subdirectory (as in a
+    # `torch_xmlir` package root).
+    if(NOT EXISTS "${KUNLUN_HOME}/include/xpu/runtime.h" AND EXISTS "${KUNLUN_HOME}/xre/include/xpu/runtime.h")
+        set(KUNLUN_XRE_ROOT "${KUNLUN_HOME}/xre")
+    else()
+        set(KUNLUN_XRE_ROOT "${KUNLUN_HOME}")
+    endif()
+    if(NOT EXISTS "${KUNLUN_XRE_ROOT}/include/xpu/runtime.h")
+        message(FATAL_ERROR "WITH_KUNLUN is ON but XRE runtime headers were not found under `${KUNLUN_XRE_ROOT}`. Set KUNLUN_HOME to the Kunlun XPU SDK root.")
+    endif()
+    message(STATUS "Using Kunlun XRE from `${KUNLUN_XRE_ROOT}`.")
+endif()
+
 if(WITH_QY)
     add_compile_definitions(WITH_QY=1)
-
     set(QY_ROOT "")
     foreach(_qy_env QY_ROOT QY_HOME QY_PATH)
         if(NOT QY_ROOT AND DEFINED ENV{${_qy_env}} AND NOT "$ENV{${_qy_env}}" STREQUAL "")
@@ -376,27 +402,21 @@ if(WITH_QY)
     if(NOT QY_ROOT AND EXISTS "/usr/local/denglin/sdk/bin/dlcc")
         set(QY_ROOT "/usr/local/denglin")
     endif()
+    if(NOT QY_ROOT AND EXISTS "/usr/local/dlgpu/sdk/bin/dlcc")
+        set(QY_ROOT "/usr/local/dlgpu")
+    endif()
     if(NOT QY_ROOT OR NOT EXISTS "${QY_ROOT}/sdk/bin/dlcc")
-        message(FATAL_ERROR
-            "`WITH_QY` is `ON` but Denglin QY SDK was not found. "
-            "Set `QY_ROOT` (expected `${QY_ROOT}/sdk/bin/dlcc`).")
+        message(FATAL_ERROR "WITH_QY is ON but Denglin QY SDK was not found. Set QY_ROOT.")
     endif()
     set(QY_ROOT "${QY_ROOT}" CACHE PATH "Denglin QY SDK root" FORCE)
     set(QY_SDK "${QY_ROOT}/sdk")
-
-    # InfiniRT QY is header-only against the Denglin CUDA-compatible runtime.
-    # Link `curt` directly (MetaX-style) rather than requiring CMake CUDA + nvcc.
     include_directories("${QY_SDK}/include")
     link_directories("${QY_SDK}/lib")
     find_library(QY_CURT_LIB NAMES curt HINTS "${QY_SDK}/lib" REQUIRED)
-    set(ENV{QY_ROOT} "${QY_ROOT}")
-    set(ENV{CUDA_HOME} "${QY_SDK}")
-    set(ENV{CUDA_PATH} "${QY_SDK}")
-    message(STATUS "QY: SDK ${QY_SDK}, runtime ${QY_CURT_LIB}")
 endif()
 
 # If all other platforms are not enabled, CPU is enabled by default.
-if(NOT WITH_NVIDIA AND NOT WITH_ILUVATAR AND NOT WITH_HYGON AND NOT WITH_THEAD AND NOT WITH_METAX AND NOT WITH_MARS AND NOT WITH_MOORE AND NOT WITH_CAMBRICON AND NOT WITH_ASCEND AND NOT WITH_QY)
+if(NOT WITH_NVIDIA AND NOT WITH_ILUVATAR AND NOT WITH_HYGON AND NOT WITH_THEAD AND NOT WITH_METAX AND NOT WITH_MARS AND NOT WITH_MOORE AND NOT WITH_CAMBRICON AND NOT WITH_ASCEND AND NOT WITH_KUNLUN)
     set(WITH_CPU ON)
     add_compile_definitions(WITH_CPU=1)
 endif()
@@ -432,6 +452,9 @@ endif()
 if(WITH_ASCEND)
     list(APPEND INFINI_RT_PUBLIC_HEADER_DEVICES ascend)
 endif()
+if(WITH_KUNLUN)
+    list(APPEND INFINI_RT_PUBLIC_HEADER_DEVICES kunlun)
+endif()
 if(WITH_QY)
     list(APPEND INFINI_RT_PUBLIC_HEADER_DEVICES qy)
 endif()
@@ -458,7 +481,7 @@ if(WITH_NVIDIA OR WITH_ILUVATAR OR WITH_HYGON OR WITH_THEAD)
 endif()
 
 set(INFINI_RT_PACKAGE_VENDOR_BACKEND "")
-foreach(_backend METAX MARS MOORE CAMBRICON ASCEND QY)
+foreach(_backend METAX MARS MOORE CAMBRICON ASCEND KUNLUN QY)
     if(WITH_${_backend})
         set(INFINI_RT_PACKAGE_VENDOR_BACKEND "${_backend}")
     endif()

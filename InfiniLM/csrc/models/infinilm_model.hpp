@@ -1,17 +1,25 @@
 #pragma once
+#include <unordered_set>
 
 #include "../backends/attention_backends.hpp"
 #include "../cache/cache.hpp"
 #include "../config/model_config.hpp"
-#include "infinicore/nn/module.hpp"
-#include "infinicore/tensor.hpp"
+#include "../layers/quantization/w4_model_plan.hpp"
+#include "../weights/weights.hpp"
+#include "runtime/tensor.hpp"
 
-#include <algorithm>
 #include <optional>
 #include <vector>
 
 namespace infinilm {
-class InfinilmModel : public infinicore::nn::Module {
+namespace engine::distributed {
+struct RankInfo;
+}
+namespace global_state {
+struct ForwardContext;
+}
+
+class InfinilmModel : public infinilm::weights::ModelWeights {
 public:
     struct Config {
         std::string model_type;
@@ -19,69 +27,65 @@ public:
     };
 
     struct Input {
-        /// Token IDs tensor of shape `[batch, seq_len]`.
-        std::optional<infinicore::Tensor> input_ids;
+        /// Token IDs: static `[batch, seq_len]`; paged packed `[1, token_count]`.
+        std::optional<infinilm::runtime::Tensor> input_ids;
         /// Position IDs tensor of shape `[batch, seq_len]` or `[seq_len]`.
-        std::optional<infinicore::Tensor> position_ids;
+        std::optional<infinilm::runtime::Tensor> position_ids;
         /// Past Lengths of cached sequence for each request, of shape `[num_requests]`.
-        std::optional<infinicore::Tensor> past_sequence_lengths;
+        std::optional<infinilm::runtime::Tensor> past_sequence_lengths;
         /// ToTal Lengths for each request sequence, of shape `[num_requests]`.
-        std::optional<infinicore::Tensor> total_sequence_lengths;
+        std::optional<infinilm::runtime::Tensor> total_sequence_lengths;
         /// Offsets of each request in a continous-batched sequence, of shape `[num_requests + 1]`.
-        std::optional<infinicore::Tensor> input_offsets;
+        std::optional<infinilm::runtime::Tensor> input_offsets;
         /// Cumulative total sequence lengths for each request, of shape `[num_requests + 1]`.
-        std::optional<infinicore::Tensor> cu_seqlens;
+        std::optional<infinilm::runtime::Tensor> cu_seqlens;
         /// Block ids for each request `[batch, max_block_table_length]`. Used for paged cache.
-        std::optional<infinicore::Tensor> block_tables;
+        std::optional<infinilm::runtime::Tensor> block_tables;
         /// Slot ids for each token `[seq]`. Used for paged cache.
-        std::optional<infinicore::Tensor> slot_mapping;
+        std::optional<infinilm::runtime::Tensor> slot_mapping;
         /// Mamba state cache indices read at the start of each request forward, of shape `[num_requests]`.
-        std::optional<infinicore::Tensor> mamba_init_state_indices;
+        std::optional<infinilm::runtime::Tensor> mamba_init_state_indices;
         /// Mamba state cache indices written with the final state of each request forward, of shape `[num_requests]`.
-        std::optional<infinicore::Tensor> mamba_final_state_indices;
+        std::optional<infinilm::runtime::Tensor> mamba_final_state_indices;
         /// Image pixel values for multi-modal models.
         /// Vector of tensors. Shape is model-specific (e.g. LLaVA: [batch, 3, H, W], MiniCPM-V: [n_patch, 3, filter_H, H * W / filter_H]).
-        std::optional<std::vector<infinicore::Tensor>> pixel_values;
+        std::optional<std::vector<infinilm::runtime::Tensor>> pixel_values;
         /// Image placeholder bounds for MiniCPM-V style replacement.
         /// Vector of tensors shape: [n_patch, 2].
-        std::optional<std::vector<infinicore::Tensor>> image_bound;
+        std::optional<std::vector<infinilm::runtime::Tensor>> image_bound;
         /// Target patch sizes for each image (MiniCPM-V).
         /// Vector of tensors shape: [n_path, 2] if pre-flattened.
-        std::optional<std::vector<infinicore::Tensor>> tgt_sizes;
+        std::optional<std::vector<infinilm::runtime::Tensor>> tgt_sizes;
         /// Qwen-style image grids. Vector of tensors shape: [3] with temporal, height, width.
-        std::optional<std::vector<infinicore::Tensor>> image_grid_thw;
+        std::optional<std::vector<infinilm::runtime::Tensor>> image_grid_thw;
         /// req_id for each pixel_values among a batch.
         std::optional<std::vector<size_t>> image_req_ids;
         /// Flattened [start, end) visual token ranges in the packed language sequence.
         std::optional<std::vector<size_t>> visual_token_ranges;
         /// Target model hidden states consumed by draft/MTP models.
-        std::optional<infinicore::Tensor> target_hidden_states;
+        std::optional<infinilm::runtime::Tensor> target_hidden_states;
         /// Preserve logits for every packed position for speculative/MTP callers.
         bool sample_all_positions{false};
-        /// Per-request final-chunk flags. Empty means all rows are final (lm_head + sampling).
-        std::vector<bool> is_final_prefill_chunk;
+        size_t logical_kv_upper_bound{0};
+        bool diffusion_preview{false};
+        bool diffusion_expert_budget{false};
     };
-
-    static bool any_final_prefill_chunk(const std::vector<bool> &flags) {
-        return flags.empty()
-               || std::any_of(flags.begin(), flags.end(), [](bool v) { return v; });
-    }
-
-    static bool has_nonfinal_prefill_chunk(const std::vector<bool> &flags) {
-        return !flags.empty()
-               && std::any_of(flags.begin(), flags.end(), [](bool v) { return !v; });
-    }
 
     struct Output {
         /// Logits.
-        infinicore::Tensor logits;
+        infinilm::runtime::Tensor logits;
         /// Optional final hidden states, used by MTP/Eagle draft models.
-        infinicore::Tensor hidden_states;
+        infinilm::runtime::Tensor hidden_states;
     };
 
     virtual ~InfinilmModel() = default;
-    virtual Output forward(const Input &input) const = 0;
-    virtual void reset_cache(const cache::CacheConfig *cache_config);
+    virtual Output forward(const Input &input,
+                           global_state::ForwardContext &forward_context) const
+        = 0;
+    virtual void reset_cache(const cache::CacheConfig *cache_config,
+                             global_state::ForwardContext &forward_context,
+                             backends::AttentionBackend attention_backend,
+                             const engine::distributed::RankInfo &rank);
     virtual const cache::CacheConfig *get_cache_config() const {
         return cache_config_.get();
     }
@@ -89,57 +93,30 @@ public:
         return model_config_;
     }
 
-    /// Native piecewise CUDAGraph prefill. Default: unsupported.
-    virtual bool supports_native_piecewise_prefill() const { return false; }
-    virtual size_t native_piecewise_num_layers() const { return 0; }
-    virtual void native_piecewise_embed(const Input &input,
-                                        infinicore::Tensor &hidden_states) const;
-    virtual void native_piecewise_pre_attn_layer(size_t layer_idx,
-                                                 const Input &input,
-                                                 infinicore::Tensor &hidden_states,
-                                                 infinicore::Tensor &residual) const;
-    virtual void native_piecewise_pre_attn_qkv_layer(size_t layer_idx,
-                                                     const Input &input,
-                                                     infinicore::Tensor &hidden_states,
-                                                     infinicore::Tensor &residual) const;
-    virtual void native_piecewise_pre_attn_rope_layer(size_t layer_idx,
-                                                      const Input &input) const;
-    virtual void native_piecewise_eager_attn_layer(size_t layer_idx,
-                                                   const Input &input) const;
-    virtual void native_piecewise_post_attn_layer(size_t layer_idx,
-                                                  const Input &input,
-                                                  infinicore::Tensor &hidden_states,
-                                                  infinicore::Tensor &residual) const;
-    virtual void native_piecewise_post_attn_cg_layer(size_t layer_idx,
-                                                     const Input &input,
-                                                     infinicore::Tensor &hidden_states,
-                                                     infinicore::Tensor &residual) const;
-    virtual void native_piecewise_post_attn_decode_cg_layer(size_t layer_idx,
-                                                            const Input &input,
-                                                            infinicore::Tensor &hidden_states,
-                                                            infinicore::Tensor &residual) const;
-    virtual void native_piecewise_eager_moe_layer(size_t layer_idx,
-                                                  const Input &input,
-                                                  infinicore::Tensor &hidden_states,
-                                                  infinicore::Tensor &residual) const;
-    virtual void native_piecewise_post_attn_graph_layer(size_t layer_idx,
-                                                        const Input &input,
-                                                        infinicore::Tensor &hidden_states,
-                                                        infinicore::Tensor &residual) const;
-    virtual void native_piecewise_post_attn_allreduce_layer(size_t layer_idx,
-                                                            const Input &input,
-                                                            infinicore::Tensor &hidden_states,
-                                                            infinicore::Tensor &residual) const;
-    virtual void native_piecewise_lm_head(const Input &input,
-                                          infinicore::Tensor &hidden_states,
-                                          infinicore::Tensor &residual,
-                                          infinicore::Tensor &logits_out) const;
+    // Opt in only when all request state touched by prepare lives in the
+    // ordinary ForwardContext KV caches. Recurrent/vision/MLA models must
+    // provide their own write-set contract before graph preparation is enabled.
+    virtual bool supports_kv_only_prepare() const { return false; }
 
-    void process_weights_after_loading();
-    void reset_runtime_state() const;
+    void process_weights_after_loading(infinilm::runtime::Runtime &runtime, bool pre_transpose) override;
+    // Validation consumes worker-owned values; no implicit rank/config snapshot.
+    std::unique_ptr<quantization::W4ModelPlan> validate_w4_weights(
+        infinilm::runtime::Runtime &runtime, bool pre_transpose,
+        const engine::distributed::RankInfo &rank,
+        const std::string &ep_backend, size_t ep_size);
+    // Narrow owner revocation hook; never release backing before worker drain.
+    virtual void prepare_paged_owner(global_state::ForwardContext &) const {}
+    virtual void finish_paged_owner(bool) const {}
+    virtual void invalidate_paged_owner() const noexcept {}
 
 protected:
-    std::vector<infinicore::Tensor> default_allocate_kv_cache_tensors(
+    void reset_default_cache(const cache::CacheConfig *cache_config,
+                             global_state::ForwardContext &forward_context,
+                             backends::AttentionBackend attention_backend,
+                             const engine::distributed::RankInfo &rank);
+    std::vector<infinilm::runtime::Tensor> default_allocate_kv_cache_tensors(
+        infinilm::runtime::Runtime &runtime,
+        const engine::distributed::RankInfo &rank,
         const cache::CacheConfig *cache_config,
         const std::shared_ptr<infinilm::config::ModelConfig> &text_config,
         const backends::AttentionBackend &attention_backend);
@@ -148,7 +125,6 @@ protected:
     std::shared_ptr<infinilm::config::ModelConfig> model_config_;
 
 private:
-    static void process_weights_recursive_(infinicore::nn::Module *module);
-    static void reset_runtime_state_recursive_(const infinicore::nn::Module *module);
+    static void process_weights_recursive_(infinilm::weights::ModelWeights *module, infinilm::runtime::Runtime &runtime, bool pre_transpose, std::unordered_set<const weights::ModelWeights *> &visited);
 };
 } // namespace infinilm

@@ -26,6 +26,7 @@ _DEVICE_HEADERS = {
         ("hygon", "data_type_.h", "native/cuda/hygon/data_type_.h"),
         ("hygon", "device_.h", "native/cuda/hygon/device_.h"),
         ("hygon", "runtime_.h", "native/cuda/hygon/runtime_.h"),
+        ("hygon", "driver_.h", "native/cuda/hygon/driver_.h"),
     ),
     "thead": (
         ("thead", "data_type_.h", "native/cuda/thead/data_type_.h"),
@@ -57,6 +58,11 @@ _DEVICE_HEADERS = {
         ("ascend", "device_.h", "native/ascend/device_.h"),
         ("ascend", "runtime_.h", "native/ascend/runtime_.h"),
     ),
+    "kunlun": (
+        ("kunlun", "data_type_.h", "native/kunlun/data_type_.h"),
+        ("kunlun", "device_.h", "native/kunlun/device_.h"),
+        ("kunlun", "runtime_.h", "native/kunlun/runtime_.h"),
+    ),
     "qy": (
         ("qy", "data_type_.h", "native/cuda/qy/data_type_.h"),
         ("qy", "device_.h", "native/cuda/qy/device_.h"),
@@ -75,6 +81,7 @@ _DEVICE_TYPES = {
     "moore": "Device::Type::kMoore",
     "cambricon": "Device::Type::kCambricon",
     "ascend": "Device::Type::kAscend",
+    "kunlun": "Device::Type::kKunlun",
     "qy": "Device::Type::kQy",
 }
 
@@ -88,6 +95,7 @@ _DEFAULT_DEVICE_PRIORITY = (
     "moore",
     "cambricon",
     "ascend",
+    "kunlun",
     "qy",
     "cpu",
 )
@@ -228,6 +236,16 @@ enum class StreamCaptureMode {
     runtime_declarations = "\n\n".join(
         f"{function.signature()};" for function in public_runtime_functions
     )
+    if any(function.name == "GetDeviceCount" for function in public_runtime_functions):
+        runtime_declarations += (
+            "\n\nError GetDeviceCount(Device::Type type, int* count);"
+        )
+    if any(function.name == "EventQuery" for function in public_runtime_functions):
+        runtime_declarations += "\n\nbool IsEventNotReady(Error status);"
+    if any(
+        function.name == "DeviceSynchronize" for function in public_runtime_functions
+    ):
+        runtime_declarations += "\n\nbool IsDeviceSynchronizeSupported();"
 
     path = include_root / "infini" / "rt" / "generated.h"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -528,6 +546,38 @@ def _write_runtime_dispatch_function(function, devices):
 """
 
 
+def _write_explicit_device_count_query(devices):
+    cases = "\n".join(
+        f"    case {_DEVICE_TYPES[device]}:\n"
+        f"      return QueryDeviceCount<{_DEVICE_TYPES[device]}>(count);"
+        for device in devices
+    )
+    return f"""namespace {{
+
+template <Device::Type type>
+Error QueryDeviceCount(int* count) {{
+  using DeviceRuntime = Runtime<type>;
+  int queried_count = -1;
+  const auto status = DeviceRuntime::GetDeviceCount(&queried_count);
+  if (status != DeviceRuntime::kSuccess) return static_cast<Error>(status);
+  if (queried_count < 0) return InvalidValueError();
+  *count = queried_count;
+  return kSuccess;
+}}
+
+}}  // namespace
+
+Error GetDeviceCount(Device::Type type, int* count) {{
+  if (count == nullptr) return InvalidValueError();
+  switch (type) {{
+{cases}
+    default:
+      return InvalidValueError();
+  }}
+}}
+"""
+
+
 def _runtime_header_for_device(source_root, device):
     for _, header_name, target in _DEVICE_HEADERS[device]:
         if header_name == "runtime_.h":
@@ -546,6 +596,18 @@ def _devices_for_function(function, devices, source_root):
     )
 
 
+def _device_sync_return(source_root, device):
+    """Backends declaring DeviceSynchronize report their marker value, or
+    true when they define no kDeviceSynchronizeSupported marker."""
+    if re.search(
+        r"\bkDeviceSynchronizeSupported\b",
+        _runtime_header_for_device(source_root, device).read_text(encoding="utf-8"),
+    ):
+        return f"Runtime<{_DEVICE_TYPES[device]}>::kDeviceSynchronizeSupported"
+
+    return "true"
+
+
 def _public_runtime_functions_for_devices(devices, source_root):
     return tuple(
         function
@@ -556,6 +618,55 @@ def _public_runtime_functions_for_devices(devices, source_root):
 
 def _write_runtime_dispatch(source_path, source_root, devices):
     functions = _public_runtime_functions_for_devices(devices, source_root)
+    event_not_ready_dispatch = ""
+    event_query = next(
+        (function for function in functions if function.name == "EventQuery"), None
+    )
+    if event_query is not None:
+        event_not_ready_cases = "\n".join(
+            f"    case {_DEVICE_TYPES[device]}:\n"
+            f"      return status == static_cast<Error>(Runtime<{_DEVICE_TYPES[device]}>::kEventNotReady);"
+            for device in _devices_for_function(event_query, devices, source_root)
+            if re.search(
+                r"\bkEventNotReady\b",
+                _runtime_header_for_device(source_root, device).read_text(),
+            )
+        )
+        event_not_ready_dispatch = f"""
+bool IsEventNotReady(Error status) {{
+  if (status == kSuccess) return false;
+  switch (infini::rt::runtime_device_type()) {{
+{event_not_ready_cases}
+    default:
+      return false;
+  }}
+}}
+"""
+    device_sync_dispatch = ""
+    device_sync = next(
+        (function for function in functions if function.name == "DeviceSynchronize"),
+        None,
+    )
+    if device_sync is not None:
+        # Keep the capability query aligned with the actual dispatch: every
+        # backend that declares DeviceSynchronize gets a case (the marker
+        # value when it defines kDeviceSynchronizeSupported, true when it
+        # does not), and backends without the function report unsupported
+        # instead of optimistically defaulting to true.
+        device_sync_cases = "\n".join(
+            f"    case {_DEVICE_TYPES[device]}:\n"
+            f"      return {_device_sync_return(source_root, device)};"
+            for device in _devices_for_function(device_sync, devices, source_root)
+        )
+        device_sync_dispatch = f"""
+bool IsDeviceSynchronizeSupported() {{
+  switch (infini::rt::runtime_device_type()) {{
+{device_sync_cases}
+    default:
+      return false;
+  }}
+}}
+"""
     stream_capture_mode_helper = (
         """
 template <Device::Type device_type>
@@ -588,6 +699,16 @@ auto RuntimeStreamCaptureMode(StreamCaptureMode mode) {
             devices=_devices_for_function(function, devices, source_root),
         )
         for function in functions
+    )
+    device_count_query = next(
+        (function for function in functions if function.name == "GetDeviceCount"), None
+    )
+    explicit_device_count_query = (
+        _write_explicit_device_count_query(
+            _devices_for_function(device_count_query, devices, source_root)
+        )
+        if device_count_query is not None
+        else ""
     )
     set_device_type_cases = "\n".join(
         f"""    case {_DEVICE_TYPES[device]}:
@@ -667,6 +788,9 @@ auto RuntimeMemcpyKind(MemcpyKind kind) {{
 }}  // namespace
 
 {dispatch_functions}
+{explicit_device_count_query}
+{event_not_ready_dispatch}
+{device_sync_dispatch}
 }}  // namespace infini::rt::runtime
 """
     )
