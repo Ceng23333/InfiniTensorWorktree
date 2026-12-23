@@ -1,3 +1,0 @@
-library: mcoplib
-required_symbols:
-  - silu_and_mul(at::Tensor&, at::Tensor&)

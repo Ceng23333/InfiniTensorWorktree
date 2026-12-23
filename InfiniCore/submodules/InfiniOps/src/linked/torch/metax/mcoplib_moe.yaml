@@ -1,2 +1,0 @@
-python_distribution_package: mcoplib
-library_glob: mcoplib/_moe_C*.so
