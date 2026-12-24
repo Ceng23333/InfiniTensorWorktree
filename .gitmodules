@@ -1,6 +1,8 @@
 [submodule "InfiniLM"]
 	path = InfiniLM
-	url = https://github.com/Ceng23333/InfiniLM.git
+	url = https://github.com/InfiniTensor/InfiniLM.git
+	branch = codex/qwen4-ascend910c
 [submodule "InfiniCore"]
 	path = InfiniCore
-	url = https://github.com/Ceng23333/InfiniCore.git
+	url = https://github.com/InfiniTensor/InfiniCore.git
+	branch = codex/qwen4-ascend910c

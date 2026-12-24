@@ -1,7 +1,10 @@
-"""Run in image 434bf325000a with ./source from the pinned InfiniLM checkout."""
+"""Build the Qwen4-910C infinistack wheel.
+
+Run inside the vllm-ascend a3 image with:
+  ./source            clean pinned InfiniLM `python/` + `pyproject.toml`
+  /work/InfiniLM      the built and installed InfiniLM tree (native artifacts)
+"""
 import hashlib
-import os
-import shutil
 import sysconfig
 import tomllib
 from pathlib import Path
@@ -23,6 +26,7 @@ for line in Path("native.sha256").read_text().splitlines():
     dest = path.name if path.name == extension else "infinilm/_lib/" + path.name
     native[dest] = (path, digest)
 assert len(native) == 6 and extension in native
+
 class Binary(Distribution):
     def has_ext_modules(self):
         return True
@@ -33,28 +37,33 @@ class Stage(build_py):
         for dest, (path, _) in native.items():
             target = Path(self.build_lib) / dest
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
+            shutil_copy2(path, target)
 
+def shutil_copy2(src, dst):
+    import shutil
+    shutil.copy2(src, dst)
+
+VERSION = "0.0.1a0+qwen4.910c.c3b1e50"
 setup(
     name="infinistack",
-    version="0.0.1a0+qy.c610.4.3.0",
-    description="InfiniLM 0a1277f with QY paged batching for c610",
-    long_description=(source / "backends/qy/README.md").read_text(),
+    version=VERSION,
+    description="InfiniLM c3b1e50 with Qwen4 Ascend 910C TP4 support",
+    long_description=(source / "README_WHEEL.md").read_text(),
     long_description_content_type="text/markdown",
-    url="https://github.com/Ceng23333/InfiniTensorWorktree/tree/v2026.12.23-minicpm5-16a3-qy-main-paged-c610",
+    url="https://github.com/Ceng23333/InfiniTensorWorktree/tree/v2026.12.24-qwen4-35b-a3b-910c-c3b1e50a",
     python_requires=">=3.12,<3.13",
-    install_requires=project["dependencies"] + ["torch","flash-attn","vllm"],
+    install_requires=project["dependencies"] + ["torch", "torch_npu", "flash-linear-attention-npu-a3"],
     extras_require=project["optional-dependencies"],
     package_dir={"": "source/python"},
     packages=find_namespace_packages(where="source/python", exclude=["infinilm.licenses*"]),
-    package_data={"infinilm":["licenses/*","licenses/**/*"]},
-    distclass=Binary, cmdclass={"build_py":Stage}, zip_safe=False,
+    package_data={"infinilm": ["licenses/*", "licenses/**/*"]},
+    distclass=Binary, cmdclass={"build_py": Stage}, zip_safe=False,
     script_args=["bdist_wheel"],
 )
 whl, = Path("dist").glob("*.whl")
 name, version, _, tags = parse_wheel_filename(whl.name)
-assert name == "infinistack" and str(version) == "0.0.1a0+qy.c610.4.3.0"
-assert set(map(str,tags)) == {"cp312-cp312-linux_x86_64"}
+assert name == "infinistack" and str(version) == VERSION
+assert set(map(str, tags)) == {"cp312-cp312-linux_aarch64"}, tags
 with ZipFile(whl) as z:
     assert z.testzip() is None
     root = source / "python/infinilm"
