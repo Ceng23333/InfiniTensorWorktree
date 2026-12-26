@@ -1,21 +1,18 @@
-ITW_TAG=v2026.12.25-qwen4-35b-a3b-mars-x203-metax152
-ITW_PARENT=27be047bc7f4ff7254ee963903fa83bf720f836a
+ITW_TAG=v2026.12.26-qwen4-35b-a3b-mars-x203-metax8
+ITW_PARENT=1120587a7dfac89a4967d941db8a3ada170144eb
 IL_URL=https://github.com/InfiniTensor/InfiniLM.git
 IL_BASE=64d89f0487d69e8f77e70ec00db5f19bb197488e
 IL_SHA=29c94235cc243016f8c99498af1049b4c1e8d08b
-IL_TREE=
-IC_URL=https://github.com/InfiniTensor/InfiniCore.git
 IC_SHA=07df22734f3b5aa6b603c536137ef26cd77a6057
-RT_URL=https://github.com/InfiniTensor/InfiniRT.git
 RT_SHA=d648fe2667e3ff94c9b235e51e1bf36f523a0390
-CCL_URL=https://github.com/InfiniTensor/InfiniCCL.git
 CCL_SHA=9d27064ff4b26d5ff41120be63ebc73231a6d2c2
-OPS_URL=https://github.com/InfiniTensor/InfiniOps.git
 OPS_SHA=2661d919d4b52f5c59e7095b52ca24db2d27ceb1
-VANILLA_IMAGE=mx-devops-acr-cn-shanghai.cr.volces.com/pub-registry1/ai-release/hpcc/vllm-mars@sha256:4d5138df35d476bc1bc9be8962713c3eee6fcb64a9544a96cef39466e6d2dbb8
-VANILLA_IMAGE_ID=sha256:0d20c3699dc087f78f50dcdfe5e35375d823fc47102ab66b493c69467e7ddba7
-COMMITTED_IMAGE_ID=sha256:ceba9c891cbf9086ae8c4aaa0ef9c67b426164eb4b8da97f8dd14865d9b49524
-WHEEL=infinistack-0.0.1a0+qwen4.marsx203.29c9423-cp310-cp310-linux_x86_64.whl
-WHEEL_SHA256=63f743aeb6741780c8fe24079ad9fa4fdef4ed4d0fd71907e13192dd5b2781c8
-MODEL=Qwen4-35B-A3B (BF16, sha256 verified against Evidence/model.sha256 of the v3.1 repro package)
-HOST=metax-152 (172.22.163.152), 8x Mars X203, TP4 on cards 0-3, HPCC_VISIBLE_DEVICES=0,1,2,3
+BUILD_IMAGE=hpcc-x201-pytorch:hc2.32.0.3-torch2.4-py310-centos9-arm64 (image ID 1620e1e0a128, aarch64)
+RUNTIME_HPCC=2.32.0.6 (host /opt/hpcc-2.32.0, mounted over image /opt/hpcc; driver 2.14.6)
+TORCH=2.4.0+mars2.32.0.3
+COMMITTED_IMAGE_ID=sha256:01e48292de31a08938958c09f3294d27a1053af71abca4e270d5d606a4919842
+WHEEL=infinistack-0.0.1a0+qwen4.marsx203.aarch64.29c9423-cp310-cp310-linux_aarch64.whl
+WHEEL_SHA256=390d3102a878a41c151c13e11cf960d5f07fbc7e6fde2689ab2987ad6481a8d0
+MODEL=Qwen4-35B-A3B (BF16, /data/qwen4-m8/models, rsynced A100->metax-152->metax-8, sha256 verified)
+HOST=metax-8 (172.31.1.8, aarch64), 8x Mars X203, TP4 on cards 0,1,2,3; NOTE: cards busy at packaging time, deploy waits via restart=always
+KNOWN_ISSUE=libhcdebuger.so (hpcc 2.32.0.6) static init must precede infinilm load: LD_PRELOAD=/opt/hpcc/lib/libhcdebuger.so.1.10 (baked into image entrypoint)
